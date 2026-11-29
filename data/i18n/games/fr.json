@@ -292846,5 +292846,86 @@
     ]
    ]
   }
+ },
+ "keepfall": {
+  "description": "Keepfall est un puzzle de physique explosif signé Garden Studio. Un canon se trouve sous une tour de blocs colorés empilés, et vous tapez l'endroit exact où vous voulez que chaque boule frappe. Le but n'est pas de frapper fort mais de frapper malin : retirez le bon support et toute la pile s'écroule, gaspillez vos tirs sur les mauvais blocs et vous manquerez de munitions avant la chute de la couronne. Les blocs de verre se brisent d'un seul coup alors que ceux de fer en demandent plusieurs, si bien que les tours suivantes vous obligent à planifier une séquence. Un compteur de boules suit chaque tir, une barre de progression se remplit à mesure que la tour s'effondre, et une barre latérale de bonus ajoute des tirs plus lourds lorsqu'une structure refuse de céder. Les niveaux sont regroupés en mondes sur une carte, et les terminer avec moins de boules rapporte davantage d'étoiles.",
+  "instructions": "Touchez ou cliquez sur l'endroit de la tour que vous voulez frapper, et le canon tire immédiatement. Faites tomber les blocs porteurs pour faire s'effondrer la structure et terminer le niveau. Le verre se brise d'un coup, le fer en demande plusieurs. Surveillez le compteur de boules en haut à droite et utilisez les bonus à gauche lorsque vous êtes bloqué. Moins de tirs, c'est plus d'étoiles. Nécessite WebGL 2.",
+  "guide": {
+   "intro": "Keepfall vous donne un canon, une tour de blocs colorés empilés et un nombre limité de boules affiché dans le coin supérieur droit. Le niveau 1 commence avec 22 boules face à une tour en forme de U composée de blocs lune verts et de blocs soleil bleus, avec une petite silhouette orange au centre. Dès le premier tir, l'astuce consiste à viser juste bien plus qu'à tirer souvent.",
+   "tips": [
+    "Touchez l'endroit où vous voulez que la boule atterrisse : le canon tire dès que vous touchez l'écran, il n'y a donc pas de ligne de visée à ajuster. Prenez une seconde pour choisir le bloc avant de toucher l'écran.",
+    "Repérez les blocs qui portent le plus de poids, généralement la rangée du bas sous une colonne haute. Faire tomber l'un d'eux entraîne tout ce qui se trouve au-dessus, alors que toucher le sommet d'une colonne n'arrache qu'un seul bloc.",
+    "Chaque tir coûte une boule, même s'il ne déplace presque rien. Si deux tirs de suite ne donnent rien, arrêtez-vous et réexaminez la structure au lieu de tirer une troisième fois.",
+    "Les blocs de verre se brisent d'un seul coup, les blocs de fer en demandent plusieurs. Sur les tours qui mélangent les deux, éliminez d'abord le verre pour dégager les supports qui se trouvent derrière.",
+    "La colonne de bonus à gauche offre des tirs plus lourds. Gardez-les pour une tour qui ne cède pas après quelques boules normales, plutôt que de les utiliser sur un niveau facile au début.",
+    "Les étoiles s'obtiennent en terminant avec des boules en réserve, donc un niveau vaut la peine d'être rejoué une fois que vous savez quel support fait tomber tout l'ensemble."
+   ],
+   "faq": [
+    [
+     "Keepfall est-il gratuit ?",
+     "Oui. Il se joue gratuitement dans le navigateur, sans compte et sans installation."
+    ],
+    [
+     "Fonctionne-t-il sur téléphone ?",
+     "Oui. Tout se fait en touchant l'écran, il se joue donc sur smartphone et tablette comme à la souris. Il nécessite un navigateur compatible avec WebGL 2."
+    ],
+    [
+     "Que se passe-t-il quand je n'ai plus de boules ?",
+     "Le niveau se termine et vous pouvez recommencer. Commencer par les blocs porteurs est le moyen le plus sûr de faire tomber une tour en gardant des boules en réserve."
+    ],
+    [
+     "Qui a créé Keepfall ?",
+     "Keepfall est créé par Garden Studio, un développeur indépendant. La page du jeu renvoie vers leur site."
+    ]
+   ]
+  }
+ },
+ "offroad-buggy-racing": {
+  "description": "Préparez-vous pour l'aventure ultime de course tout-terrain !Vivez des courses de buggy extrêmes sur des pistes de terre difficiles, des montagnes rocheuses, des sentiers désertiques et des environnements tout-terrain dangereux.Pilotez de puissants buggys tout-terrain, réalisez des sauts spectaculaires, dominez les terrains difficiles et rivalisez pour devenir le champion ultime de la course tout-terrain.Ressentez l'excitation d'une physique de véhicule réaliste, de puissants systèmes de suspension, des pistes boueuses et une course à grande vitesse.Puissants buggys tout-terrain Conduite à physique réaliste Pistes de montagne difficiles Environnements de course dans le désert et la boue Sauts et cascades extrêmes Améliorations et personnalisation des véhicules",
+  "instructions": "W Accélérer S Freiner Marche arrière A Tourner à gauche D Tourner à droite Espace Frein à main Maj Boost nitro",
+  "guide": {
+   "intro": "Offroad Buggy Racing vous met au volant de puissants buggys sur des pistes de terre, des montagnes rocheuses et des sentiers désertiques. Roulez dans la boue et franchissez des sauts tout en gérant votre vitesse et le terrain.",
+   "tips": [
+    "Utilisez le frein à main avec la touche Espace pour glisser dans les virages serrés en terre et garder votre trajectoire sans perdre toute votre vitesse.",
+    "Relâchez l'accélérateur avant un saut et gardez le buggy droit en l'air pour atterrir plus en douceur et conserver votre élan.",
+    "Gardez le nitro (Maj) pour les longues lignes droites dégagées, une fois que vous avez repris le contrôle, plutôt que de l'utiliser alors que vous êtes encore en glissade.",
+    "Sur les sections boueuses et rocheuses, braquez par petites impulsions sur A et D plutôt que par virages brusques, car les gros mouvements risquent davantage de vous faire sortir de la piste.",
+    "Si vous aimez les véhicules tout-terrain lourds, vous trouverez plus de jeux dans ce style dans les [[monster-truck-games|jeux de monster truck]]."
+   ],
+   "faq": [
+    [
+     "Quelles sont les commandes de base ?",
+     "Appuyez sur W pour accélérer, S pour freiner ou reculer, A pour tourner à gauche et D pour tourner à droite. Espace active le frein à main et Maj active le boost nitro."
+    ],
+    [
+     "Comment empêcher mon buggy de se retourner ou de tourner sur lui-même sur un terrain accidenté ?",
+     "Ralentissez avant les passages accidentés et évitez les changements de direction brusques. Des mouvements doux du volant maintiennent le buggy plus stable sur les bosses et dans la boue."
+    ]
+   ]
+  }
+ },
+ "clean-the-moon": {
+  "description": "Clean the Moon est un simulateur de nettoyage cubique en vue à la troisième personne. Attrapez un aspirateur, retirez la poussière, la boue et la suie de la surface lunaire, vendez la saleté à la station de recyclage et améliorez votre équipement. Cinq secteurs vous réservent des geysers de gaz, des pluies de météorites, des peluches de poussière en fuite et le boss Grime King. Des étoiles cachées, un codex de 40 trouvailles rares et une boutique de cosmétiques vous occuperont entre deux vols.",
+  "instructions": "Déplacez-vous avec WASD ou le joystick à l'écran, faites glisser pour regarder autour de vous, sautez avec Espace ou le bouton de saut (les sauts sont hauts sur la Lune). L'aspirateur fonctionne tout seul : marchez sur la saleté pour la nettoyer et remplir votre réservoir. Montez sur la plateforme verte pour vendre la saleté contre des pièces, montez sur la plateforme orange pour acheter des améliorations. Amenez le secteur à 100 % de propreté, puis montez sur la plateforme de lancement pour rejoindre le suivant. Appuyez sur E ou sur le bouton Shine pour libérer une onde de nettoyage.",
+  "guide": {
+   "intro": "Clean the Moon est un jeu de nettoyage cubique à la troisième personne où vous aspirez la poussière, la boue et la suie sur cinq secteurs lunaires. Vendez la saleté, améliorez votre équipement et décollez vers le secteur suivant dès que chacun est entièrement propre.",
+   "tips": [
+    "Laissez l'aspirateur tourner pendant que vous marchez sur la saleté, et surveillez votre réservoir pour savoir quand il est temps de rejoindre la plateforme verte.",
+    "Vendez votre saleté dès que le réservoir est plein, puis dépensez les pièces en améliorations à la plateforme orange pour accélérer le nettoyage par la suite.",
+    "Les sauts sont hauts sur la Lune, alors utilisez-les pour atteindre les corniches et les endroits difficiles que la marche seule ne permet pas d'atteindre.",
+    "Gardez l'onde de Shine pour les taches de crasse tenaces ou les groupes de peluches de poussière, car elle peut nettoyer une zone plus large d'un coup que la marche.",
+    "Entre deux vols, cherchez les étoiles cachées et les trouvailles du codex, et si vous aimez ce type de jeu pratique, vous pouvez explorer d'autres [[space-games|jeux d'exploration spatiale]] pour changer d'ambiance."
+   ],
+   "faq": [
+    [
+     "Que dois-je faire pour terminer un secteur ?",
+     "Nettoyez tout le secteur à 100 %, puis montez sur la plateforme de lancement pour rejoindre le suivant."
+    ],
+    [
+     "Où obtenir des pièces et à quoi servent-elles ?",
+     "Montez sur la plateforme verte pour vendre la saleté collectée contre des pièces, puis utilisez-les pour des améliorations sur la plateforme orange."
+    ]
+   ]
+  }
  }
 }

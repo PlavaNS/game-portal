@@ -293449,5 +293449,86 @@
     ]
    ]
   }
+ },
+ "clean-the-moon": {
+  "description": "Clean the Moon é um simulador de limpeza em terceira pessoa, com visual de blocos. Pegue um aspirador, tire a poeira, a gosma e a fuligem da superfície lunar, venda a sujeira na estação de reciclagem e melhore seus equipamentos. Cinco setores trazem gêiseres de gás, chuvas de meteoros, coelhos de poeira fugitivos e o chefe Grime King. Estrelas escondidas, um códex com 40 achados raros e uma loja de cosméticos mantêm você ocupado entre as viagens.",
+  "instructions": "Mova-se com WASD ou com o analógico na tela, arraste para olhar ao redor, pule com Espaço ou com o botão de pulo (os pulos são altos na Lua). O aspirador funciona sozinho: ande sobre a sujeira para limpá-la e encher o tanque. Pise na plataforma verde para vender a sujeira por moedas e na plataforma laranja para comprar melhorias. Leve o setor a 100% limpo e depois pise na plataforma de lançamento para voar até o próximo. Pressione E ou o botão Shine para liberar uma onda de choque de limpeza.",
+  "guide": {
+   "intro": "Clean the Moon é um jogo de limpeza em terceira pessoa, com visual de blocos, em que você aspira poeira, gosma e fuligem de cinco setores lunares. Venda a sujeira, melhore seus equipamentos e decole para o próximo setor assim que cada um estiver totalmente limpo.",
+   "tips": [
+    "Deixe o aspirador funcionando enquanto você anda sobre a sujeira e fique de olho no tanque para saber quando é hora de ir até a plataforma verde.",
+    "Venda sua sujeira sempre que o tanque encher e gaste as moedas em melhorias na plataforma laranja para deixar a limpeza mais rápida nas próximas fases.",
+    "Os pulos são altos na Lua, então use-os para alcançar saliências e lugares difíceis que não dá para cobrir apenas andando.",
+    "Guarde a onda de choque Shine para manchas de sujeira teimosa ou grupos de coelhos de poeira, já que ela consegue limpar uma área maior de uma vez do que andando.",
+    "Entre as viagens, procure as estrelas escondidas e os achados do códex e, se você gosta desse tipo de jogo prático, pode explorar mais [[space-games|jogos de exploração espacial]] para mudar de cenário."
+   ],
+   "faq": [
+    [
+     "O que preciso fazer para terminar um setor?",
+     "Limpe o setor inteiro até 100% e depois pise na plataforma de lançamento para voar até o próximo."
+    ],
+    [
+     "Onde consigo moedas e para que elas servem?",
+     "Ande até a plataforma verde para vender a sujeira coletada por moedas e depois use-as em melhorias na plataforma laranja."
+    ]
+   ]
+  }
+ },
+ "keepfall": {
+  "description": "Keepfall é um puzzle de física com tijolos do Garden Studio. Um canhão fica embaixo de uma torre de blocos coloridos empilhados, e você toca no ponto exato onde quer que cada bola acerte. O objetivo não é acertar com força, e sim acertar com inteligência: derrube o apoio certo e a pilha inteira desaba; desperdice tiros nos blocos errados e você fica sem munição antes da coroa cair. Blocos de vidro se quebram com um golpe, enquanto os de ferro precisam de vários, então as torres mais avançadas exigem que você planeje uma sequência. Um contador de bolas registra cada tiro, uma barra de progresso se enche conforme a torre desce, e uma barra lateral de power-ups adiciona tiros mais pesados quando uma estrutura não cede. As fases são agrupadas em mundos em um mapa, e concluí-las com menos bolas rende mais estrelas.",
+  "instructions": "Toque ou clique no ponto da torre que você quer atingir e o canhão dispara na hora. Derrube os blocos de sustentação para desmoronar a estrutura e concluir a fase. Vidro quebra com um golpe, ferro precisa de vários. Fique de olho no contador de bolas no canto superior direito e use os power-ups à esquerda quando estiver travado. Menos tiros significa mais estrelas. Requer WebGL 2.",
+  "guide": {
+   "intro": "Keepfall oferece um canhão, uma torre de blocos coloridos empilhados e uma quantidade limitada de bolas mostrada no canto superior direito. A fase 1 começa com 22 bolas contra uma torre em formato de U feita de blocos verdes da lua e blocos azuis do sol, com uma pequena figura laranja sentada no meio, e o segredo desde o primeiro tiro é que onde você acerta importa muito mais do que a quantidade de tiros.",
+   "tips": [
+    "Toque no ponto onde quer que a bola caia; o canhão dispara no momento em que você toca, então não há linha de mira para ajustar. Pense um segundo para escolher o bloco antes de tocar na tela.",
+    "Procure os blocos que suportam mais peso, geralmente a fileira de baixo sob uma coluna alta. Derrubar um deles faz tudo acima cair, enquanto acertar o topo de uma coluna só lasca um único bloco.",
+    "Cada toque gasta uma bola, mesmo que quase não mova nada. Se dois tiros seguidos não fizerem efeito, pare e observe a estrutura de novo em vez de atirar uma terceira vez.",
+    "Blocos de vidro quebram com um golpe, blocos de ferro precisam de vários. Em torres que misturam os dois, remova o vidro primeiro para expor os apoios atrás dele.",
+    "A coluna de power-ups à esquerda oferece tiros mais pesados. Guarde-os para uma torre que não cede depois de algumas bolas normais, em vez de usá-los em uma fase inicial fácil.",
+    "As estrelas vêm de terminar com bolas sobrando, então vale repetir a fase quando você souber qual apoio derruba o conjunto inteiro."
+   ],
+   "faq": [
+    [
+     "Keepfall é grátis?",
+     "Sim. Ele é gratuito no navegador, sem conta e sem instalação."
+    ],
+    [
+     "Funciona no celular?",
+     "Sim. Tudo é feito com toques, então funciona em celulares e tablets, além de funcionar com mouse. Precisa de um navegador com WebGL 2."
+    ],
+    [
+     "O que acontece quando eu fico sem bolas?",
+     "A fase termina e você pode tentar de novo. Começar pelos blocos de sustentação é o jeito mais certeiro de derrubar a torre com bolas sobrando."
+    ],
+    [
+     "Quem criou o Keepfall?",
+     "Keepfall é feito pelo Garden Studio, um desenvolvedor independente. A página do jogo tem um link para o site deles."
+    ]
+   ]
+  }
+ },
+ "offroad-buggy-racing": {
+  "description": "Prepare-se para a aventura de corrida offroad definitiva!Viva corridas extremas de buggy em pistas de terra desafiadoras, montanhas rochosas, trilhas no deserto e ambientes offroad perigosos.Dirija buggies offroad poderosos, faça saltos espetaculares, conquiste terrenos difíceis e dispute para se tornar o maior campeão de corridas offroad.Sinta a emoção da física de veículos realista, sistemas de suspensão potentes, pistas lamacentas e a ação de corridas em alta velocidade.Buggies Offroad Poderosos Física de Direção Realista Pistas de Montanha Desafiadoras Ambientes de Corrida no Deserto e na Lama Saltos Extremos e Acrobacias Melhorias e Personalização de Veículos",
+  "instructions": "W Acelerar S Frear Ré A Virar à esquerda D Virar à direita Espaço Freio de mão Shift Impulso de Nitro",
+  "guide": {
+   "intro": "Offroad Buggy Racing coloca você atrás do volante de buggies potentes em pistas de terra, montanhas rochosas e trilhas no deserto. Corra pela lama e sobre saltos enquanto controla a velocidade e o terreno.",
+   "tips": [
+    "Use o freio de mão com Espaço para deslizar nas curvas fechadas de terra e manter sua trajetória sem perder toda a velocidade.",
+    "Alivie o acelerador antes de um salto e mantenha o buggy reto no ar, assim você pousa de forma mais equilibrada e mantém o impulso.",
+    "Guarde o nitro com Shift para trechos retos e livres depois de recuperar o controle, em vez de usá-lo enquanto ainda está derrapando.",
+    "Em seções lamacentas e rochosas, vire com toques leves em A e D em vez de curvas bruscas, já que movimentos grandes têm mais chance de tirar você do traçado.",
+    "Se você gosta de veículos offroad pesados, pode encontrar mais desse estilo em [[monster-truck-games|jogos de monster truck]]."
+   ],
+   "faq": [
+    [
+     "Quais são os controles básicos?",
+     "Pressione W para acelerar, S para frear ou dar ré, A para virar à esquerda e D para virar à direita. Espaço é o freio de mão e Shift ativa o impulso de nitro."
+    ],
+    [
+     "Como posso evitar que meu buggy capote ou rode em terrenos irregulares?",
+     "Reduza a velocidade antes de trechos irregulares e evite mudanças bruscas de direção. Movimentos suaves no volante mantêm o buggy mais estável em buracos e na lama."
+    ]
+   ]
+  }
  }
 }
