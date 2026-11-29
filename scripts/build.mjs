@@ -1063,7 +1063,7 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   const head = hero
     ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
-  write(`${slug}/index.html`, layout({ title: `${title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text">${head}${html}</article>`, jsonld }));
+  write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text">${head}${html}</article>`, jsonld }));
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);
@@ -1357,9 +1357,9 @@ ${sgFaqHtml}
 <h2>Good to know</h2>
 <p>We do not host files: the game stays on your server or your distribution platform, and you can ask us to remove it at any time. Games from other people that you do not own will not be accepted.</p>
 <p class="muted">We only use the details you send here to review your game and reply to you. Nothing is shared with third parties. See our <a href="${ur('/privacy/')}">privacy policy</a>.</p>`,
-    `Submit your HTML5 or WebGL game to ${cfg.name}: free, non-exclusive, no revenue cut. A real person reviews it within about two days, and you get your own page, a link back and a tracking link.`,
+    `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. A real person plays it within about two days, then you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
-    { eyebrow: 'For game developers',
+    { eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Played by a Person, Live in 2 Days',
       lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free, non-exclusive, and you keep every cent it earns. A real person plays every game that comes in, usually within two days.`,
       cta: `<a class="btn" href="#sg">Submit your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
