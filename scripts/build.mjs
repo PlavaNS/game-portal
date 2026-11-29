@@ -1011,6 +1011,7 @@ function emitContent() {
           : `<p class="muted talk-empty">${esc(tr('No comments yet. Be the first to say something about this game.'))}</p>`}
       </section>`; })()}
       <p class="dev-cta">${esc(tr('Made a game like this?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your HTML5 game'))}</a> ${esc(tr('— free, non-exclusive, and we link back to your site.'))}</p>
+      ${g.community && LANG === 'en' ? `<p class="dev-own">Are you the developer of ${esc(g.title)}? <a href="${u('/badge/')}?game=${esc(g.slug)}" rel="nofollow">Get the badge for your own site</a> &mdash; the code is ready to paste and links to this page.</p>` : ''}
     </article>
     <aside class="similar"><h2>${esc(tr('Similar games'))}</h2><div class="grid small">${sim.map(s => card(s)).join('')}</div></aside>
   </div>`;
@@ -1112,6 +1113,8 @@ ${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>`
       c.textContent = '<a href="' + href + '" target="_blank" rel="noopener"><img src="' + c.dataset.badge + '" alt="' + c.dataset.alt + '" width="' + c.dataset.w + '" height="' + c.dataset.h + '"></a>';
     });
   }
+  var want = /[?&]game=([a-z0-9-]+)/.exec(location.search);
+  if (want) [].slice.call(sel.options).forEach(function(o){ if (o.value.indexOf('/games/' + want[1] + '/') > -1) sel.value = o.value; });
   sel.addEventListener('change', paint); paint();
   [].slice.call(document.querySelectorAll('.bdg-btn')).forEach(function(b){
     b.addEventListener('click', function(){
@@ -1238,6 +1241,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
   var msg = document.getElementById('sg-msg'), btn = document.getElementById('sg-send');
   var EP = '${SB_URL}/rest/v1/game_submissions', KEY = '${SB_KEY}';
   var MAIL = '${esc(cfg.contactEmail)}';
+  var PUB = ${JSON.stringify(Object.fromEntries(all.filter(g => g.community).map(g => [String(g.title).toLowerCase().replace(/[^a-z0-9]+/g, ''), g.slug]))).replace(/</g, '\\u003c')};
   (function(){
     var m = /[?&]track=([0-9a-f-]{36})/i.exec(location.search), box = document.getElementById('sg-status'); if (!m || !box) return;
     box.hidden = false; box.textContent = 'Checking your submission…';
@@ -1251,7 +1255,21 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
                   not_selected: ['Not selected this time', 'We played it and decided not to publish this build. The usual reasons: it does not load inside an iframe, it is unfinished, or it is too close to a template. You are welcome to send an improved version or another game.'] }[r.status] || ['In review', ''];
         box.innerHTML = ''; var h = document.createElement('strong'); h.textContent = r.title + ' — ' + T[0]; var p2 = document.createElement('p'); p2.textContent = T[1] + ' (Submitted ' + r.submitted + '.)';
         box.appendChild(h); box.appendChild(p2); box.className = 'sg-status st-' + r.status;
-        if (r.status === 'published') { var a = document.createElement('a'); a.href = '${ur('/indie-games/')}'; a.textContent = 'See the indie games list'; box.appendChild(a); }
+        if (r.status === 'published') {
+          var slug = PUB[String(r.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '')];
+          if (slug) {
+            var gu = '${abs('/games/')}' + slug + '/';
+            var p3 = document.createElement('p'); var ga = document.createElement('a'); ga.href = gu; ga.textContent = gu; p3.appendChild(document.createTextNode('Your game page: ')); p3.appendChild(ga); box.appendChild(p3);
+            var p4 = document.createElement('p'); p4.textContent = 'Want your visitors to see it is featured here? Paste this on your site. It links straight to your game page:'; box.appendChild(p4);
+            var code = '<a href="' + gu + '" target="_blank" rel="noopener"><img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"></a>';
+            var pre = document.createElement('pre'); pre.className = 'bdg-code'; var cd = document.createElement('code'); cd.textContent = code; pre.appendChild(cd); box.appendChild(pre);
+            var p5 = document.createElement('p'); var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn'; cb.textContent = 'Copy the code';
+            cb.addEventListener('click', function(){ var done = function(){ cb.textContent = 'Copied'; setTimeout(function(){ cb.textContent = 'Copy the code'; }, 1500); };
+              if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
+              else { var rg = document.createRange(); rg.selectNodeContents(cd); var se = getSelection(); se.removeAllRanges(); se.addRange(rg); try { document.execCommand('copy'); } catch (e2) {} done(); } });
+            p5.appendChild(cb); var more = document.createElement('a'); more.href = '${ur('/badge/')}?game=' + slug; more.textContent = 'More badges'; more.style.marginLeft = '14px'; p5.appendChild(more); box.appendChild(p5);
+          } else { var a = document.createElement('a'); a.href = '${ur('/indie-games/')}'; a.textContent = 'See the indie games list'; box.appendChild(a); }
+        }
         box.scrollIntoView({ block: 'center' });
       }).catch(function(){ box.textContent = 'We could not check the status right now. Please try again in a minute.'; });
   })();

@@ -36,6 +36,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           SITE_BASE: ${{ vars.SITE_BASE }}
           CNAME: ${{ vars.CNAME }}
+      - name: Check internal links (report only)
+        run: node scripts/check-links.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
       - name: Remember published game pages
         run: |
           git config user.name "github-actions[bot]"
