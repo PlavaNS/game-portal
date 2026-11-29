@@ -1403,6 +1403,7 @@ ${sgFaqHtml}
     ['Playgama', '50% on playgama.com and its partner network', 'No', 'Sandbox with real players first, then review', '$100, PayPal, Wise, crypto or bank'],
     ['GamePix', '50% of net revenue', 'No', 'SDK integration, then approval', 'Not published'],
     ['GameMonetize', '45% (90% if you also own the site it plays on)', 'No', 'Manual review by their testers', '$30, PayPal or USDT, Net 30'],
+    ['GameDistribution', '33% of net revenue (in-game ads and in-game purchases)', 'No (non-exclusive licence), but the build must match your latest version elsewhere', 'Developer game licence agreement', 'EUR 100 threshold, paid within 60 days after the monthly report'],
     ['Y8', '50% of eligible in-game ad revenue', 'Not stated', 'Open upload, then approval; studio and support request to enable revenue share', 'Not published'],
     ['Kongregate', 'Time-limited 2026 program: 70% of net ad revenue for games approved after April 6, 2026', 'Not stated', 'Apply as a developer, then review in Alpha &rarr; Beta &rarr; Publish', 'Not published'],
     ['Armor Games', 'Deal by agreement: paid branding (their logo and links), in-game purchases through their API, or timed site exclusivity; no percentage published', 'Optional: timed site exclusivity is one of their best-paying options', 'Email the game to mygame@armorgames.com; HTML5 only (iframe for multiplayer or MMO)', 'Not published'],
@@ -1423,10 +1424,11 @@ ${sgFaqHtml}
     ['Can I get my HTML5 game on YouTube Playables?', 'Only by invitation for now. Google says developer access is in early access and you register interest through the Playables interest form. Games must be fully self-contained (no calls to outside URLs except Google and YouTube APIs), playable in every aspect ratio, with every file under 30 MiB and the whole bundle under 250 MiB.'],
     ['Is Kongregate still open to new web games?', 'Yes, but not as an open upload. You first apply and get approved as a developer, then each game goes through review. Third-party ads, outside microtransaction systems and your own account systems are not allowed; Kongregate provides an API for those.'],
     ['Does Armor Games still accept HTML5 games?', 'Yes. Armor Games says it currently accepts only HTML5 games, plus iframe hosting for multiplayer games and MMOs. You send the game by email to mygame@armorgames.com. Instead of a fixed revenue share it offers paid branding, in-game purchases through its API, or a better-paid timed site exclusivity deal; the percentages are not public.'],
+    ['What does GameDistribution pay, and is it exclusive?', 'Its developer agreement (last updated 19 June 2025) says 33% of net revenue, where net revenue is in-game ad revenue and in-game purchase revenue. The licence is non-exclusive, but the version on GameDistribution must stay identical to your latest version elsewhere. Payment is within 60 days after the monthly report once your share reaches EUR 100.'],
     ['How much does it cost to submit?', 'Nothing. None of the portals in this guide charges a submission or listing fee.'],
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-11-26', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
+  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-11-29', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
   textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `<p class="lead">You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026, with sources linked at the bottom.</p>
 <p class="muted">We run one of these portals ourselves (${esc(cfg.name)}), so we say where we fit and where we don't. Terms change: check each portal's own page before you sign anything.</p>
 <h2>The short version</h2>
@@ -1444,6 +1446,8 @@ ${table}
 <p>Non-exclusive, 50% of net revenue (it was 45% earlier in 2026). You integrate their lightweight SDK, with plugins for plain JavaScript, Construct, GDevelop, Godot, Cocos and Unity, and validate it before you submit.</p>
 <h3>GameMonetize</h3>
 <p>Non-exclusive, 45% for developers, and 90% if you also run the website the game is played on. Minimum payout is $30 by PayPal or USDT, paid Net 30. Every game is reviewed by their testers. As of late 2026 their review notes say they no longer accept AI-generated games, and that repeated low-quality submissions can get an account suspended, so only send polished work.</p>
+<h3>GameDistribution</h3>
+<p>A syndication network that distributes your game to third-party sites. Under its developer game licence agreement (last updated 19 June 2025) you get 33% of net revenue, meaning in-game ad revenue and in-game purchase revenue. The licence is worldwide, royalty-free and non-exclusive, with the right to sublicense, but the version on GameDistribution must always be identical to the latest version you publish on other platforms, and every update and feature has to be available there too. Games can't be distributed as part of a subscription or pay-to-own model, or through native apps. Payment is monthly, within 60 days after the report for the preceding month becomes available, once your share reaches EUR 100 (smaller amounts accumulate) and your payment details are filled in. Their agreement says it may be updated periodically, so reread it before you accept.</p>
 <h3>Y8</h3>
 <p>Developers in their managed partnership receive 50% of eligible advertising revenue from in-game ads. Y8 also has an open upload page for HTML5 and WebGL games: you don't need a studio to upload, and a game that meets their guidelines is approved and published. To earn from ads you then create a studio, ask Y8 support to enable revenue share for your published game, and apply for AdSense for platforms from the studio page. Their rules say no excessive ads, no ad pop-ups or overlays, no misleading links, and no gambling, nudity or harmful content; adding the Y8 logo in the game is suggested to improve your chances of being listed. Review time and payout terms are not published.</p>
 <h3>Kongregate</h3>
@@ -1475,6 +1479,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <li>${ext('https://docs.crazygames.com/faq/', 'CrazyGames developer FAQ')}</li>
 <li>${ext('https://playgama.com/blog/business-faqs/what-revenue-share-do-html5-game-portals/', 'Playgama: revenue share for HTML5 game portals')}</li>
 <li>${ext('https://partners.gamepix.com/developers', 'GamePix for developers')}</li>
+<li>${ext('https://static.gamedistribution.com/terms/developer.html', 'GameDistribution: developer game licence agreement')}</li>
 <li>${ext('https://gamemonetize.com/faq', 'GameMonetize FAQ')}</li>
 <li>${ext('https://www.bountyboard.gg/blog/how-to-monetize-an-html5-game', 'Bountyboard: HTML5 game revenue shares (Y8, GamePix history)')}</li>
 <li>${ext('https://blog.kongregate.com/hc/en-us/articles/44395849259661', 'Kongregate: 7-step game publishing process')}</li>
@@ -1488,8 +1493,8 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
 </ul>
-<p class="muted">Last updated: 26 November 2026 (Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>`,
-    'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
+<p class="muted">Last updated: 29 November 2026 (GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>`,
+    'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
     [faqLd, artLd], 0.8);
 }
 {
