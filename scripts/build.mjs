@@ -1060,7 +1060,7 @@ LANG = 'en';
 // STATIC TEXT PAGES
 const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null) => {
   // hero = { eyebrow, lead, cta } renders a coloured band carrying the h1 instead of a bare heading
-  const head = hero
+  const head = hero && hero.lead
     ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
   write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text">${head}${html}</article>`, jsonld }));
@@ -1550,7 +1550,7 @@ ${faqHtml}
 textPage('contact', 'Contact', `<p>We'd love to hear from you — feedback, bug reports, game suggestions or business inquiries.</p>
 <p>Email: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a></p>
 <h2>Game developers</h2><p>Made a great HTML5 game? <a href="${ur('/submit-game/')}">Submit it here</a> and we'll take a look.</p>
-<h2>Copyright concerns</h2><p>If you believe a game on this site infringes your rights, email us with the game URL and details, and we will review and remove it promptly.</p>`, `Contact ${cfg.name} by email at ${cfg.contactEmail}: game suggestions, bug reports, partnerships, or questions about submitting your HTML5 game to our free browser game portal.`);
+<h2>Copyright concerns</h2><p>If you believe a game on this site infringes your rights, email us with the game URL and details, and we will review and remove it promptly.</p>`, `Contact ${cfg.name} by email at ${cfg.contactEmail}: game suggestions, bug reports, partnerships, or questions about submitting your HTML5 game to our free browser game portal.`, [], 0.2, { seoTitle: 'Contact Us: Submit a Game, Partnerships, Feedback' });
 
 textPage('privacy', 'Privacy Policy', `<p class="muted">Last updated: ${today}</p>
 <p>This Privacy Policy explains how ${esc(cfg.name)} ("we", "us"), operated by ${esc(cfg.studio)}, handles information when you visit ${esc(cfg.url)}.</p>
