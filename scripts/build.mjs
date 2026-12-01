@@ -1446,8 +1446,8 @@ ${sgFaqHtml}
     ['How much does it cost to submit?', 'Nothing. None of the portals in this guide charges a submission or listing fee.'],
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-11-29', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
-  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `<p class="lead">You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026, with sources linked at the bottom.</p>
+  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-12-01', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
+  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `<p class="lead">You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026, with sources linked at the bottom.</p>
 <p class="muted">We run one of these portals ourselves (${esc(cfg.name)}), so we say where we fit and where we don't. Terms change: check each portal's own page before you sign anything.</p>
 <h2>The short version</h2>
 ${table}
@@ -1511,7 +1511,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
 </ul>
-<p class="muted">Last updated: 29 November 2026 (GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>`,
+<p class="muted">Last updated: 1 December 2026 (Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>`,
     'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
     [faqLd, artLd], 0.8);
 }
