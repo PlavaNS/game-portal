@@ -805,7 +805,7 @@ function emitContent() {
   </section>`;
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
-      desc: `${tr(cfg.slogan)} ${tr('Play')} ${roundedCount.toLocaleString('en')}+ ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
+      desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
       canonical: abs('/'), body, bodyClass: 'home', preload: ours[0] ? small(ours[0].cover || ours[0].thumb) : gotdImg, altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.name.replace(/\s+/g, ''), url: abs('/'), potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', '@id': abs('/#organization'), name: cfg.name, alternateName: cfg.shortName, url: abs('/'),
