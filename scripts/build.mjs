@@ -606,9 +606,21 @@ const isNew = g => !g.own && NEW_SET.has(g.slug);
 // the partner image servers can resize for us: a card is about 170px wide, so 320 is plenty
 // our own covers also ship a 400px-wide "-s" copy; use it wherever the image is shown small or blurred
 const SMALL_SET = new Set();
+// scripts/webp-covers.mjs writes a same-size WebP next to each "-s.jpg"; serve that instead
+// where it exists (saves about a third of the bytes). A cover with no WebP copy keeps its
+// JPEG, so a failed or missing conversion can never leave a card blank.
+const WEBP_SET = new Set();
 for (const d of ['community', 'our']) {
-  try { for (const f of fs.readdirSync(path.join(ROOT, 'static/assets', d))) if (f.endsWith('-s.jpg')) SMALL_SET.add(`/assets/${d}/${f}`); } catch { }
+  try {
+    for (const f of fs.readdirSync(path.join(ROOT, 'static/assets', d))) {
+      if (f.endsWith('-s.jpg')) SMALL_SET.add(`/assets/${d}/${f}`);
+      else if (f.endsWith('-s.webp')) WEBP_SET.add(`/assets/${d}/${f}`);
+    }
+  } catch { }
 }
+// /assets/<dir>/<name>-s.jpg -> the same path with .webp, when that file is on disk
+const preferWebp = u => u.replace(/\/assets\/(community|our)\/([^/?]+)-s\.jpg/, (m, d, n) =>
+  WEBP_SET.has(`/assets/${d}/${n}-s.webp`) ? `/assets/${d}/${n}-s.webp` : m);
 // GameMonetize only serves 512x384 / 512x512 covers (~250 KB each) and has no size parameter,
 // so those go through a resizing image proxy; every other host gives us a small size directly.
 // Community games that use their own domain for og.png also need proxying (hotlink protection).
@@ -624,8 +636,8 @@ const small = u => {
   if (GM_PROXY && GM_HOST.test(s)) return proxied(s);
   // Proxy thumbnails from unknown domains (community games with their own og.png etc.)
   if (s.startsWith('https://') && !KNOWN_CDN.test(s)) return proxied(s);
-  return s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
-    .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m);
+  return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
+    .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
 const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill">👍 ${votePct(g)}%</b>` : ''}${g.own ? '<b class="badge">Our game</b>' : isHot(g) ? '<b class="badge hot">🔥 HOT</b>' : isTopRated(g) ? '<b class="badge top">👍 TOP RATED</b>' : isNew(g) ? '<b class="badge new">NEW</b>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
