@@ -246294,5 +246294,45 @@
         "EBEZ, an independent developer. The game page links back to the game's own site."
       ]
     ]
+  },
+  "dim-sum-shuffle": {
+    "intro": "Dim Sum Shuffle is a tile-matching puzzle set at a morning-tea table. Tap steamer baskets from stacked layers into a seven-slot tray, and clear three matching dishes before the tray fills up.",
+    "tips": [
+      "Before each tap, look for baskets with nothing on top of them, since covered baskets cannot be moved yet.",
+      "Prefer taking a basket that matches a dish already waiting in the tray, so you clear sets sooner and keep free slots open.",
+      "Always leave at least one slot empty. A full tray with no match ends the table, so pause before you fill the last open spot.",
+      "Use Undo right after a basket that uncovers a bad combination, rather than waiting until the tray is nearly full.",
+      "Save Hint for when you are stuck, and try a few moves on your own first to build a feel for the stacks. If you enjoy this style, you can find more [[mahjong|mahjong-style tile puzzles]] to practice on."
+    ],
+    "faq": [
+      [
+        "What is the goal of Dim Sum Shuffle?",
+        "Fill the table by moving every steamer basket into the tray and clearing them in groups of three matching dishes. You lose if all seven tray slots fill with no match."
+      ],
+      [
+        "Why can't I tap some of the baskets?",
+        "Baskets stacked higher on the table hide the ones beneath them. You need to clear the top layers first before the lower baskets become available."
+      ]
+    ]
+  },
+  "ant-sand-sort": {
+    "intro": "Ant Sand Sort is a calm sorting puzzle where you tap sand buckets to send ants that fill a pixel-art picture with coloured sand. Tap order decides whether you keep enough of each colour to finish.",
+    "tips": [
+      "Before you tap, look at which empty cells need each colour. Running a bucket dry on the wrong colour loses the level, so check the picture first.",
+      "Speed matters less than order. Plan the sequence at 1x, then use the 2x button once you know which bucket to tap next.",
+      "Use the arrow to look at the level again whenever you lose track of which cells are still empty.",
+      "Keep the four tools for boards that feel tight, and try a level through first so you know which colour is actually short. If you like unhurried puzzles, [[relaxing-games|calm games to play at your own pace]] are worth a look.",
+      "Nothing is timed, so if a board stops making sense, leave it half-finished and return later with a fresh view of the picture."
+    ],
+    "faq": [
+      [
+        "What happens if I run out of a colour I still need?",
+        "The level is lost, which is why the order you tap buckets in matters more than speed. Restarting the level costs nothing."
+      ],
+      [
+        "Is there a time limit on each level?",
+        "No. Nothing is timed, so you can take as long as you like and come back to a board later."
+      ]
+    ]
   }
 }
