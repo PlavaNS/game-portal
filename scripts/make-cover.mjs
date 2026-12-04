@@ -11,12 +11,19 @@ const r = await fetch(SRC, { headers: { 'user-agent': 'ilovewebgames-thumbs/1.0'
 if (!r.ok) { console.error('HTTP ' + r.status); process.exit(1); }
 let img = sharp(Buffer.from(await r.arrayBuffer()));
 if (CROP) { const [left, top, width, height] = CROP.split(',').map(Number); img = img.extract({ left, top, width, height }); }
-const base = await img.resize(800, 600, { fit: 'cover' }).toBuffer();
+// 800x600 cover: the picture is fitted whole into the top 500px (never cropped, never cut) over a
+// blurred copy of itself, and the title sits in a solid band underneath - so it can never land on
+// top of a title the developer already baked into their own image.
+const art = await img.resize(800, 500, { fit: 'inside' }).toBuffer();
+const am = await sharp(art).metadata();
+const bg = await img.resize(800, 500, { fit: 'cover' }).blur(16).modulate({ brightness: 0.5 }).toBuffer();
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// textLength makes the title fit the 720px safe area whatever its length, so nothing is ever clipped
-const size = Math.min(88, Math.floor(700 / (Math.max(5, TITLE.length) * 0.8))); // librsvg ignores textLength, so size the font to fit 700px
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#ff5fb0"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05040f" stop-opacity=".85"/><stop offset="1" stop-color="#05040f" stop-opacity="0"/></linearGradient></defs><rect width="800" height="230" fill="url(#s)"/><text x="400" y="${70 + size * 0.75}" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="900" font-size="${size}" fill="#ffffff" stroke="#1a0b2e" stroke-width="5" paint-order="stroke" textLength="${Math.min(720, TITLE.length * size * 0.62)}" lengthAdjust="spacingAndGlyphs">${esc(TITLE.toUpperCase())}</text></svg>`;
-const out = TITLE ? await sharp(base).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 84 }).toBuffer() : await sharp(base).jpeg({ quality: 84 }).toBuffer();
+const size = Math.min(62, Math.floor(690 / (Math.max(6, TITLE.length) * 0.56)));
+const band = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect y="500" width="800" height="100" fill="#140a24"/><text x="400" y="${500 + 50 + size * 0.36}" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="${size}" fill="#ffffff">${esc(TITLE)}</text></svg>`;
+const layers = [{ input: bg, top: 0, left: 0 }, { input: art, top: Math.round((500 - am.height) / 2), left: Math.round((800 - am.width) / 2) }];
+if (TITLE) layers.push({ input: Buffer.from(band), top: 0, left: 0 });
+const out = await sharp({ create: { width: 800, height: 600, channels: 3, background: '#140a24' } })
+  .composite(layers).jpeg({ quality: 86 }).toBuffer();
 const dir = path.join(ROOT, 'static/assets/community');
 fs.writeFileSync(path.join(dir, SLUG + '.jpg'), out);
 fs.writeFileSync(path.join(dir, SLUG + '-s.jpg'), await sharp(out).resize(400, 300).jpeg({ quality: 80 }).toBuffer());
