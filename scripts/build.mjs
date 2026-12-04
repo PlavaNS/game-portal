@@ -1711,6 +1711,12 @@ ${ownG.map(line).join('\n')}
 ## Games from independent developers
 ${indieG.map(line).join('\n')}
 
+## The developers themselves
+Each developer whose game is here has their own page: what they made, our notes from playing it, and a link to their own site.
+${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
+  .sort((a, b) => String(a.studio).localeCompare(String(b.studio)))
+  .map(g => `- [${g.studio}](${abs('/studio/' + slugify(g.studio) + '/')})`).join('\n')}
+
 ## About
 - [About](${abs('/about/')})
 - [FAQ](${abs('/faq/')}): free to play, no account, no download, works on phones
