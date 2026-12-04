@@ -476,6 +476,9 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
   if (t.match) {
     const re = new RegExp('(^|[^a-z0-9])(' + t.match + ')(?=$|[^a-z0-9])', 'i');
     list = all.filter(g => re.test(g.title) || (!t.titleOnly && re.test(g.tags.join(' , '))));
+    // 04.12.2026: "pin" lists games that belong in the collection but don't say so in their title
+    // (e.g. Kaido, a robot platformer, for /robot-games/); they go first so the page links them
+    if (t.pin) { const ps = new Set(t.pin); list = [...all.filter(g => ps.has(g.slug)), ...list.filter(g => !ps.has(g.slug))]; }
   } else {
     const seen = new Set(); list = [];
     for (const g of [...ours, ...top('best', 60), ...top('hot', 60), ...top('most', 60)]) if (!seen.has(g.id)) { seen.add(g.id); list.push(g); }
