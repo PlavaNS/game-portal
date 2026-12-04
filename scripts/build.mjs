@@ -29,6 +29,7 @@ const clean = s => decode(decode(s))
   .replace(/\b(web\s*dev|website|visit|play more( games)? (at|on))\s*:?\s*https?:\/\/\S+/gi, ' ')
   .replace(/https?:\/\/\S+|www\.\S+/gi, ' ')
   .replace(/\s+/g, ' ').trim();
+const STUDIO_SLUGS = new Map();
 const slugify = s => decode(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'game';
 const titleCase = s => s.replace(/\s+/g, ' ').trim();
@@ -1000,7 +1001,7 @@ function emitContent() {
         <dt>${esc(tr('Platform'))}</dt><dd>${esc(g.mobile ? tr('Web browser (PC, Mac, Android, iPhone, tablet)') : tr('Web browser — best on PC / Mac'))}</dd>
         <dt>${esc(tr('Price'))}</dt><dd>${esc(tr('Free'))}</dd>
         <dt>${esc(tr('Screen'))}</dt><dd>${esc(portrait ? tr('Portrait — great on phones') : tr('Landscape'))}</dd>
-        ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}</dd>` : ''}
+        ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.community && slugify(g.studio) ? `<a href="${u('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>${g.studioUrl ? ` &middot; <a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(tr('their site'))}</a>` : ''}` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio))}</dd>` : ''}
         ${g.pgSlug ? `<dt>${esc(tr('Also on'))}</dt><dd><a href="https://playgama.com/game/${encodeURIComponent(g.pgSlug)}?clid=${encodeURIComponent(cfg.playgamaClid)}" rel="sponsored noopener" target="_blank">Playgama ↗</a></dd>` : ''}
       </dl>
       ${g.own ? (() => { const code = `<iframe src="${abs(`/embed/${g.slug}/`)}" width="960" height="600" style="width:100%;max-width:960px;aspect-ratio:${portrait ? '9/16' : '16/10'};height:auto;border:0;border-radius:12px" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy" title="${esc(g.title)}"></iframe>\n<p><a href="${pageUrl}">Play ${esc(g.title)}</a> and more free games at <a href="${abs('/')}">I Love Web Games</a></p>`;
@@ -1176,7 +1177,8 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
     const games = byMonth[mon];
     const rows = games.map(g => {
       const cats = [g.category, ...(g.extraCats || [])].filter(Boolean).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
-      const studio = g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio || g.title)}</a>` : esc(g.studio || '');
+      const sSlug = g.studio ? slugify(g.studio) : '';
+      const studio = sSlug ? `<a href="${u('/studio/' + sSlug + '/')}">${esc(g.studio)}</a>` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio || g.title)}</a>` : esc(g.studio || ''));
       const gameUrl = u('/games/' + g.slug + '/');
       const thumbSrc = esc(g.thumb || '');
       return `<tr>
@@ -1200,6 +1202,64 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
 <p class="il-stats">${communityGames.length} indie games listed &middot; updated ${today}</p>
 ${indieRows}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6);
+}
+
+// /studio/<name>/ — one page per developer whose games we host: their games, our notes from playing,
+// a followed link to their own site, and badge code already pointing at their page here. English only:
+// a translated copy would be thin, and these pages exist to be linked to by the developer.
+if (LANG === 'en') {
+  const cg = readJSON(path.join(ROOT, 'data/community-games.json'), []);
+  const byStudio = new Map();
+  for (const g of cg) {
+    const name = (g.studio || '').trim();
+    if (!name) continue;
+    if (!byStudio.has(name)) byStudio.set(name, []);
+    byStudio.get(name).push(g);
+  }
+  STUDIO_SLUGS.clear();
+  for (const [name, games] of byStudio) {
+    const sslug = slugify(name);
+    if (!sslug) continue;
+    STUDIO_SLUGS.set(name, sslug);
+    const list = [...games].sort((a, b) => String(b.added).localeCompare(String(a.added)));
+    const first = list[list.length - 1], latest = list[0];
+    const site = games.find(x => x.studioUrl)?.studioUrl || '';
+    const live = list.filter(g => all.some(x => x.slug === g.slug));
+    const badgeTarget = live.length > 1 ? abs(`/studio/${sslug}/`) : abs(`/games/${(live[0] || list[0]).slug}/`);
+    const cards = list.map(g => {
+      const href = u('/games/' + g.slug + '/');
+      const rating = g.studioRating && g.studioRating.note ? `<p class="st-note">&ldquo;${esc(g.studioRating.note)}&rdquo;</p>` : '';
+      const score = g.studioRating ? `<p class="st-score">Gameplay ${g.studioRating.gameplay}/10 &middot; Controls ${g.studioRating.controls}/10 &middot; Visuals ${g.studioRating.visuals}/10</p>` : '';
+      const gone = !all.some(x => x.slug === g.slug);
+      return `<article class="st-game">
+  <a class="st-cover" href="${href}"><img src="${esc(g.thumb || '')}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+  <div class="st-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
+  <p>${esc(g.short || '')}</p>${rating}${score}
+  <p class="muted">Published ${esc(g.added || '')}${(g.tags || []).length ? ' &middot; ' + g.tags.slice(0, 4).map(t => esc(t)).join(', ') : ''}</p></div>
+</article>`;
+    }).join('');
+    const siteLine = site
+      ? `<p><strong>${esc(name)} on the web:</strong> <a href="${esc(site)}" rel="noopener" target="_blank">${esc(site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></p>`
+      : `<p class="muted">We do not have a website on file for ${esc(name)}. If this is you, <a href="mailto:${esc(cfg.contactEmail)}">send us the link</a> and we will add it.</p>`;
+    const n = list.length;
+    const html = `<p class="lead">${esc(name)} has ${n === 1 ? 'one game' : n + ' games'} on ${esc(cfg.name)}. ${n === 1 ? 'It was' : 'They were'} sent in by the developer and played by a person here before going up, and the notes below are ours, written after playing.</p>
+${siteLine}
+<p class="muted">First published here ${esc(first.added || '')}${n > 1 ? `, most recently ${esc(latest.added || '')}` : ''}.</p>
+<h2>${n === 1 ? 'The game' : 'The games'}</h2>
+${cards}
+<h2>For ${esc(name)}</h2>
+<p>This page is yours as much as ours. If you want to point at it from your own site or press kit, here is the badge:</p>
+<pre class="bdg-code"><code>&lt;a href="${badgeTarget}" target="_blank" rel="noopener"&gt;&lt;img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"&gt;&lt;/a&gt;</code></pre>
+<p>More badges, including the Indie Game of the Week and Month ones, are on the <a href="${u('/badge/')}">badges page</a>. Made something new? <a href="${u('/submit-game/')}">Send it over</a> — same deal, free and non-exclusive.</p>`;
+    const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} games on ${cfg.name}`,
+      url: abs(`/studio/${sslug}/`),
+      about: { '@type': 'Organization', name, ...(site ? { url: site } : {}) },
+      hasPart: list.map(g => ({ '@type': 'VideoGame', name: g.title, url: abs('/games/' + g.slug + '/') })) };
+    textPage(`studio/${sslug}`, `${name} — games on ${cfg.name}`,
+      html,
+      `Every browser game by ${name} published on ${cfg.name}: what each one is, how it plays and where to find the developer. Free, no download.`,
+      [ld], 0.5);
+  }
 }
 
 textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games website made by <strong>${esc(cfg.studio)}</strong>, an independent game studio from Novi Sad, Serbia. We build our own browser games (like <a href="${u('/games/bubble-wrap/')}">Bubble Wrap</a>) and offer free HTML5 games from trusted distribution partners and independent developers, so you can play instantly on any device.</p>

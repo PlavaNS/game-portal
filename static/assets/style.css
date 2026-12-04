@@ -865,3 +865,12 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .dev-own{margin:.5rem 0 0;font-size:.9rem;color:var(--muted)}.dev-own a{font-weight:700}
 .sg-status .bdg-code{margin:10px 0;white-space:pre-wrap;word-break:break-all;font-size:.82rem}
 .sg-status p a{word-break:break-all}
+/* studio pages */
+.st-game{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+.st-cover img{border-radius:10px;display:block;width:200px;height:150px;object-fit:cover}
+.st-body{flex:1;min-width:0}
+.st-body h3{margin:0 0 6px;font-size:1.1rem}
+.st-body p{margin:0 0 6px}
+.st-note{font-style:italic;color:var(--muted)}
+.st-score{font-size:.86rem;color:var(--muted)}
+@media(max-width:640px){.st-game{flex-direction:column}.st-cover img{width:100%;height:auto;aspect-ratio:4/3}}
