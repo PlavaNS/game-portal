@@ -293081,8 +293081,8 @@
   }
  },
  "oddspring": {
-  "description": "Oddspring est un jeu de gestion d'élevage et de course de créatures issu de Sprocket's Sidequests, créé pour le Tiny Loop Jam 2026. Vous commencez avec trois oddspring, chacun doté de Speed, Stamina et Agility affichés sous forme de capacité actuelle et d'une note en lettre pour le potentiel génétique, ainsi que d'un trait tel que Rockhopper ou Surefooted. Choisissez deux parents, dépensez du Nectar pour éclore, et le nouveau-né hérite des statistiques, d'un trait et parfois d'une nouvelle couleur ou d'un nouveau motif pour l'Atlas. Entraînez votre équipe, engagez un coureur dans un peloton de 20, choisissez un plan de rythme et dépensez des points d'entraînement pour Push ou Recover pendant la course. Gagner rapporte des Credits pour les améliorations de la Greenhouse et une équipe plus large au fil des saisons Novice, Intermediate et Advanced.",
-  "instructions": "Donnez un nom à votre équipe, puis choisissez Guided Tutorial pour une première éclosion, un entraînement et une course, ou Explore on My Own. Sous Pairing, appuyez sur Set A et Set B sur deux oddspring et faites éclore un descendant pour 25 Nectar, puis décidez si vous le gardez. Utilisez Team pour entraîner ou recruter. Dans Race, choisissez un engagé et un plan de rythme ; pendant la course, cliquez sur Push ou Recover pour dépenser des points d'entraînement. Save now conserve votre carrière. Idéal sur ordinateur avec une souris."
+  "description": "Oddspring est un jeu de gestion d'élevage et de course de créatures de Sprocket's Sidequests, créé pour le Tiny Loop Jam 2026. Vous commencez avec trois oddspring, chacun doté de Vitesse, Endurance et Agilité, affichées sous forme de capacité actuelle et d'une note en lettre pour le potentiel génétique, ainsi que d'un trait tel que Rockhopper ou Surefooted. Choisissez deux parents, dépensez du Nectar pour éclore, et le nouveau venu hérite des statistiques, d'un trait et parfois d'une nouvelle couleur ou d'un nouveau motif pour l'Atlas. Entraînez votre équipe, engagez un coureur dans un peloton de 20, choisissez un plan d'allure et dépensez des points d'entraînement pour Push ou Recover pendant la course. La victoire rapporte des Crédits pour les améliorations de la Serre et une équipe plus grande au fil des saisons Novice, Intermédiaire et Avancée.",
+  "instructions": "Donnez un nom à votre équipe, puis choisissez Tutoriel guidé pour une première éclosion, un entraînement et une course, ou Explorer seul. Sous Appariement, appuyez sur Set A et Set B sur deux oddspring et faites éclore un descendant pour 25 Nectar, puis décidez si vous le gardez. Utilisez Équipe pour entraîner ou recruter. Dans Course, choisissez un concurrent et un plan d'allure ; pendant la course, cliquez sur Push ou Recover pour dépenser des points d'entraînement. Sauvegarder maintenant conserve votre carrière. Idéal sur ordinateur avec une souris."
  },
  "roadrival": {
   "description": "RoadRival est un jeu de tower defense signé Bink Online avec une particularité : vous tracez vous-même la route que les ennemis doivent suivre jusqu'à votre château, de sorte que chaque virage est une occasion de les faire passer deux fois devant vos tours. La campagne compte 100 missions, en commençant par le chapitre Greenward avec la Mission 1, Mixed Column, et une bataille d'entraînement guidée avec un guide vocal. En ligne, vous pouvez jouer à Road Race, où vous tenez plus longtemps qu'un autre château, à Road Clash, où vous envoyez des troupes dans les couloirs de votre rival, ou à Road Conquest, où vous développez un village et pillez les autres. Une partie hebdomadaire avec son propre classement, des coffres, un écran d'armée et des clans ajoutent des objectifs à plus long terme, et vous pouvez commencer en tant qu'invité.",
@@ -293368,6 +293368,234 @@
     [
      "Qui a créé Ink Blade ?",
      "MoZaGames, un studio indépendant. La page du jeu renvoie vers leur site."
+    ]
+   ]
+  }
+ },
+ "reflex-survive": {
+  "description": "REFLEX / SURVIVE est un shooter en arène vue de dessus dans un hangar de combat néon. Des vaisseaux ennemis et des tourelles vous tirent dessus de tous les côtés. En plus de riposter, vous pouvez lever un bouclier et renvoyer leurs tirs. Renvoyer les deux tirs d'une salve rapporte des crédits d'atelier supplémentaires. En Survie solo, vous affrontez vague après vague pendant que votre vaisseau gagne de l'XP et monte de niveau, avec des barres de coque, de bouclier, de durée de maintien, d'énergie et de munitions, ainsi qu'une mini-carte qui indique d'où arrivent les ennemis. Les crédits servent à améliorer l'équipement et à faire évoluer votre vaisseau grâce à un arbre de châssis entre chaque partie. Il y a aussi une arène IA contre neuf pilotes rivaux, et des Exercices de bouclier pour travailler votre timing.",
+  "instructions": "Déplacez-vous avec WASD, tirez avec le bouton gauche de la souris et maintenez le bouton droit pour lever le bouclier et renvoyer les tirs entrants. Survivez le plus longtemps possible, puis dépensez vos crédits en améliorations et en nouveaux châssis dans le hangar.",
+  "guide": {
+   "intro": "REFLEX / SURVIVE est un shooter de survie en vue de dessus où votre bouclier compte autant que votre arme. Levez-le au bon moment et les tirs ennemis repartent dans la direction d'où ils venaient.",
+   "tips": [
+    "Maintenez le bouton droit de la souris juste avant qu'un tir ne vous atteigne ; renvoyer les deux tirs d'une salve rapporte +2 crédits d'atelier.",
+    "Continuez à bouger avec WASD : rester immobile permet aux ennemis de vous encercler, et une collision met vite fin à la partie.",
+    "Surveillez la mini-carte en haut à droite pour voir d'où arriveront les prochains vaisseaux.",
+    "Votre bouclier dispose d'une barre de durée de maintien et d'énergie, alors ne le gardez pas levé en permanence ; relâchez-le entre les salves.",
+    "Dépensez vos crédits en améliorations d'équipement après chaque partie et suivez l'arbre de châssis pour faire évoluer votre vaisseau."
+   ],
+   "faq": [
+    [
+     "REFLEX / SURVIVE est-il gratuit ?",
+     "Oui. Il est gratuit dans le navigateur, sans inscription."
+    ],
+    [
+     "Quels modes de jeu y a-t-il ?",
+     "La Survie solo avec des vagues infinies, une arène IA contre neuf pilotes rivaux, et des Exercices de bouclier pour travailler le timing."
+    ],
+    [
+     "Peut-on jouer sur téléphone ?",
+     "Le jeu est conçu pour la souris et le clavier ; un ordinateur est préférable."
+    ],
+    [
+     "Qui a créé REFLEX / SURVIVE ?",
+     "EBEZ, un développeur indépendant. La page du jeu renvoie vers le site officiel du jeu."
+    ]
+   ]
+  }
+ },
+ "ant-sand-sort": {
+  "description": "Ant Sand Sort est un puzzle de tri zen qui consiste à remplir une image avec du sable coloré. Au-dessus du plateau se trouve une image en pixel art - une fraise, par exemple - avec quelques cases encore vides, et en dessous une rangée de seaux contenant une quantité comptée de chaque couleur. Taper sur un seau envoie une file de fourmis qui transportent ce sable vers les cases qui en ont besoin, et le compteur dans le coin diminue à mesure que l'image se remplit. Vider un seau sur la mauvaise couleur est ce qui fait perdre un niveau, donc l'ordre dans lequel vous tapez compte davantage que la vitesse. Il y a plus de 500 niveaux faits main réparties en plus de 50 chapitres, un puzzle Daily Dune à part, un bouton de vitesse 2x et quatre aides (une pelle, une bourse, une brise et un siphon) pour quand un niveau devient serré. Rien n'est chronométré, vous pouvez donc laisser un plateau à moitié terminé et y revenir plus tard.",
+  "instructions": "Tapez sur un seau de sable pour envoyer des fourmis qui transportent cette couleur vers les cases vides correspondantes au-dessus. Remplissez chaque case de l'image avant que les seaux ne se vident. Utilisez la flèche pour revoir le niveau, le bouton 1x/2x pour accélérer les fourmis, et les quatre outils sous les seaux (pelle, bourse, brise, siphon) lorsqu'il vous manque une couleur. Recommencer ne coûte rien.",
+  "guide": {
+   "intro": "Ant Sand Sort est un puzzle de tri paisible où vous tapez sur des seaux de sable pour envoyer des fourmis qui remplissent une image en pixel art avec du sable coloré. L'ordre des taps détermine si vous gardez assez de chaque couleur pour terminer.",
+   "tips": [
+    "Avant de taper, regardez quelles cases vides ont besoin de chaque couleur. Vider un seau sur la mauvaise couleur fait perdre le niveau, alors vérifiez d'abord l'image.",
+    "La vitesse compte moins que l'ordre. Planifiez la séquence en 1x, puis utilisez le bouton 2x une fois que vous savez quel seau taper ensuite.",
+    "Utilisez la flèche pour revoir le niveau chaque fois que vous ne savez plus quelles cases sont encore vides.",
+    "Gardez les quatre outils pour les plateaux qui semblent serrés, et essayez d'abord un niveau pour savoir quelle couleur manque vraiment. Si vous aimez les puzzles sans précipitation, les [[relaxing-games|jeux relaxants à votre rythme]] valent le détour.",
+    "Rien n'est chronométré, donc si un plateau devient confus, laissez-le à moitié terminé et revenez plus tard avec un regard neuf sur l'image."
+   ],
+   "faq": [
+    [
+     "Que se passe-t-il si je n'ai plus d'une couleur dont j'ai encore besoin ?",
+     "Le niveau est perdu, c'est pourquoi l'ordre dans lequel vous tapez sur les seaux compte davantage que la vitesse. Recommencer le niveau ne coûte rien."
+    ],
+    [
+     "Y a-t-il une limite de temps pour chaque niveau ?",
+     "Non. Rien n'est chronométré, vous pouvez donc prendre tout le temps voulu et revenir à un plateau plus tard."
+    ]
+   ]
+  }
+ },
+ "dim-sum-shuffle": {
+  "description": "Dim Sum Shuffle est un puzzle gratuit d'association de tuiles sur le thème d'une table de thé du matin cantonais. Des paniers vapeur sont empilés en couches sur une table ronde, et un clic sur l'un d'eux l'envoie dans le plateau à sept emplacements en bas de l'écran ; trois plats identiques dans le plateau sont retirés et libèrent de la place. Les paniers situés plus haut dans la pile cachent ceux qui se trouvent dessous, donc l'ordre dans lequel vous les prenez fait tout le puzzle : remplissez les sept emplacements sans faire de combinaison et la table l'emporte. Les tables ajoutent des couches au fil de la partie, et Annuler, Mélanger et Indice sont là lorsqu'une pile tourne mal. Le graphisme est en 3D et chaleureux, le tutoriel tient en un seul clic, et le tout fonctionne dans le navigateur en mode portrait, ce qui le rend identique sur téléphone.",
+  "instructions": "Cliquez sur un panier vapeur de la table pour le déplacer dans le plateau en bas de l'écran. Trois plats identiques dans le plateau sont retirés ensemble. Travaillez depuis le haut de chaque pile vers le bas, et gardez au moins un emplacement libre : si les sept emplacements se remplissent sans combinaison, la table est perdue. Utilisez Annuler pour reprendre le dernier panier, Mélanger pour remélanger la table et Indice lorsque vous ne trouvez pas de paire."
+ },
+ "star-against-the-dark": {
+  "description": "Star Against the Dark est un roguelite de type survivor dans l'espace, où vos armes sont des planètes. Vous commencez en tant que Sol, une naine jaune, avec un monde, Cinder, en orbite et une arme stellaire Flare ; le mouvement fait tournoyer vos orbites autour de vous, et aligner des mondes à travers l'étoile déclenche des faisceaux d'alignement qui détruisent les tirs ennemis. Space vous propulse à travers le danger et E libère une Nova chargée par les éliminations. Au fil d'une partie, vous rallumez plus des 13 mondes, chacun avec ses ascensions, et affrontez cinq boss à plusieurs phases sur cinq époques. D'autres étoiles - Vega, Proxima, Sirius, Vela et le trou noir Erebus - se débloquent en jouant, et une échelle d'Entropie de dix paliers rend les ennemis plus redoutables en échange de plus de poussière stellaire. Il existe aussi une partie quotidienne et un mode infini.",
+  "instructions": "ZQSD ou WASD pour se déplacer - vos mondes en orbite basculent derrière vous et frappent les ennemis. Espace : Surge, un dash rapide. E : Nova, une grosse explosion chargée par les éliminations. Alignez les mondes à travers votre étoile pour tirer des faisceaux d'alignement qui effacent les tirs ennemis. Choisissez des améliorations en montant de niveau, survivez à l'époque et vainquez son boss.",
+  "guide": {
+   "intro": "Dans Star Against the Dark, vous êtes l'étoile, pas le vaisseau. Vous commencez en tant que Sol, une naine jaune, avec un monde appelé Cinder en orbite et une arme Flare, et les ténèbres se referment de tous les côtés.",
+   "tips": [
+    "Bougez pour faire tournoyer vos mondes : l'orbite traîne derrière vous, donc un changement de direction rapide les fait balayer les ennemis proches.",
+    "Alignez un monde à travers votre étoile pour tirer un faisceau d'alignement - il efface les tirs ennemis, c'est donc autant une défense qu'une attaque.",
+    "Gardez Espace (Surge) pour vous échapper ; il vous propulse à travers le danger sans dégâts.",
+    "Nova sur E se charge avec les éliminations - tirez-la quand une foule s'est regroupée plutôt que sur un seul ennemi.",
+    "Commencez à l'Entropie 0. Chaque palier supérieur (jusqu'à 10) rend les ennemis plus coriaces mais rapporte plus de poussière stellaire, alors montez d'un cran dès que Sol vous semble à l'aise."
+   ],
+   "faq": [
+    [
+     "Quelles étoiles puis-je jouer ?",
+     "Sol est accessible dès le départ ; Vega, Proxima, Sirius, Vela et le trou noir Erebus se débloquent plus tard."
+    ],
+    [
+     "Y a-t-il un mode infini ?",
+     "Oui, ainsi qu'une partie quotidienne qui s'ouvre après votre première partie."
+    ],
+    [
+     "Star Against the Dark est-il gratuit ?",
+     "Oui. Il fonctionne gratuitement dans le navigateur, sans téléchargement ni compte."
+    ],
+    [
+     "Qui a créé Star Against the Dark ?",
+     "Ant Games, un développeur indépendant. La page du jeu renvoie vers antgames.ai."
+    ]
+   ]
+  }
+ },
+ "bridge-stress-test": {
+  "description": "Bridge Stress Test est un jeu de construction de ponts basé sur la physique, sur le thème du chemin de fer. Chaque niveau est un franchissement à réaliser sur la ligne : le premier, First Crossing on the Garden Line, est un ruisseau de huit mètres, et vous tracez des barres d'ancrage à ancrage en bois, en corde, en fer, en câble ou en acier avant d'envoyer un train à travers. Des couleurs de contrainte en temps réel indiquent les barres comprimées (bleu) et celles tendues (rouge), et lorsqu'un élément cède, un replay au ralenti montre la barre exacte qui a lâché. Les étoiles dépendent du coût : une pour faire passer tous les trains, trois pour un pont bon marché sans aucune barre pliée de façon définitive. Il y a 60 niveaux répartis sur cinq lignes de chemin de fer, avec du vent, de la neige, des inondations et des tremblements de terre, ainsi qu'un bac à sable, un niveau du jour et un éditeur de niveaux.",
+  "instructions": "Faites glisser d'un point à un autre pour placer une barre ; Esc ou le clic droit annule. Choisissez le matériau dans la barre d'outils : le bois est bon marché, l'acier est solide. Appuyez sur Démarrer (ou Entrée) pour lancer le train. Surveillez les couleurs de contrainte : les barres bleues sont comprimées, les barres rouges sont tendues. Gardez le coût sous le budget du niveau pour obtenir des étoiles supplémentaires."
+ },
+ "scarecrow-smasher": {
+  "description": "Scarecrow Smasher est un jeu de combat d'arène en 3D avec une seule idée : vous n'attaquez jamais, vous ne faites que vous déplacer. Une lourde boule de fer se balance au bout d'une chaîne derrière votre fermier, et en courant à côté des épouvantails, vous la leur faites percuter pour les faire exploser en paille. Enchaîner les coups fait monter un compteur de combo, et une flèche au bord de l'écran indique tout ce que vous ne pouvez pas voir. Entre les vagues, vous choisissez des cartes d'amélioration parmi un ensemble de 26 (six autres se débloquent plus tard), et chaque partie comprend huit vagues avant l'arrivée du Roi des Épouvantails, réparties sur dix nuits. Les niveaux des héros vont jusqu'à 30 et conservent des statistiques permanentes ainsi que 18 compétences d'une partie à l'autre, si bien qu'une nuit perdue vous fait tout de même progresser. Le village du moulin et la lumière d'automne en font l'un des meilleurs jeux de combat sur navigateur que nous ayons essayés côté graphismes.",
+  "instructions": "Déplacez la souris (ou utilisez les touches/le tactile) pour courir dans l'arène - la boule de fer se balance toute seule. Dirigez-vous de façon à ce que la boule balaie les épouvantails pour les écraser et faire monter le combo. Suivez les flèches du bord de l'écran pour trouver les ennemis hors champ. Après chaque vague, choisissez une carte d'amélioration. Survivez à huit vagues et battez le Roi des Épouvantails."
+ },
+ "warship-workshop": {
+  "description": "Warship Workshop est un auto-battler de conception de navires en 3D. Vous construisez sur une grille : les réacteurs fournissent de l'énergie, les moteurs donnent de la vitesse, les canons et autres armes apportent la puissance de feu, le blindage et les boucliers protègent, et chaque pièce coûte du poids et de l'énergie sur un budget fixe, si bien qu'un navire tout en canons ne bougera pas et ne restera pas alimenté. Il existe 289 pièces en 41 types, réparties entre armes, défense, moteurs, énergie et soutien, ainsi que 30 coques réparties en six classes. Une fois la conception prête, vous choisissez une tactique et appuyez sur FIGHT ; le combat se déroule tout seul et vous regardez où votre navire cède. Les crédits gagnés en combat débloquent d'autres pièces sans pay-to-win, le bouton AUTO DESIGN construit en quelques secondes un navire fonctionnel si vous voulez un point de départ, et un classement en ligne de 1 000 places oppose vos conceptions à celles des autres joueurs.",
+  "instructions": "Faites glisser les pièces de la liste à gauche vers les cellules libres de votre coque. Surveillez le Poids et l'Énergie en haut : vous ne pouvez dépasser ni l'un ni l'autre. Utilisez AUTO DESIGN pour un navire de départ rapide, MIRROR pour copier un côté sur l'autre, et choisissez une TACTIC. Appuyez sur FIGHT pour combattre ; gagnez des crédits pour débloquer d'autres pièces et grimper dans le classement.",
+  "guide": {
+   "intro": "Warship Workshop se gagne au chantier naval, pas pendant le combat. Votre première coque, le Light Cutter, a une limite de poids de 440 t et un budget d'énergie, et chaque réacteur, moteur, canon et bouclier que vous placez consomme l'un des deux, voire les deux.",
+   "tips": [
+    "Placez un REACTOR tôt : il ajoute de l'énergie (+10) dont les canons et les boucliers ont besoin, et sans lui vous ne pourrez pas remplir les cellules d'armes.",
+    "Un CANNON pèse 35 t et consomme 3 d'énergie, un ARMOUR pèse 15 t et ne consomme pas d'énergie : remplissez le poids restant avec du blindage.",
+    "Essayez AUTO DESIGN une fois pour voir un navire équilibré, puis modifiez une pièce à la fois en surveillant les barres de Poids et d'Énergie.",
+    "MIRROR copie un côté de la coque vers l'autre, ce qui garde le navire équilibré et vous fait gagner des clics.",
+    "Réglez la TACTIC avant d'appuyer sur FIGHT, puis observez quel côté du navire cède en premier et blindez ce côté."
+   ],
+   "faq": [
+    [
+     "Est-ce du pay-to-win ?",
+     "Non. Les crédits gagnés en combat débloquent les 289 pièces ; rien n'est vendu."
+    ],
+    [
+     "Pourquoi le chargement prend-il un certain temps ?",
+     "Les modèles 3D pèsent environ 80 Mo lors de la première visite ; le jeu est jouable pendant que le reste se charge."
+    ],
+    [
+     "Warship Workshop est-il gratuit ?",
+     "Oui. Il tourne gratuitement dans le navigateur, sans téléchargement ni compte."
+    ],
+    [
+     "Qui a créé Warship Workshop ?",
+     "Ant Games, un développeur indépendant. La page du jeu renvoie vers antgames.ai."
+    ]
+   ]
+  }
+ },
+ "urtle": {
+  "description": "Urtle est un jeu de plateforme lumineux, dessiné à la main, dans lequel une tortue qui vient d'éclore découvre que le reste de sa famille est encore assis dans ses œufs, partout dans le monde. L'aventure se déroule sur 15 niveaux répartis en trois mondes, à commencer par 1-1 Meadow Morning, près d'une petite maison de tortue dans les collines : vous courez, sautez sur les corniches herbeuses et ramassez les œufs colorés avant que le compte à rebours en haut de l'écran n'arrive à zéro, et trois emplacements d'œufs par niveau indiquent votre performance. La seconde partie du jeu est un mode fête au tour par tour pour plusieurs joueurs, où les tortues endormies deviennent une partie du niveau et où même vos propres œufs peuvent être volés. Le jeu est gratuit, sans publicité, sans compte ni achats intégrés.",
+  "instructions": "Touches fléchées ou A/D pour vous déplacer, Espace ou Haut pour sauter (commandes tactiles sur téléphone). Ramassez les œufs de chaque niveau et atteignez la fin avant que le minuteur n'arrive à zéro. Choisissez Adventure pour les niveaux solo, ou Start Match / Quick Match pour le mode fête multijoueur au tour par tour.",
+  "guide": {
+   "intro": "Urtle commence dans le monde 1-1, Meadow Morning, à côté de la petite maison de la famille de tortues sur la colline. Votre bébé tortue dispose d'un minuteur en haut de l'écran et d'un champ d'œufs colorés (ses frères et sœurs) à rassembler avant que le temps ne s'écoule.",
+   "tips": [
+    "Chaque niveau comporte trois emplacements d'œufs sur la carte ; ramassez tous les œufs pour les remplir, alors explorez les corniches supérieures avant de vous diriger vers la droite.",
+    "Gardez un œil sur le chronomètre en haut de l'écran : Meadow Morning démarre à environ 120 secondes.",
+    "Vous avez trois cœurs ; chaque danger en coûte un, alors ralentissez près des bords au lieu de vous précipiter dans les sauts.",
+    "Rejouez les premiers niveaux depuis la carte une fois que vous les connaissez, pour ramasser les œufs que vous avez manqués.",
+    "En mode fête au tour par tour, les tortues endormies deviennent des plateformes, et les autres joueurs peuvent voler vos œufs : ramassez-les et mettez-les à l'abri rapidement."
+   ],
+   "faq": [
+    [
+     "Combien y a-t-il de niveaux ?",
+     "15 niveaux solo répartis en trois mondes, plus le mode fête multijoueur (Start Match ou Quick Match)."
+    ],
+    [
+     "Y a-t-il des publicités ou des achats ?",
+     "Ni publicité, ni compte, ni achats intégrés."
+    ],
+    [
+     "Urtle est-il gratuit ?",
+     "Oui. Il se lance gratuitement dans le navigateur, sans téléchargement ni compte."
+    ],
+    [
+     "Qui a créé Urtle ?",
+     "Chimera Studios, un développeur indépendant. La page du jeu renvoie vers playurtle.com."
+    ]
+   ]
+  }
+ },
+ "beacon-fires-chinese-chess": {
+  "description": "Beacon Fires est un Xiangqi, la version chinoise des échecs, jouée sur un plateau 3D au milieu de la guerre entre Chu et Han, après la chute des Qin. Une courte introduction montre des feux le long de la rivière lorsque l'armée de Xiang Yu atteint le gué, et vous prenez le commandement du camp rouge des Han. Chaque pièce porte une étiquette en anglais (SOL, CAN, HOR, ELE, ADV, GEN, CHA) et, lorsque vous la sélectionnez, ses coups légaux s'affichent, ce qui rend le jeu facile à apprendre sans aucune connaissance préalable. Les deux armées disposent d'une barre de moral et d'un compteur de pertes, un journal de guerre enregistre chaque coup, et vous pouvez revenir en arrière ou demander un conseil. En plus du tutoriel et des parties contre l'IA, on trouve une campagne, des puzzles quotidiens et un mode à deux joueurs sur le même appareil ; les menus permettent de passer de l'anglais au chinois.",
+  "instructions": "Cliquez sur l'une de vos pièces rouges pour voir où elle peut se déplacer, puis cliquez sur un point surligné. Les soldats avancent d'une case jusqu'à traverser la rivière, puis peuvent aussi se déplacer latéralement. Capturez le général ennemi pour gagner. Utilisez Rewind pour reprendre un coup et Seek Counsel pour obtenir un indice.",
+  "guide": {
+   "intro": "Beacon Fires met le Xiangqi, les échecs chinois, sur un champ de bataille 3D pendant la guerre entre Chu et Han. Vous commandez l'armée rouge des Han face aux forces Chu de Xiang Yu, avec des pièces étiquetées et des marqueurs de coups qui rendent les règles faciles à assimiler.",
+   "tips": [
+    "Commencez par Review your troops : le tutoriel vous présente les sept pièces sur le vrai plateau avant votre première partie.",
+    "Cliquez sur une pièce pour voir ses coups légaux sous forme de marqueurs ; la ligne d'aide en haut du plateau explique aussi comment cette pièce se déplace.",
+    "Vos soldats (SOL) ne peuvent avancer que d'une case jusqu'à traverser la rivière, puis ils peuvent aussi se déplacer latéralement, alors faites-les passer la rivière tôt.",
+    "Les canons (CAN) capturent en sautant par-dessus exactement une pièce ; alignez-en un derrière un écran pour menacer le général ennemi.",
+    "Surveillez la barre de moral et le compteur de pertes dans les coins, et utilisez Rewind ou Seek Counsel lorsqu'une partie tourne mal."
+   ],
+   "faq": [
+    [
+     "Beacon Fires est-il gratuit ?",
+     "Oui. Il se joue gratuitement dans le navigateur, sans téléchargement."
+    ],
+    [
+     "En quoi le Xiangqi diffère-t-il des échecs ?",
+     "Le plateau est coupé en son milieu par une rivière et chaque général dispose d'un palais, tandis que des pièces comme le canon et l'éléphant se déplacent selon leurs propres règles. Vous gagnez en mettant le général ennemi échec et mat."
+    ],
+    [
+     "Peut-on jouer en chinois ?",
+     "Oui, le menu permet de passer de l'anglais au chinois."
+    ],
+    [
+     "Qui a créé Beacon Fires ?",
+     "Un développeur indépendant, Beacon Fires. La page du jeu renvoie vers sa page itch.io."
+    ]
+   ]
+  }
+ },
+ "splitpush-io": {
+  "description": "Splitpush.io est un MOBA petit et rapide pour quatre joueurs, qui se lance directement dans le navigateur sans compte. Deux équipes de deux joueurs commencent aux cœurs opposés sur une carte à voies appelée The Fracture, et le but est de pousser les voies et de détruire le cœur adverse. Vous choisissez un héros avant la partie : Bastion tient la ligne et encaisse la pression, Vector, Orbit et Cinder jouent encore autrement, et Shade et Colony se débloquent avec des éclats. Chaque héros dispose de quatre capacités sur Q, W, E et R. Tuer les sbires rapporte de l'or, qui permet d'acheter des améliorations de statistiques et des voies d'amélioration qui modifient le fonctionnement de vos capacités. Rejoindre une file en tant qu'invité remplit une partie en quelques secondes, et des bots prennent toute place vide, si bien qu'une partie démarre toujours. Un court tutoriel présente les bases.",
+  "instructions": "Cliquez sur le sol pour vous déplacer (maintenez le clic droit pour suivre le curseur). Q attaque, W, E et R sont vos capacités ; Espace centre la caméra, Tab affiche les scores. Tuez des sbires pour gagner de l'or et dépensez-le en améliorations, poussez votre voie avec votre coéquipier et détruisez le cœur ennemi. Rappel (T) vous ramène à la base.",
+  "guide": {
+   "intro": "Splitpush.io est un MOBA réduit à quatre joueurs : deux par équipe sur une carte appelée The Fracture, deux cœurs, et des voies de sbires entre les deux. Les parties se remplissent vite, car des bots prennent toute place vide.",
+   "tips": [
+    "Commencez avec Bastion si vous débutez : c'est le héros Vanguard robuste qui encaisse la pression pendant que vous apprenez la carte.",
+    "Cliquez sur le sol pour vous déplacer ; maintenir le clic droit fait suivre le curseur à votre héros, ce qui facilite les poursuites.",
+    "Achevez les sbires pour gagner de l'or, puis ouvrez le panneau d'amélioration (il affiche 'Stat upgrade ready') entre deux combats.",
+    "Utilisez Rappel (T) quand votre vie est basse plutôt que de marcher jusqu'à la base : c'est plus rapide et vous restez dans la partie.",
+    "Surveillez la minicarte en bas à droite : si les deux ennemis sont dans une même voie, poussez l'autre — c'est le split push qui donne son nom au jeu."
+   ],
+   "faq": [
+    [
+     "Faut-il un compte ?",
+     "Non. Vous jouez en tant qu'invité avec un nom aléatoire ; se connecter est facultatif."
+    ],
+    [
+     "Quels sont les héros ?",
+     "Bastion, Vector, Orbit et Cinder dès le départ ; Shade et Colony se débloquent avec des éclats."
+    ],
+    [
+     "Splitpush.io est-il gratuit ?",
+     "Oui. Il tourne gratuitement dans le navigateur, sans téléchargement ni compte."
+    ],
+    [
+     "Qui a créé Splitpush.io ?",
+     "splitpush.io, un développeur indépendant. La page du jeu renvoie vers splitpush.io."
     ]
    ]
   }

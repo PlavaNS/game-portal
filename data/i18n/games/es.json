@@ -293882,5 +293882,309 @@
     ]
    ]
   }
+ },
+ "dim-sum-shuffle": {
+  "description": "Dim Sum Shuffle es un juego de puzle de combinar fichas gratis en línea, ambientado en una mesa de té de la mañana al estilo cantonés. Las cestas de vapor se apilan en capas sobre una mesa redonda, y al tocar una se envía a la bandeja de siete huecos en la parte inferior de la pantalla; tres platos iguales despejan la bandeja y vuelven a dejar espacio. Las cestas más altas de la pila ocultan las que tienen debajo, así que el orden en que las tomas es todo el puzle: si llenas los siete huecos sin hacer una combinación, gana la mesa. Las mesas añaden capas a medida que avanzas, y Deshacer, Mezclar y Pista están disponibles cuando una pila se complica. El arte es en 3D y cálido, el tutorial dura un solo toque y todo funciona en el navegador en vertical, así que se juega igual en el móvil.",
+  "instructions": "Toca una cesta de vapor de la mesa para moverla a la bandeja de abajo. Tres platos iguales en la bandeja se despejan juntos. Trabaja desde la parte superior de cada pila hacia abajo y deja al menos un hueco libre: si los siete huecos se llenan sin ninguna combinación, la mesa termina. Usa Deshacer para recuperar la última cesta, Mezclar para barajar de nuevo la mesa y Pista cuando no encuentres una pareja.",
+  "guide": {
+   "intro": "Dim Sum Shuffle es un puzle de combinar fichas ambientado en una mesa de té de la mañana. Toca las cestas de vapor de las capas apiladas para pasarlas a una bandeja de siete huecos y despeja tres platos iguales antes de que la bandeja se llene.",
+   "tips": [
+    "Antes de cada toque, busca cestas que no tengan nada encima, ya que las cestas cubiertas todavía no se pueden mover.",
+    "Es mejor tomar una cesta que coincida con un plato que ya está esperando en la bandeja, así despejarás conjuntos antes y mantendrás huecos libres.",
+    "Deja siempre al menos un hueco vacío. Una bandeja llena sin combinación termina la mesa, así que piensa un momento antes de ocupar el último hueco libre.",
+    "Usa Deshacer justo después de una cesta que descubra una mala combinación, en lugar de esperar a que la bandeja esté casi llena.",
+    "Reserva la Pista para cuando te atasques, y prueba unos cuantos movimientos por tu cuenta primero para familiarizarte con las pilas. Si te gusta este estilo, puedes encontrar más [[mahjong|puzles de fichas al estilo mahjong]] para practicar."
+   ],
+   "faq": [
+    [
+     "¿Cuál es el objetivo de Dim Sum Shuffle?",
+     "Vacía la mesa moviendo cada cesta de vapor a la bandeja y despejándolas en grupos de tres platos iguales. Pierdes si los siete huecos de la bandeja se llenan sin ninguna combinación."
+    ],
+    [
+     "¿Por qué no puedo tocar algunas de las cestas?",
+     "Las cestas apiladas más arriba en la mesa ocultan las que tienen debajo. Tienes que despejar primero las capas superiores para que las cestas inferiores estén disponibles."
+    ]
+   ]
+  }
+ },
+ "ant-sand-sort": {
+  "description": "Ant Sand Sort es un puzle tranquilo de clasificación que consiste en llenar un dibujo con arena de colores. Encima del tablero hay una imagen de pixel art, por ejemplo una fresa, con algunas celdas todavía vacías, y debajo hay una fila de cubos que contienen una cantidad contada de cada color. Al tocar un cubo, sale una fila de hormigas que llevan esa arena hasta las celdas que la necesitan, y el contador de la esquina baja a medida que el dibujo se completa. Vaciar un cubo con el color equivocado es lo que hace perder los niveles, así que el orden en que tocas importa más que la velocidad. Hay más de 500 niveles hechos a mano repartidos en más de 50 capítulos, un puzle diario aparte llamado Daily Dune, un botón de velocidad 2x y cuatro ayudas (una excavadora, una bolsa, una brisa y un sifón) para cuando un nivel se complica. Nada tiene tiempo límite, así que puedes dejar un tablero a medias y volver a él más tarde.",
+  "instructions": "Toca un cubo de arena para enviar hormigas que llevan ese color a las celdas vacías correspondientes de arriba. Llena todas las celdas del dibujo antes de que se acaben los cubos. Usa la flecha para volver a ver el nivel, el botón 1x/2x para acelerar las hormigas y las cuatro herramientas bajo los cubos (excavar, bolsa, brisa, sifón) cuando te falte un color. Reiniciar no cuesta nada.",
+  "guide": {
+   "intro": "Ant Sand Sort es un puzle de clasificación tranquilo en el que tocas cubos de arena para enviar hormigas que llenan un dibujo de pixel art con arena de colores. El orden de los toques decide si conservas suficiente cantidad de cada color para terminar.",
+   "tips": [
+    "Antes de tocar, mira qué celdas vacías necesitan cada color. Vaciar un cubo con el color equivocado hace perder el nivel, así que revisa primero el dibujo.",
+    "La velocidad importa menos que el orden. Planifica la secuencia a 1x y luego usa el botón 2x cuando sepas qué cubo tocar después.",
+    "Usa la flecha para volver a ver el nivel cada vez que pierdas el hilo de qué celdas siguen vacías.",
+    "Guarda las cuatro herramientas para los tableros que se pongan difíciles, y prueba antes el nivel para saber qué color escasea de verdad. Si te gustan los puzles sin prisas, vale la pena echar un vistazo a [[relaxing-games|juegos relajantes para jugar a tu ritmo]].",
+    "Nada tiene tiempo límite, así que si un tablero deja de tener sentido, déjalo a medias y vuelve más tarde con una mirada nueva al dibujo."
+   ],
+   "faq": [
+    [
+     "¿Qué pasa si se me acaba un color que todavía necesito?",
+     "El nivel se pierde, por eso el orden en que tocas los cubos importa más que la velocidad. Reiniciar el nivel no cuesta nada."
+    ],
+    [
+     "¿Hay un límite de tiempo en cada nivel?",
+     "No. Nada tiene tiempo límite, así que puedes tomarte el tiempo que quieras y volver a un tablero más tarde."
+    ]
+   ]
+  }
+ },
+ "reflex-survive": {
+  "description": "REFLEX / SURVIVE es un shooter de arena en vista cenital dentro de un hangar de combate de neón. Naves y torretas enemigas te disparan desde todos los lados y, además de devolver el fuego, puedes levantar un escudo y devolver sus disparos. Devolver los dos disparos de una ráfaga te da créditos extra del taller. En Supervivencia en solitario luchas oleada tras oleada mientras tu nave gana XP y sube de nivel, con barras de casco, escudo, tiempo de retención, energía y munición, y un minimapa que muestra de dónde llegan los enemigos. Los créditos se invierten en mejoras de equipo y en un árbol de chasis que hace evolucionar tu nave entre partidas. También hay una arena IA contra nueve pilotos rivales y Ejercicios de escudo para practicar tu timing.",
+  "instructions": "Muévete con WASD, dispara con el botón izquierdo del ratón y mantén pulsado el botón derecho para levantar el escudo y devolver los disparos entrantes. Sobrevive todo lo que puedas y luego gasta los créditos en mejoras y nuevos chasis en el hangar.",
+  "guide": {
+   "intro": "REFLEX / SURVIVE es un shooter de supervivencia en vista cenital en el que tu escudo es tan importante como tu arma. Actívalo en el momento justo y los disparos enemigos volverán por donde vinieron.",
+   "tips": [
+    "Mantén pulsado el botón derecho del ratón justo antes de que un disparo te alcance; devolver los dos disparos de una ráfaga da +2 créditos del taller.",
+    "Sigue moviéndote con WASD: quedarte quieto permite que los enemigos te rodeen, y una colisión termina la partida rápidamente.",
+    "Mira el minimapa en la esquina superior derecha para ver de dónde llegarán las próximas naves.",
+    "Tu escudo tiene una barra de tiempo de retención y energía, así que no lo mantengas activo todo el tiempo; suéltalo entre ráfagas.",
+    "Gasta los créditos en mejoras de equipo después de cada partida y sigue el árbol de chasis para hacer evolucionar tu nave."
+   ],
+   "faq": [
+    [
+     "¿REFLEX / SURVIVE es gratis?",
+     "Sí. Se puede jugar gratis en el navegador, sin registrarse."
+    ],
+    [
+     "¿Qué modos hay?",
+     "Supervivencia en solitario con oleadas infinitas, una arena IA contra nueve pilotos rivales y Ejercicios de escudo para practicar el timing."
+    ],
+    [
+     "¿Se puede jugar en el móvil?",
+     "Está hecho para ratón y teclado; lo mejor es usar un ordenador."
+    ],
+    [
+     "¿Quién creó REFLEX / SURVIVE?",
+     "EBEZ, un desarrollador independiente. La página del juego enlaza con el sitio oficial del juego."
+    ]
+   ]
+  }
+ },
+ "bridge-stress-test": {
+  "description": "Bridge Stress Test es un juego de física para construir puentes con temática de ferrocarril. Cada nivel es un hueco en la línea: el primero, First Crossing en Garden Line, es un arroyo de ocho metros. Trazas barras de ancla a ancla con madera, cuerda, hierro, cable o acero antes de hacer pasar un tren. Los colores de tensión en vivo muestran qué barras están comprimidas (azul) y cuáles estiradas (rojo), y cuando algo cede, una repetición a cámara lenta muestra la barra exacta que falló. Las estrellas dependen del coste: una por hacer pasar todos los trenes, tres por un puente barato sin ninguna barra doblada de forma permanente. Hay 60 niveles repartidos en cinco líneas de ferrocarril con viento, nieve, inundaciones y terremotos, además de un modo libre, un nivel diario y un editor de niveles.",
+  "instructions": "Arrastra de un punto a otro para colocar una barra; Esc o clic derecho cancela. Elige el material en la barra de herramientas: la madera es barata, el acero es resistente. Pulsa Start (o Intro) para hacer correr el tren. Observa los colores de tensión: las barras azules están comprimidas y las rojas estiradas. Mantén el coste por debajo del presupuesto del nivel para conseguir estrellas extra.",
+  "guide": {
+   "intro": "Bridge Stress Test empieza con suavidad: el nivel 1 de Garden Line, First Crossing, es un arroyo de ocho metros y una pequeña automotora. La lección es todo el juego en una frase: un tablero sin apoyo se hunde y se rompe, así que dibujas barras por debajo para sostenerlo.",
+   "tips": [
+    "Lee los tres objetivos de estrellas antes de construir: en First Crossing, una estrella solo requiere que pasen todos los trenes, mientras que tres estrellas exigen un puente por menos de 1.400 € y sin ninguna barra doblada ni estirada de forma permanente.",
+    "Los triángulos soportan carga, los tableros rectos no: añade una diagonal bajo cada tramo del tablero antes de poner más tablero.",
+    "Observa los colores durante la simulación: las barras azules están comprimidas y las rojas estiradas. Una barra de rojo intenso es la que conviene reforzar con otra o cambiar por hierro o acero.",
+    "Usa madera donde la tensión sea pálida y guarda el acero para las dos o tres barras que brillan; así el coste baja hasta el presupuesto de tres estrellas.",
+    "Cuando un puente falle, mira la repetición a cámara lenta: marca la barra exacta que cedió primero."
+   ],
+   "faq": [
+    [
+     "¿Cuántos niveles hay?",
+     "60 niveles repartidos en cinco líneas de ferrocarril, además de un modo libre, un nivel diario y un editor de niveles. Las líneas posteriores añaden viento, nieve, inundaciones y terremotos."
+    ],
+    [
+     "¿Con qué materiales puedo construir?",
+     "Madera, cuerda, hierro, cable y acero. Cada uno tiene un precio y una resistencia distintos."
+    ],
+    [
+     "¿Bridge Stress Test es gratis?",
+     "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."
+    ],
+    [
+     "¿Quién creó Bridge Stress Test?",
+     "Ant Games, un estudio independiente. La página del juego enlaza a antgames.ai."
+    ]
+   ]
+  }
+ },
+ "beacon-fires-chinese-chess": {
+  "description": "Beacon Fires es Xiangqi, el ajedrez chino, jugado en un tablero 3D ambientado en la guerra Chu-Han tras la caída de Qin. Una breve historia comienza con hogueras a lo largo del río cuando el ejército de Xiang Yu llega al vado, y tú tomas el mando del campamento rojo de Han. Cada pieza lleva una etiqueta en inglés (SOL, CAN, HOR, ELE, ADV, GEN, CHA), y al seleccionar una se muestran sus movimientos legales, por lo que el juego es fácil de aprender desde cero. Ambos ejércitos tienen una barra de moral y un contador de bajas, un registro de la guerra anota cada movimiento, y puedes retroceder o pedir consejo. Además del tutorial y las partidas contra la IA, hay una campaña, puzles diarios y modo de dos jugadores en el mismo dispositivo; los menús cambian entre inglés y chino.",
+  "instructions": "Haz clic en una de tus piezas rojas para ver adónde puede moverse y luego haz clic en un punto resaltado. Los soldados avanzan una casilla hacia delante hasta cruzar el río, y después también pueden desplazarse de lado. Captura al general enemigo para ganar. Usa Rewind para deshacer un movimiento y Seek Counsel para obtener una pista.",
+  "guide": {
+   "intro": "Beacon Fires lleva el Xiangqi, el ajedrez chino, a un campo de batalla 3D durante la guerra Chu-Han. Tú comandas el ejército rojo de Han contra las fuerzas Chu de Xiang Yu, con piezas etiquetadas y marcadores de movimiento que facilitan aprender las reglas.",
+   "tips": [
+    "Empieza con Review your troops: el tutorial te guía por las siete piezas sobre el tablero real antes de tu primera partida.",
+    "Haz clic en una pieza para ver sus movimientos legales como marcadores; la línea de ayuda en la parte superior del tablero también explica cómo se mueve esa pieza.",
+    "Tus soldados (SOL) solo avanzan hacia delante hasta cruzar el río, y después también pueden moverse de lado, así que cruza el río con ellos pronto.",
+    "Los cañones (CAN) capturan saltando sobre exactamente una pieza; alinéalos detrás de una pantalla para amenazar al general enemigo.",
+    "Vigila la barra de moral y el contador de bajas en las esquinas, y usa Rewind o Seek Counsel cuando una partida se ponga en tu contra."
+   ],
+   "faq": [
+    [
+     "¿Es Beacon Fires gratis?",
+     "Sí. Se puede jugar gratis en el navegador, sin descargas."
+    ],
+    [
+     "¿En qué se diferencia el Xiangqi del ajedrez?",
+     "El tablero tiene un río en el centro y un palacio para cada general, y piezas como el cañón y el elefante se mueven de forma propia. Ganas dando jaque mate al general enemigo."
+    ],
+    [
+     "¿Puedo jugar en chino?",
+     "Sí, el menú cambia entre inglés y chino."
+    ],
+    [
+     "¿Quién hizo Beacon Fires?",
+     "Un desarrollador independiente, Beacon Fires. La página del juego enlaza de vuelta a su página de itch.io."
+    ]
+   ]
+  }
+ },
+ "star-against-the-dark": {
+  "description": "Star Against the Dark es un roguelite de supervivencia espacial en el que tus armas son planetas. Empiezas como Sol, una enana amarilla, con un mundo, Cinder, en órbita y un arma estelar Flare; al moverte, tus órbitas azotan a tu alrededor, y alinear mundos a través de la estrella dispara rayos de alineación que borran las balas enemigas. Surge te lanza a través del peligro y E libera una Nova cargada con las bajas. En cada partida reavivas más de los 13 mundos, cada uno con sus ascensiones, y te enfrentas a cinco jefes de varias fases a lo largo de cinco épocas. Otras estrellas - Vega, Proxima, Sirius, Vela y el agujero negro Erebus - se desbloquean mientras juegas, y una escalera de Entropy de diez niveles hace que los enemigos sean más duros a cambio de más polvo estelar. También hay una partida diaria y un modo infinito.",
+  "instructions": "WASD para moverte: tus mundos en órbita se balancean detrás de ti y golpean a los enemigos. Espacio: Surge, un impulso rápido. E: Nova, una gran explosión cargada con las bajas. Alinea mundos con tu estrella para disparar rayos de alineación que borran los disparos enemigos. Elige mejoras al subir de nivel, sobrevive a la época y derrota a su jefe.",
+  "guide": {
+   "intro": "En Star Against the Dark no eres la nave, eres la estrella. Empiezas como Sol, una enana amarilla, con un mundo llamado Cinder en órbita y un arma Flare, y la oscuridad se cierra sobre ti desde todos los lados.",
+   "tips": [
+    "Muévete para balancear tus mundos: la órbita se retrasa detrás de ti, así que un cambio rápido de dirección los hace azotar a los enemigos cercanos.",
+    "Alinea un mundo a través de tu estrella para disparar un rayo de alineación: borra los disparos enemigos, así que es tanto defensa como ataque.",
+    "Guarda Espacio (Surge) para escapar; te lanza a través del peligro sin daño.",
+    "Nova con E se carga con las bajas: dispárala cuando una multitud se haya agrupado, en lugar de contra un solo enemigo.",
+    "Empieza en Entropy 0. Cada nivel superior (hasta el 10) hace que los enemigos sean más duros, pero da más polvo estelar, así que sube de nivel cuando Sol se sienta cómodo."
+   ],
+   "faq": [
+    [
+     "¿Qué estrellas puedo jugar?",
+     "Sol está disponible desde el principio; Vega, Proxima, Sirius, Vela y el agujero negro Erebus se desbloquean más adelante."
+    ],
+    [
+     "¿Hay un modo infinito?",
+     "Sí, además de una partida diaria que se abre después de tu primera partida."
+    ],
+    [
+     "¿Star Against the Dark es gratis?",
+     "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."
+    ],
+    [
+     "¿Quién hizo Star Against the Dark?",
+     "Ant Games, un estudio independiente. La página del juego enlaza a antgames.ai."
+    ]
+   ]
+  }
+ },
+ "splitpush-io": {
+  "description": "Splitpush.io es un MOBA pequeño y rápido para cuatro jugadores que funciona directamente en el navegador, sin cuenta. Dos equipos de dos jugadores empiezan en los núcleos opuestos de un mapa de calles llamado The Fracture, y el objetivo es empujar las calles y destruir el núcleo rival. Antes de la partida eliges un héroe: Bastion aguanta la línea y absorbe la presión, Vector, Orbit y Cinder juegan de forma distinta, y Shade y Colony se desbloquean con fragmentos. Cada héroe tiene cuatro habilidades en Q, W, E y R. Matar súbditos da oro, que sirve para comprar mejoras de estadísticas y caminos de mejora que cambian cómo funcionan tus habilidades. Si entras como invitado, una partida se llena en segundos, y los bots ocupan cualquier plaza vacía, así que siempre empieza una partida. Un tutorial corto explica lo básico.",
+  "instructions": "Haz clic en el suelo para moverte (mantén el clic derecho para seguir el cursor). Q ataca; W, E y R son tus habilidades; Espacio centra la cámara y Tab muestra la puntuación. Mata súbditos para conseguir oro y gástalo en mejoras, empuja tu calle junto a tu compañero y destruye el núcleo enemigo. Recall (T) te devuelve a la base.",
+  "guide": {
+   "intro": "Splitpush.io es un MOBA reducido a cuatro jugadores: dos por equipo en un mapa llamado The Fracture, dos núcleos y calles de súbditos entre ellos. Las partidas se llenan rápido porque los bots ocupan cualquier plaza vacía.",
+   "tips": [
+    "Si eres nuevo, empieza con Bastion: es el héroe Vanguard resistente que absorbe la presión mientras aprendes el mapa.",
+    "Haz clic en el suelo para moverte; mantener el clic derecho hace que tu héroe siga el cursor, lo que facilita perseguir enemigos.",
+    "Remata súbditos para conseguir oro y luego abre el panel de mejoras (muestra 'Stat upgrade ready') entre combates.",
+    "Usa Recall (T) cuando tengas poca vida en lugar de caminar de vuelta: es más rápido y te mantiene en la partida.",
+    "Mira el minimapa en la esquina inferior derecha: si los dos enemigos están en la misma calle, empuja la otra; ese es el split push que da nombre al juego."
+   ],
+   "faq": [
+    [
+     "¿Necesito una cuenta?",
+     "No. Juegas como invitado con un nombre aleatorio; iniciar sesión es opcional."
+    ],
+    [
+     "¿Qué héroes hay?",
+     "Bastion, Vector, Orbit y Cinder desde el principio; Shade y Colony se desbloquean con fragmentos."
+    ],
+    [
+     "¿Splitpush.io es gratis?",
+     "Sí. Funciona gratis en el navegador, sin descargas y sin cuenta."
+    ],
+    [
+     "¿Quién hizo Splitpush.io?",
+     "splitpush.io, un desarrollador independiente. La página del juego enlaza de vuelta a splitpush.io."
+    ]
+   ]
+  }
+ },
+ "urtle": {
+  "description": "Urtle es un platformer luminoso y pintado a mano sobre una tortuga que acaba de salir del cascarón y descubre que el resto de su familia sigue dentro de sus huevos por todo el mundo. La aventura recorre 15 niveles en tres mundos, empezando por 1-1 Meadow Morning, junto a una pequeña casa de tortugas en las colinas. Corres, saltas por repisas cubiertas de hierba y recoges los huevos de colores antes de que se agote el reloj de cuenta atrás de la parte superior. Tres ranuras de huevo por nivel registran lo bien que lo hiciste. La segunda mitad del juego es un modo fiesta por turnos para varios jugadores, donde las tortugas dormidas forman parte del nivel e incluso tus propios huevos pueden ser robados. Es gratis, sin anuncios, cuentas ni compras dentro del juego.",
+  "instructions": "Teclas de flecha o A/D para moverte, Espacio o Arriba para saltar (controles táctiles en móviles). Recoge los huevos de cada nivel y llega al final antes de que se acabe el tiempo. Elige Adventure para los niveles de un jugador, o Start Match / Quick Match para el modo fiesta multijugador por turnos.",
+  "guide": {
+   "intro": "Urtle empieza en el Mundo 1-1, Meadow Morning, junto a la pequeña casa de la familia de tortugas en la ladera. Tu tortuguita tiene un temporizador en la parte superior de la pantalla y un campo de huevos de colores (sus hermanos y hermanas) que debe reunir antes de que se acabe el tiempo.",
+   "tips": [
+    "Cada nivel tiene tres ranuras de huevo en el mapa; recoge todos los huevos para llenarlas, así que explora las repisas superiores antes de avanzar hacia la derecha.",
+    "Vigila el temporizador de la ronda en la parte superior: Meadow Morning empieza con unos 120 segundos.",
+    "Tienes tres corazones; cada peligro te cuesta uno, así que reduce la velocidad cerca de los bordes en lugar de apresurar los saltos.",
+    "Repite los primeros niveles desde el mapa cuando los conozcas para recoger los huevos que se te hayan escapado.",
+    "En el modo fiesta por turnos, las tortugas dormidas se convierten en plataformas, y otros jugadores pueden robarte los huevos, así que agárralos y ponlos a salvo rápidamente."
+   ],
+   "faq": [
+    [
+     "¿Cuántos niveles hay?",
+     "15 niveles para un jugador en tres mundos, más el modo fiesta multijugador (Start Match o Quick Match)."
+    ],
+    [
+     "¿Hay anuncios o compras?",
+     "No hay anuncios, ni cuentas, ni compras dentro del juego."
+    ],
+    [
+     "¿Urtle es gratis?",
+     "Sí. Se juega gratis en el navegador, sin descargas ni cuenta."
+    ],
+    [
+     "¿Quién creó Urtle?",
+     "Chimera Studios, un desarrollador independiente. La página del juego enlaza de vuelta a playurtle.com."
+    ]
+   ]
+  }
+ },
+ "warship-workshop": {
+  "description": "Warship Workshop es un auto battler de diseño de naves en 3D. Construyes sobre una cuadrícula: los reactores dan energía, los motores velocidad, los cañones y otras armas potencia de fuego, y las armaduras y los escudos protegen. Cada pieza cuesta peso y energía de un presupuesto fijo, así que una nave llena de cañones no se moverá ni mantendrá la energía. Hay 289 piezas en 41 tipos de armas, defensa, motores, energía y soporte, y 30 cascos en seis clases. Cuando el diseño está listo, eliges una táctica y pulsas FIGHT; la batalla se desarrolla sola y ves dónde se rompe tu nave. Los créditos de las peleas desbloquean más piezas sin sistema de pago para ganar, el botón AUTO DESIGN construye una nave funcional en segundos si quieres un punto de partida, y una clasificación online de 1.000 puestos enfrenta tus diseños con las naves de otros jugadores.",
+  "instructions": "Arrastra las piezas de la lista de la izquierda a las celdas libres de tu casco. Vigila Weight y Power en la parte superior: no puedes superar ninguno de los dos. Usa AUTO DESIGN para una nave inicial rápida, MIRROR para copiar un lado al otro y elige una TACTIC. Pulsa FIGHT para luchar; gana créditos para desbloquear más piezas y subir en la clasificación.",
+  "guide": {
+   "intro": "Warship Workshop se gana en el astillero, no en el combate. Tu primer casco, el Light Cutter, tiene un límite de peso de 440 t y un presupuesto de energía, y cada reactor, motor, cañón o escudo que arrastras consume uno o ambos.",
+   "tips": [
+    "Coloca un REACTOR pronto: aporta energía (+10) que necesitan los cañones y los escudos, y sin él no podrás llenar las celdas de armas.",
+    "Un CANNON pesa 35 t y consume 3 de energía; ARMOUR pesa 15 t y no consume energía, así que llena el peso sobrante con armadura.",
+    "Prueba AUTO DESIGN una vez para ver una nave equilibrada, y luego cambia una pieza cada vez mientras vigilas las barras de Weight y Power.",
+    "MIRROR copia un lado del casco en el otro, lo que mantiene la nave equilibrada y ahorra clics.",
+    "Elige la TACTIC antes de pulsar FIGHT, y después observa qué lado de la nave se rompe primero y refuerza ese lado con armadura."
+   ],
+   "faq": [
+    [
+     "¿Es de pago para ganar?",
+     "No. Los créditos de las peleas desbloquean las 289 piezas; no se vende nada."
+    ],
+    [
+     "¿Por qué tarda un rato en cargar?",
+     "Los modelos 3D ocupan unos 80 MB en la primera visita; el juego se puede jugar mientras se carga el resto."
+    ],
+    [
+     "¿Warship Workshop es gratis?",
+     "Sí. Funciona gratis en el navegador, sin descargas y sin cuenta."
+    ],
+    [
+     "¿Quién hizo Warship Workshop?",
+     "Ant Games, un desarrollador independiente. La página del juego enlaza de vuelta a antgames.ai."
+    ]
+   ]
+  }
+ },
+ "scarecrow-smasher": {
+  "description": "Scarecrow Smasher es un brawler de arena en 3D con una sola idea: nunca atacas, solo te mueves. Una pesada bola de hierro se balancea con una cadena detrás de tu granjero, y al correr junto a los espantapájaros la bola los golpea y los hace estallar en paja. Encadenar golpes aumenta el contador de combos, y una flecha en el borde de la pantalla señala cualquier enemigo que no puedas ver. Entre oleadas eliges cartas de mejora de un conjunto de 26 (otras seis se desbloquean más adelante), y cada partida cubre ocho oleadas antes de que llegue el Rey Espantapájaros, repartidas en diez noches. Los niveles del héroe llegan hasta 30 y conservan estadísticas permanentes y 18 habilidades de una partida a otra, así que una noche perdida igual te hace avanzar. La aldea de molinos y la luz de otoño lo convierten en uno de los brawlers de navegador con mejor aspecto que hemos probado.",
+  "instructions": "Mueve el ratón (o usa las teclas o la pantalla táctil) para correr por la arena; la bola de hierro se balancea sola. Dirige el recorrido para que la bola barra a los espantapájaros, los aplaste y cree un combo. Sigue las flechas del borde para encontrar enemigos fuera de pantalla. Después de cada oleada elige una carta de mejora. Sobrevive ocho oleadas y derrota al Rey Espantapájaros.",
+  "guide": {
+   "intro": "Scarecrow Smasher te da un único control: el movimiento. La bola de hierro en la cadena de tu granjero se balancea por sí sola, y cada espantapájaros que barre estalla en paja.",
+   "tips": [
+    "No corras directamente hacia un espantapájaros: pásalo de largo. La bola va detrás de ti, así que una curva que la haga pasar por el objetivo golpea más fuerte que una embestida de frente.",
+    "Sigue golpeando sin pausa para aumentar el contador de COMBO en la parte superior de la pantalla.",
+    "Sigue las flechas del borde de la pantalla; cada una señala a un enemigo que aún no puedes ver.",
+    "Tu barra de vida está arriba a la izquierda: si baja, da un rodeo amplio y deja que la bola abra un hueco antes de volver a entrar.",
+    "Elige cartas de mejora que se adapten a tu estilo: las de giro y alcance ayudan a un estilo de círculos amplios, y las de velocidad ayudan a uno de movimientos rápidos."
+   ],
+   "faq": [
+    [
+     "¿Cuánto dura una partida?",
+     "Ocho oleadas y después el Rey Espantapájaros, repartidas en diez noches."
+    ],
+    [
+     "¿El progreso se conserva?",
+     "Sí. Tu héroe sube hasta el nivel 30 y mantiene estadísticas permanentes y 18 habilidades entre partidas."
+    ],
+    [
+     "¿Scarecrow Smasher es gratis?",
+     "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."
+    ],
+    [
+     "¿Quién creó Scarecrow Smasher?",
+     "Ant Games, un desarrollador independiente. La página del juego enlaza de vuelta a antgames.ai."
+    ]
+   ]
+  }
  }
 }
