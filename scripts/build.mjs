@@ -1001,7 +1001,7 @@ function emitContent() {
         <dt>${esc(tr('Platform'))}</dt><dd>${esc(g.mobile ? tr('Web browser (PC, Mac, Android, iPhone, tablet)') : tr('Web browser — best on PC / Mac'))}</dd>
         <dt>${esc(tr('Price'))}</dt><dd>${esc(tr('Free'))}</dd>
         <dt>${esc(tr('Screen'))}</dt><dd>${esc(portrait ? tr('Portrait — great on phones') : tr('Landscape'))}</dd>
-        ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.community && slugify(g.studio) ? `<a href="${u('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>${g.studioUrl ? ` &middot; <a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(tr('their site'))}</a>` : ''}` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio))}</dd>` : ''}
+        ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>${g.studioUrl ? ` &middot; <a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(tr('their site'))}</a>` : ''}` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio))}</dd>` : ''}
         ${g.pgSlug ? `<dt>${esc(tr('Also on'))}</dt><dd><a href="https://playgama.com/game/${encodeURIComponent(g.pgSlug)}?clid=${encodeURIComponent(cfg.playgamaClid)}" rel="sponsored noopener" target="_blank">Playgama ↗</a></dd>` : ''}
       </dl>
       ${g.own ? (() => { const code = `<iframe src="${abs(`/embed/${g.slug}/`)}" width="960" height="600" style="width:100%;max-width:960px;aspect-ratio:${portrait ? '9/16' : '16/10'};height:auto;border:0;border-radius:12px" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy" title="${esc(g.title)}"></iframe>\n<p><a href="${pageUrl}">Play ${esc(g.title)}</a> and more free games at <a href="${abs('/')}">I Love Web Games</a></p>`;
@@ -1178,7 +1178,7 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
     const rows = games.map(g => {
       const cats = [g.category, ...(g.extraCats || [])].filter(Boolean).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
       const sSlug = g.studio ? slugify(g.studio) : '';
-      const studio = sSlug ? `<a href="${u('/studio/' + sSlug + '/')}">${esc(g.studio)}</a>` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio || g.title)}</a>` : esc(g.studio || ''));
+      const studio = sSlug ? `<a href="${ur('/studio/' + sSlug + '/')}">${esc(g.studio)}</a>` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio || g.title)}</a>` : esc(g.studio || ''));
       const gameUrl = u('/games/' + g.slug + '/');
       const thumbSrc = esc(g.thumb || '');
       return `<tr>
@@ -1421,6 +1421,10 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
 </ul>
 <h2>What we are looking for</h2>
 <ul><li>HTML5 / WebGL games that run in a browser and can be embedded in an iframe</li><li>Games you made yourself or have the rights to publish</li><li>Family-friendly content: no adult content, gambling or hate</li><li>Works on desktop; mobile support is a big plus</li></ul>
+<h2>What we turn down</h2>
+<p>We publish roughly one game in eight, so here is what usually does not make it. Check before you spend time on the form:</p>
+<ul><li><strong>Daily guess-the-word, guess-the-number or guess-the-picture clones.</strong> One puzzle a day built on a familiar template is not enough for a game page.</li><li><strong>A handful of levels.</strong> Three or four small puzzles, or a demo that ends after a minute, is too thin. Send it when there is a real game to play.</li><li><strong>Pure-luck toys, joke pages and parody sites.</strong> If the player has no decisions to make, it is not for us.</li><li><strong>A whole site instead of a game.</strong> Links to another portal, or to a page with sign-up, log-in and premium menus around the game, cannot be embedded. Send the direct link to the game alone.</li><li><strong>Menus that are not in English.</strong> Other languages are welcome as an option, but a player must be able to start and play in English.</li><li><strong>Other people's brands.</strong> Games built on characters, teams or logos you do not have the rights to.</li></ul>
+<p>Not selected does not mean never: fix the reason and send the game again.</p>
 <h2>Send us your game</h2>
 ${form}
 <h2>How it works</h2>
@@ -1701,6 +1705,7 @@ ${activeCats.map(c => `- [${c.h1}](${abs(cHref(c.slug).replace(B, ''))})`).join(
 
 ${Object.keys(ARTICLES).length ? `## Guides\n- [Game guides and tips](${abs('/guides/')}): original articles on how to get better at, start with and tell apart each kind of game on the site\n\n` : ''}## For game developers
 - [Submit your HTML5 game](${abs('/submit-game/')}): free and non-exclusive. A real person plays every submission; accepted games get their own page with credit and a link back to the developer, and stay embedded from the developer's own URL with their own ads. Games on Playgama, GameMonetize or GamePix earn the developer their network share for every play on the site.
+- What gets published: roughly one submission in eight. Accepted: complete, polished HTML5/WebGL games with real depth, an English interface, family-friendly content, and a direct link that can be embedded in an iframe. Usually turned down: daily guess-the-word style clones, demos with only a few levels, pure-luck toys, joke or parody pages, links to a whole portal or to a page wrapped in sign-up and premium menus, and games built on brands the developer has no rights to. A game that was not selected can be fixed and sent again.
 - [For game developers](${abs('/developers/')}): how publishing on the site works, with links to the submit form, badges and guides.
 - [HTML5 game iframe checklist](${abs('/html5-game-iframe-checklist/')}): ten checks so a browser game loads and plays correctly when a portal embeds it (HTTPS, X-Frame-Options, frame-ancestors, focus, audio, storage).
 - [Where to publish your HTML5 game](${abs('/publish-html5-game/')}): Poki, CrazyGames, Playgama, GamePix, GameMonetize, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared side by side: revenue share, exclusivity, review and payouts.
