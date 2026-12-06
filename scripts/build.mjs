@@ -390,11 +390,6 @@ games.unshift(...community);
 const FIRST_SEEN_FILE = path.join(ROOT, 'data/first-seen.json');
 const firstSeen = readJSON(FIRST_SEEN_FILE, {});
 const TODAY = new Date().toISOString().slice(0, 10);
-for (const g of games) {
-  if (g.own) continue;
-  if (g.community) g.firstSeen = g.added || firstSeen[g.slug] || TODAY;
-  else g.firstSeen = firstSeen[g.slug] || TODAY;
-}
 
 // slugs
 const usedSlugs = new Set([...ours, ...community].map(o => o.slug));
@@ -403,6 +398,13 @@ for (const g of games) {
   let s = slugify(g.title);
   if (usedSlugs.has(s)) s = `${s}-${g.srcId}`.slice(0, 80);
   usedSlugs.add(s); g.slug = s; g.cats = catsFor(g);
+}
+// must run after the slugs exist: before 06.12.2026 it ran first, so every feed game looked up firstSeen[undefined],
+// got today's date, and the sitemap told Google each day that ~2,100 game pages had changed today
+for (const g of games) {
+  if (g.own) continue;
+  if (g.community) g.firstSeen = g.added || firstSeen[g.slug] || TODAY;
+  else g.firstSeen = firstSeen[g.slug] || TODAY;
 }
 const all = [...ours, ...games];
 // 14.11.2026: marketing copy says "10,000+" (floor to the nearest thousand) instead of the exact,
