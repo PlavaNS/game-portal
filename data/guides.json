@@ -48731,22 +48731,30 @@
     ]
   },
   "shotwildwest": {
-    "intro": "ShotWildWest is a fast action game set in a wild west town. Targets pop up quickly, and you test your reflexes by shooting them while trying to beat your previous score.",
+    "intro": "ShotWildWest is a quick reflex shooter from Denisi Studio, set against a desert canyon of red mesas and rock spires. Round red-and-white targets pop up anywhere on the screen, swell for a moment and then shrink away, and every one you click before it vanishes is worth one point. You start with three stars at the top left, and each target that disappears unshot costs a star, so a round can be over in a few seconds if you hesitate.",
     "tips": [
-      "Keep your eyes moving across the whole screen so you spot new targets as soon as they appear.",
-      "Focus on accuracy before speed. Missed shots cost time, so steady clicks often lead to a higher score than rushed ones.",
-      "Play a few rounds and note your score each time, so you know exactly what you need to beat on your next attempt.",
-      "Stay relaxed and avoid tensing up. Short, smooth movements tend to keep your reactions quicker over a full round.",
-      "Take a short break between attempts to reset your focus, especially after a streak of missed targets."
+      "Shoot a target while it is near its biggest size. They grow first and then shrink, and a shrinking target is much easier to miss.",
+      "New targets often appear in pairs, one large and one small. Take the large one first only if the small one is already big enough to hit next.",
+      "Watch the three stars at the top left: they are your lives. Losing the first star early is normal; slow down a little after the second one goes.",
+      "Keep the cursor near the middle of the screen between shots, so the trip to a target in either corner is short.",
+      "Your best score is shown in the sign at the bottom left at the start of each run, so you always know the number to beat."
     ],
     "faq": [
       [
-        "What is the goal of ShotWildWest?",
-        "The goal is to shoot rapidly appearing targets in a wild west setting and get the highest score you can. You can also try to outscore your last attempt."
+        "How do you lose in ShotWildWest?",
+        "Each target that shrinks away before you shoot it costs one of your three stars. When all three stars are gone, the Game Over board shows your score."
       ],
       [
-        "How do I control the game?",
-        "The game is played with mouse clicks. Click to shoot at each target as it appears."
+        "How is the score counted?",
+        "Every target you hit adds one point to the counter at the top of the screen. Hitting a target quickly does not give extra points, but it keeps your stars safe."
+      ],
+      [
+        "How do I play on a phone?",
+        "Tap the targets instead of clicking. The game is the same on touch screens: tap each target before it shrinks away."
+      ],
+      [
+        "Can I restart quickly?",
+        "Yes. The Game Over board has a replay button that starts a new round at once, and a home button that returns to the title screen."
       ]
     ]
   },
@@ -246562,6 +246570,90 @@
       [
         "Who made Universalum Chronicles?",
         "HillCore Games, an independent developer. The game page links back to playuniversalum.com."
+      ]
+    ]
+  },
+  "pebblehold": {
+    "intro": "Pebblehold is a tower defence game where you also build the road the enemies walk. Each of the 12 waves starts with a draft: you lay Corner and Straight tiles from a hand of three, linking the Entry gate to the Keep, then put towers on the grass beside the path. The first wave sends eight grumpy rock-creatures, and the screen reminds you that a longer, windier road means more time under fire.",
+    "tips": [
+      "Make the road snake back and forth instead of running straight to the Keep. Every extra tile is another second your towers get to shoot.",
+      "Build your first towers at the inside of a bend, where they can hit the same enemy on two stretches of road.",
+      "Mix tower types. Frost Bloom slows the line down so Sling Posts and Boulder Lobbers land more hits, and Spark Obelisk's chain lightning is best against swarms.",
+      "Remember that a brute boss arrives every fifth wave and a leak from a boss costs three hearts, so save coins for upgrades before waves 5 and 10.",
+      "Flyers from wave 6 ignore the road. Only the Sling and Spark towers can hit them, so have at least one of each in the middle of the valley by then."
+    ],
+    "faq": [
+      [
+        "How many waves are in Pebblehold?",
+        "A run has 12 waves. Clear all of them to win; after that you can carry on in Endless mode."
+      ],
+      [
+        "What happens if enemies reach the Keep?",
+        "Each enemy that leaks through costs a heart and a boss costs three. When your hearts run out, the run ends."
+      ],
+      [
+        "Can I change the road after placing it?",
+        "The road is drafted before each wave, and it must always leave an open route from the Entry to the Keep. Plan the shape before you press Done."
+      ],
+      [
+        "What are the valley themes?",
+        "Mossy is the starting valley. Autumn, Frost and Ember are extra themes that unlock as you reach later waves and win runs."
+      ]
+    ]
+  },
+  "offset-press": {
+    "intro": "Offset Press is a sliding puzzle about two inks printed on one sheet. Pulling a row or column moves both layers, but teal follows your arrow while pink slides the opposite way, and both wrap around the edges. Match the target proof shown beside the press to finish each print job. The first job, Registration Star, needs only one pull; later jobs grow to five-by-five stamps of a moth, an owl and a koi.",
+    "tips": [
+      "Solve one colour first. Get the teal layer right, then look for pulls that move pink without breaking it, such as pairs of pulls that cancel out for teal.",
+      "Remember the wrap: a square pushed off the right edge comes back on the left, so a long move one way can be a short move the other way.",
+      "Watch the aligned counter in the corner of the press. It shows how many squares already match the proof.",
+      "Use Undo freely. The move counter only cares about the final count, so testing a pull and taking it back costs nothing extra.",
+      "If you are stuck, Hint shows one pull, and See one pull on the first job demonstrates how the two inks move."
+    ],
+    "faq": [
+      [
+        "How many puzzles does Offset Press have?",
+        "The main run has 15 print jobs, and there is a new daily puzzle as well."
+      ],
+      [
+        "Why does pink move the wrong way?",
+        "That is the core rule: teal follows the arrow and pink moves in the opposite direction on the same row or column. Every puzzle is built around it."
+      ],
+      [
+        "Can I play with the keyboard?",
+        "Yes. With the board focused, W/A/S/D selects a square, the arrow keys shift the ink and Z undoes a pull."
+      ],
+      [
+        "Does it work on phones?",
+        "Yes. Tap an edge arrow or swipe a square along its row or column."
+      ]
+    ]
+  },
+  "soccer-arcade": {
+    "intro": "Soccer Arcade is a top-down retro football game drawn in pixel art. From the title screen you can start a Quick Match against the computer, enter a Tournament that runs for nine rounds to the final, or watch a CPU demo match. You always control the player closest to the ball, marked with a yellow arrow above his head, and the score and match clock sit in the top left corner.",
+    "tips": [
+      "Pass early with Z. Running the whole pitch alone lets the CPU defenders close you down; a quick pass to a free team-mate opens space.",
+      "Hold X or Space to charge a shot and release it inside the box. A short tap gives a weak shot that the keeper collects easily.",
+      "Shoot across the goal rather than straight at the keeper; angled shots from the side of the penalty area go in more often.",
+      "Watch Demo is worth a minute before your first tournament, to see how the CPU builds attacks and where it leaves gaps.",
+      "On a phone, turn the screen to landscape: the virtual stick sits on the right and the Pass and Shoot buttons on the left."
+    ],
+    "faq": [
+      [
+        "How long is the tournament?",
+        "The Tournament has nine rounds. Win each match to move on to the next round and the final."
+      ],
+      [
+        "What are the controls?",
+        "Arrow keys or WASD to move, Z to pass, and hold and release X or Space to shoot. Touch screens get an on-screen stick with Pass and Shoot buttons."
+      ],
+      [
+        "Can two people play?",
+        "No, Soccer Arcade is single-player: you play against the computer, or watch two CPU teams in the demo."
+      ],
+      [
+        "Which player am I controlling?",
+        "The one with the yellow arrow above his head, which is always the team-mate nearest the ball."
       ]
     ]
   }
