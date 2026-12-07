@@ -294351,5 +294351,101 @@
     ]
    ]
   }
+ },
+ "soccer-arcade": {
+  "description": "Soccer Arcade é um jogo de futebol rápido em visão de cima, no estilo dos clássicos antigos de computadores domésticos, desenhado em pixel art com traços grossos. As partidas são curtas e vão de um lado ao outro, e você controla o jogador mais próximo da bola, marcado com uma seta amarela, enquanto o computador comanda seus companheiros de equipe. O Partida Rápida coloca você direto em um jogo contra a CPU, e o Torneio leva seu time por nove rodadas até a final. Também há o modo Assistir Demo, em que duas equipes do computador jogam entre si, útil para entender como funcionam os passes. Em celulares e tablets, o jogo muda para botões de Passe e Chute na tela e um joystick virtual.",
+  "instructions": "Mova-se com WASD ou as setas do teclado. Pressione Z para passar. Segure e solte X ou Espaço para chutar - quanto mais tempo segurar, mais forte será o chute. Em tela de toque, gire o aparelho para o modo paisagem e use o joystick na tela e os botões Passe e Chute.",
+  "guide": {
+   "intro": "Soccer Arcade é um jogo de futebol retrô em visão de cima, desenhado em pixel art. Na tela inicial você pode começar uma Partida Rápida contra o computador, entrar em um Torneio que tem nove rodadas até a final, ou assistir a uma partida demonstrativa da CPU. Você sempre controla o jogador mais próximo da bola, marcado com uma seta amarela acima da cabeça dele, e o placar e o cronômetro da partida ficam no canto superior esquerdo.",
+   "tips": [
+    "Passe cedo com Z. Atravessar o campo inteiro sozinho deixa os zagueiros da CPU te marcarem; um passe rápido para um companheiro livre abre espaço.",
+    "Segure X ou Espaço para carregar o chute e solte dentro da área. Um toque curto gera um chute fraco que o goleiro segura com facilidade.",
+    "Chute para o canto do gol em vez de direto no goleiro; chutes de ângulo pela lateral da grande área entram com mais frequência.",
+    "Vale a pena dedicar um minuto ao Assistir Demo antes do seu primeiro torneio, para ver como a CPU constrói os ataques e onde deixa espaços.",
+    "No celular, gire a tela para o modo paisagem: o joystick virtual fica à direita e os botões Passe e Chute à esquerda."
+   ],
+   "faq": [
+    [
+     "Quanto tempo dura o torneio?",
+     "O Torneio tem nove rodadas. Vença cada partida para avançar para a próxima rodada e chegar à final."
+    ],
+    [
+     "Quais são os controles?",
+     "Setas do teclado ou WASD para se mover, Z para passar, e segure e solte X ou Espaço para chutar. Telas de toque recebem um joystick na tela com botões Passe e Chute."
+    ],
+    [
+     "Duas pessoas podem jogar?",
+     "Não, Soccer Arcade é para um jogador: você joga contra o computador ou assiste a duas equipes da CPU na demonstração."
+    ],
+    [
+     "Qual jogador eu controlo?",
+     "Aquele com a seta amarela acima da cabeça, que é sempre o companheiro de equipe mais próximo da bola."
+    ]
+   ]
+  }
+ },
+ "offset-press": {
+  "description": "Offset Press é um quebra-cabeça de deslizar original ambientado em uma gráfica, onde duas tintas dividem a mesma prensa. Você puxa uma linha ou uma coluna com as setas na borda do tabuleiro, e as duas camadas reagem de forma diferente: a verde-azulada segue a seta, a rosa se move no sentido oposto, e ambas dão a volta nas bordas. Cada trabalho de impressão mostra uma prova-alvo, e você o conclui quando o tabuleiro corresponde a ela. O primeiro trabalho, Registration Star, exige um único puxão, e a sequência de 15 trabalhos evolui até carimbos de cinco por cinco, como uma mariposa, uma coruja e uma carpa koi. Um contador de movimentos mostra o quão limpa foi a solução de cada um, Undo e Reset estão sempre disponíveis, uma Dica mostra o próximo puxão, e um novo quebra-cabeça diário espera assim que os trabalhos forem concluídos.",
+  "instructions": "Clique ou toque em uma seta na borda do tabuleiro, ou arraste um quadrado ao longo de sua linha ou coluna. A verde-azulada se move no sentido da seta, a rosa se move no sentido oposto, e ambas dão a volta nas bordas. Faça a prova-alvo corresponder para concluir o trabalho. No computador, W/A/S/D seleciona um quadrado, as setas do teclado deslocam a tinta e Z desfaz um puxão.",
+  "guide": {
+   "intro": "Offset Press é um quebra-cabeça de deslizar sobre duas tintas impressas em uma mesma folha. Puxar uma linha ou coluna move as duas camadas, mas a verde-azulada segue a sua seta enquanto a rosa desliza no sentido oposto, e ambas dão a volta nas bordas. Faça a prova-alvo mostrada ao lado da prensa para concluir cada trabalho de impressão. O primeiro trabalho, Registration Star, precisa de apenas um puxão; os trabalhos seguintes evoluem até carimbos de cinco por cinco de uma mariposa, uma coruja e uma carpa koi.",
+   "tips": [
+    "Resolva primeiro uma cor. Acerte a camada verde-azulada e depois procure puxões que movam a rosa sem estragá-la, como pares de puxões que se anulam para a verde-azulada.",
+    "Lembre-se da volta: um quadrado empurrado para fora da borda direita reaparece na esquerda, então um movimento longo para um lado pode ser um movimento curto para o outro.",
+    "Observe o contador de alinhamento no canto da prensa. Ele mostra quantos quadrados já correspondem à prova.",
+    "Use Undo à vontade. O contador de movimentos considera apenas a contagem final, então testar um puxão e desfazê-lo não custa nada extra.",
+    "Se travar, Dica mostra um puxão, e See one pull no primeiro trabalho demonstra como as duas tintas se movem."
+   ],
+   "faq": [
+    [
+     "Quantos quebra-cabeças o Offset Press tem?",
+     "A sequência principal tem 15 trabalhos de impressão, e há também um novo quebra-cabeça diário."
+    ],
+    [
+     "Por que a rosa se move no sentido errado?",
+     "Essa é a regra central: a verde-azulada segue a seta e a rosa se move na direção oposta na mesma linha ou coluna. Todo quebra-cabeça é construído em torno dela."
+    ],
+    [
+     "Posso jogar com o teclado?",
+     "Sim. Com o tabuleiro em foco, W/A/S/D seleciona um quadrado, as setas do teclado deslocam a tinta e Z desfaz um puxão."
+    ],
+    [
+     "Funciona em celulares?",
+     "Sim. Toque em uma seta da borda ou deslize um quadrado ao longo de sua linha ou coluna."
+    ]
+   ]
+  }
+ },
+ "pebblehold": {
+  "description": "Pebblehold é um jogo de defesa de torres em um vale de pedras cobertas de musgo, onde você constrói o campo de batalha assim como as defesas. Antes de cada onda, você escolhe peças de estrada de uma mão de três (curvas e retas) e as posiciona do Entry gate até o Keep, então uma estrada mais longa e sinuosa dá mais tempo para suas torres atirarem. Depois, coloque torres na grama ao lado dela: Sling Post, Boulder Lobber, Frost Bloom e Spark Obelisk, cada uma podendo ser melhorada duas vezes ou vendida. Os inimigos vêm como corredores, soldados, pedras blindadas, enxames e voadores, com um chefe brutamontes a cada cinco ondas, e após cada onda limpa você escolhe uma de três cartas. Sobreviva às 12 ondas para vencer a partida, depois continue no Endless e desbloqueie os temas de vale Outono, Gelo e Brasa.",
+  "instructions": "Toque em uma peça da sua mão e depois em uma célula brilhante ao lado do fim da estrada; a estrada deve sempre chegar até o Keep. Toque em Done, depois em uma célula de grama e escolha uma carta de torre. Toque em uma torre para melhorá-la ou vendê-la, depois pressione Start Wave. Teclado: 1/2/3 para as peças da mão, Q/W/E/R para as torres, Espaço inicia a onda ou dobra a velocidade, Esc pausa, M silencia.",
+  "guide": {
+   "intro": "Pebblehold é um jogo de defesa de torres em que você também constrói a estrada por onde os inimigos caminham. Cada uma das 12 ondas começa com uma escolha: você posiciona peças de Corner e Straight de uma mão de três, ligando o Entry gate ao Keep, e depois coloca torres na grama ao lado do caminho. A primeira onda envia oito criaturas de pedra mal-humoradas, e a tela lembra que uma estrada mais longa e sinuosa significa mais tempo sob fogo.",
+   "tips": [
+    "Faça a estrada serpentear de um lado para o outro em vez de ir reta até o Keep. Cada peça extra é mais um segundo para suas torres atirarem.",
+    "Construa suas primeiras torres na parte interna de uma curva, onde elas podem atingir o mesmo inimigo em dois trechos da estrada.",
+    "Misture os tipos de torre. O Frost Bloom desacelera a fila para que Sling Posts e Boulder Lobbers acertem mais, e o relâmpago em cadeia do Spark Obelisk é melhor contra enxames.",
+    "Lembre-se de que um chefe brutamontes chega a cada cinco ondas e que um vazamento de chefe custa três corações, então guarde moedas para melhorias antes das ondas 5 e 10.",
+    "Voadores a partir da onda 6 ignoram a estrada. Só as torres Sling e Spark podem atingi-los, então tenha pelo menos uma de cada no meio do vale até lá."
+   ],
+   "faq": [
+    [
+     "Quantas ondas existem no Pebblehold?",
+     "Uma partida tem 12 ondas. Limpe todas para vencer; depois disso você pode continuar no modo Endless."
+    ],
+    [
+     "O que acontece se os inimigos chegarem ao Keep?",
+     "Cada inimigo que vazar custa um coração e um chefe custa três. Quando seus corações acabarem, a partida termina."
+    ],
+    [
+     "Posso mudar a estrada depois de colocá-la?",
+     "A estrada é escolhida antes de cada onda e deve sempre deixar uma rota livre do Entry até o Keep. Planeje a forma antes de pressionar Done."
+    ],
+    [
+     "Quais são os temas de vale?",
+     "Musgoso é o vale inicial. Outono, Gelo e Brasa são temas extras que são desbloqueados conforme você alcança ondas mais avançadas e vence partidas."
+    ]
+   ]
+  }
  }
 }
