@@ -18,6 +18,54 @@ import sharp from 'sharp';
 
 const ROOT = path.join(import.meta.dirname, '..');
 let made = 0, skipped = 0, before = 0, after = 0;
+let smalls = 0;
+
+// First: a card cover with no "-s" copy at all is served full size in the cards.
+// PageSpeed (07.12.2026) caught two of those on the homepage, 122 and 118 KiB each,
+// because nothing makes the small copy when a cover is added by hand or by make-cover.mjs.
+// The "-s" copy is a plain 400px-wide resize - same aspect ratio, no crop, so the title
+// painted on the cover stays whole (Marko, 30.10.2026).
+//
+// Only the covers the data files really use as a card thumb get one. Screenshots and
+// press art in static/assets/our are shown large, and small() in build.mjs swaps in the
+// "-s" copy for ANY cover path it finds on disk, so making "-s" files for those would
+// quietly downgrade a full-size screenshot.
+const thumbNames = new Set();
+for (const f of ['data/community-games.json', 'data/our-games.json']) {
+  let raw;
+  try { raw = JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch { continue; }
+  const list = Array.isArray(raw) ? raw : Object.values(raw).flat();
+  for (const g of list) {
+    const m = /\/assets\/(community|our)\/([^/?]+)\.jpg/.exec(String(g && g.thumb || ''));
+    if (m) thumbNames.add(`${m[1]}/${m[2]}`);
+  }
+}
+
+for (const d of ['community', 'our']) {
+  const dir = path.join(ROOT, 'static/assets', d);
+  let files = [];
+  try { files = fs.readdirSync(dir); } catch { continue; }
+  for (const f of files.sort()) {
+    if (!f.endsWith('.jpg') || f.endsWith('-s.jpg')) continue;
+    const base = f.slice(0, -4);
+    if (!thumbNames.has(`${d}/${base}`)) continue;
+    if (files.some(x => x === `${base}-s.jpg` || x === `${base}-s.webp`)) continue;
+    const src = path.join(dir, f);
+    const out = path.join(dir, `${base}-s.jpg`);
+    const meta = await sharp(src).metadata();
+    if (!meta.width || meta.width <= 400) continue; // already small enough to serve as is
+    await sharp(src).resize({ width: 400, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+    const got = await sharp(out).metadata();
+    // The resize must keep the aspect ratio, or the cover would be squashed - drop it if it did not.
+    if (Math.abs(got.width / got.height - meta.width / meta.height) > 0.01) {
+      console.log(`${f}: aspect changed ${meta.width}x${meta.height} -> ${got.width}x${got.height}, dropping the copy`);
+      fs.unlinkSync(out);
+      continue;
+    }
+    console.log(`${f}: small copy ${got.width}x${got.height}, ${(fs.statSync(src).size / 1024).toFixed(0)} -> ${(fs.statSync(out).size / 1024).toFixed(0)} KiB`);
+    smalls++;
+  }
+}
 
 for (const d of ['community', 'our']) {
   const dir = path.join(ROOT, 'static/assets', d);
@@ -41,5 +89,5 @@ for (const d of ['community', 'our']) {
     before += fs.statSync(src).size; after += fs.statSync(out).size; made++;
   }
 }
-console.log(`webp covers: ${made} written, ${skipped} left alone` +
+console.log(`webp covers: ${smalls} small copies, ${made} written, ${skipped} left alone` +
   (made ? `, ${(before / 1024).toFixed(0)} KiB -> ${(after / 1024).toFixed(0)} KiB (-${(100 - after / before * 100).toFixed(0)}%)` : ''));
