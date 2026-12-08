@@ -246665,5 +246665,25 @@
         "The one with the yellow arrow above his head, which is always the team-mate nearest the ball."
       ]
     ]
+  },
+  "arrow-grid-escape": {
+    "intro": "Arrow Grid Escape is a sliding logic puzzle where you tap arrows to send your cube across a grid to the green EXIT. Each pass over an arrow turns it, so you must plan several moves ahead.",
+    "tips": [
+      "Before your first tap, trace the whole route in your head, because every arrow you pass over turns and changes the next move.",
+      "Look at where the cube will stop, not just where it starts moving, since the slide ends when something blocks it.",
+      "Work backward from the green EXIT to find which arrow could send you there, then build the route toward that starting point.",
+      "Keep a rough count of your moves against the par number so you know early whether a three-star finish is still possible.",
+      "Try Restart on a level you have already solved and see if you can beat par with a cleaner route, since the timer is also part of the challenge. If you enjoy this style of thinking, [[puzzle-games|more logic puzzles to try]] offer similar planning challenges."
+    ],
+    "faq": [
+      [
+        "How do I move my cube?",
+        "Click or tap a yellow arrow block, and the cube slides in the direction that arrow points until something stops it."
+      ],
+      [
+        "What happens to arrows after I pass over them?",
+        "Any arrow you slide across turns 90 degrees, so its direction changes for later moves and you need to account for that."
+      ]
+    ]
   }
 }
