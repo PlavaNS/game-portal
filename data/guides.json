@@ -25854,22 +25854,31 @@
     ]
   },
   "ricopop": {
-    "intro": "RICOPOP is a ricochet puzzle where you aim and fire balls that bounce off walls to shatter crystals. Clear every crystal in as few shots as possible across 50 levels.",
+    "intro": "RICOPOP is a neon ricochet puzzle. A little round launcher at the bottom of a tall arena fires a volley of balls (x10 on the first level), and the balls bounce off the walls to break numbered crystals: the number on each crystal is how many hits it still needs. Level 1, First Spark in the Ice Cavern world, starts with three crystals showing 2, 3 and 2. The right-hand panel shows the star targets for the level, for example three stars for clearing it in 2 shots or fewer, two stars for 4 or fewer and one star for 5 or more. There are 50 levels and 150 stars to collect.",
     "tips": [
-      "Before firing, look for a wall bounce that reaches a crystal from an angle a straight shot cannot, and plan the path first.",
-      "Try to set up chain reactions, since one well-placed hit can break several crystals in a row and save shots.",
-      "Watch how the balls return automatically and time your next aim so you are not waiting on a volley that is still in motion.",
-      "Use the speed button when a volley has a long, predictable path, and slow your thinking down on tricky layouts instead.",
-      "Aim with small drag adjustments and check the line before you release, because a slightly different angle can change the whole bounce pattern."
+      "Read the star panel on the right before your first shot. On First Spark you need to finish in two shots for three stars, so the first volley should go at the crystal with the highest number.",
+      "Every ball in a volley keeps bouncing until it drops back, so a shot into a cluster can hit the same crystal many times. Aim into gaps between crystals rather than straight at the edge of one.",
+      "Crystals that survive a shot move one row down toward the dashed line above your launcher, so clear the lowest ones before they reach it.",
+      "Use the 1x button under the star panel to speed up a long volley instead of waiting for every bounce to finish.",
+      "The power button on the right is locked until Level 7. Early levels are meant to teach plain angles, so practise wall bounces there.",
+      "Your score and best score are shown on the left; a cleaner clear in fewer shots scores higher, so replay early levels from the Levels menu to lift a one-star result to three."
     ],
     "faq": [
       [
-        "What is the main goal of RICOPOP?",
-        "Shatter every crystal on each level using as few shots as possible. Collecting the three stars depends on how efficiently you clear the board."
+        "How many levels does RICOPOP have?",
+        "50 levels, each worth up to 3 stars, for 150 stars in total. The first world is the Ice Cavern, starting with Level 1, First Spark."
+      ],
+      [
+        "What do the numbers on the crystals mean?",
+        "Each number is how many more hits that crystal needs before it breaks."
+      ],
+      [
+        "How do you get three stars in RICOPOP?",
+        "Clear all crystals within the shot limit shown at the top of the right-hand panel. On the first level that is 2 shots or fewer."
       ],
       [
         "How do I aim and fire?",
-        "Drag with the mouse or your finger to aim, then release to fire the ball. The balls return to you automatically after each volley."
+        "Click or tap where you want the volley to go. The balls fire toward that point and bounce off the walls."
       ]
     ]
   },
@@ -246683,6 +246692,35 @@
       [
         "What happens to arrows after I pass over them?",
         "Any arrow you slide across turns 90 degrees, so its direction changes for later moves and you need to account for that."
+      ]
+    ]
+  },
+  "podi-pond": {
+    "intro": "Podi Pond is a slow, hand-painted pond-building game from Rommel Arumugam. You choose a garden, starting with the free Frangipani Backyard, and build a pond in numbered steps: Step 01 Plan your pond shape, Step 02 Dig, and then edging, planting and stocking. Optional notes explain the real-world reasons behind each step, such as why a larger pond keeps water temperature steadier. There is no timer and no fail state; the goal is a pond that attracts wildlife.",
+    "tips": [
+      "When the game asks whether you want instructions and explanations, say yes on your first pond. The notes are short and tell you what each tool is for; you can switch them off later with the eye icon at the top right.",
+      "In Step 01 the dotted outline has yellow points. Drag them outward for a bigger pond: the game itself points out that more water volume means more stable conditions for fish and plants.",
+      "Soft, irregular curves look more natural in the Frangipani Backyard than a perfect oval. Use the + and - buttons to add or remove outline points before you tick to confirm.",
+      "In Step 02 you dig by dragging across the ground with the spade. Several overlapping strokes give a cleaner hole than one long drag, and the undo arrow fixes a stroke you do not like.",
+      "Locked gardens such as The Old Verandah and Coastal Nook show a 15+ badge. Recording new species in your ponds is what unlocks them, along with extra plants, animals and ornaments, so check the Field Guide often.",
+      "If the game feels slow, close video or image editors running in the background, as the game itself recommends on the start screen."
+    ],
+    "faq": [
+      [
+        "Is Podi Pond free?",
+        "Yes. It runs in the browser with no download, and you can start with the Frangipani Backyard garden straight away."
+      ],
+      [
+        "How do I unlock new gardens in Podi Pond?",
+        "Gardens such as The Old Verandah and Coastal Nook are locked at first. Recording new species of plants and wildlife in your ponds unlocks them, together with new animals, plants and ornaments."
+      ],
+      [
+        "Can I save my pond?",
+        "Yes. The menu has Load Pond and Gallery tabs, so you can come back to a pond later and look at the ones you have finished."
+      ],
+      [
+        "Can I turn the tips off?",
+        "Yes. Instructions and explanations can be switched on or off at any time during the build with the eye icon at the top right."
       ]
     ]
   }
