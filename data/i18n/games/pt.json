@@ -294447,5 +294447,62 @@
     ]
    ]
   }
+ },
+ "arrow-grid-escape": {
+  "description": "Arrow Grid Escape é um quebra-cabeça de deslizar compacto da NexoArcade. Seu cubo fica em uma pequena grade espalhada com blocos de seta amarelos, e ao tocar em uma seta o cubo desliza nessa direção até que algo o pare. O detalhe é que as setas por onde você desliza giram 90 graus, então cada movimento muda o tabuleiro para o próximo e você precisa planejar a rota inteira até a SAÍDA verde. Cada fase tem uma quantidade de movimentos de referência (par) e um cronômetro, e terminar dentro do par rende três estrelas e moedas. São 36 fases em mundos temáticos, começando pela Floresta, com dicas e pulos que você pode comprar com moedas caso fique preso.",
+  "instructions": "Clique ou toque em um bloco de seta amarelo para deslizar seu cubo na direção para a qual ele aponta. As setas por onde você passa giram 90 graus, então pense alguns movimentos à frente. Chegue ao bloco de SAÍDA dentro do par para ganhar três estrelas. Use Dica ou Pular (pagos com moedas) se estiver preso, e Reiniciar para tentar a fase de novo.",
+  "guide": {
+   "intro": "Arrow Grid Escape é um quebra-cabeça de lógica de deslizar em que você toca nas setas para enviar seu cubo pela grade até a SAÍDA verde. Cada passagem por uma seta a faz girar, então você precisa planejar vários movimentos à frente.",
+   "tips": [
+    "Antes do primeiro toque, imagine a rota inteira, porque cada seta por onde você passa gira e muda o próximo movimento.",
+    "Observe onde o cubo vai parar, e não apenas onde ele começa a se mover, já que o deslize termina quando algo bloqueia o caminho.",
+    "Trabalhe de trás para frente a partir da SAÍDA verde para descobrir qual seta poderia levá-lo até lá, e então monte a rota até esse ponto de partida.",
+    "Mantenha uma contagem aproximada dos seus movimentos em relação ao número de par para saber cedo se ainda é possível terminar com três estrelas.",
+    "Experimente Reiniciar em uma fase que você já resolveu e veja se consegue superar o par com uma rota mais limpa, já que o cronômetro também faz parte do desafio. Se você gosta desse estilo de raciocínio, [[puzzle-games|mais quebra-cabeças de lógica para experimentar]] oferecem desafios de planejamento semelhantes."
+   ],
+   "faq": [
+    [
+     "Como eu movo meu cubo?",
+     "Clique ou toque em um bloco de seta amarelo, e o cubo desliza na direção para a qual aquela seta aponta até que algo o pare."
+    ],
+    [
+     "O que acontece com as setas depois que eu passo por elas?",
+     "Qualquer seta por onde você desliza gira 90 graus, então a direção dela muda para os movimentos seguintes e você precisa levar isso em conta."
+    ]
+   ]
+  }
+ },
+ "podi-pond": {
+  "description": "Podi Pond é um jogo de construção de lagoas calmo e com ilustrações lindas, criado por Rommel Arumugam. Você escolhe um jardim, começando pelo Frangipani Backyard, e depois segue a construção passo a passo: arraste os pontos para planejar o contorno da sua lagoa, cave o terreno com uma pá e decore com pedras, madeira flutuante e plantas aquáticas antes de povoá-la com peixes. Notas curtas e opcionais explicam por que cada escolha importa para lagoas reais. O jogo conta com mais de 200 tipos de vida aquática e 65 espécies de animais selvagens que visitam a lagoa, e registrar novas espécies desbloqueia plantas, animais, enfeites extras e novos jardins, como The Old Verandah e Coastal Nook. Lagoas concluídas podem ser salvas, carregadas novamente e exibidas em uma galeria.",
+  "instructions": "Clique em Build e escolha um jardim. Arraste os pontos amarelos para moldar sua lagoa, marque para confirmar e depois arraste sobre o chão para cavar. Siga os passos numerados para adicionar bordas, plantas e peixes. Use undo/redo se mudar de ideia, e o ícone de olho para ocultar ou mostrar as dicas.",
+  "guide": {
+   "intro": "Podi Pond é um jogo de construção de lagoas lento e pintado à mão, criado por Rommel Arumugam. Você escolhe um jardim, começando pelo Frangipani Backyard gratuito, e constrói uma lagoa em passos numerados: Passo 01 Planeje o formato da lagoa, Passo 02 Cave, e depois bordas, plantio e povoamento. Notas opcionais explicam os motivos reais por trás de cada passo, como o fato de uma lagoa maior manter a temperatura da água mais estável. Não há cronômetro nem condição de derrota; o objetivo é ter uma lagoa que atraia a vida selvagem.",
+   "tips": [
+    "Quando o jogo perguntar se você quer instruções e explicações, diga sim na sua primeira lagoa. As notas são curtas e informam para que serve cada ferramenta; você pode desativá-las depois com o ícone de olho no canto superior direito.",
+    "No Passo 01, o contorno pontilhado tem pontos amarelos. Arraste-os para fora para fazer uma lagoa maior: o próprio jogo mostra que mais volume de água significa condições mais estáveis para peixes e plantas.",
+    "Curvas suaves e irregulares ficam mais naturais no Frangipani Backyard do que um oval perfeito. Use os botões + e - para adicionar ou remover pontos do contorno antes de marcar para confirmar.",
+    "No Passo 02, você cava arrastando a pá pelo chão. Vários traços sobrepostos deixam o buraco mais limpo do que um único arrasto longo, e a seta de desfazer corrige um traço que você não gostou.",
+    "Jardins bloqueados, como The Old Verandah e Coastal Nook, mostram um selo 15+. Registrar novas espécies nas suas lagoas é o que os desbloqueia, junto com plantas, animais e enfeites extras, então confira o Field Guide com frequência.",
+    "Se o jogo parecer lento, feche editores de vídeo ou imagem que estejam rodando em segundo plano, como o próprio jogo recomenda na tela inicial."
+   ],
+   "faq": [
+    [
+     "Podi Pond é grátis?",
+     "Sim. Ele roda no navegador sem download, e você pode começar logo com o jardim Frangipani Backyard."
+    ],
+    [
+     "Como desbloqueio novos jardins em Podi Pond?",
+     "Jardins como The Old Verandah e Coastal Nook começam bloqueados. Registrar novas espécies de plantas e animais selvagens nas suas lagoas os desbloqueia, junto com novos animais, plantas e enfeites."
+    ],
+    [
+     "Posso salvar minha lagoa?",
+     "Sim. O menu tem as abas Load Pond e Gallery, então você pode voltar a uma lagoa depois e ver as que já terminou."
+    ],
+    [
+     "Posso desativar as dicas?",
+     "Sim. Instruções e explicações podem ser ativadas ou desativadas a qualquer momento durante a construção com o ícone de olho no canto superior direito."
+    ]
+   ]
+  }
  }
 }
