@@ -20,6 +20,22 @@ const ROOT = path.join(import.meta.dirname, '..');
 let made = 0, skipped = 0, before = 0, after = 0;
 let smalls = 0;
 
+// 10.12.2026: a flat quality of 80 left the busiest covers at 28-37 KiB each, and PageSpeed
+// (mobile, homepage) listed three of them under "Improve image delivery" - 56 KiB of savings -
+// while the LCP element itself is the "-s" cover of the first trio card. A card cover is never
+// shown larger than about 360 CSS px, so the byte budget matters more than the last few percent
+// of quality: encode at the highest quality that fits TARGET, and stop at FLOOR so a noisy
+// screenshot can never be crushed. Quiet covers already under TARGET keep quality 80.
+const TARGET = 20 * 1024;
+const QUALITIES = [80, 76, 70, 64, 60, 58];
+const FLOOR = QUALITIES[QUALITIES.length - 1];
+async function encodeWebp(src) {
+  for (const quality of QUALITIES) {
+    const buf = await sharp(src).webp({ quality, effort: 6 }).toBuffer();
+    if (buf.length <= TARGET || quality === FLOOR) return { buf, quality };
+  }
+}
+
 // First: a card cover with no "-s" copy at all is served full size in the cards.
 // PageSpeed (07.12.2026) caught two of those on the homepage, 122 and 118 KiB each,
 // because nothing makes the small copy when a cover is added by hand or by make-cover.mjs.
@@ -75,9 +91,12 @@ for (const d of ['community', 'our']) {
     if (!f.endsWith('-s.jpg')) continue;
     const src = path.join(dir, f);
     const out = src.replace(/-s\.jpg$/, '-s.webp');
-    if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs) { skipped++; continue; }
+    // Re-encode a copy that is older than its JPEG, and one that is still over the byte budget.
+    if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs
+      && fs.statSync(out).size <= TARGET) { skipped++; continue; }
     const meta = await sharp(src).metadata();
-    await sharp(src).webp({ quality: 80, effort: 5 }).toFile(out);
+    const enc = await encodeWebp(src);
+    fs.writeFileSync(out, enc.buf);
     const got = await sharp(out).metadata();
     if (got.width !== meta.width || got.height !== meta.height) {
       console.log(`${f}: size changed ${meta.width}x${meta.height} -> ${got.width}x${got.height}, dropping the copy`);
@@ -86,6 +105,7 @@ for (const d of ['community', 'our']) {
     }
     // Keep the JPEG if WebP somehow came out bigger.
     if (fs.statSync(out).size >= fs.statSync(src).size) { fs.unlinkSync(out); skipped++; continue; }
+    console.log(`${f}: q${enc.quality}, ${(fs.statSync(src).size / 1024).toFixed(1)} -> ${(fs.statSync(out).size / 1024).toFixed(1)} KiB`);
     before += fs.statSync(src).size; after += fs.statSync(out).size; made++;
   }
 }
