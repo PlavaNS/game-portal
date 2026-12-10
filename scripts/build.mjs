@@ -565,21 +565,21 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
   <nav class="drawer-nav">
-    <a href="${u('/')}"><i>&#127968;</i>${esc(tr('Home'))}</a>
-    <a href="${u('/new/')}"><i>&#127381;</i>${esc(tr('New games'))}</a>
-    <a href="${u('/popular/')}"><i>&#128293;</i>${esc(tr('Most played'))}</a>
-    <a href="${ur('/our-games/')}"><i>&#129955;</i>${esc(tr('Our games'))}</a>
-    <a href="${u('/all/')}"><i>&#127918;</i>${esc(tr('All games'))}</a>
-    <a href="${ur('/tags/')}"><i>&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
+    <a href="${u('/')}"><i aria-hidden="true">&#127968;</i>${esc(tr('Home'))}</a>
+    <a href="${u('/new/')}"><i aria-hidden="true">&#127381;</i>${esc(tr('New games'))}</a>
+    <a href="${u('/popular/')}"><i aria-hidden="true">&#128293;</i>${esc(tr('Most played'))}</a>
+    <a href="${ur('/our-games/')}"><i aria-hidden="true">&#11088;</i>${esc(tr('Our games'))}</a>
+    <a href="${u('/all/')}"><i aria-hidden="true">&#127918;</i>${esc(tr('All games'))}</a>
+    <a href="${ur('/tags/')}"><i aria-hidden="true">&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
     <hr>
-    ${activeCats.map(c => `<a href="${cHref(c.slug)}"><i>${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
+    ${activeCats.map(c => `<a href="${cHref(c.slug)}"><i aria-hidden="true">${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
     <hr>
-    <a href="${ur('/indie-games/')}"><i>&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
-    <a href="${ur('/submit-game/')}"><i>&#128228;</i>${esc(tr('Submit your game'))}</a>
-    <a href="${ur('/publish-html5-game/')}"><i>&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
-    <a href="${ur('/faq/')}"><i>&#10067;</i>FAQ</a>
-    <a href="${ur('/about/')}"><i>&#8505;&#65039;</i>${esc(tr('About'))}</a>
-    <a href="${ur('/contact/')}"><i>&#9993;&#65039;</i>${esc(tr('Contact'))}</a>
+    <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
+    <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
+    <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
+    <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
+    <a href="${ur('/about/')}"><i aria-hidden="true">&#8505;&#65039;</i>${esc(tr('About'))}</a>
+    <a href="${ur('/contact/')}"><i aria-hidden="true">&#9993;&#65039;</i>${esc(tr('Contact'))}</a>
   </nav>
 </aside>
 <div class="wrap">
