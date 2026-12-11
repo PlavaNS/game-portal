@@ -293989,8 +293989,37 @@
   }
  },
  "orbit-lounge": {
-  "description": "Orbit Lounge est un flipper classique à trois billes, avec un style space-age des années 1960 chic et rétro, conçu pour le navigateur avec sa propre physique de flipper. Allumez les trois voies O-R-B pour augmenter le multiplicateur de bonus, faites tomber les cibles lunaires de la banque pour activer le rebond puis une bille supplémentaire, et envoyez la bille dans la boucle orbitale de gauche pour marquer 5 000, 10 000 et 15 000 points. Il y a des planètes pop-bumpers, des slingshots, un trou éjecteur en soucoupe volante et une sauvegarde de bille au début de chaque bille. Vous pouvez secouer la table, mais trop fort et c'est le tilt. Trois vues de caméra et un tableau des meilleurs scores complètent le tout.",
-  "instructions": "Maintenez Espace ou Bas pour tirer le ressort de lancement et relâchez pour lancer. Flippers : touches Maj, Z et /, ou les flèches gauche et droite. Secouez avec A, W et D. Appuyez sur C pour changer de caméra. Sur téléphone, touchez la moitié gauche ou droite de l'écran pour actionner les flippers et utilisez le bouton Lancer."
+  "description": "Orbit Lounge est une table de flipper classique à trois billes, au style spatial des années 1960, conçue pour le navigateur avec sa propre physique de flipper. Allumez les trois couloirs O-R-B pour augmenter le multiplicateur de bonus, abattez la rangée de cibles lunaires pour allumer le kickback puis une bille supplémentaire, et envoyez la bille dans la boucle orbitale de gauche pour marquer 5 000, 10 000 et 15 000 points. On trouve aussi des planètes pop-bumpers, des slingshots, un trou kicker en soucoupe volante et une sauvegarde de bille au début de chaque bille. Vous pouvez secouer la table, mais trop fort provoque un tilt. Trois vues de caméra et un tableau des meilleurs scores complètent le tout.",
+  "instructions": "Maintenez Espace ou la flèche Bas pour tirer le lanceur, puis relâchez pour lancer. Flippers : touches Maj, Z et /, ou les flèches gauche et droite. Secouez la table avec A, W et D. Appuyez sur C pour changer de caméra. Sur téléphone, touchez la moitié gauche ou droite de l'écran pour actionner les flippers et utilisez le bouton Launch.",
+  "guide": {
+   "intro": "Orbit Lounge est une table de flipper 3D à trois billes au look spatial des années 1960, issue de Wacky Wolf Explorer. Vous appuyez sur Insert Coin, l'afficheur à matrice de points vous accueille avec « Good evening, Player 1, Ball 1 », puis vous lancez la bille avec le lanceur. La table comporte trois couloirs O-R-B, des planètes pop-bumpers, une rangée de cibles lunaires, une boucle orbitale à gauche avec un spinner et un trou kicker en soucoupe volante. Une sauvegarde de bille couvre le début de chaque bille, et le tableau des meilleurs scores commence avec ORB à 150 000.",
+   "tips": [
+    "Maintenez Espace (ou la flèche Bas) puis relâchez pour lancer. Un lancer doux envoie la bille dans les couloirs du haut ; visez le couloir clignotant pour un skill shot.",
+    "Les flippers permettent aussi de déplacer la bille sur les couloirs O-R-B allumés. Allumez les trois pour augmenter le multiplicateur de bonus affiché à l'écran (1x, 2x, etc.).",
+    "Abattez les trois lunes pour allumer le kickback, puis abattez-les à nouveau pour allumer la bille supplémentaire, que vous récupérez dans la soucoupe volante.",
+    "La boucle orbitale de gauche rapporte 5 000, puis 10 000, puis 15 000 points : les tirs répétés y valent donc davantage.",
+    "Profitez de la sauvegarde de bille au début : quand l'écran affiche Ball Save Over, jouez plus prudemment.",
+    "Secouez avec A, W et D pour sauver une bille, mais après deux avertissements la table se met en tilt. Appuyez sur C pour passer d'une vue à l'autre : Classic, Player ou Dynamic."
+   ],
+   "faq": [
+    [
+     "Orbit Lounge est-il gratuit ?",
+     "Oui, il se joue gratuitement dans le navigateur."
+    ],
+    [
+     "Quelles sont les commandes ?",
+     "Flippers avec Maj, Z et / ou les flèches directionnelles ; lanceur avec Espace, Entrée ou la flèche Bas ; secousse avec A, W, D. Sur téléphone, touchez la moitié gauche ou droite de l'écran et utilisez le bouton Launch."
+    ],
+    [
+     "Comment obtenir une bille supplémentaire ?",
+     "Abattez les trois lunes deux fois, puis envoyez la bille dans la soucoupe volante pour la récupérer."
+    ],
+    [
+     "Le jeu enregistre-t-il les meilleurs scores ?",
+     "Oui, un tableau des meilleurs scores est disponible sur l'écran d'accueil."
+    ]
+   ]
+  }
  },
  "tower-blast-kestrel": {
   "description": "Tower Blast est un puzzle de démolition en 3D avec physique, édité par Kestrel Publishing. Chaque niveau place une tour de blocs sur une plateforme et vous donne un nombre limité de charges de canon : éliminez toutes les unités de la plateforme avant d'être à court de charges, et moins vous utilisez de tirs, plus vous gagnez d'étoiles. Vous pouvez passer gratuitement entre quatre stations de canon autour de l'arène pour trouver un meilleur angle sur les supports. Les niveaux sont générés à l'infini à partir de dix familles de structures réparties sur onze arènes à thème, avec un niveau Difficile tous les dix niveaux et un niveau Très difficile tous les trente, et votre progression est sauvegardée dans le navigateur.",
@@ -294024,5 +294053,42 @@
     ]
    ]
   }
+ },
+ "sankaigo-downhill": {
+  "description": "Sankaigo Downhill est un jeu de ski en 3D se déroulant sur de vraies montagnes. Chacune de ses 17 pistes, dont la Streif, le Lauberhorn, Birds of Prey et Riva Ridge à Vail, suit le tracé cartographié de la piste réelle sur un terrain relevé, avec la longueur, le dénivelé et le nombre de portes affichés avant de commencer. Vous pouvez repérer une piste à votre rythme, sans chrono, ou la descendre en course à travers les portes contre neuf skieurs contrôlés par l'ordinateur, à skis ou en snowboard. Une piste du jour, un classement, des points de style pour les figures et un local à équipement pour de nouveaux matériels vous donnent des raisons de revenir grappiller des secondes sur votre meilleure descente.",
+  "instructions": "Utilisez les flèches gauche et droite pour diriger, haut pour vous mettre en position aérodynamique et gagner de la vitesse, bas pour freiner et Espace pour sauter. Choisissez Courir pour une descente chronométrée à travers les portes, ou Repérer la piste pour d'abord apprendre le tracé. Sur téléphone, utilisez les boutons de direction à l'écran.",
+  "guide": {
+   "intro": "Sankaigo Downhill est un jeu de ski 3D sur de vraies pistes. La piste du jour lors de notre partie était Riva Ridge à Vail : 3,3 km, 769 m de dénivelé, une pente moyenne de 23,4 % qui atteint 57 % au plus raide, et 40 portes. Chaque fiche de piste raconte aussi un peu l'histoire de la pente et indique d'où viennent les données (un relevé d'altitude de 10 m et le tracé de piste d'OpenStreetMap). Vous pouvez la descendre à skis ou en snowboard, la repérer sans chrono, ou la courir en compétition.",
+   "tips": [
+    "Repérez d'abord la piste sur une nouvelle montagne : il n'y a ni chrono ni pénalité, et vous verrez où se trouvent les passages raides à 57 % et les portes serrées avant de courir.",
+    "En Courir, vous partez dans un groupe de neuf skieurs contrôlés par l'ordinateur. Le tableau en direct à gauche indique votre place et l'écart avec chaque adversaire, et une étiquette de meneur d'allure en haut montre de combien vous êtes devant ou derrière la trajectoire de tête.",
+    "Haut pour accélérer et bas pour freiner. Mettez-vous en position aérodynamique sur les lignes droites dégagées et freinez un peu avant une porte serrée plutôt que de braquer fort à pleine vitesse, car une porte manquée coûte plus de temps qu'un virage plus lent.",
+    "Espace fait sauter. Le temps en l'air et les vrilles (gauche et droite en l'air) ajoutent des points de style sur la barre sous le chronomètre, donc utilisez les bosses sur les sections faciles, pas seulement juste avant une porte.",
+    "Le bronze sur une montagne vaut 6 200 points, et les Objectifs du jour (par exemple finir une course dans le top trois) rapportent des flocons que vous pouvez dépenser dans le local à équipement.",
+    "La page du jeu est longue ; si le joueur se sent à l'étroit, utilisez le bouton Plein écran pour que toute la pente et le compteur de portes tiennent à l'écran."
+   ],
+   "faq": [
+    [
+     "Les montagnes sont-elles réelles ?",
+     "Oui. Chacune des 17 pistes suit le tracé cartographié d'une vraie piste, notamment la Streif, le Lauberhorn, Birds of Prey et Riva Ridge, sur un terrain relevé."
+    ],
+    [
+     "Qui sont les autres concurrents ?",
+     "Neuf skieurs contrôlés par l'ordinateur, et non d'autres joueurs. Le classement est l'endroit où vous comparez vos temps avec de vraies personnes."
+    ],
+    [
+     "Puis-je faire du snowboard ?",
+     "Oui, passez de Skis à Snowboard sur la fiche de piste avant de commencer."
+    ],
+    [
+     "Est-ce gratuit ?",
+     "Oui, c'est gratuit dans le navigateur, sans compte."
+    ]
+   ]
+  }
+ },
+ "avocado-yard-ragdoll-sandbox": {
+  "description": "Avocado Yard: Ragdoll Sandbox est un jeu bac à sable de physique ragdoll gratuit où des avocats mous et leurs amis fruits sont vos jouets. Lâchez-les dans la cour, puis attrapez, lancez, empilez, clouez, ligotez, électrocutez et faites tout exploser. Chaque impact repose sur une physique en temps réel : les ragdolls tremblent et s'envolent, les barils rouges déclenchent des réactions en chaîne, le verre se brise, les ballons s'envolent et un trou noir avale toute la scène. Le jeu adopte un nouveau style dessin animé lumineux, et l'avocat ressemble enfin à un avocat. Construisez votre propre scène avec 46 jouets et 11 outils : caisses, planches et enclumes, bombes, grenades, mines et une bombe nucléaire, une scie rotative, un canon, une tourelle, des trampolines, des ventilateurs, un jetpack, une voiture, des portails, un aimant, une bobine de Tesla et une tornade. Les ragdolls agissent tout seuls. Tapez sur un avocat et il court, danse, fait un salto arrière, se met en pose de muscles ou se brosse les dents avec du fil dentaire. Donnez-lui un accessoire et il joue un rôle : une poêle fait BONK, deux oreillers déclenchent une bataille de coussins, une guitare met toute la cour en mouvement, un pistolet à eau éteint une mèche allumée, un gâteau vole vers le visage le plus proche et un gant de boxe sur ressort envoie un ami à l'autre bout de l'écran. Les accessoires ne blessent jamais personne : un coup se traduit par des étoiles au-dessus de la tête et un tremblement. Sept amis fruits suivent leurs propres règles : une pastèque lourde s'ouvre en se fendant, une banane laisse une peau glissante, une orange rebondit, les cerises vont par deux, un ananas pique et un piment rend épicé tout ce qu'il touche. La Baguette magique propose dix sorts : faire grandir un avocat en géant ou le rétrécir, le transformer en fantôme, le faire flotter, l'enfermer dans une bulle de savon, le ressusciter, faire tomber une boule à facettes, appeler un nuage de neige, lancer des feux d'artifice ou transformer n'importe quel jouet en cadeau. Dix cartes modifient les règles : la Cour ensoleillée, une Cuisine avec une gigantesque planche à découper, une Colline enneigée pour les descentes en luge, un Cimetière, une Maison hantée, des Toits de nuit, un Chantier avec une boule de démolition, un Volcan avec un sol de lave, un Lac gelé et la Lune à faible gravité. Résolvez 25 missions en quelques coups, chargez l'une des 15 scènes prêtes à l'emploi ou sauvegardez trois cours de votre cru, relevez 66 défis pour gagner des étoiles, ou visez le meilleur score en mode Rampage de 60 secondes, avec un classement. Revenez chaque jour pour un cadeau quotidien, trois quêtes quotidiennes, une mission du jour et 13 skins. Les jouets premium se débloquent avec des étoiles, w",
+  "instructions": "Construisez une scène, jouez avec la physique et relevez les défis pour gagner des étoiles. Il n'y a aucun moyen de perdre. - Placer des objets : choisissez un jouet sur l'étagère (Avocat, Pastèque, Banane, Caisse, Planche, Bombe, Baril, Ballon, Trampoline, Poêle, Oreiller, Guitare, Luge et d'autres), puis tapez ou cliquez sur le terrain. - Attraper : appuyez sur un objet, faites-le glisser et relâchez pour le lancer. Un simple tap sur un avocat ouvre ses mouvements. - Mouvements : choisissez Mouvements puis tapez sur un avocat pour le faire courir, danser, faire un salto arrière, sauter, se mettre en pose de muscles, faire le dab, se brosser avec du fil dentaire ou donner un coup de pied, ou tapez sur \"Tout le monde danse\". - Accessoires : placez une poêle, un oreiller, une guitare, un pistolet à eau, un gâteau, un parapluie ou un gant de boxe à côté d'un avocat, et il le ramasse et s'en sert tout seul. - Baguette : choisissez un sort dans la rangée au-dessus de l'étagère (Grandir, Rétrécir, Fantôme, Flotter, Bulle, Ressusciter, Disco, Neige, Feux d'artifice, Cadeau), puis tapez sur un avocat, un jouet ou le terrain. Tapez sur une bulle pour la faire éclater. - Explosion : tapez pour déclencher une explosion. Pistolet : tapez sur une cible pour tirer, ou faites glisser pour viser. Foudre : tapez pour appeler un éclair. - Gel : tapez sur un"
  }
 }
