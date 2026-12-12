@@ -294669,5 +294669,157 @@
     ]
    ]
   }
+ },
+ "timeloop-temporal-fracture": {
+  "description": "TIMELOOP: Temporal Fracture é um jogo de quebra-cabeça visto de cima, construído em torno de um loop de 60 segundos. No primeiro setor, Laboratory Zero, você move um pequeno robô até o terminal T1 para destravar a saída antes que o relógio zere. Salas posteriores exigem várias coisas feitas ao mesmo tempo, então você grava uma tentativa, deixa o loop reiniciar, e sua tentativa anterior é reproduzida como um eco temporal que segura um interruptor ou abre uma porta enquanto você vai para outro lugar. Uma habilidade de dash e uma visão temporal ajudam você a planejar rotas. A campanha tem seis mundos e 60 setores, com modos contra o tempo, infinito e sandbox, além de desbloqueios cosméticos e melhorias.",
+  "instructions": "Mova-se com WASD, pressione E para usar um terminal, Espaço para dar dash e R para reiniciar o loop e gravar um novo eco. Pressione M para abrir o mapa. Leia o painel de objetivo à direita em cada setor.",
+  "guide": {
+   "intro": "TIMELOOP: Temporal Fracture te dá 60 segundos por loop. No primeiro setor, Awakening in Laboratory Zero, o cronômetro começa em 60 e diminui enquanto você leva um pequeno robô até o terminal T1 e pressiona E para destravar a saída. Setores posteriores exigem mais de uma coisa feita no mesmo momento, e é aí que entram os ecos temporais: pressione R para reiniciar o loop e sua tentativa anterior será reproduzida ao seu lado.",
+   "tips": [
+    "Leia o painel Objetivo à direita antes de se mover; ele indica o terminal e a saída de cada setor, e Show hint dá uma dica se você estiver preso.",
+    "Grave um eco de propósito: vá até o interruptor que a próxima tentativa vai precisar e então pressione R. Seu eu do passado repete exatamente os mesmos movimentos no próximo loop.",
+    "Espaço é um dash, útil quando o tempo está acabando ou quando um eco abre uma porta por pouco tempo.",
+    "A visão temporal e o mapa (M) ajudam você a planejar qual versão de si vai para onde antes de confirmar um loop.",
+    "A campanha tem seis mundos e 60 setores; os modos contra o tempo, infinito e sandbox são extras."
+   ],
+   "faq": [
+    [
+     "O que é um eco?",
+     "É a reprodução de uma das suas tentativas anteriores no mesmo setor, que age no mundo com você, segurando interruptores ou abrindo portas."
+    ],
+    [
+     "Quanto dura cada loop?",
+     "Sessenta segundos."
+    ],
+    [
+     "Qual o tamanho do jogo?",
+     "Seis mundos com 60 setores na campanha, além de modos extras."
+    ],
+    [
+     "É grátis?",
+     "Sim, é grátis no navegador."
+    ]
+   ]
+  }
+ },
+ "freight-fold": {
+  "description": "Freight Fold é um quebra-cabeça de lógica ambientado em uma doca de carga do turno da noite em Port Meridian. Cada turno mostra uma grade de esteiras transportadoras entre docas de entrada e saída identificadas por letras. Você gira as peças de esteira destacadas para montar um caminho, depois pressiona Dispatch Cargo e vê as caixas rolarem. O primeiro turno precisa de apenas uma esteira girada, mas os turnos seguintes enviam a carga A e a carga B pelo mesmo cruzamento, então você precisa atrasar um envio ou mudar a rota antes que duas caixas se encontrem. Cada turno tem uma meta de movimentos a ser batida, os 14 turnos são divididos entre Port Meridian, Brake Yard e Gate Yard, e os turnos concluídos podem ser repetidos para obter uma pontuação melhor.",
+  "instructions": "Clique em uma peça de esteira destacada para girá-la até que o caminho conecte a doca IN à doca OUT, use os botões de atraso onde eles aparecerem e depois pressione Dispatch Cargo. Atinja a meta de movimentos para conquistar a melhor pontuação.",
+  "guide": {
+   "intro": "Freight Fold é um quebra-cabeça de roteamento em uma doca de carga do turno da noite. Cada turno é uma grade de esteiras transportadoras entre uma doca IN identificada por letra e sua doca OUT. Você gira as esteiras destacadas para completar a rota, depois pressiona Dispatch Cargo e vê a caixa rolar. O turno 1 precisa de um único giro de uma esteira e tem meta de 1 movimento; os turnos seguintes acrescentam uma segunda carga que cruza o caminho da primeira.",
+   "tips": [
+    "Apenas as peças destacadas podem ser giradas. Observe primeiro as duas extremidades da rota e trabalhe em direção à lacuna.",
+    "Cada turno tem uma meta de movimentos. Atingi-la é o que garante a melhor pontuação, então evite girar uma peça que você precisará desfazer depois.",
+    "Quando a carga A e a carga B compartilharem um cruzamento, use o botão de atraso em uma delas para que as caixas não cheguem à junção ao mesmo tempo.",
+    "O mapa de turnos à direita agrupa os 14 turnos em Port Meridian (1 a 9), Brake Yard (10 a 12) e Gate Yard (13 e 14). Você pode repetir qualquer turno concluído para melhorar seus movimentos."
+   ],
+   "faq": [
+    [
+     "Quantas fases existem?",
+     "14 turnos, desbloqueados um após o outro."
+    ],
+    [
+     "O que acontece se duas caixas colidirem?",
+     "O envio falha, então você precisa mudar a rota ou atrasar uma delas e tentar novamente."
+    ],
+    [
+     "É grátis?",
+     "Sim, todos os 14 turnos são gratuitos no navegador."
+    ]
+   ]
+  }
+ },
+ "magnet-salvage": {
+  "description": "Magnet Salvage coloca você na cabine de um rastejador magnético amarelo em um ferro-velho industrial enfumaçado. Cada uma de suas 50 rotas de recuperação pede que você mova chapas de aço e cargas, marcadas com o peso em toneladas, até os encaixes listrados para que o caminho se abra. Você dirige para a esquerda e para a direita, segura o campo magnético para empurrar uma chapa para longe do rastejador e usa repelir para mudar o jeito como ela se move, e uma carga com fenda pode virar uma ponte sobre a qual você dirige até chegar à doca. Os níveis trazem cargas mais pesadas, pórticos e layouts mais complicados à medida que você avança, e um modo separado, Precision Trial, testa o quão limpo você consegue posicioná-las.",
+  "instructions": "Use as setas para a esquerda e para a direita para dirigir. Segure Espaço para ligar o campo magnético e empurrar uma carga, e pressione X para repelir. Solte cada carga no encaixe listrado e depois siga até a doca.",
+  "guide": {
+   "intro": "Magnet Salvage é um quebra-cabeça de física sobre um rastejador magnético amarelo em um antigo ferro-velho industrial. Há 50 rotas de recuperação na campanha. Na primeira, Access, uma chapa de aço de 2 toneladas fica à frente do rastejador e um encaixe listrado espera mais adiante; segure o campo magnético para empurrar a chapa até o encaixe, e ela se torna a ponte sobre a qual você dirige em direção à Dock 02.",
+   "tips": [
+    "Segure Espaço (o botão Field) em vez de apertar rapidamente: a chapa só desliza enquanto o campo continua ligado. Um pressionar longo levou nossa primeira chapa até o Slot 01.",
+    "X é Repel. Use quando uma carga precisar se mover no sentido contrário ou quando você a tiver empurrado longe demais.",
+    "A etiqueta de peso em cada carga (2 t na primeira chapa) importa mais tarde, quando as cargas mais pesadas se movem mais devagar.",
+    "Assim que um encaixe mostrar Secured, dirija para a direita sobre a nova ponte; a linha de dica abaixo da cena sempre indica o próximo passo.",
+    "Precision Trial na tela inicial é um modo separado para posicionar as cargas da forma mais limpa possível depois que você conhecer os controles."
+   ],
+   "faq": [
+    [
+     "Quantos níveis existem?",
+     "50 rotas de recuperação na campanha, além do modo Precision Trial."
+    ],
+    [
+     "Quais são os controles?",
+     "As setas do teclado ou as setas na tela dirigem, Espaço segura o campo magnético e X repele."
+    ],
+    [
+     "É grátis?",
+     "Sim, é grátis no navegador."
+    ]
+   ]
+  }
+ },
+ "ornament-cascade": {
+  "description": "Ornament Cascade transforma uma árvore de Natal em um painel de pinos. Você mira a partir da Estrela no topo e solta os enfeites pelos galhos, acendendo Crimson Star Baubles para multiplicadores de tiro, encadeando Emerald Pine Bulbs, tocando Golden Bells, quicando em Candy Cane Bumpers, estilhaçando Ice Crystals e abrindo Mystery Gift Boxes para multi-bolas ou tiros grátis. Cada uma das oito fases tem uma meta de pontos. Alcance a meta e você visita a Workshop, onde escolhe uma relíquia grátis, como Echo Chime ou Last-Shot Miracle, e gasta Tinsel Coins em novos tipos de tiro, como o Split-Star ou o Tinsel Bomb. Em seguida vêm o Classic Run, a Daily Tree e um modo sem fim.",
+  "instructions": "Mova o mouse, arraste ou use as setas do teclado para mirar, depois clique, Espaço ou Enter para atirar. Pressione S para trocar para o próximo enfeite. Toque ou pressione Espaço durante o voo para acionar um tiro especial. F dobra a velocidade.",
+  "guide": {
+   "intro": "Ornament Cascade é um jogo de painel de pinos natalino com um toque de roguelite. Você dispara enfeites a partir da Estrela no topo de uma árvore cheia de pinos brilhantes, e cada fase tem uma meta de pontos (a primeira, a Cozy Living Room, pede 1.800 com 8 tiros). Alcance a meta e vá para a Workshop escolher uma relíquia e comprar novos tipos de enfeite antes da próxima das oito fases.",
+   "tips": [
+    "Seu primeiro tiro pode vencer a fase um sozinho se descer pelo meio da árvore; o nosso fez 2.550 pontos contra a meta de 1.800, então não se preocupe em mirar com perfeição no início.",
+    "Crimson Star Baubles somam +0,25x ao seu multiplicador de tiro e Golden Bells somam +0,5x. Mire através de grupos deles logo no início da fase para que os tiros seguintes pontuem mais.",
+    "Ice Crystals estilhaçam e acendem os pinos ao redor, e Mystery Gift Boxes dão uma Multi-Ball, um Giant Ornament ou um Free Shot. Vale a pena mirar nelas com atenção.",
+    "Os tiros restantes ao concluir a fase rendem Tinsel Coins (8 tiros restantes deram +20). Relíquias como Stocking Stuffer tornam os tiros restantes ainda mais valiosos.",
+    "Na Workshop você ganha uma relíquia grátis (por exemplo Echo Chime, Last-Shot Miracle ou Stocking Stuffer) e pode comprar um Split-Star ou um Tinsel Bomb para sua aljava com moedas.",
+    "Pressione S para trocar para o próximo enfeite da sua aljava e F para dobrar a velocidade do jogo depois de conhecer uma fase."
+   ],
+   "faq": [
+    [
+     "Quantas fases existem?",
+     "Oito no Classic Run, com um modo sem fim depois que você terminar, além da Daily Tree."
+    ],
+    [
+     "É parecido com o Peggle?",
+     "Usa a mesma ideia de painel de pinos de mirar e soltar, mas acrescenta relíquias, uma loja e uma estrutura de partida entre as fases."
+    ],
+    [
+     "O que são relíquias?",
+     "Melhorias grátis que você escolhe após cada fase e que se acumulam, como Golden Bells tocando duas vezes ou seu último tiro pontuando três vezes."
+    ],
+    [
+     "É grátis?",
+     "Sim, é grátis no navegador."
+    ]
+   ]
+  }
+ },
+ "overforged-blade-rising": {
+  "description": "Overforged: Blade Rising começa com você como um ferreiro encapuzado segurando uma adaga simples. Cada partida avança por até 20 salas de um castelo gótico, começando no Narthex, onde você toca para dar golpes rápidos, segura e solta na zona dourada para um golpe carregado perfeito, e bloqueia ou rebate os projéteis verdes brilhantes que alguns inimigos arremessam. O minério que você coleta permanece com você quando cai, e de volta à forja ele compra melhorias como Sharper Steel, Thicker Cloak, Oiled Grip, Bellows e Ore Sieve, algumas das quais continuam forjando enquanto você está ausente. Cada sala que você limpa deixa a lâmina visivelmente maior, então cada nova partida vai um pouco mais fundo.",
+  "instructions": "Pressione Start Run. Toque ou clique para um golpe rápido, segure e solte enquanto o medidor estiver dourado para um acerto carregado perfeito, e segure para bloquear projéteis. Entre as partidas, gaste minério em melhorias da forja à direita.",
+  "guide": {
+   "intro": "Overforged: Blade Rising é um roguelite de ferreiro idle em um quadro alto no formato de celular. Uma partida tem até 20 salas de um castelo gótico; a primeira é o Narthex, onde um espectro encapuzado bloqueia o caminho. As lutas são curtas e práticas: toque para golpes rápidos, segure para carregar e, depois, bloqueie os raios verdes brilhantes que alguns inimigos arremessam. O minério que você leva para casa é mantido mesmo quando você cai, e a forja o transforma em melhorias permanentes.",
+   "tips": [
+    "O tutorial ensina três comandos em ordem: toque para um golpe rápido, segure e solte enquanto o medidor estiver dourado para um acerto carregado PERFEITO, e segure para bloquear. Aprenda o tempo do dourado logo no início, acertos perfeitos encerram as lutas bem mais rápido.",
+    "Fique de olho no inimigo que brilha em verde: ele dispara um raio que você pode bloquear segurando, ou devolver com um golpe para causar dano grátis.",
+    "O minério permanece com você quando você morre, então uma morte cedo não é desperdício. Gaste em Sharper Steel (+20% de dano) e Thicker Cloak (+25 de vida) primeiro; eles custam os mesmos 1.1k de minério no nível 0.",
+    "Algumas melhorias da forja, como Oiled Grip e Bellows, levam um tempo real para terminar (os cards mostram 16m ou 6m). Comece uma longa antes de sair do jogo.",
+    "A lâmina cresce visivelmente a cada sala que você limpa, e isso é a graça de uma partida profunda, então avance mais uma sala quando sua barra de vida permitir."
+   ],
+   "faq": [
+    [
+     "É idle ou de ação?",
+     "Os dois: a forja continua melhorando com temporizadores, mas as lutas das salas são jogadas tocando, carregando e bloqueando."
+    ],
+    [
+     "Quantas salas tem uma partida?",
+     "Até 20; o contador no canto superior direito mostra a sala atual, começando com Room 1 no Narthex."
+    ],
+    [
+     "Eu perco meu minério quando morro?",
+     "Não. O minério permanece com você quando você cai e é gasto na forja entre as partidas."
+    ],
+    [
+     "Funciona no celular?",
+     "Sim, ele é projetado em formato retrato e jogado com toques."
+    ]
+   ]
+  }
  }
 }

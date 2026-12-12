@@ -294588,5 +294588,157 @@
     ]
    ]
   }
+ },
+ "freight-fold": {
+  "description": "Freight Fold es un puzle de lógica ambientado en un muelle de carga nocturno en Port Meridian. Cada turno muestra una cuadrícula de cintas transportadoras entre muelles de entrada y salida marcados con letras. Gira las piezas de cinta con contorno para construir un camino, luego pulsa Dispatch Cargo y observa cómo ruedan las cajas. El primer turno solo necesita girar una cinta, pero los turnos posteriores envían la carga A y la carga B por el mismo cruce, así que tendrás que retrasar un envío o cambiar su ruta antes de que dos cajas se encuentren. Cada turno tiene un número objetivo de movimientos que superar, los 14 turnos se reparten entre Port Meridian, Brake Yard y Gate Yard, y los turnos superados se pueden repetir para mejorar la puntuación.",
+  "instructions": "Haz clic en una casilla de cinta con contorno para girarla hasta que el camino conecte el muelle IN con el muelle OUT, usa los interruptores de retraso donde aparezcan y luego pulsa Dispatch Cargo. Iguala el número objetivo de movimientos para conseguir la mejor puntuación.",
+  "guide": {
+   "intro": "Freight Fold es un puzle de rutas en un muelle de carga nocturno. Cada turno es una cuadrícula de cintas transportadoras entre un muelle IN marcado con una letra y su muelle OUT. Gira las cintas con contorno para completar la ruta, luego pulsa Dispatch Cargo y observa cómo rueda la caja. El turno 1 necesita girar una sola cinta y tiene un objetivo de 1 movimiento; los turnos posteriores añaden una segunda carga que cruza el camino de la primera.",
+   "tips": [
+    "Solo se pueden girar las casillas con contorno. Mira primero ambos extremos de la ruta y avanza hacia el hueco.",
+    "Cada turno tiene un número objetivo de movimientos. Alcanzarlo es lo que da la mejor puntuación, así que evita girar una casilla que tendrás que volver a girar.",
+    "Cuando la carga A y la carga B comparten un cruce, usa el interruptor de retraso en una de ellas para que las cajas no lleguen a la intersección al mismo tiempo.",
+    "El mapa de turnos de la derecha agrupa los 14 turnos en Port Meridian (1 a 9), Brake Yard (10 a 12) y Gate Yard (13 y 14). Puedes repetir cualquier turno superado para mejorar tus movimientos."
+   ],
+   "faq": [
+    [
+     "¿Cuántos niveles hay?",
+     "14 turnos, que se desbloquean uno tras otro."
+    ],
+    [
+     "¿Qué pasa si dos cajas chocan?",
+     "El envío falla, así que tendrás que cambiar la ruta o retrasar una de ellas e intentarlo de nuevo."
+    ],
+    [
+     "¿Es gratis?",
+     "Sí, los 14 turnos son gratuitos en el navegador."
+    ]
+   ]
+  }
+ },
+ "magnet-salvage": {
+  "description": "Magnet Salvage te pone al mando de una oruga magnética amarilla en un desguace industrial lleno de humo. Cada una de sus 50 rutas de recuperación te pide mover planchas de acero y cargas, marcadas con su peso en toneladas, hasta los huecos rayados para que se abra el camino. Conduces a la izquierda y a la derecha, mantienes el campo magnético para apartar una plancha de la oruga y usas repeler para cambiar cómo se mueve, y una carga con ranura puede convertirse en un puente sobre el que cruzas hasta el muelle. A medida que avanzas, los niveles añaden cargas más pesadas, pórticos y diseños más complicados, y un modo aparte, Precision Trial, pone a prueba lo limpio que colocas cada pieza.",
+  "instructions": "Usa las flechas izquierda y derecha para conducir. Mantén pulsada la barra espaciadora para activar el campo magnético y empujar una carga, y pulsa X para repeler. Deja cada carga en su hueco rayado y luego avanza hasta el muelle.",
+  "guide": {
+   "intro": "Magnet Salvage es un puzle de física sobre una oruga magnética amarilla en un viejo desguace industrial. La campaña tiene 50 rutas de recuperación. En la primera, Access, una plancha de acero de 2 toneladas está delante de la oruga y más adelante espera un hueco rayado; mantén el campo magnético para empujar la plancha dentro del hueco, y se convertirá en el puente por el que cruzarás hacia el Dock 02.",
+   "tips": [
+    "Mantén pulsada la barra espaciadora (el botón Field) en lugar de pulsarla: la plancha solo se desliza mientras el campo está activado. Una pulsación larga llevó nuestra primera plancha hasta Slot 01.",
+    "X es Repel. Úsalo cuando una carga tenga que moverse en sentido contrario o cuando la hayas empujado demasiado.",
+    "La etiqueta de peso de cada carga (2 t en la primera plancha) cobra importancia más adelante, cuando las cargas más pesadas se mueven más despacio.",
+    "Cuando un hueco muestre Secured, cruza hacia la derecha por el nuevo puente; la línea de pistas bajo la escena siempre te indica el siguiente paso.",
+    "Precision Trial en la pantalla de título es un modo aparte para colocar las cargas con la mayor limpieza posible una vez que conozcas los controles."
+   ],
+   "faq": [
+    [
+     "¿Cuántos niveles hay?",
+     "50 rutas de recuperación en la campaña, además del modo Precision Trial."
+    ],
+    [
+     "¿Cuáles son los controles?",
+     "Las flechas del teclado o las flechas en pantalla conducen, la barra espaciadora mantiene el campo magnético y X repele."
+    ],
+    [
+     "¿Es gratis?",
+     "Sí, es gratis en el navegador."
+    ]
+   ]
+  }
+ },
+ "timeloop-temporal-fracture": {
+  "description": "TIMELOOP: Temporal Fracture es un juego de puzles desde una perspectiva cenital basado en un bucle de 60 segundos. En el primer sector, Laboratorio Cero, mueves un pequeño robot hasta la terminal T1 para desbloquear la salida antes de que se acabe el tiempo. Las salas posteriores requieren hacer varias cosas a la vez, así que grabas una partida, dejas que el bucle se reinicie y tu intento anterior se reproduce como un eco temporal que mantiene pulsado un interruptor o abre una puerta mientras tú vas a otro lugar. Una embestida y una habilidad de visión temporal te ayudan a planificar rutas. La campaña abarca seis mundos y 60 sectores, además de modos contrarreloj, infinito y sandbox, y desbloqueos cosméticos y mejoras.",
+  "instructions": "Muévete con WASD, pulsa E para usar una terminal, Espacio para embestir y R para reiniciar el bucle y grabar un nuevo eco. Pulsa M para ver el mapa. Lee el panel de objetivos de la derecha en cada sector.",
+  "guide": {
+   "intro": "TIMELOOP: Temporal Fracture te da 60 segundos por bucle. En el primer sector, Despertar en Laboratorio Cero, el temporizador empieza en 60 y cuenta hacia atrás mientras llevas un pequeño robot hasta la terminal T1 y pulsas E para desbloquear la salida. Los sectores posteriores requieren hacer más de una cosa al mismo tiempo, y ahí entran los ecos temporales: pulsa R para reiniciar el bucle y tu partida anterior se reproduce junto a ti.",
+   "tips": [
+    "Lee el panel de objetivos de la derecha antes de moverte; indica la terminal y la salida de cada sector, y Mostrar pista te da un empujón si te atascas.",
+    "Graba un eco a propósito: ve al interruptor que necesitará la siguiente partida y luego pulsa R. Tu yo pasado repetirá exactamente los mismos movimientos en el siguiente bucle.",
+    "Espacio es una embestida, útil cuando el tiempo está casi agotado o cuando un eco abre una puerta solo durante un momento.",
+    "La visión temporal y el mapa (M) te ayudan a planificar qué yo va a cada sitio antes de confirmar un bucle.",
+    "La campaña tiene seis mundos y 60 sectores; los modos contrarreloj, infinito y sandbox se desbloquean como extras."
+   ],
+   "faq": [
+    [
+     "¿Qué es un eco?",
+     "Una repetición de uno de tus intentos anteriores en el mismo sector que actúa en el mundo contigo, manteniendo interruptores pulsados o abriendo puertas."
+    ],
+    [
+     "¿Cuánto dura cada bucle?",
+     "Sesenta segundos."
+    ],
+    [
+     "¿Qué tamaño tiene el juego?",
+     "Seis mundos con 60 sectores en la campaña, además de modos extra."
+    ],
+    [
+     "¿Es gratis?",
+     "Sí, es gratis en el navegador."
+    ]
+   ]
+  }
+ },
+ "ornament-cascade": {
+  "description": "Ornament Cascade convierte un árbol de Navidad en un tablero de clavijas. Apuntas desde la Estrella de la cima y disparas adornos hacia abajo entre las ramas, encendiendo Bolas Estrella Carmesí para multiplicadores de disparo, encadenando Bombillas Pino Esmeralda, haciendo sonar Campanas Doradas, rebotando en los Topes de Bastón de Caramelo, rompiendo Cristales de Hielo y abriendo Cajas de Regalo Misteriosas para multibolas o disparos gratis. Cada una de las ocho fases tiene una puntuación objetivo. Supéralas y visitas el Taller, donde eliges una reliquia gratuita, como Eco Campanilla o Milagro del Último Disparo, y gastas Monedas de Oropel en nuevos tipos de disparo como la Estrella Dividida o la Bomba de Oropel. Después vienen el Recorrido Clásico, un Árbol Diario y un modo infinito.",
+  "instructions": "Mueve el ratón, arrastra o usa las flechas del teclado para apuntar y, después, haz clic, pulsa Espacio o Enter para disparar. Pulsa S para cambiar al siguiente adorno. Toca o pulsa Espacio durante el vuelo para activar un disparo especial. F duplica la velocidad.",
+  "guide": {
+   "intro": "Ornament Cascade es un juego de tablero de clavijas navideño con un toque roguelike. Disparas adornos desde la Estrella de la cima de un árbol lleno de clavijas brillantes, y cada fase tiene una puntuación objetivo (la primera, el Salón Acogedor, pide 1.800 con 8 disparos). Supérala y vas al Taller para elegir una reliquia y comprar nuevos tipos de adornos antes de la siguiente de las ocho fases.",
+   "tips": [
+    "Tu primer disparo puede superar la fase uno por sí solo si recorre el centro del árbol; el nuestro logró 2.550 frente al objetivo de 1.800, así que no te agobies por apuntar a la perfección al principio.",
+    "Las Bolas Estrella Carmesí suman +0,25x a tu multiplicador de disparo y las Campanas Doradas +0,5x. Apunta a través de grupos de ellas al principio de una fase para que los disparos posteriores puntúen más.",
+    "Los Cristales de Hielo se rompen e iluminan las clavijas que los rodean, y las Cajas de Regalo Misteriosas dan una Multibola, un Adorno Gigante o un Disparo Gratis. Merecen un apuntado dedicado.",
+    "Los disparos sobrantes al completar una fase pagan Monedas de Oropel (8 disparos sobrantes dieron +20). Reliquias como Relleno de Calcetín hacen que los disparos sobrantes valgan aún más.",
+    "En el Taller obtienes una reliquia gratis (por ejemplo Eco Campanilla, Milagro del Último Disparo o Relleno de Calcetín) y puedes comprar una Estrella Dividida o una Bomba de Oropel para tu carcaj con monedas.",
+    "Pulsa S para cambiar al siguiente adorno de tu carcaj y F para duplicar la velocidad del juego una vez que conozcas una fase."
+   ],
+   "faq": [
+    [
+     "¿Cuántas fases hay?",
+     "Ocho en un Recorrido Clásico, con un modo infinito al terminarlo, además de un Árbol Diario."
+    ],
+    [
+     "¿Es como Peggle?",
+     "Usa la misma idea de tablero de clavijas de apuntar y soltar, pero añade reliquias, una tienda y una estructura de partida entre fases."
+    ],
+    [
+     "¿Qué son las reliquias?",
+     "Mejoras gratuitas que eliges tras cada fase y que se acumulan, como que las Campanas Doradas suenen dos veces o que tu último disparo puntúe tres veces."
+    ],
+    [
+     "¿Es gratis?",
+     "Sí, es gratis en el navegador."
+    ]
+   ]
+  }
+ },
+ "overforged-blade-rising": {
+  "description": "Overforged: Blade Rising te pone en la piel de un herrero encapuchado que empuña una simple daga. Cada partida asciende por hasta 20 salas de un castillo gótico, empezando en el Nártex, donde tocas para dar tajos rápidos, mantienes y sueltas en la zona dorada para un golpe cargado perfecto, y bloqueas o devuelves de un manotazo los proyectiles verdes brillantes que lanzan algunos enemigos. El mineral que recoges se queda contigo cuando caes, y de vuelta en la forja compra mejoras como Acero Afilado, Capa Más Gruesa, Empuñadura Aceitada, Fuelle y Tamiz de Mineral, algunas de las cuales siguen forjando mientras no estás. Cada sala que superas hace que la hoja crezca visiblemente, así que cada nueva partida llega un poco más lejos.",
+  "instructions": "Pulsa Start Run. Toca o haz clic para un tajo rápido, mantén y suelta mientras el medidor esté dorado para un golpe cargado perfecto, y mantén pulsado para bloquear proyectiles. Entre partidas, gasta mineral en las mejoras de la forja a la derecha.",
+  "guide": {
+   "intro": "Overforged: Blade Rising es un roguelite de herrero idle en un marco alto con forma de teléfono. Una partida consta de hasta 20 salas de un castillo gótico; la primera es el Nártex, donde un espectro encapuchado bloquea el camino. Los combates son breves y prácticos: toca para tajos rápidos, mantén para cargar y, más adelante, bloquea los rayos verdes brillantes que lanzan algunos enemigos. El mineral que llevas a casa se conserva aunque caigas, y la forja lo convierte en mejoras permanentes.",
+   "tips": [
+    "El tutorial enseña tres controles en orden: toca para un tajo rápido, mantén y suelta mientras el medidor esté dorado para un golpe cargado PERFECTO, y mantén para bloquear. Aprende pronto el tiempo dorado, los golpes perfectos acaban con los combates mucho más rápido.",
+    "Vigila al enemigo que brilla en verde: dispara un rayo que puedes bloquear manteniendo pulsado, o devolverlo de un golpe con el tajo para hacer daño gratis.",
+    "El mineral se queda contigo cuando mueres, así que una muerte temprana no es tiempo perdido. Gástalo primero en Acero Afilado (+20% de daño) y Capa Más Gruesa (+25 de salud); cuestan lo mismo, 1.1k de mineral en nivel 0.",
+    "Algunas mejoras de la forja, como Empuñadura Aceitada y Fuelle, tardan bastante en completarse (las tarjetas muestran 16m o 6m). Empieza una larga antes de salir del juego.",
+    "La hoja crece visiblemente con cada sala que superas, y eso es lo divertido de una partida profunda, así que avanza una sala más cuando tu barra de salud lo permita."
+   ],
+   "faq": [
+    [
+     "¿Es idle o de acción?",
+     "Ambas cosas: la forja sigue mejorando con temporizadores, pero los combates de las salas se juegan tocando, cargando y bloqueando."
+    ],
+    [
+     "¿Cuántas salas tiene una partida?",
+     "Hasta 20; el contador de arriba a la derecha muestra la sala actual, empezando por Sala 1 en el Nártex."
+    ],
+    [
+     "¿Pierdo mi mineral al morir?",
+     "No. El mineral se queda contigo cuando caes y se gasta en la forja entre partidas."
+    ],
+    [
+     "¿Funciona en el móvil?",
+     "Sí, está diseñado en un marco vertical y se juega con toques."
+    ]
+   ]
+  }
  }
 }
