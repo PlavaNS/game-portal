@@ -294740,5 +294740,167 @@
     ]
    ]
   }
+ },
+ "slackwater-trials": {
+  "description": "Slackwater Trials es un puzle lógico de deslizamiento dibujado como una antigua carta náutica. Tu ferry se mueve en línea recta hasta chocar con un arrecife o con el borde del puerto, así que cada giro hay que prepararlo eligiendo bien dónde parar. Cada carta te pide cruzar las boyas numeradas en orden y terminar un movimiento en el faro, y cada una tiene una única ruta más corta: tres movimientos en la primera carta, Shell Steps, y catorce en The Long Watch. Hay 18 puertos hechos a mano, con Deshacer para retroceder un movimiento y una Pista que indica el siguiente rumbo.",
+  "instructions": "Elige una flecha de la brújula, pulsa una tecla de flecha o toca una casilla de la misma fila o columna que el ferry. Este se desliza hasta chocar con un arrecife o con el borde. Cruza las boyas en orden numérico y para en el faro.",
+  "guide": {
+   "intro": "Slackwater Trials es un puzle de deslizamiento sobre una antigua carta náutica. Tu ferry no tiene frenos: se mueve en línea recta hasta que un arrecife o el borde lo detienen. Para superar una carta, navega por las boyas numeradas en orden y termina un movimiento en el faro. La primera carta, Shell Steps, tiene una boya y una ruta más corta de 3 movimientos.",
+   "tips": [
+    "Busca el arrecife que te detendrá junto a una boya antes de moverte. Cada giro necesita algo contra lo que frenar.",
+    "El contador debajo de la carta muestra Movimientos, Mínimo y Boyas. Igualar el número mínimo es el verdadero objetivo.",
+    "Deshacer retrocede un movimiento, así que prueba ideas sin miedo; Reiniciar restablece toda la carta.",
+    "Pista sugiere el siguiente rumbo si te atascas, y puedes elegir cualquier carta desbloqueada de la lista de la derecha."
+   ],
+   "faq": [
+    [
+     "¿Cuántas cartas hay?",
+     "18, desde Shell Steps (3 movimientos) hasta The Long Watch (14 movimientos)."
+    ],
+    [
+     "¿Cómo me muevo en el móvil?",
+     "Toca los botones de la brújula o toca una casilla de la misma fila o columna que el ferry."
+    ],
+    [
+     "¿El ferry se detiene en una boya?",
+     "No, hace sonar la boya al pasar por ella y sigue deslizándose."
+    ]
+   ]
+  }
+ },
+ "afterchime": {
+  "description": "Afterchime es un puzle lógico musical basado en autómatas celulares. En cada pulso, todas las celdas cambian a la vez: una celda oscura se enciende cuando tiene el número correcto de vecinas iluminadas y después descansa antes de poder volver a encenderse. El tutorial de cuatro partes empieza con una sola luz y te pide añadir una más para que el cuadrado dorado se active en el siguiente pulso. Más adelante los puzles te dan el control de las propias reglas y te piden encontrar una forma que se mueva sola, guardarla y enviar dos copias hacia campanas lejanas para que suenen al mismo tiempo. La versión gratuita tiene 13 puzles y un modo sandbox de Juego libre.",
+  "instructions": "Toca un punto dorado para colocar una luz. Pulsa Play para ejecutar el patrón o Paso para avanzar un pulso. Rebobina y mueve las luces para volver a intentarlo. Cuando se desbloqueen los controles de reglas, cambia cuántas vecinas iluminadas despiertan una luz y cuánto tiempo descansa.",
+  "guide": {
+   "intro": "Afterchime es un puzle lógico sobre patrones de luz que crecen. Todas las celdas cambian a la vez una vez por pulso: una celda vacía se enciende cuando tiene el número correcto de vecinas iluminadas, y después descansa. La primera lección del tutorial te da una luz y te pide colocar una más para que el cuadrado dorado, que necesita 2 vecinas iluminadas, se active en el siguiente pulso.",
+   "tips": [
+    "Usa Paso en lugar de Play mientras aprendes. Ver un pulso cada vez muestra exactamente qué vecinas hicieron que una celda se encendiera.",
+    "Rebobinar devuelve las luces iniciales, así puedes mover una luz y volver a intentarlo sin reconstruirlo todo.",
+    "El panel de Reglas de la esquina muestra la regla actual, por ejemplo 2 vecinas iluminadas con un descanso de 1 pulso. Léelo en cada puzle; los posteriores la cambian.",
+    "En los puzles de campanas, primero encuentra una forma pequeña que se mueva sola y luego piensa dónde enviar copias de ella."
+   ],
+   "faq": [
+    [
+     "¿Cuántos puzles son gratis?",
+     "13 puzles más Juego libre. La versión completa del desarrollador en itch.io tiene 68."
+    ],
+    [
+     "¿Necesito sonido?",
+     "No, el sonido es opcional; las campanas también se muestran visualmente."
+    ],
+    [
+     "¿Funciona en el móvil?",
+     "Sí, colocas las luces tocando la pantalla."
+    ]
+   ]
+  }
+ },
+ "robot-kings": {
+  "description": "Robot Kings es un juego de combate de robots en 3D basado en el impulso. Diriges un robot de batalla con forma de cuña por una arena e intentas golpear a tu rival en el ángulo correcto para volcarlo o empujarlo fuera del borde. El duelo de entrenamiento enseña a dirigir y embestir sin necesidad de cuenta, y hay un modo de práctica en la arena y un desafío diario, como el mapa Rooftop, que da monedas y XP. Las monedas se usan para personalizar tu robot en el Robot Hub y en la Card Vault. Los modos en línea incluyen duelos 1v1 al primero en ganar tres rondas, una Battle Royale de 20 robots y carreras de Knockout en suelos donde cualquier baldosa puede caerse.",
+  "instructions": "Elige Entrenamiento para un duelo como invitado y sigue las indicaciones de dirección y embestida. Teclado en escritorio, controles táctiles en horizontal en los móviles. Las partidas en línea y el inicio de sesión con Google funcionan mejor con el juego abierto en su propia pestaña.",
+  "guide": {
+   "intro": "Robot Kings es un juego de lucha en arena en 3D con robots de batalla. La primera pantalla ofrece una batalla de entrenamiento como invitado, sin registro: el primer paso, Avanza hacia el rival, te pide mantener W o la flecha hacia arriba y dirigirte hacia el otro robot, y después pulsar Espacio para embestir. Un minimapa aparece arriba a la izquierda y puedes cambiar entre la cámara de persecución y la vista con el ratón.",
+   "tips": [
+    "Alinéate antes de pulsar Espacio. La embestida es más fuerte cuando golpeas al rival de frente y no en un ángulo oblicuo.",
+    "Usa el minimapa para encontrar al rival cuando salga de la pantalla en la arena de la fundición.",
+    "Los botones de más y menos amplían la cámara; alejar la vista te ayuda a ver el borde de la arena en Knockout.",
+    "El Desafío Diario, como el mapa Rooftop, da monedas y XP que puedes gastar en tu robot."
+   ],
+   "faq": [
+    [
+     "¿Necesito una cuenta?",
+     "No para el entrenamiento. Las partidas 1v1, Battle Royale y Knockout en línea usan un inicio de sesión, que funciona mejor con el juego abierto en su propia pestaña."
+    ],
+    [
+     "¿Cuáles son los modos en línea?",
+     "Duelos 1v1 al primero en ganar tres rondas, una Battle Royale de 20 robots y carreras de Knockout donde las baldosas del suelo caen."
+    ],
+    [
+     "¿Puedo jugar en el móvil?",
+     "Sí, en horizontal y con controles en pantalla."
+    ]
+   ]
+  }
+ },
+ "whitewire": {
+  "description": "Whitewire es un juego de supervivencia desde una perspectiva cenital ambientado en un observatorio ártico aislado por una tormenta. El rescate llega en diez minutos, y mientras tanto las criaturas no dejan de llegar. Colocas retransmisores y conectas cada uno al observatorio o a un retransmisor que ya tenga energía; el cable azul brillante que los une daña a cualquier criatura que lo cruce. Cuando un retransmisor se rompe, todos los cables que quedan más allá se apagan hasta que llegas y lo reparas, así que la partida consiste en equilibrar el crecimiento de la red con mantenerla intacta. Las mejoras de campo se eligen sobre la marcha. Hay una patrulla completa de diez minutos y un simulacro de tres minutos para aprender los controles.",
+  "instructions": "Muévete con WASD o con las flechas del teclado. Pulsa F para colocar un retransmisor o reparar uno roto. Conecta cada retransmisor al observatorio o a un retransmisor con energía. Esc pausa el juego. Los controles táctiles funcionan en el móvil.",
+  "guide": {
+   "intro": "Whitewire te pone fuera de un observatorio ártico en medio de una tormenta, con diez minutos para sobrevivir hasta el rescate. Te desplazas con WASD y pulsas F para colocar un retransmisor; cada retransmisor debe estar conectado al observatorio o a otro retransmisor con energía, y el cable azul que los une hace daño a cualquier criatura que lo cruce. El primer aviso de una patrulla te indica que un retransmisor cuesta 1 de chatarra.",
+   "tips": [
+    "Prueba el simulacro de 3 minutos antes de la patrulla completa. Te enseña a colocar y reparar retransmisores sin la horda completa.",
+    "Construye hacia fuera con enlaces cortos. Una cadena larga es potente, pero un solo retransmisor roto apaga todos los cables que quedan más allá.",
+    "Cuando un retransmisor se rompa, corre de vuelta y pulsa F junto a él para repararlo; los cables que dependen de él vuelven a funcionar de inmediato.",
+    "Ponte entre las criaturas y la estación solo cuando sea necesario; los cables deben hacer el trabajo de matar."
+   ],
+   "faq": [
+    [
+     "¿Cuánto dura una partida?",
+     "Una patrulla completa dura diez minutos; el simulacro dura tres."
+    ],
+    [
+     "¿Puedo pausar?",
+     "Sí, Esc pausa el juego."
+    ],
+    [
+     "¿Funciona en el móvil?",
+     "Sí, hay controles táctiles disponibles."
+    ]
+   ]
+  }
+ },
+ "ward-the-verdant": {
+  "description": "Ward the Verdant mezcla un roguelike de construcción de mazos con defensa de torres en tiempo real. Subes por un mapa de ramificaciones piso a piso, y en cada combate los enemigos avanzan hacia el muro Verdant mientras juegas cartas de tu mano: escudos, efectos de Groundwork que moldean la arena y hechizos. Una barra de intención muestra lo que hará la próxima oleada, así que acertar con un escudo o una ráfaga en el momento justo importa más que el daño puro. Entre combates añades cartas a un mazo que supera las 130 opciones a lo largo de tres actos. El juego está en Acceso anticipado, con un tutorial, una partida semilla de Scholar's Trial y un modo Ranked que se desbloquea más adelante.",
+  "instructions": "Pulsa 1-9 para jugar la carta correspondiente de tu mano, o haz clic en ella. Espacio cambia la velocidad del juego; no hay pausa. Empieza con el Tutorial y elige Scholar's Trial para una partida completa.",
+  "guide": {
+   "intro": "Ward the Verdant es una defensa de torres en tiempo real que se juega con cartas. Los enemigos avanzan hacia el muro Verdant mientras juegas cartas de tu mano con las teclas numéricas del 1 al 9, y no hay pausa: Espacio solo cambia la velocidad del juego. La pantalla de título ofrece un Tutorial, una partida semilla de Scholar's Trial y un modo Ranked que permanece bloqueado hasta que alcances el nivel 5 de Vigil.",
+   "tips": [
+    "Haz primero el Tutorial. Muestra cómo la barra de intención anuncia la próxima acción enemiga, que es el momento en el que debes colocar tus escudos.",
+    "Usa Espacio para ralentizar el juego cuando se acerque una oleada grande; es la única forma de ganar tiempo para pensar, porque el juego nunca se pausa.",
+    "Cada partida de Scholar's Trial tiene una semilla que aparece en la pantalla de título. Anota una semilla que te haya gustado y podrás repetir la misma partida.",
+    "Empezar una partida nueva reemplaza la guardada, así que usa Continuar partida si quieres seguir después de un descanso."
+   ],
+   "faq": [
+    [
+     "¿Está terminado?",
+     "No. La pantalla de título indica Acceso anticipado, versión inacabada, con los actos 2 y 3 añadidos recientemente en las notas de la actualización."
+    ],
+    [
+     "¿Necesito una cuenta?",
+     "No. Iniciar sesión solo sirve para la clasificación; las partidas funcionan como invitado."
+    ],
+    [
+     "¿Cuántas cartas hay?",
+     "El desarrollador indica más de 130 cartas repartidas en tres actos."
+    ]
+   ]
+  }
+ },
+ "ninja-cat-ascent": {
+  "description": "Ninja Cat Ascent es un plataformas vertical de píxel art sobre un pequeño gato ninja que escala desde un bosque de bambú hasta la Luna. Cada partida sube por seis mundos en orden: Bambú, Tejados, Cielo, Aurora, Espacio y Luna. Encadenas saltos para alcanzar salientes y postes de bambú, cortas enemigos y lanzas shurikens, y recoges monedas por el camino. Las primeras notas te enseñan a encadenar tres saltos para llegar a un saliente. Fácil y Normal están disponibles desde el principio, y Normal te da tres vidas y un escudo de dos golpes, mientras que Difícil (Jonin), la tienda y los logros se desbloquean según juegas. Tu mejor marca personal se guarda por dificultad.",
+  "instructions": "Espacio o Q, W, E para saltar (mantén, suelta y vuelve a saltar para encadenar); A y D para caminar y dirigir. Usa las teclas de cortar y shuriken que aparecen en la parte inferior de la pantalla. En móviles, usa los botones en pantalla. Esc pausa.",
+  "guide": {
+   "intro": "Ninja Cat Ascent es un plataformas de escalada que avanza hacia arriba a través de seis mundos: Bambú, Tejados, Cielo, Aurora, Espacio y Luna. En Normal empiezas con tres vidas y un escudo que aguanta dos golpes. El primer consejo de la fase Bambú te indica que encadenes tres saltos para llegar al saliente flotante de bambú sobre el inicio.",
+   "tips": [
+    "Los saltos encadenados son el movimiento clave: mantén la tecla de salto, suéltala y vuelve a pulsarla en el aire. Practica la cadena de tres saltos en el primer saliente.",
+    "Las monedas cuelgan en líneas verticales entre salientes. Seguirlas suele ser la ruta segura hacia arriba.",
+    "Empieza en Fácil si el escudo se gasta demasiado rápido; Difícil (Jonin) permanece bloqueado hasta que avances.",
+    "La tienda y los Logros se desbloquean según juegas, así que merece la pena repetir para mejorar tu marca personal."
+   ],
+   "faq": [
+    [
+     "¿Cuántos mundos hay?",
+     "Seis: Bambú, Tejados, Cielo, Aurora, Espacio y Luna."
+    ],
+    [
+     "¿Se puede jugar en el móvil?",
+     "Sí, hay botones en pantalla para caminar, saltar y atacar."
+    ],
+    [
+     "¿Hay una versión más completa?",
+     "Sí, Feelcerca vende la Edición Completa en Steam; esta versión para navegador es gratis."
+    ]
+   ]
+  }
  }
 }

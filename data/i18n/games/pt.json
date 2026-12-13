@@ -294821,5 +294821,167 @@
     ]
    ]
   }
+ },
+ "slackwater-trials": {
+  "description": "Slackwater Trials é um quebra-cabeça de lógica deslizante desenhado como uma antiga carta náutica. Sua balsa se move em linha reta até bater em um recife ou na borda do porto, então cada curva precisa ser preparada parando no lugar certo. Cada carta pede que você cruze as bóias numeradas em ordem e termine um movimento no farol, e cada uma tem uma única rota mais curta: três movimentos na primeira carta, Shell Steps, e quatorze em The Long Watch. São 18 portos feitos à mão, com Desfazer para voltar um movimento e uma Dica que aponta o próximo rumo.",
+  "instructions": "Escolha uma seta da bússola, pressione uma tecla de seta ou toque em um bloco na mesma linha ou coluna da balsa. Ela desliza até encontrar um recife ou a borda. Cruze as bóias na ordem dos números e pare no farol.",
+  "guide": {
+   "intro": "Slackwater Trials é um quebra-cabeça deslizante sobre uma antiga carta náutica. Sua balsa não tem freios: ela se move em linha reta até que um recife ou a borda a pare. Para concluir uma carta, você navega pelas bóias numeradas em ordem e termina um movimento no farol. A primeira carta, Shell Steps, tem uma bóia e uma rota mais curta de 3 movimentos.",
+   "tips": [
+    "Antes de mover, procure o recife que vai parar você logo ao lado de uma bóia. Cada curva precisa de algo onde parar.",
+    "O contador embaixo da carta mostra Movimentos, Mais curto e Bóias. Igualar o número mais curto é o verdadeiro objetivo.",
+    "Desfazer volta um movimento, então teste ideias à vontade; Reiniciar zera a carta inteira.",
+    "Dica sugere o próximo rumo se você estiver travado, e você pode escolher qualquer carta desbloqueada na lista à direita."
+   ],
+   "faq": [
+    [
+     "Quantas cartas existem?",
+     "18, de Shell Steps (3 movimentos) até The Long Watch (14 movimentos)."
+    ],
+    [
+     "Como me movo no celular?",
+     "Toque nos botões da bússola ou toque em um bloco na mesma linha ou coluna da balsa."
+    ],
+    [
+     "A balsa para em uma bóia?",
+     "Não, ela toca a bóia ao passar por ela e continua deslizando."
+    ]
+   ]
+  }
+ },
+ "robot-kings": {
+  "description": "Robot Kings é um jogo de combate de robôs em 3D sobre momentum. Você controla um robô de batalha em formato de cunha pela arena e tenta acertar seu rival no ângulo certo para virá-lo ou empurrá-lo para fora da borda. O duelo de treino ensina a controlar e a dar investidas sem nenhuma conta, e há um modo de prática na arena e um desafio diário, como o mapa Rooftop, que paga moedas e XP. As moedas são usadas para personalizar seu robô no Robot Hub e no Card Vault. Os modos online incluem duelos 1v1 em que vence quem chegar a três vitórias primeiro, um Battle Royale com 20 robôs e corridas Knockout em pisos onde qualquer ladrilho pode cair.",
+  "instructions": "Escolha Treino para um duelo como convidado e siga as instruções de controle e de investida. Teclado no computador, controles de toque em modo paisagem no celular. Partidas online e login com Google funcionam melhor com o jogo aberto em sua própria aba.",
+  "guide": {
+   "intro": "Robot Kings é um jogo de luta em arena 3D com robôs de batalha. A primeira tela oferece uma batalha de treino como convidado, sem cadastro: o primeiro passo, Avance em direção ao rival, pede que você segure W ou a seta para cima e mire no outro robô, depois pressione Espaço para dar a investida. Um minimapa fica no canto superior esquerdo e você pode alternar entre a câmera de perseguição e a visão com o mouse.",
+   "tips": [
+    "Alinhe-se antes de pressionar Espaço. A investida é mais forte quando você acerta o rival de frente, e não em um ângulo de raspão.",
+    "Use o minimapa para encontrar o rival quando ele sair da tela na arena da fundição.",
+    "Os botões de mais e menos aproximam e afastam a câmera; afastar ajuda a ver a borda da arena no Knockout.",
+    "O Desafio Diário, como o mapa Rooftop, paga moedas e XP que você pode gastar no seu robô."
+   ],
+   "faq": [
+    [
+     "Preciso de uma conta?",
+     "Não para o treino. O 1v1 online, o Battle Royale e o Knockout usam login, que funciona melhor com o jogo aberto em sua própria aba."
+    ],
+    [
+     "Quais são os modos online?",
+     "Duelos 1v1 em que vence quem chegar a três vitórias primeiro, um Battle Royale com 20 robôs e corridas Knockout em que os ladrilhos do piso caem."
+    ],
+    [
+     "Dá para jogar no celular?",
+     "Sim, em modo paisagem com controles na tela."
+    ]
+   ]
+  }
+ },
+ "afterchime": {
+  "description": "Afterchime é um quebra-cabeça de lógica musical baseado em autômatos celulares. A cada batida, todas as células mudam juntas: uma célula escura acende quando tem o número certo de vizinhas acesas e, depois, descansa antes de poder acender de novo. O tutorial de quatro partes começa com uma única luz e pede que você acrescente mais uma para que o quadrado dourado acorde na próxima batida. Depois, os quebra-cabeças entregam a você o controle das próprias regras e pedem que encontre uma forma que se mova sozinha, salve-a e envie duas cópias até sinos distantes para que toquem ao mesmo tempo. A versão gratuita tem 13 quebra-cabeças e um modo sandbox de Free play.",
+  "instructions": "Toque em um ponto dourado para colocar uma luz. Pressione Play para executar o padrão ou Step para avançar uma batida. Use Rewind e mova as luzes para tentar de novo. Quando os controles de regras forem desbloqueados, altere quantas vizinhas acesas acordam uma luz e por quanto tempo ela descansa.",
+  "guide": {
+   "intro": "Afterchime é um quebra-cabeça de lógica sobre padrões de luz que crescem. Todas as células mudam juntas uma vez por batida: uma célula vazia acende quando tem o número certo de vizinhas acesas e, então, descansa. A primeira lição do tutorial lhe dá uma luz e pede que você coloque mais uma para que o quadrado dourado, que precisa de 2 vizinhas acesas, acorde na próxima batida.",
+   "tips": [
+    "Use Step em vez de Play enquanto aprende. Observar uma batida por vez mostra exatamente quais vizinhas fizeram uma célula acender.",
+    "Rewind devolve as luzes iniciais, assim você pode mover uma luz e tentar de novo sem remontar tudo.",
+    "O painel Rules no canto mostra a regra atual, por exemplo 2 vizinhas acesas com descanso de 1 batida. Leia-o em todos os quebra-cabeças; os próximos mudam essa regra.",
+    "Nos quebra-cabeças dos sinos, primeiro encontre uma forma pequena que se mova sozinha e depois pense para onde enviar as cópias dela."
+   ],
+   "faq": [
+    [
+     "Quantos quebra-cabeças são gratuitos?",
+     "13 quebra-cabeças mais o Free play. A versão completa do desenvolvedor no itch.io tem 68."
+    ],
+    [
+     "Preciso de som?",
+     "Não, o som é opcional; os sinos também aparecem visualmente."
+    ],
+    [
+     "Funciona no celular?",
+     "Sim, você coloca as luzes tocando na tela."
+    ]
+   ]
+  }
+ },
+ "whitewire": {
+  "description": "Whitewire é um jogo de sobrevivência visto de cima, ambientado em um observatório no Ártico isolado por uma tempestade. O resgate chega em dez minutos, e até lá as criaturas não param de aparecer. Você coloca retransmissores e liga cada um ao observatório ou a um retransmissor que já tem energia; o cabo azul brilhante entre eles causa dano a tudo que cruzar por ele. Quando um retransmissor quebra, todos os cabos depois dele ficam sem energia até você chegar e consertá-lo, então a partida vira um equilíbrio entre expandir a rede e mantê-la inteira. As melhorias de campo são escolhidas durante a partida. Há uma patrulha completa de dez minutos e um treino de três minutos para aprender os controles.",
+  "instructions": "Mova-se com WASD ou as setas do teclado. Pressione F para colocar um retransmissor ou consertar um quebrado. Conecte cada retransmissor ao observatório ou a um retransmissor com energia. Esc pausa o jogo. Os controles de toque funcionam em celulares.",
+  "guide": {
+   "intro": "Whitewire coloca você do lado de fora de um observatório no Ártico, em meio a uma tempestade, com dez minutos para sobreviver até o resgate. Você anda com WASD e pressiona F para soltar um retransmissor; cada retransmissor precisa estar ligado ao observatório ou a outro retransmissor com energia, e o cabo azul entre eles machuca qualquer criatura que cruzar por ele. O primeiro aviso de uma patrulha informa que um retransmissor custa 1 de sucata.",
+   "tips": [
+    "Experimente o treino de 3 minutos antes da patrulha completa. Ele ensina a colocar e consertar retransmissores sem o enxame inteiro.",
+    "Expanda a rede em ligações curtas. Uma corrente longa é poderosa, mas um único retransmissor quebrado desliga todos os cabos depois dele.",
+    "Quando um retransmissor quebrar, volte correndo e pressione F perto dele para consertá-lo; os cabos seguintes voltam a funcionar imediatamente.",
+    "Fique entre as criaturas e a estação só quando for necessário; os cabos é que devem fazer o trabalho de eliminá-las."
+   ],
+   "faq": [
+    [
+     "Quanto tempo dura uma partida?",
+     "Uma patrulha completa dura dez minutos; o treino dura três."
+    ],
+    [
+     "Posso pausar?",
+     "Sim, Esc pausa o jogo."
+    ],
+    [
+     "Funciona no celular?",
+     "Sim, os controles de toque estão disponíveis."
+    ]
+   ]
+  }
+ },
+ "ward-the-verdant": {
+  "description": "Ward the Verdant mistura um roguelike de construção de baralho com tower defense em tempo real. Você sobe um mapa ramificado andar por andar e, em cada luta, os inimigos avançam contra a muralha Verdant enquanto você joga cartas da sua mão: escudos, efeitos Groundwork que moldam a arena e feitiços. Uma barra de intenção mostra o que a próxima onda está prestes a fazer, então acertar o momento de um escudo ou de uma explosão importa mais do que dano bruto. Entre as lutas, você adiciona cartas a um baralho que passa de 130 opções em três atos. O jogo está em Early Access, com tutorial, uma run Scholar's Trial com semente e um modo ranqueado que é desbloqueado mais tarde.",
+  "instructions": "Pressione 1-9 para jogar a carta correspondente da sua mão, ou clique nela. Espaço alterna a velocidade do jogo; não existe pausa. Comece pelo Tutorial e depois escolha Scholar's Trial para uma run completa.",
+  "guide": {
+   "intro": "Ward the Verdant é um tower defense em tempo real jogado com cartas. Os inimigos marcham contra a muralha Verdant enquanto você joga cartas da sua mão com as teclas numéricas de 1 a 9, e não há pausa: Espaço apenas muda a velocidade do jogo. A tela inicial oferece um Tutorial, uma run Scholar's Trial com semente e um modo Ranqueado que fica bloqueado até você chegar ao nível 5 de Vigil.",
+   "tips": [
+    "Faça o Tutorial primeiro. Ele mostra como a barra de intenção anuncia a próxima ação do inimigo, que é o momento em que você deve usar seus escudos.",
+    "Use Espaço para desacelerar o jogo quando uma onda grande estiver chegando; é a única forma de ganhar tempo para pensar, porque o jogo nunca pausa.",
+    "Cada run de Scholar's Trial tem uma semente mostrada na tela inicial. Anote uma semente de que você gostou e poderá repetir a mesma run.",
+    "Iniciar uma nova run substitui a salva, então use Continuar run se quiser seguir jogando depois de uma pausa."
+   ],
+   "faq": [
+    [
+     "Está finalizado?",
+     "Não. A tela inicial diz Early Access, versão inacabada, com os atos 2 e 3 adicionados recentemente nas notas de atualização."
+    ],
+    [
+     "Preciso de conta?",
+     "Não. O login serve apenas para o ranking; as runs funcionam como convidado."
+    ],
+    [
+     "Quantas cartas existem?",
+     "A desenvolvedora lista mais de 130 cartas em três atos."
+    ]
+   ]
+  }
+ },
+ "ninja-cat-ascent": {
+  "description": "Ninja Cat Ascent é um platformer vertical em pixel art sobre um pequeno gato ninja que escala de uma floresta de bambu até a Lua. Cada partida sobe por seis mundos em ordem: Bamboo, Rooftops, Sky, Aurora, Space e Moon. Você encadeia pulos para alcançar plataformas e postes de bambu, corta inimigos, arremessa shurikens e coleta moedas pelo caminho. As primeiras dicas ensinam a encadear três pulos para chegar a uma plataforma. Fácil e Normal ficam abertos desde o início, sendo que o Normal oferece três vidas e um escudo de dois golpes, enquanto Difícil (Jonin), a loja e as conquistas são desbloqueados conforme você joga. Seu melhor tempo pessoal é salvo por dificuldade.",
+  "instructions": "Espaço ou Q, W, E para pular (segure, solte e pule de novo para encadear); A e D para andar e se mover. Use as teclas de corte e shuriken mostradas na parte inferior da tela. Em celulares, use os botões na tela. Esc pausa o jogo.",
+  "guide": {
+   "intro": "Ninja Cat Ascent é um platformer de escalada que sobe por seis mundos: Bamboo, Rooftops, Sky, Aurora, Space e Moon. No Normal você começa com três vidas e um escudo que aguenta dois golpes. A primeira dica da fase Bamboo ensina a encadear três pulos para alcançar a plataforma de bambu flutuante logo acima do início.",
+   "tips": [
+    "Pulos encadeados são a manobra principal: segure a tecla de pulo, solte e pressione de novo no ar. Pratique a sequência de três pulos na primeira plataforma.",
+    "As moedas ficam em linhas verticais entre as plataformas. Segui-las costuma ser o caminho seguro para subir.",
+    "Comece no Fácil se o escudo acabar rápido demais; o Difícil (Jonin) continua bloqueado até você avançar.",
+    "A loja e as conquistas são desbloqueadas conforme você joga, então vale rejogar para conseguir um melhor tempo pessoal."
+   ],
+   "faq": [
+    [
+     "Quantos mundos existem?",
+     "Seis: Bamboo, Rooftops, Sky, Aurora, Space e Moon."
+    ],
+    [
+     "Posso jogar no celular?",
+     "Sim, há botões na tela para andar, pular e atacar."
+    ],
+    [
+     "Existe uma versão maior?",
+     "Sim, a Feelcerca vende a Complete Edition na Steam; esta versão para navegador é gratuita."
+    ]
+   ]
+  }
  }
 }
