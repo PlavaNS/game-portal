@@ -247000,5 +247000,120 @@
         "Yes, it is free in the browser."
       ]
     ]
+  },
+  "ward-the-verdant": {
+    "intro": "Ward the Verdant is a real-time tower defense played with cards. Enemies march on the Verdant wall while you play cards from your hand with the number keys 1 to 9, and there is no pause: Space only switches the game speed. The title screen offers a Tutorial, a seeded Scholar's Trial run and a Ranked mode that stays locked until you reach Vigil level 5.",
+    "tips": [
+      "Do the Tutorial first. It shows how the intent bar announces the next enemy action, which is what you time your shields against.",
+      "Use Space to slow the game down when a big wave is coming; it is the only way to buy thinking time because the game never pauses.",
+      "Each Scholar's Trial run has a seed shown on the title screen. Note a seed you liked and you can replay the same run.",
+      "Starting a new run replaces your saved one, so use Continue run if you want to keep going after a break."
+    ],
+    "faq": [
+      [
+        "Is it finished?",
+        "No. The title screen says Early Access, unfinished build, with acts 2 and 3 recently added in the patch notes."
+      ],
+      [
+        "Do I need an account?",
+        "No. Sign in is only for the leaderboard; runs work as a guest."
+      ],
+      [
+        "How many cards are there?",
+        "The developer lists more than 130 cards across three acts."
+      ]
+    ]
+  },
+  "whitewire": {
+    "intro": "Whitewire puts you outside an Arctic observatory in a storm with ten minutes to survive until rescue. You walk with WASD and press F to drop a relay; each relay has to be linked to the observatory or to another powered relay, and the blue cable between them hurts any creature that crosses it. The first prompt of a patrol tells you a relay costs 1 scrap.",
+    "tips": [
+      "Try the 3-minute drill before the full patrol. It teaches placing and repairing relays without the full swarm.",
+      "Build outward in short links. A long chain is powerful but one broken relay switches off every cable beyond it.",
+      "When a relay breaks, run back and press F next to it to repair it; the downstream cables come back on at once.",
+      "Keep yourself between the creatures and the station only when you have to; the cables should do the killing."
+    ],
+    "faq": [
+      [
+        "How long is a run?",
+        "A full patrol lasts ten minutes; the drill lasts three."
+      ],
+      [
+        "Can I pause?",
+        "Yes, Esc pauses."
+      ],
+      [
+        "Does it work on a phone?",
+        "Yes, touch controls are available."
+      ]
+    ]
+  },
+  "robot-kings": {
+    "intro": "Robot Kings is a 3D arena fighter for battle robots. The first screen offers a guest training battle with no sign-up: the opening step, Drive toward the rival, has you hold W or the up arrow and steer at the other robot, then press Space to ram. A minimap sits in the top left and you can switch between chase camera and mouse look.",
+    "tips": [
+      "Line up before you press Space. The ram is strongest when you hit the rival straight on rather than at a glancing angle.",
+      "Use the minimap to find the rival when it leaves the screen in the foundry arena.",
+      "The plus and minus buttons zoom the camera; zooming out helps you see the arena edge in Knockout.",
+      "The Daily Challenge, such as the Rooftop map, pays coins and XP you can spend on your robot."
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "Not for training. Online 1v1, Battle Royale and Knockout use a sign-in, which works best with the game open in its own tab."
+      ],
+      [
+        "What are the online modes?",
+        "First-to-three 1v1 duels, a 20-robot Battle Royale and Knockout races where floor tiles drop."
+      ],
+      [
+        "Can I play on a phone?",
+        "Yes, in landscape with on-screen controls."
+      ]
+    ]
+  },
+  "slackwater-trials": {
+    "intro": "Slackwater Trials is a sliding puzzle on an old sea chart. Your ferry has no brakes: it moves in a straight line until a reef or the edge stops it. To clear a chart you sail through the numbered buoys in order and end a move on the lighthouse. The first chart, Shell Steps, has one buoy and a shortest route of 3 moves.",
+    "tips": [
+      "Look for the reef that will stop you next to a buoy before you move. Every turn needs something to stop against.",
+      "The counter under the chart shows Moves, Shortest and Buoys. Matching the shortest number is the real target.",
+      "Undo goes back one move, so test an idea freely; Restart resets the whole chart.",
+      "Hint suggests the next bearing if you are stuck, and you can pick any unlocked chart from the list on the right."
+    ],
+    "faq": [
+      [
+        "How many charts are there?",
+        "18, from Shell Steps (3 moves) to The Long Watch (14 moves)."
+      ],
+      [
+        "How do I move on a phone?",
+        "Tap the compass buttons or tap a tile in the same row or column as the ferry."
+      ],
+      [
+        "Does the ferry stop on a buoy?",
+        "No, it rings the buoy as it passes through and keeps sliding."
+      ]
+    ]
+  },
+  "afterchime": {
+    "intro": "Afterchime is a logic puzzle about growing patterns of light. All cells change together once per beat: an empty cell lights up when it has the right number of lit neighbours, then rests. The first tutorial lesson gives you one light and asks you to place one more so that the gold square, which needs 2 lit neighbours, wakes up on the next beat.",
+    "tips": [
+      "Use Step rather than Play while learning. Watching one beat at a time shows exactly which neighbours caused a cell to light.",
+      "Rewind puts the starting lights back, so you can move one light and try again without rebuilding.",
+      "The Rules panel in the corner shows the current rule, for example 2 lit neighbours with a rest of 1 beat. Read it on every puzzle; later ones change it.",
+      "In the bell puzzles, first find a small shape that moves on its own, then think about where to send copies of it."
+    ],
+    "faq": [
+      [
+        "How many puzzles are free?",
+        "13 puzzles plus Free play. The developer's full version on itch.io has 68."
+      ],
+      [
+        "Do I need sound?",
+        "No, sound is optional; bells also show visually."
+      ],
+      [
+        "Does it work on mobile?",
+        "Yes, you place lights by tapping."
+      ]
+    ]
   }
 }
