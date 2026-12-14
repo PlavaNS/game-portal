@@ -598,7 +598,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
+  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   ${Object.keys(ARTICLES).length ? `<p class="foot-guides"><a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a></p>` : ''}
   <p class="foot-topics">${topics.filter(t => LANG === 'en' || (CATTR[LANG] || {})['topic:' + t.slug]).slice(0, 14).map(t => `<a href="${tHref(t.slug)}">${esc((catTr('topic:' + t.slug) || {}).h1 || t.h1)}</a>`).join(' · ')}</p>
@@ -1677,6 +1677,15 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: ${today}</p>
 <h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days in a row marked "Sponsored" on the homepage, and we publish one short gameplay video about it on our YouTube channel. A slot does not buy publication, a review or a rating, and we do not promise any number of visits or plays. Payment is processed by Paddle.com, our reseller and Merchant of Record, which handles billing, taxes and receipts. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
+textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${today}</p>
+<p>Everything on ${esc(cfg.name)} is free to play. The only thing we sell is a <a href="${ur('/featured/')}">featured slot</a> for developers whose game is already published here. Payments are processed by Paddle.com, our reseller and Merchant of Record.</p>
+<h2>Full refund, no questions asked</h2>
+<p>You can ask for a full refund within 14 days of your purchase. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or contact Paddle through the link in your receipt.</p>
+<h2>Automatic refund</h2>
+<p>If we cannot run your slot, for example because the game is not published here, stops loading, or breaks our content rules, we refund the full amount without you having to ask.</p>
+<h2>How long it takes</h2>
+<p>Refunds go back to the original payment method through Paddle, usually within 5 to 10 business days depending on your bank.</p>`, `Refund policy for featured slots on ${cfg.name}.`);
+
 // /featured/ — sales page for paid Sponsored slots (Marko 14.12.2026). Checkout is Paddle.js overlay;
 // the buyer picks one of our published indie games and its slug travels as customData.game_slug.
 {
@@ -1729,7 +1738,7 @@ ${buy}
 <h2>Honest expectations</h2>
 <p>We are a small, growing portal focused on indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED.price || '$9')} (plus VAT where it applies), handled by Paddle.com, our reseller and Merchant of Record. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED.price || '$9'}, Paddle checkout.`, [], 0.3);
+<p>Payment is a one-time ${esc(FEATURED.price || '$9')} (plus VAT where it applies), handled by Paddle.com, our reseller and Merchant of Record. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED.price || '$9'}, Paddle checkout.`, [], 0.3);
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
