@@ -876,3 +876,13 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .st-note{font-style:italic;color:var(--muted)}
 .st-score{font-size:.86rem;color:var(--muted)}
 @media(max-width:640px){.st-game{flex-direction:column}.st-cover img{width:100%;height:auto;aspect-ratio:4/3}}
+/* Paid Sponsored row + /featured/ sales box (14.12.2026) */
+.trio-spon .trio-head{padding:10px 16px}
+.spon-label{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.spon-label a{text-transform:none;letter-spacing:0}
+.ft-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.ft-buy label{flex-basis:100%}
+.ft-buy select{flex:1 1 260px;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.ft-buy p{flex-basis:100%;margin:0}
+.trio-spon .eyebrow{background:#475569!important;color:#fff!important}
+.ft-promo{margin:10px 0;padding:10px 14px;border-radius:10px;background:#16a34a22;border:1px solid #16a34a55}
