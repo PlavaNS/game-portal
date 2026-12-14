@@ -1708,7 +1708,10 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg');
   if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
   ${P.env === 'sandbox' ? "Paddle.Environment.set('sandbox');" : ''}
-  Paddle.Initialize({ token: ${JSON.stringify(P.clientToken)} });
+  Paddle.Initialize({ token: ${JSON.stringify(P.clientToken)}, eventCallback: function(e){
+    if (e && e.name === 'checkout.error') { try { Paddle.Checkout.close(); } catch(x){}
+      msg.innerHTML = 'Checkout could not open right now. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with your game and we will send you a payment link.'; }
+  } });
   document.getElementById('ft-pay').addEventListener('click', function(){
     var slug=document.getElementById('ft-game').value;
     if (!slug) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
