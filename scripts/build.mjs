@@ -697,6 +697,10 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 // homepage row only exist once Paddle checkout is configured (clientToken + priceId).
 const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paddle: {} });
 const FEATURED_ON = !!(FEATURED.paddle && FEATURED.paddle.clientToken && FEATURED.paddle.priceId);
+// The slot is for sale whether or not a card checkout is wired up: with FEATURED_ON false the buyer
+// picks a game and emails us, and we send a payment link by hand.
+const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
+const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Everything below is produced once per language: English at the root, each other language under /<code>/.
 function emitContent() {
   // A language appears on the site only once its text exists. Until then it emits nothing,
@@ -1423,6 +1427,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
   const sgStudios = new Set(sgIndie.map(g => g.studio).filter(Boolean)).size;
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
 <div class="sg-proof"><div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>${sgStudios}</b><span>independent developers</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
+<aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
 <p><a href="${ur('/indie-games/')}">See all ${sgIndie.length} indie games</a></p>
@@ -1433,7 +1438,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
 <li><strong>Your page in six languages.</strong> We translate the game page into Spanish, Portuguese, German, French and Chinese at no cost to you.</li>
 <li><strong>A shot at the homepage.</strong> Indie Game of the Day, Week and Month are picked only from developer submissions and shown in the first row of the homepage, with a <a href="${ur('/badge/')}">winner badge</a> you can put on your own site.</li>
 <li><strong>A tracking link.</strong> After you submit you get a private link that shows whether your game is in review, published or not selected. No guessing, no chasing us by email.</li>
-${FEATURED_ON ? `<li><strong>Optional: a featured slot.</strong> Once your game is live you can put it in the Sponsored row of our homepage for ${FEATURED.days || 7} days, ${esc(FEATURED.price || '$9')}. Never required, never part of the review. <a href="${ur('/featured/')}">How it works</a>.</li>` : ''}<li><strong>It costs nothing.</strong> No listing fee, no review fee, and we take no share of what your game earns.</li>
+<li><strong>Optional: a featured slot.</strong> Once your game is live you can put it in the Sponsored row of our homepage for ${FEATURED.days || 7} days, ${esc(FEATURED_PRICE_NOW)}. Never required, never part of the review. <a href="${ur('/featured/')}">How it works</a>.</li><li><strong>It costs nothing.</strong> No listing fee, no review fee, and we take no share of what your game earns.</li>
 <li><strong>You get paid for the plays you get here.</strong> If your game is on Playgama, GameMonetize or GamePix, we take that version, and the network pays you your developer share for every play on our site &mdash; on top of whatever the game already earns you elsewhere. Not on a network yet? Tick the box in the form and we will walk you through it for free.</li>
 <li><strong>Your build stays yours, untouched.</strong> We never repackage a game, never re-host it and never strip anyone's ads. If you send us a direct link instead, it is embedded from your own URL and your own ad tags keep running exactly as they do on your site.</li>
 <li><strong>A link back to you.</strong> Your game page credits you as the developer and links your name to your site or store page. If you want to return the favor, we have <a href="${ur('/badge/')}">free badges</a> you can paste on your own site.</li>
@@ -1723,7 +1728,25 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
     });
   });
 })();
-</script>` : `<p><strong>Checkout opens soon.</strong> Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> if you want a slot now.</p>`;
+</script>` : `<div class="ft-buy" id="ft-buy">
+<label for="ft-game"><strong>Which game?</strong></label>
+<select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>
+<button class="btn big" id="ft-pay" type="button">Request a slot for ${PR ? esc(PR.price) : esc(FEATURED.price || '$9')}</button>
+<p class="muted small" id="ft-msg">One-time payment, no subscription. We reply with a payment link, usually the same day.</p>
+</div>
+<script>
+(function(){
+  var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg'), sel=document.getElementById('ft-game');
+  if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
+  document.getElementById('ft-pay').addEventListener('click', function(){
+    if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
+    var name=sel.options[sel.selectedIndex].textContent;
+    location.href='mailto:${esc(cfg.contactEmail)}?subject='+encodeURIComponent('Featured slot: '+name)
+      +'&body='+encodeURIComponent("I'd like a Sponsored slot for "+name+" (${days} days, ${PR ? PR.price : (FEATURED.price || '$9')}).\\n\\nPlease send me a payment link.\\n");
+    msg.textContent='Your email app should open. If it does not, write to ${esc(cfg.contactEmail)} with your game name.';
+  });
+})();
+</script>`;
   textPage('featured', 'Feature your game', `<p class="lead">Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage for ${days} days, for ${priceHtml}.</p>
 ${promoNote}
 ${thanks}
@@ -1741,7 +1764,7 @@ ${buy}
 <h2>Honest expectations</h2>
 <p>We are a small, growing portal focused on indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED.price || '$9')} (plus VAT where it applies), handled by Paddle.com, our reseller and Merchant of Record. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED.price || '$9'}, Paddle checkout.`, [], 0.3);
+<p>Payment is a one-time ${esc(FEATURED.price || '$9')} (plus VAT where it applies)${FEATURED_ON ? ', handled by Paddle.com, our reseller and Merchant of Record' : ', and we send you the payment link once you tell us which game'}. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED.price || '$9'}, Paddle checkout.`, [], 0.3);
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,

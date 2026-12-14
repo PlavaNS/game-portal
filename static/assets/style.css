@@ -816,6 +816,14 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .sg-proof b{display:block;font-size:1.7rem;line-height:1.05;font-weight:800;
   background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sg-proof span{display:block;font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.35}
+/* the one paid thing on the site, so it gets a band of its own rather than a line in a list */
+.sg-feature{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin:0 0 30px;padding:20px 24px;border-radius:var(--radius);
+  background:linear-gradient(135deg,#2a1033,#45123f 60%,#5a1636);border:1px solid #ffffff1f}
+.sg-feature-k{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.sg-feature-t{margin:0;line-height:1.5;max-width:62ch}
+.sg-feature s{opacity:.6}
+@media(max-width:680px){.sg-feature{padding:18px 18px}.sg-feature .btn{width:100%;text-align:center}}
 
 .sg-status{margin:0 0 22px;padding:16px 20px;background:var(--card);border:1px solid var(--line);
   border-left:4px solid var(--accent);border-radius:var(--radius)}
