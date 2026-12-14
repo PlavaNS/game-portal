@@ -491,7 +491,15 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
 }).filter(t => t.list.length >= 8);
 
 // ---------------------------------------------------------------- templates
-const ICON_SVG = fs.readFileSync(path.join(ROOT, 'static/favicon.svg'), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" ');
+// favicon.svg paints its heart with a gradient it defines as id="g". That is fine in a file
+// of its own, but the logo is inlined twice on the homepage (the header link and the
+// "Play free online games on ..." block), which put two elements with the same id in one
+// document: a duplicate-id defect, and url(#g) in the second copy silently resolves to the
+// first copy's gradient. Give each place its own id (14.12.2026).
+const ICON_SVG_RAW = fs.readFileSync(path.join(ROOT, 'static/favicon.svg'), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" ');
+const iconSvg = id => ICON_SVG_RAW.replaceAll('id="g"', `id="${id}"`).replaceAll('url(#g)', `url(#${id})`);
+const ICON_SVG = iconSvg('ilwg-logo-grad');
+const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 
 function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
@@ -812,7 +820,7 @@ function emitContent() {
   <section class="row tagbox"><div class="tagbox-in"><b class="tagbox-h">${esc(tr('Top tags'))}</b>${topics.filter(t => catOK('topic:' + t.slug)).slice(0, 44).map(t => `<a class="tag" href="${tHref(t.slug)}"><i>${tagIcon(t.slug)}</i>${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join('')}<a class="tag tag-all" href="${ur('/tags/')}">${esc(tr('All tags'))}</a></div></section>
   ${SEARCHES.length >= 8 ? `<section class="row tagbox searchbox"><div class="tagbox-in"><b class="tagbox-h">🔍 ${esc(tr('Top searches'))}</b>${SEARCHES.slice(0, 22).map(x => `<a class="tag" href="${u('/search/')}?q=${encodeURIComponent(x.q)}"><i>🔎</i>${esc(x.q)}</a>`).join('')}</div></section>` : ''}
   <section class="seo-text about-site">
-    <div class="as-head">${ICON_SVG}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games, playable the second you click. No downloads, no sign-up.'))}</p></div></div>
+    <div class="as-head">${ICON_SVG_INTRO}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games, playable the second you click. No downloads, no sign-up.'))}</p></div></div>
     <div class="as-cols">
       <div><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))}</p></div>
       <div><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
