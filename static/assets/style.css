@@ -896,3 +896,9 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .ft-buy p{flex-basis:100%;margin:0}
 .trio-spon .eyebrow{background:#475569!important;color:#fff!important}
 .ft-promo{margin:10px 0;padding:10px 14px;border-radius:10px;background:#16a34a22;border:1px solid #16a34a55}
+/* /featured/: slot counter and Sponsored preview card */
+.ft-slots{margin:0 0 10px;font-size:14px}
+.ft-preview{max-width:380px;margin:10px 0 26px;pointer-events:auto}
+.ft-preview .trio-item{border-radius:16px;overflow:hidden}
+.ft-preview .trio-item:hover{transform:none}
+.ft-preview .eyebrow{background:#475569!important;color:#fff!important}

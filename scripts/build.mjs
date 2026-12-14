@@ -1107,7 +1107,7 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);
-textPage('our-games', 'Our Games', `<p class="lead">We are ${esc(cfg.studio)}, a game studio and real escape room company from Novi Sad, Serbia. Every game on this list is ours — built by our own team, free to play, with no download and no sign-up. We also run ${esc(cfg.name)}, where these games live alongside 10,000+ others from around the web.</p>
+textPage('our-games', 'Our Games', `<p class="lead">We are ${esc(cfg.studio)}, a game studio and real escape room company from Novi Sad, Serbia. Every game on this list is ours — built by our own team, free to play, with no download and no sign-up. We also run ${esc(cfg.name)}, where these games live alongside ${roundedCount.toLocaleString('en-US')}+ others from around the web.</p>
 <div class="grid">${ours.map(o => card(o)).join('')}</div>
 <h2>About our games</h2>
 <p>All six games below are browser-native: they run at full speed in Chrome, Firefox, Safari and Edge on desktop, tablet and phone, with no app store, no install and no account. We build everything ourselves — artwork, code, music, mechanics — in-house in Novi Sad.</p>
@@ -1699,6 +1699,21 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const priceHtml = PR ? `<s>${esc(FEATURED.price)}</s> <strong>${esc(PR.price)}</strong>` : esc(FEATURED.price || '$9');
   const promoNote = PR ? `<p class="ft-promo">\u{1F384} <strong>${esc(PR.label)}:</strong> 50% off every slot bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
   const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the Sponsored row within 24 hours and stays there for ${days} days. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
+  const todayF = new Date().toISOString().slice(0, 10);
+  const maxSlots = FEATURED.maxActive || 3;
+  const busy = (FEATURED.active || []).filter(x => x.until >= todayF).length;
+  const freeSlots = Math.max(0, maxSlots - busy);
+  const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? '' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
+  // Preview uses a real published indie game, clearly marked as an example.
+  const gwF = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
+  const exG = (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
+  const exImg = exG ? small(exG.cover || exG.thumb) : '';
+  const preview = exG ? `<h2>How your slot looks</h2>
+<p class="muted small">Example with a game already published here. Your game would sit in this place, with your own cover and text.</p>
+<div class="ft-preview"><article class="trio-item trio-spon-ex">
+<a class="trio-media" href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img src="${esc(exImg)}" alt="${esc(exG.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a href="${gHref(exG)}">${esc(exG.title)}</a></h2>${exG.studio ? `<p class="trio-by">by ${esc(exG.studio)}</p>` : ''}<p class="trio-desc">${esc(String(exG.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
+</article></div>` : '';
   const gameSelect = `<label for="ft-game"><strong>Which game?</strong></label>
 <select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>`;
   const buy = `<div class="ft-buy" id="ft-buy">
@@ -1729,7 +1744,9 @@ ${gameSelect}
   textPage('featured', 'Feature your game', `<p class="lead">Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage for ${days} days, for ${priceHtml}.</p>
 ${promoNote}
 ${thanks}
+${slotsNote}
 ${buy}
+${preview}
 <h2>What you get</h2>
 <ul>
 <li><strong>${days} days at the top of the homepage</strong>, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row at a time.</li>
@@ -1742,6 +1759,11 @@ ${buy}
 <p>Only developers of games that are already published here. Money does not buy publication, a review or a better rating: every game is played and accepted for free first. Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing.</p>
 <h2>Honest expectations</h2>
 <p>We are a small, growing portal focused on indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
+<h2>Questions</h2>
+<h3>Do I need a PayPal account?</h3><p>No. The PayPal page also takes a debit or credit card without an account.</p>
+<h3>How do you know which game I paid for?</h3><p>Reply to the PayPal receipt or email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the game name. We match it to your payment and start the slot.</p>
+<h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
+<h3>Can I book more than one week?</h3><p>Yes. Each payment is one week, and weeks run back to back.</p>
 <h2>Payment and refunds</h2>
 <p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED_PRICE_NOW}, PayPal checkout.`, [], 0.3);
 }
