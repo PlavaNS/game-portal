@@ -821,7 +821,8 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
   margin:0 0 30px;padding:20px 24px;border-radius:var(--radius);
   background:linear-gradient(135deg,#2a1033,#45123f 60%,#5a1636);border:1px solid #ffffff1f}
 .sg-feature-k{margin:0 0 4px;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
-.sg-feature-t{margin:0;line-height:1.5;max-width:62ch}
+.sg-feature-t{margin:0;line-height:1.5;max-width:62ch;color:#e8eaf2}
+.sg-feature-t strong{color:#fff}
 .sg-feature s{opacity:.6}
 @media(max-width:680px){.sg-feature{padding:18px 18px}.sg-feature .btn{width:100%;text-align:center}}
 
