@@ -17,7 +17,7 @@ img{max-width:100%;display:block}
 .btn.ghost{background:transparent;border:1px solid var(--line)}
 
 /* header */
-.top{position:sticky;top:0;z-index:30;height:var(--top);display:grid;grid-template-columns:1fr minmax(0,640px) 1fr;align-items:center;gap:16px;padding:0 16px;background:var(--topbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;height:var(--top);display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,640px) minmax(max-content,1fr);align-items:center;gap:16px;padding:0 16px;background:var(--topbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.2px;white-space:nowrap}
 .logo svg{width:32px;height:32px}
 .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:22px;cursor:pointer;padding:6px}
@@ -989,3 +989,13 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .trio-text h2 a{color:var(--accent)}
 .trio-text .btn{padding:7px 16px;font-size:13.5px}
 .trio-own .trio-media{aspect-ratio:16/9}
+/* Section headings on the homepage (14.12.2026): icon tile + title + fading rule + arrow */
+.banner{gap:14px;margin:48px 0 18px}
+.banner .bn-art.l{display:block;position:static;transform:none!important;flex:none;order:0;width:50px;height:50px;padding:9px;border-radius:15px;background:var(--bn);box-shadow:0 8px 20px -8px var(--bg1);opacity:1}
+.banner .bn-art.r{display:none}
+.banner .bn-text{order:1;flex:none;max-width:calc(100% - 130px)}
+.banner::before{order:2;flex:1 1 auto;width:auto;min-width:20px;min-height:0;height:2px;align-self:center;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg1) 55%,transparent),transparent);box-shadow:none}
+.banner::after{order:3;margin-left:0}
+.bn-text b{font-size:26px;line-height:1.1}
+.bn-text small{margin-top:4px}
+@media(max-width:680px){.banner{gap:11px;margin:34px 0 14px}.banner .bn-art.l{width:42px;height:42px;padding:8px;border-radius:13px}.bn-text b{font-size:21px}.bn-text small{font-size:12.5px}.banner .bn-text{max-width:calc(100% - 105px)}}
