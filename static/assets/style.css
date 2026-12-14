@@ -1000,3 +1000,10 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .bn-text small{margin-top:4px}
 @media(max-width:680px){.banner{gap:11px;margin:34px 0 14px}.banner .bn-art.l{width:42px;height:42px;padding:8px;border-radius:13px}.bn-text b{font-size:21px}.bn-text small{font-size:12.5px}.banner .bn-text{max-width:calc(100% - 105px)}}
 .bn-own .bn-art.l{padding:7px}
+/* Game page: our note from playing + optional developer quote (14.12.2026) */
+.g-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.g-note h2{margin:0 0 6px;font-size:17px}
+.g-note p{margin:0;line-height:1.6}
+.g-note .g-note-by{margin-top:6px;font-size:13px;color:var(--muted)}
+.g-dev{border-left-color:#ffb020}
+.g-dev p:first-of-type{font-style:italic}

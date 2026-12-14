@@ -61,6 +61,8 @@ const tr = s => { const k = String(s ?? ''); PHRASES.add(k); return LANG === 'en
 // a game's text in the current language; an untranslated game simply keeps its English text
 const tgame = g => (LANG === 'en' ? null : (GAMETR[LANG] || {})[g.slug] || null);
 const gDesc = g => { const t = tgame(g); return (t && t.description) || (REWRITES[g.slug] && REWRITES[g.slug].join(' ')) || g.description; };
+// Our own notes from actually playing a game (slug -> text). Written by hand after playing, never invented.
+const PLAY_NOTES = readJSON(path.join(ROOT, 'data/play-notes.json'), {});
 const gInstr = g => { const t = tgame(g); return (t && t.instructions) || g.instructions; };
 const langsFor = g => LANGS.filter(l => (GAMETR[l.code] || {})[g.slug]);
 const catTr = key => (LANG === 'en' ? null : (CATTR[LANG] || {})[key] || null);
@@ -382,7 +384,7 @@ const community = readJSON(path.join(ROOT, 'data/community-games.json'), []).map
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
-  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '',
+  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 games.unshift(...community);
@@ -1021,6 +1023,8 @@ function emitContent() {
       <h2>${esc(tr('About'))} ${esc(g.title)}</h2>
       ${(LANG === 'en' && REWRITES[g.slug] ? REWRITES[g.slug] : LANG === 'en' && g.paras && g.paras.length > 1 ? g.paras : [gdesc]).map(p => `<p>${esc(p)}</p>`).join('\n    ')}
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
+      ${PLAY_NOTES[g.slug] ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
+      ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
       ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
       <p class="chips">${catLinks}${tagText}</p>
       <h2>${esc(tr('Game info'))}</h2>
@@ -1330,6 +1334,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
 <div class="sg-row"><label for="sg-found">How did you find us?</label><select id="sg-found" name="found_via"><option value="">Choose (optional)</option><option value="search">Google or another search engine</option><option value="email">An email from you</option><option value="ai">An AI assistant (ChatGPT, Claude, Gemini…)</option><option value="developer">Another developer told me</option><option value="community">Reddit, Discord or a forum</option><option value="list">A list of game portals</option><option value="social">YouTube or social media</option><option value="other">Somewhere else</option></select></div>
 <div class="sg-row"><label for="sg-desc">Short description <b>*</b></label><textarea id="sg-desc" name="description" rows="4" maxlength="3000" required></textarea><small>2&ndash;3 sentences in English, as you would like them to appear on the game page.</small></div>
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
+<div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best.</small></div>
 <label class="sg-check"><input type="checkbox" id="sg-rights" name="rights" required> <span>I made this game or I have the rights to publish it, and it contains no adult content, gambling or hate. <b>*</b></span></label>
 <p class="sg-hp"><label>Leave this field empty <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
@@ -1385,7 +1390,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
-              found_via: v('found_via') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+              found_via: v('found_via') || null, dev_note: v('dev_note') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     if (!/^https?:\\/\\/.+\\..+/i.test(d.url)) return say('Please add a full link to the playable game, starting with https://', false);
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)) return say('Please add an email address we can reply to.', false);
