@@ -721,9 +721,11 @@ function emitContent() {
       <a class="btn" href="${gHref(g)}">\u25B6 ${esc(tr('Play now'))}</a>
     </div>
   </article>`; };
-    const dfmt = d => { try { return new Date(d).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
-    const mfmt = ym => { try { const [y, m] = String(ym).split('-'); return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric' }); } catch { return ym; } };
-    const wfmt = d => { try { const dt = new Date(d); const week = Math.ceil(dt.getDate() / 7); const mon = dt.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric' }); return `Week ${week} of ${mon}`; } catch { return d; } };
+    // Short dates in the card labels (Marko 14.12.2026: "skrati datume"): 14 Dec, Dec 2026, Week 2 · Dec
+    const loc = LANG === 'en' ? 'en-GB' : LANG;
+    const dfmt = d => { try { return new Date(d).toLocaleDateString(loc, { day: 'numeric', month: 'short' }); } catch { return d; } };
+    const mfmt = ym => { try { const [y, m] = String(ym).split('-'); return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString(loc, { month: 'short', year: 'numeric' }); } catch { return ym; } };
+    const wfmt = d => { try { const dt = new Date(d); const week = Math.ceil(dt.getDate() / 7); return `${tr('Week')} ${week} · ${dt.toLocaleDateString(loc, { month: 'short' })}`; } catch { return d; } };
     const gotwCfg = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
     const gw = gotwCfg && all.find(g => g.slug === gotwCfg.slug);
     const gotw = gw ? feat('iweek', `🏆 ${esc(tr('Indie Game of the Week'))}${gotwCfg.since ? ` <time datetime="${esc(gotwCfg.since)}">${esc(wfmt(gotwCfg.since))}</time>` : ''}`, gw, (LANG === 'en' && gotwCfg.why ? gotwCfg.why : gw.short), `${esc(tr('by'))} ${gw.studioUrl ? `<a href="${esc(gw.studioUrl)}" rel="noopener" target="_blank">${esc(gw.studio)}</a>` : esc(gw.studio)}`) : '';
@@ -777,7 +779,7 @@ function emitContent() {
       const g = liked[0] || mostPlayed(80).filter(x => !x.own && !x.community && x.slug !== gotdSlug && x !== gw && safe(x))[0] || pool[0];
       const d = (g.short || g.description || '').replace(/\s+/g, ' ').trim();
       const now = new Date(), mon = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      let label = mon; try { label = now.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric' }); } catch {}
+      let label = mon; try { label = now.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'short', year: 'numeric' }); } catch {}
       return feat('month', `\u{1F4C5} ${esc(tr('Game of the Month'))} <time datetime="${mon}">${esc(label)}</time>`, g, d, '');
     })();
     const featHead = (gotd || gotwFeat || gotm) ? `<div class="trio-head"><a class="banner bn-feat-head" href="${ur('/')}"><img class="bn-art l" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Featured'))}</b><small>${esc(tr('Game of the Day, Week & Month'))}</small></span><img class="bn-art r" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
