@@ -1786,7 +1786,7 @@ ${preview}
 <h2>Who can buy a slot</h2>
 <p>Only developers of games that are already published here. Money does not buy publication, a review or a better rating: every game is played and accepted for free first. Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing.</p>
 <h2>Honest expectations</h2>
-<p>We are a small, growing portal focused on indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
+<p>We are a portal built around indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
 <h2>Questions</h2>
 <h3>Do I need a PayPal account?</h3><p>No. The PayPal page also takes a debit or credit card without an account.</p>
 <h3>How do you know which game I paid for?</h3><p>Reply to the PayPal receipt or email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the game name. We match it to your payment and start the slot.</p>
