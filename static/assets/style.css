@@ -807,7 +807,7 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .dev-hero p{margin:0;max-width:62ch;color:#e8dff0;font-size:1.02rem;line-height:1.55}
 .dev-hero .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .text .hero-cta a.ghost-cta,.text .hero-cta a.ghost-cta:hover,
-:root[data-theme=light] .text .hero-cta a.ghost-cta{color:#fff;text-decoration:none;border:1px solid #ffffff55;
+:root[data-theme=light] .text .hero-cta a.ghost-cta,.home-hero .hero-cta a.ghost-cta,:root[data-theme=light] .home-hero .hero-cta a.ghost-cta{color:#fff;text-decoration:none;border:1px solid #ffffff55;
   border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;background:#ffffff0f}
 .hero-cta a.ghost-cta:hover{border-color:#fff;background:#ffffff20}
 
@@ -972,3 +972,10 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .pub-src ul{margin:0 0 16px;padding-left:18px}
 @media(max-width:680px){.pub-grid{grid-template-columns:1fr}}
 @media(max-width:860px){.text.wide table.cmp{min-width:820px}.text.wide table.cmp th,.text.wide table.cmp td{padding:10px}}
+/* Homepage hero uses the same band and stats row as the developer pages (14.12.2026) */
+.home-hero{margin-top:18px}
+.home-hero h1 .hero-num{background:linear-gradient(100deg,#ff7a9a 10%,#ffd34d 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme=light] .home-hero h1,:root[data-theme=light] .home-hero h1 .hero-num{color:#fff!important}
+:root[data-theme=light] .home-hero h1 .hero-num{-webkit-text-fill-color:transparent}
+.home-proof{margin-bottom:30px}
+.home-hero .hero-cta a.btn{color:#fff;text-decoration:none}

@@ -808,7 +808,9 @@ function emitContent() {
     ${duo('duo-kids', tr('Games for the whole family'), [tr('Games for kids'), cHref('kids'), 'kids'], [tr('Casual games'), cHref('hypercasual'), 'hypercasual'])}
   </div>`;
     const heroTitle = esc(tr('The Top 10,000 Web Games, Ever.')).replace(/10[.,\s\u00a0\u202f]?000|1万/, m => `<span class="hero-num">${m === '1万' ? TOPN.replace(/,/g, '') : TOPN}</span>`);
-    const body = `<header class="welcome welcome-center"><h1>${heroTitle}</h1><p class="welcome-sub">${roundedCount.toLocaleString('en')}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p></header>
+    const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
+    const body = `<header class="dev-hero home-hero"><span class="eyebrow">${esc(tr('Free online games'))}</span><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
+  <div class="sg-proof home-proof"><div><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></div><div><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></div><div><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></div><div><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></div></div>
   ${bnOwn}
   <section class="trio">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${sponHtml}
@@ -824,7 +826,7 @@ function emitContent() {
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${news}
-  <section class="rnd"><div class="rnd-in"><b>\u{1F3B2} ${esc(tr('Play a random game'))}</b>
+  <section class="rnd" id="rnd"><div class="rnd-in"><b>\u{1F3B2} ${esc(tr('Play a random game'))}</b>
     <p>${esc(tr('Not sure what to play? Let us pick one for you.'))}</p>
     <button class="btn big" type="button" data-random>\u{1F500} ${esc(tr('Hit the button'))}</button></div></section>
   ${duos}
