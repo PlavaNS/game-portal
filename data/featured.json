@@ -2,9 +2,6 @@
   "price": "$9",
   "days": 7,
   "maxActive": 3,
-  "paddle": {
-    "env": "production"
-  },
   "paddleRejected": {
     "on": "2026-12-14",
     "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
@@ -14,9 +11,12 @@
   "active": [],
   "promo": {
     "label": "Christmas offer",
-    "code": "XMAS50",
-    "discountId": "dsc_01m9smh7nah8mxh5d346vjz6y4",
     "price": "$4.50",
     "until": "2027-01-06"
+  },
+  "paypal": {
+    "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
+    "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
+    "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
   }
 }

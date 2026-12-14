@@ -694,13 +694,12 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 
 // Paid "Featured" slots (Marko 14.12.2026): developers of games we already accepted can pay to be shown
 // in a clearly labelled Sponsored row. data/featured.json is the single source; the sales page and the
-// homepage row only exist once Paddle checkout is configured (clientToken + priceId).
-const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paddle: {} });
-const FEATURED_ON = !!(FEATURED.paddle && FEATURED.paddle.clientToken && FEATURED.paddle.priceId);
-// The slot is for sale whether or not a card checkout is wired up: with FEATURED_ON false the buyer
-// picks a game and emails us, and we send a payment link by hand.
+// homepage Sponsored row shows whatever is in "active". Payment is a PayPal payment link (Paddle
+// declined the domain 14.12.2026): one link for the promo price, one for the regular price.
+const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paypal: {} });
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
+const FEATURED_PAY_LINK = ((FEATURED.paypal || {})[FEATURED_PROMO ? 'promoLink' : 'regularLink']) || '';
 // Everything below is produced once per language: English at the root, each other language under /<code>/.
 function emitContent() {
   // A language appears on the site only once its text exists. Until then it emits nothing,
@@ -743,7 +742,7 @@ function emitContent() {
     const gotmIndie = indieFeat('imonth', 'game-of-month.json', `\u{1F4C5} ${esc(tr('Indie Game of the Month'))}`, false, 'month', mfmt);
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
-    const sponGames = FEATURED_ON ? (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3) : [];
+    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
     const sponHtml = sponGames.length ? `<section class="trio trio-spon"><div class="trio-head"><p class="spon-label">${esc(tr('Sponsored'))} &middot; <a href="${B}/featured/">${esc(tr('Feature your game here'))}</a></p></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
     const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('submitted by independent developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
@@ -1679,71 +1678,51 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: ${today}</p>
 <h2>4. Intellectual property</h2><p>The Site's design, text and our own games (made by ${esc(cfg.studio)}) are protected by copyright. If you believe content on the Site infringes your rights, contact us at <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and we will respond promptly.</p>
 <h2>5. No warranty</h2><p>The Site and games are provided "as is" without warranties of any kind. Games may be changed or removed at any time.</p>
 <h2>6. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for any damages arising from your use of the Site.</p>
-<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days in a row marked "Sponsored" on the homepage, and we publish one short gameplay video about it on our YouTube channel. A slot does not buy publication, a review or a rating, and we do not promise any number of visits or plays. Payment is processed by Paddle.com, our reseller and Merchant of Record, which handles billing, taxes and receipts. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
+<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days in a row marked "Sponsored" on the homepage, and we publish one short gameplay video about it on our YouTube channel. A slot does not buy publication, a review or a rating, and we do not promise any number of visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
 textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${today}</p>
-<p>Everything on ${esc(cfg.name)} is free to play. The only thing we sell is a <a href="${ur('/featured/')}">featured slot</a> for developers whose game is already published here. Payments are processed by Paddle.com, our reseller and Merchant of Record.</p>
+<p>Everything on ${esc(cfg.name)} is free to play. The only thing we sell is a <a href="${ur('/featured/')}">featured slot</a> for developers whose game is already published here. Payments are processed by PayPal.</p>
 <h2>Full refund, no questions asked</h2>
-<p>You can ask for a full refund within 14 days of your purchase. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or contact Paddle through the link in your receipt.</p>
+<p>You can ask for a full refund within 14 days of your purchase. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or simply reply to your PayPal receipt.</p>
 <h2>Automatic refund</h2>
 <p>If we cannot run your slot, for example because the game is not published here, stops loading, or breaks our content rules, we refund the full amount without you having to ask.</p>
 <h2>How long it takes</h2>
-<p>Refunds go back to the original payment method through Paddle, usually within 5 to 10 business days depending on your bank.</p>`, `Refund policy for featured slots on ${cfg.name}.`);
+<p>Refunds go back to the original payment method through PayPal, usually within 5 to 10 business days depending on your bank.</p>`, `Refund policy for featured slots on ${cfg.name}.`);
 
-// /featured/ — sales page for paid Sponsored slots (Marko 14.12.2026). Checkout is Paddle.js overlay;
-// the buyer picks one of our published indie games and its slug travels as customData.game_slug.
+// /featured/ — sales page for paid Sponsored slots (Marko 14.12.2026). Checkout is a PayPal payment link;
+// the buyer picks one of our published indie games, pays on PayPal and tells us the game by replying to the receipt.
 {
   const fGames = all.filter(g => g.community).sort((a, b) => String(a.title).localeCompare(String(b.title)));
-  const P = FEATURED.paddle || {};
   const days = FEATURED.days || 7;
   const PR = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
   const priceHtml = PR ? `<s>${esc(FEATURED.price)}</s> <strong>${esc(PR.price)}</strong>` : esc(FEATURED.price || '$9');
-  const promoNote = PR ? `<p class="ft-promo">\u{1F384} <strong>${esc(PR.label)}:</strong> 50% off every slot bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. Applied automatically at checkout.</p>` : '';
-  const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the Sponsored row within 24 hours and stays there for ${days} days. Paddle sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
-  const buy = FEATURED_ON ? `<div class="ft-buy" id="ft-buy">
-<label for="ft-game"><strong>Which game?</strong></label>
-<select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>
-<button class="btn big" id="ft-pay" type="button">Feature it for ${PR ? esc(PR.price) : esc(FEATURED.price || '$9')}</button>
-<p class="muted small" id="ft-msg">One-time payment, no subscription. Secure checkout by Paddle.</p>
-</div>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script>
-(function(){
-  var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg');
-  if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
-  ${P.env === 'sandbox' ? "Paddle.Environment.set('sandbox');" : ''}
-  Paddle.Initialize({ token: ${JSON.stringify(P.clientToken)}, eventCallback: function(e){
-    if (e && e.name === 'checkout.error') { try { Paddle.Checkout.close(); } catch(x){}
-      msg.innerHTML = 'Checkout could not open right now. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with your game and we will send you a payment link.'; }
-  } });
-  document.getElementById('ft-pay').addEventListener('click', function(){
-    var slug=document.getElementById('ft-game').value;
-    if (!slug) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
-    Paddle.Checkout.open({
-      items: [{ priceId: ${JSON.stringify(P.priceId)}, quantity: 1 }],${PR ? `
-      discountId: (Date.now() < Date.parse(${JSON.stringify(PR.until + 'T23:59:00Z')})) ? ${JSON.stringify(PR.discountId)} : undefined,` : ''}
-      customData: { game_slug: slug, site: 'ilovewebgames' },
-      settings: { displayMode: 'overlay', theme: 'light', successUrl: ${JSON.stringify(abs('/featured/?thanks=1'))} }
-    });
-  });
-})();
-</script>` : `<div class="ft-buy" id="ft-buy">
-<label for="ft-game"><strong>Which game?</strong></label>
-<select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>
-<button class="btn big" id="ft-pay" type="button">Request a slot for ${PR ? esc(PR.price) : esc(FEATURED.price || '$9')}</button>
-<p class="muted small" id="ft-msg">One-time payment, no subscription. We reply with a payment link, usually the same day.</p>
+  const promoNote = PR ? `<p class="ft-promo">\u{1F384} <strong>${esc(PR.label)}:</strong> 50% off every slot bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
+  const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the Sponsored row within 24 hours and stays there for ${days} days. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
+  const gameSelect = `<label for="ft-game"><strong>Which game?</strong></label>
+<select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>`;
+  const buy = `<div class="ft-buy" id="ft-buy">
+${gameSelect}
+<button class="btn big" id="ft-pay" type="button">${FEATURED_PAY_LINK ? `Pay ${esc(FEATURED_PRICE_NOW)} with PayPal or card` : `Request a slot for ${esc(FEATURED_PRICE_NOW)}`}</button>
+<p class="muted small" id="ft-msg">${FEATURED_PAY_LINK ? 'One-time payment, no subscription. Secure checkout by PayPal, card accepted without an account.' : 'One-time payment, no subscription. We reply with a payment link, usually the same day.'}</p>
 </div>
 <script>
 (function(){
   var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg'), sel=document.getElementById('ft-game');
+  var link=${JSON.stringify(FEATURED_PAY_LINK)}, mail=${JSON.stringify(cfg.contactEmail)};
   if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
   document.getElementById('ft-pay').addEventListener('click', function(){
     if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
     var name=sel.options[sel.selectedIndex].textContent;
-    location.href='mailto:${esc(cfg.contactEmail)}?subject='+encodeURIComponent('Featured slot: '+name)
-      +'&body='+encodeURIComponent("I'd like a Sponsored slot for "+name+" (${days} days, ${PR ? PR.price : (FEATURED.price || '$9')}).\\n\\nPlease send me a payment link.\\n");
-    msg.textContent='Your email app should open. If it does not, write to ${esc(cfg.contactEmail)} with your game name.';
+    var mailto='mailto:'+mail+'?subject='+encodeURIComponent('Featured slot: '+name);
+    if (link) {
+      window.open(link,'_blank','noopener');
+      msg.innerHTML='PayPal opened in a new tab. After paying, reply to the PayPal receipt or <a href="'+mailto+'">email us</a> with <strong></strong> so we know which game to feature.';
+      msg.querySelector('strong').textContent=name;
+    } else {
+      location.href=mailto+'&body='+encodeURIComponent("I'd like a Sponsored slot for "+name+" (${days} days, ${FEATURED_PRICE_NOW}).\\n\\nPlease send me a payment link.\\n");
+      msg.textContent='Your email app should open. If it does not, write to '+mail+' with your game name.';
+    }
   });
 })();
 </script>`;
@@ -1764,7 +1743,7 @@ ${buy}
 <h2>Honest expectations</h2>
 <p>We are a small, growing portal focused on indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED.price || '$9')} (plus VAT where it applies)${FEATURED_ON ? ', handled by Paddle.com, our reseller and Merchant of Record' : ', and we send you the payment link once you tell us which game'}. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED.price || '$9'}, Paddle checkout.`, [], 0.3);
+<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED_PRICE_NOW}, PayPal checkout.`, [], 0.3);
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
