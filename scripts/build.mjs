@@ -718,7 +718,7 @@ function emitContent() {
       <h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>
       ${byHtml ? `<p class="trio-by">${byHtml}</p>` : ''}
       ${d ? `<p class="trio-desc">${esc(d.length > 128 ? d.slice(0, 125).replace(/\s+\S*$/, '') + '\u2026' : d)}</p>` : ''}
-      <a class="btn" href="${gHref(g)}">\u25B6 ${esc(tr('Play now \u2014 free'))}</a>
+      <a class="btn" href="${gHref(g)}">\u25B6 ${esc(tr('Play now'))}</a>
     </div>
   </article>`; };
     const dfmt = d => { try { return new Date(d).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
@@ -809,7 +809,7 @@ function emitContent() {
   </div>`;
     const heroTitle = esc(tr('The Top 10,000 Web Games, Ever.')).replace(/10[.,\s\u00a0\u202f]?000|1万/, m => `<span class="hero-num">${m === '1万' ? TOPN.replace(/,/g, '') : TOPN}</span>`);
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
-    const body = `<header class="dev-hero home-hero"><span class="eyebrow">${esc(tr('Free online games'))}</span><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
+    const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
   <div class="sg-proof home-proof"><div><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></div><div><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></div><div><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></div><div><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></div></div>
   ${bnOwn}
   <section class="trio">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
