@@ -1755,7 +1755,7 @@ ${buy}
 <ul>
 <li><strong>${days} days at the top of the homepage</strong>, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row at a time.</li>
 <li><strong>Your cover, title, short description and a play button</strong> in that row, linking to your game page here, plus a link to your own site.</li>
-<li><strong>A YouTube Short about your game</strong> on our channel <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>: real gameplay we record ourselves, with a link to your game. The channel is small, so we do not promise views.</li>
+<li><strong>A YouTube Short about your game</strong> on our channel <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>: real gameplay we record ourselves, with a link to your game.</li>
 <li><strong>It starts within 24 hours</strong> of payment, and we email you when it is live.</li>
 <li><strong>Already included for every published game, paid or not:</strong> your game page in six languages, a guide written from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month.</li>
 </ul>
