@@ -1206,15 +1206,18 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
       const studio = sSlug ? `<a href="${ur('/studio/' + sSlug + '/')}">${esc(g.studio)}</a>` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio || g.title)}</a>` : esc(g.studio || ''));
       const gameUrl = u('/games/' + g.slug + '/');
       const thumbSrc = esc(g.thumb || '');
-      return `<tr>
-        <td class="il-date">${esc(g.added || '')}</td>
-        <td class="il-thumb"><a href="${gameUrl}"><img src="${thumbSrc}" alt="${esc(g.title)}" width="120" height="90" loading="lazy" decoding="async" onerror="this.style.display='none'"></a></td>
-        <td class="il-info"><a class="il-title" href="${gameUrl}">${esc(g.title)}</a><br><span class="il-by">${studio}</span><br><span class="il-cats">${cats}</span></td>
-        <td class="il-desc">${esc(g.short || '')}</td>
-        <td class="il-badge"><a href="${gameUrl}" class="il-feat-badge"><img src="${B}/assets/featured-badge.svg" alt="Featured on ${esc(cfg.name)}" width="140" height="34" loading="lazy" decoding="async"></a></td>
-      </tr>`;
+      const img = esc(small(g.cover || g.thumb || ''));
+      const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); } catch { return g.added || ''; } })();
+      return `<article class="il-card">
+<a class="il-media" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="il-body"><h3><a href="${gameUrl}">${esc(g.title)}</a></h3>
+${studio ? `<p class="il-by">by ${studio}</p>` : ''}
+<p class="il-desc">${esc(g.short || '')}</p>
+<p class="il-cats">${cats}</p>
+<div class="il-foot"><span class="il-date">Added ${esc(day)}</span><a class="btn" href="${gameUrl}">\u25B6 Play</a></div></div>
+</article>`;
     }).join('');
-    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length})</small></h2><div class="il-wrap"><table class="il-table"><thead><tr><th></th><th></th><th>Game</th><th class="il-desc-h">Description</th><th class="il-badge-h">Play now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length} games)</small></h2><div class="il-grid">${rows}</div>`;
   }).join('');
   const ilStudios = new Set(communityGames.map(g => (g.studio || '').trim().toLowerCase()).filter(Boolean)).size;
   const indieHtml = `<div class="sg-proof"><div><b>${communityGames.length}</b><span>indie games published</span></div><div><b>${ilStudios}</b><span>independent developers</span></div><div><b>1 in 8</b><span>submissions accepted</span></div><div><b>${esc(today)}</b><span>last updated</span></div></div>
