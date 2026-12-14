@@ -1100,7 +1100,7 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   const head = hero && hero.lead
     ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
-  write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text">${head}${html}</article>`, jsonld }));
+  write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text${hero && hero.lead ? ' wide' : ''}">${head}${html}</article>`, jsonld }));
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);

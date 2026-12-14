@@ -82,7 +82,9 @@ main{flex:1;min-width:0;padding:18px 20px 40px}
 .pager span{background:var(--accent)}
 .seo-text{max-width:860px;color:var(--muted)}
 .seo-text h2{color:var(--text);font-size:18px}
-.text{max-width:780px}
+.text{max-width:780px;margin-inline:auto}
+/* developer pages carry a hero, stat tiles and a game grid, so they get a wider column */
+.text.wide{max-width:1180px}
 .text h1{font-size:30px}
 .text h2{font-size:19px;margin-top:26px}
 .text a{color:#ff8fab;text-decoration:underline;text-underline-offset:2px}
