@@ -3,7 +3,12 @@ name: Localize oversized community covers
 on:
   workflow_dispatch:
   schedule:
-    - cron: '41 3 * * 1'   # Monday, a few hours before the weekly speed round
+    # 14.12.2026: was Monday-only. A week of newly published indie games (24 covers,
+    # 634 KiB) was shipping as plain JPEG because build.mjs only serves the WebP copy
+    # when the file already exists, and nothing made it until the next Monday. Four of
+    # them were the homepage's heaviest images in the mobile PageSpeed run that night.
+    # The nightly task publishes games most nights, so this runs nightly too.
+    - cron: '41 3 * * *'   # every night, a few hours before the morning report
 
 permissions:
   contents: write
