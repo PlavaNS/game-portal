@@ -1165,8 +1165,7 @@ ${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>`
     });
   });
 })();<\/script>`;
-  textPage('badge', 'Badges for developers', `<p class="lead">Your game is on ${esc(cfg.name)}. These badges are yours to use on your own site. They are free, you do not have to ask, and there is nothing to install.</p>
-<h2>Why put one on your site</h2>
+  textPage('badge', 'Badges for developers', `<h2>Why put one on your site</h2>
 <ul class="bdg-why">
 <li><strong>We already link to you.</strong> Every game page here credits the developer and links to your site, and that link is followed, not nofollowed. A link back makes it an honest exchange between two real sites.</li>
 <li><strong>Your visitors can play without downloading.</strong> The badge points at a page where your game runs in the browser. People who are not ready to install anything can try it in one click, and the ones who like it come back to you.</li>
@@ -1180,7 +1179,9 @@ ${bdgPick}
 <p class="bdg-copy"><button type="button" class="btn bdg-btn">Copy the code</button></p>
 ${weekSection}${daySection}${monthSection}${yearSection}<h2>Not on the site yet?</h2>
 <p><a href="${ur('/submit-game/')}">Send us your game</a>. It is free and non-exclusive, a real person plays every submission, and accepted games get their own page with credit and a link back to you.</p>
-${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the code and link back from your own site.`);
+${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the code and link back from your own site.`, [], 0.2,
+  { eyebrow: 'For game developers', lead: `Your game is on ${esc(cfg.name)}. These badges are yours to use on your own site. They are free, you do not have to ask, and there is nothing to install.`,
+    cta: `<a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
 // /indie-games/ — chronological list of all community-submitted indie games
@@ -1213,19 +1214,14 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
         <td class="il-badge"><a href="${gameUrl}" class="il-feat-badge"><img src="${B}/assets/featured-badge.svg" alt="Featured on ${esc(cfg.name)}" width="140" height="34" loading="lazy" decoding="async"></a></td>
       </tr>`;
     }).join('');
-    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length})</small></h2><table class="il-table"><thead><tr><th></th><th></th><th>Game</th><th class="il-desc-h">Description</th><th class="il-badge-h">Play now</th></tr></thead><tbody>${rows}</tbody></table>`;
+    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length})</small></h2><div class="il-wrap"><table class="il-table"><thead><tr><th></th><th></th><th>Game</th><th class="il-desc-h">Description</th><th class="il-badge-h">Play now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }).join('');
-  const indieHeroHtml = `<div class="il-hero">
-  <div class="il-hero-logo"><a href="${ur('/')}"><img src="${B}/assets/badge-door404.svg" alt="${esc(cfg.studio)}" width="140" height="49" loading="eager" decoding="async"></a></div>
-  <div class="il-hero-text">
-    <p class="il-hero-lead">Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. A real person plays every submission before it goes live.</p>
-    <p><a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a></p>
-  </div>
-</div>`;
-  const indieHtml = `${indieHeroHtml}
-<p class="il-stats">${communityGames.length} indie games listed &middot; updated ${today}</p>
+  const ilStudios = new Set(communityGames.map(g => (g.studio || '').trim().toLowerCase()).filter(Boolean)).size;
+  const indieHtml = `<div class="sg-proof"><div><b>${communityGames.length}</b><span>indie games published</span></div><div><b>${ilStudios}</b><span>independent developers</span></div><div><b>1 in 8</b><span>submissions accepted</span></div><div><b>${esc(today)}</b><span>last updated</span></div></div>
 ${indieRows}`;
-  textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6);
+  textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
+    { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. A real person plays every submission before it goes live.`,
+      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
 // /studio/<name>/ — one page per developer whose games we host: their games, our notes from playing,
@@ -1420,7 +1416,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
     ['Can I update or remove the game later?', `Yes. Because the game is loaded from your server, any update you publish is live here immediately, and one email is enough to have the page taken down.`],
     ['What kind of games get rejected?', `Games that will not load in an iframe, broken or unfinished builds (alpha or early beta), adult or gambling content, games that are not in English, and clones that reuse another studio's art, characters or title. If the game is still in development, finish it first — we can't hold a spot for a build that is not ready for players.`],
   ];
-  const sgFaqHtml = sgFaq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('');
+  const sgFaqHtml = sgFaq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const sgLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sgFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const sgIndie = all.filter(g => g.community).sort((a, b) => String(b.added).localeCompare(String(a.added)));
   const sgStudios = new Set(sgIndie.map(g => g.studio).filter(Boolean)).size;
@@ -1431,37 +1427,40 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
 <p><a href="${ur('/indie-games/')}">See all ${sgIndie.length} indie games</a></p>
 <h2>What you get</h2>
-<ul>
-<li><strong>A guide written from actually playing your game.</strong> We play it, then write the tips and FAQ on your page ourselves, so the page says something real about your game instead of repeating your store text.</li>
-<li><strong>Your own studio page.</strong> Every developer we publish gets a page of their own at <code>/studio/your-name/</code>: all your games here, our notes and ratings from playing them, and a dofollow link to your site. See <a href="${ur('/studio/panda-games/')}">Panda Games</a> or <a href="${ur('/studio/splinters/')}">Splinters</a> for how it looks.</li>
-<li><strong>Your page in six languages.</strong> We translate the game page into Spanish, Portuguese, German, French and Chinese at no cost to you.</li>
-<li><strong>A shot at the homepage.</strong> Indie Game of the Day, Week and Month are picked only from developer submissions and shown in the first row of the homepage, with a <a href="${ur('/badge/')}">winner badge</a> you can put on your own site.</li>
-<li><strong>A tracking link.</strong> After you submit you get a private link that shows whether your game is in review, published or not selected. No guessing, no chasing us by email.</li>
-<li><strong>Optional: a featured slot.</strong> Once your game is live you can put it in the Sponsored row of our homepage for ${FEATURED.days || 7} days, ${esc(FEATURED_PRICE_NOW)}. Never required, never part of the review. <a href="${ur('/featured/')}">How it works</a>.</li><li><strong>It costs nothing.</strong> No listing fee, no review fee, and we take no share of what your game earns.</li>
-<li><strong>You get paid for the plays you get here.</strong> If your game is on Playgama, GameMonetize or GamePix, we take that version, and the network pays you your developer share for every play on our site &mdash; on top of whatever the game already earns you elsewhere. Not on a network yet? Tick the box in the form and we will walk you through it for free.</li>
-<li><strong>Your build stays yours, untouched.</strong> We never repackage a game, never re-host it and never strip anyone's ads. If you send us a direct link instead, it is embedded from your own URL and your own ad tags keep running exactly as they do on your site.</li>
-<li><strong>A link back to you.</strong> Your game page credits you as the developer and links your name to your site or store page. If you want to return the favor, we have <a href="${ur('/badge/')}">free badges</a> you can paste on your own site.</li>
-<li><strong>Your own game page.</strong> Title, description, how to play, FAQ and screenshots &mdash; built to be found on Google, not buried in a list.</li>
-<li><strong>Listed where players look.</strong> Your game is placed in the matching categories and themed collections, next to games people already play here.</li>
-<li><strong>Non-exclusive, and reversible.</strong> Publish the same game anywhere else you like, and one email is enough to have it removed.</li>
-</ul>
+<div class="dev-hub sg-get">
+<div class="dev-tile" data-ico="\u{1F4B8}"><b>It costs nothing</b><span>No listing fee, no review fee, and we take no share of what your game earns.</span></div>
+<div class="dev-tile" data-ico="\u{1F512}"><b>Your build stays yours, untouched</b><span>We never repackage a game, never re-host it and never strip anyone's ads. If you send us a direct link instead, it is embedded from your own URL and your own ad tags keep running exactly as they do on your site.</span></div>
+<div class="dev-tile" data-ico="\u{1F501}"><b>Non-exclusive, and reversible</b><span>Publish the same game anywhere else you like, and one email is enough to have it removed.</span></div>
+<div class="dev-tile" data-ico="\u{1F4B0}"><b>You get paid for the plays you get here</b><span>If your game is on Playgama, GameMonetize or GamePix, we take that version, and the network pays you your developer share for every play on our site &mdash; on top of whatever the game already earns you elsewhere. Not on a network yet? Tick the box in the form and we will walk you through it for free.</span></div>
+<div class="dev-tile" data-ico="\u{1F4C4}"><b>Your own game page</b><span>Title, description, how to play, FAQ and screenshots &mdash; built to be found on Google, not buried in a list.</span></div>
+<div class="dev-tile" data-ico="\u{1F4DD}"><b>A guide written from actually playing your game</b><span>We play it, then write the tips and FAQ on your page ourselves, so the page says something real about your game instead of repeating your store text.</span></div>
+<div class="dev-tile" data-ico="\u{1F3E0}"><b>Your own studio page</b><span>Every developer we publish gets a page of their own at <code>/studio/your-name/</code>: all your games here, our notes and ratings from playing them, and a dofollow link to your site. See <a href="${ur('/studio/panda-games/')}">Panda Games</a> or <a href="${ur('/studio/splinters/')}">Splinters</a> for how it looks.</span></div>
+<div class="dev-tile" data-ico="\u{1F30D}"><b>Your page in six languages</b><span>We translate the game page into Spanish, Portuguese, German, French and Chinese at no cost to you.</span></div>
+<div class="dev-tile" data-ico="\u{1F517}"><b>A link back to you</b><span>Your game page credits you as the developer and links your name to your site or store page. If you want to return the favor, we have <a href="${ur('/badge/')}">free badges</a> you can paste on your own site.</span></div>
+<div class="dev-tile" data-ico="\u{1F9ED}"><b>Listed where players look</b><span>Your game is placed in the matching categories and themed collections, next to games people already play here.</span></div>
+<div class="dev-tile" data-ico="\u{1F3C6}"><b>A shot at the homepage</b><span>Indie Game of the Day, Week and Month are picked only from developer submissions and shown in the first row of the homepage, with a <a href="${ur('/badge/')}">winner badge</a> you can put on your own site.</span></div>
+<div class="dev-tile" data-ico="\u{1F50E}"><b>A tracking link</b><span>After you submit you get a private link that shows whether your game is in review, published or not selected. No guessing, no chasing us by email.</span></div>
+<div class="dev-tile" data-ico="\u{1F4E3}"><b>Optional: a featured slot</b><span>Once your game is live you can put it in the Sponsored row of our homepage for ${FEATURED.days || 7} days, ${esc(FEATURED_PRICE_NOW)}. Never required, never part of the review. <a href="${ur('/featured/')}">How it works</a>.</span></div>
+</div>
 <h2>What we are looking for</h2>
-<ul><li>HTML5 / WebGL games that run in a browser and can be embedded in an iframe</li><li>Games you made yourself or have the rights to publish</li><li>Family-friendly content: no adult content, gambling or hate</li><li>Works on desktop; mobile support is a big plus</li></ul>
+<ul class="dev-nots dev-yes"><li>HTML5 / WebGL games that run in a browser and can be embedded in an iframe</li><li>Games you made yourself or have the rights to publish</li><li>Family-friendly content: no adult content, gambling or hate</li><li>Works on desktop; mobile support is a big plus</li></ul>
 <h2>What we turn down</h2>
 <p>We publish roughly one game in eight, so here is what usually does not make it. Check before you spend time on the form:</p>
-<ul><li><strong>Daily guess-the-word, guess-the-number or guess-the-picture clones.</strong> One puzzle a day built on a familiar template is not enough for a game page.</li><li><strong>A handful of levels.</strong> Three or four small puzzles, or a demo that ends after a minute, is too thin. Send it when there is a real game to play.</li><li><strong>Pure-luck toys, joke pages and parody sites.</strong> If the player has no decisions to make, it is not for us.</li><li><strong>A whole site instead of a game.</strong> Links to another portal, or to a page with sign-up, log-in and premium menus around the game, cannot be embedded. Send the direct link to the game alone.</li><li><strong>Menus that are not in English.</strong> Other languages are welcome as an option, but a player must be able to start and play in English.</li><li><strong>Other people's brands.</strong> Games built on characters, teams or logos you do not have the rights to.</li></ul>
+<ul class="dev-nots dev-long"><li><strong>Daily guess-the-word, guess-the-number or guess-the-picture clones.</strong> One puzzle a day built on a familiar template is not enough for a game page.</li><li><strong>A handful of levels.</strong> Three or four small puzzles, or a demo that ends after a minute, is too thin. Send it when there is a real game to play.</li><li><strong>Pure-luck toys, joke pages and parody sites.</strong> If the player has no decisions to make, it is not for us.</li><li><strong>A whole site instead of a game.</strong> Links to another portal, or to a page with sign-up, log-in and premium menus around the game, cannot be embedded. Send the direct link to the game alone.</li><li><strong>Menus that are not in English.</strong> Other languages are welcome as an option, but a player must be able to start and play in English.</li><li><strong>Other people's brands.</strong> Games built on characters, teams or logos you do not have the rights to.</li></ul>
 <p>Not selected does not mean never: fix the reason and send the game again.</p>
 <h2>Send us your game</h2>
-${form}
-<h2>How it works</h2>
-<ol><li>You fill in the form above (or email <a href="mailto:${esc(cfg.contactEmail)}?subject=${subj}&amp;body=${body}">${esc(cfg.contactEmail)}</a> if you prefer) and get a tracking link.</li><li>We play it and check quality, performance and content, usually within two days. Not sure your build will load inside another site? Run through our <a href="${ur('/html5-game-iframe-checklist/')}">iframe checklist</a> first.</li><li>If it fits, we publish it with a link and credit back to you, and reply with the link to the live game page.</li></ol>
+<div class="sg-send"><div class="sg-card">${form}</div>
+<aside><h3>How it works</h3>
+<ol class="dev-steps"><li>You fill in the form (or email <a href="mailto:${esc(cfg.contactEmail)}?subject=${subj}&amp;body=${body}">${esc(cfg.contactEmail)}</a> if you prefer) and get a tracking link.</li><li>We play it and check quality, performance and content, usually within two days. Not sure your build will load inside another site? Run through our <a href="${ur('/html5-game-iframe-checklist/')}">iframe checklist</a> first.</li><li>If it fits, we publish it with a link and credit back to you, and reply with the link to the live game page.</li></ol>
+<h3>Good to know</h3>
+<p>We do not host files: the game stays on your server or your distribution platform, and you can ask us to remove it at any time. Games from other people that you do not own will not be accepted.</p>
+<p class="muted">We only use the details you send here to review your game and reply to you. Nothing is shared with third parties. See our <a href="${ur('/privacy/')}">privacy policy</a>.</p>
+</aside></div>
 <h2>Questions developers ask</h2>
-${sgFaqHtml}
+<div class="faq-list">${sgFaqHtml}</div>
 <h2>Where else should you publish?</h2>
 <p>We are non-exclusive, so put your game everywhere it fits. Our <a href="${ur('/publish-html5-game/')}">guide to HTML5 game portals</a> compares revenue share, exclusivity and payouts on Poki, CrazyGames, Playgama, GamePix, GameMonetize, itch.io and more.</p>
-<h2>Good to know</h2>
-<p>We do not host files: the game stays on your server or your distribution platform, and you can ask us to remove it at any time. Games from other people that you do not own will not be accepted.</p>
-<p class="muted">We only use the details you send here to review your game and reply to you. Nothing is shared with third parties. See our <a href="${ur('/privacy/')}">privacy policy</a>.</p>`,
+<div class="dev-end"><p>Already published here? Put your game at the top of the homepage for a week.</p><a class="btn" href="${ur('/featured/')}">Feature your game</a></div>`,
     `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. A real person plays it within about two days, then you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
     { eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Played by a Person, Live in 2 Days',
@@ -1769,8 +1768,7 @@ ${gameSelect}
   });
 })();
 </script>`;
-  textPage('featured', 'Feature your game', `<p class="lead">Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage for ${days} days, for ${priceHtml}.</p>
-${promoNote}
+  textPage('featured', 'Feature your game', `${promoNote}
 ${thanks}
 ${slotsNote}
 ${buy}
@@ -1793,7 +1791,9 @@ ${preview}
 <h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
 <h3>Can I book more than one week?</h3><p>Yes. Each payment is one week, and weeks run back to back.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage' });
+<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
+      lead: `Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage for ${days} days, for ${priceHtml}.`,
+      cta: `<a class="btn" href="#ft-buy">Choose your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
