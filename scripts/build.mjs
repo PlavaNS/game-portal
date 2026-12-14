@@ -1478,6 +1478,7 @@ ${sgFaqHtml}
 <a class="dev-tile" data-ico="\u{1F310}" href="${ur('/publish-html5-game/')}"><b>Where to publish an HTML5 game</b><span>Poki, CrazyGames, Playgama, GamePix, itch.io and more, compared: revenue share, exclusivity, review, payouts.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/indie-games/')}"><b>Indie games on the site</b><span>Every developer-submitted game we have published, by month, with credit and a link to each developer.</span></a>
 <a class="dev-tile" data-ico="\u{1F3C5}" href="${ur('/badge/')}"><b>Badges</b><span>"Featured on" and Indie Game of the Day, Week, Month and Year badges for your own site.</span></a>
+<a class="dev-tile" data-ico="\u{1F4E3}" href="${ur('/featured/')}"><b>Feature your game</b><span>Already published here? A week in the Sponsored row of our homepage plus a YouTube Short, ${esc(FEATURED_PRICE_NOW)}.</span></a>
 <a class="dev-tile" data-ico="\u{2709}\u{FE0F}" href="mailto:${esc(cfg.contactEmail)}"><b>Talk to us</b><span>${esc(cfg.contactEmail)}. Updates, removals, a new build, a question about your page.</span></a>
 </div>
 <h2>How publishing here works</h2>
@@ -1703,18 +1704,35 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const maxSlots = FEATURED.maxActive || 3;
   const busy = (FEATURED.active || []).filter(x => x.until >= todayF).length;
   const freeSlots = Math.max(0, maxSlots - busy);
-  const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? '' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
+  const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? ' No waiting: your slot starts within 24 hours, or on the date you pick.' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
   // Preview uses a real published indie game, clearly marked as an example.
   const gwF = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
   const exG = (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const preview = exG ? `<h2>How your slot looks</h2>
-<p class="muted small">Example with a game already published here. Your game would sit in this place, with your own cover and text.</p>
+<p class="muted small" id="ft-pv-note">Example with a game already published here. Choose your game above to see it in this place.</p>
 <div class="ft-preview"><article class="trio-item trio-spon-ex">
-<a class="trio-media" href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img src="${esc(exImg)}" alt="${esc(exG.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
-<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a href="${gHref(exG)}">${esc(exG.title)}</a></h2>${exG.studio ? `<p class="trio-by">by ${esc(exG.studio)}</p>` : ''}<p class="trio-desc">${esc(String(exG.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
-</article></div>` : '';
+<a class="trio-media" id="ft-pv-media" href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img id="ft-pv-img" src="${esc(exImg)}" alt="${esc(exG.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a id="ft-pv-title" href="${gHref(exG)}">${esc(exG.title)}</a></h2><p class="trio-by" id="ft-pv-by">${exG.studio ? `by ${esc(exG.studio)}` : ''}</p><p class="trio-desc" id="ft-pv-desc">${esc(String(exG.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
+</article></div>
+<p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
+<script>
+(function(){
+  var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g)]]))).replace(/</g, '\\u003c')};
+  var sel=document.getElementById('ft-game');
+  sel.addEventListener('change', function(){
+    var d=G[sel.value]; if(!d) return;
+    var img=document.getElementById('ft-pv-img'), m=document.getElementById('ft-pv-media'), t=document.getElementById('ft-pv-title');
+    img.src=d[2]; img.alt=d[0]; m.href=d[4]; m.style.setProperty('--t',"url('"+d[2]+"')");
+    t.textContent=d[0]; t.href=d[4];
+    document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
+    document.getElementById('ft-pv-desc').textContent=d[3];
+    document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look in the Sponsored row.';
+  });
+})();
+</script>` : '';
   const gameSelect = `<label for="ft-game"><strong>Which game?</strong></label>
+<input id="ft-find" type="search" placeholder="Type to find your game or studio" autocomplete="off" aria-label="Find your game">
 <select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>`;
   const buy = `<div class="ft-buy" id="ft-buy">
 ${gameSelect}
@@ -1726,6 +1744,16 @@ ${gameSelect}
   var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg'), sel=document.getElementById('ft-game');
   var link=${JSON.stringify(FEATURED_PAY_LINK)}, mail=${JSON.stringify(cfg.contactEmail)};
   if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
+  var allOpts=[].slice.call(sel.options), msg0=msg.textContent, find=document.getElementById('ft-find');
+  find.addEventListener('input', function(){
+    var q=find.value.trim().toLowerCase(), cur=sel.value;
+    sel.innerHTML='';
+    allOpts.forEach(function(o){ if(!o.value || !q || o.textContent.toLowerCase().indexOf(q)>-1) sel.appendChild(o); });
+    var hits=sel.options.length-1;
+    if (q && hits===1) { sel.selectedIndex=1; } else { sel.value=cur; if(sel.selectedIndex<0) sel.selectedIndex=0; }
+    if (sel.value!==cur) sel.dispatchEvent(new Event('change'));
+    msg.textContent = q && !hits ? 'No published game matches. Not listed? Submit it for free first.' : msg0;
+  });
   document.getElementById('ft-pay').addEventListener('click', function(){
     if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
     var name=sel.options[sel.selectedIndex].textContent;
@@ -1765,7 +1793,7 @@ ${preview}
 <h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
 <h3>Can I book more than one week?</h3><p>Yes. Each payment is one week, and weeks run back to back.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Put your published indie browser game in the Sponsored row of the ${cfg.name} homepage for ${days} days. One-time ${FEATURED_PRICE_NOW}, PayPal checkout.`, [], 0.3);
+<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage' });
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
