@@ -952,3 +952,23 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .il-card .il-date{width:auto;font-size:12px;color:var(--muted)}
 .il-foot .btn{padding:7px 16px;font-size:13.5px}
 @media(max-width:680px){.il-card .il-desc,.il-card .il-date{display:block}.il-card .il-desc{display:-webkit-box}.il-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
+/* /publish-html5-game/: same look as the other developer pages (14.12.2026) */
+.text.wide .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 6px;margin:14px 0 8px}
+.text.wide table.cmp{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.45}
+.text.wide table.cmp th,.text.wide table.cmp td{border:none;border-bottom:1px solid var(--line);padding:12px 14px}
+.text.wide table.cmp tbody tr:last-child th,.text.wide table.cmp tbody tr:last-child td{border-bottom:none}
+.text.wide table.cmp thead th{background:none;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.text.wide table.cmp tbody th{font-weight:800}
+.text.wide table.cmp tr.us th,.text.wide table.cmp tr.us td{background:linear-gradient(135deg,#ff3d6e14,#ffd34d14)}
+.text.wide table.cmp tr.us th{color:var(--accent)}
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin:14px 0 8px}
+.pub-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.pub-card.us{border-color:var(--accent);background:linear-gradient(135deg,#ff3d6e14,#ffd34d14),var(--card)}
+.pub-card h3{margin:0 0 8px;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--accent)}
+.pub-card p{margin:0;font-size:.94rem;line-height:1.6;color:var(--muted)}
+.pub-chip{font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.pub-chip.ok{color:#12a150;border-color:#12a15055}
+.pub-chip.ex{color:#e0662f;border-color:#e0662f55}
+.pub-src ul{margin:0 0 16px;padding-left:18px}
+@media(max-width:680px){.pub-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.text.wide table.cmp{min-width:820px}.text.wide table.cmp th,.text.wide table.cmp td{padding:10px}}

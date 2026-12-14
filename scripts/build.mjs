@@ -1539,7 +1539,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
     ['Game Jolt', 'Marketplace cut of up to 10%, you can set it lower', 'No', 'None, upload a zip', 'Sales only, no ad revenue'],
     ['Newgrounds', 'No ad revenue share at the moment; cash prizes for monthly awards and jams', 'No', 'Community voting', '&mdash;'],
   ];
-  const table = `<div class="tbl-wrap"><table class="cmp"><thead><tr><th>Portal</th><th>What you earn</th><th>Exclusive?</th><th>How you get in</th><th>Payout</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
+  const table = `<div class="tbl-wrap" id="cmp"><table class="cmp"><thead><tr><th>Portal</th><th>What you earn</th><th>Exclusive?</th><th>How you get in</th><th>Payout</th></tr></thead><tbody>${rows.map((r, i) => `<tr${i === 0 ? ' class="us"' : ''}><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div>`;
   const faq = [
     ['Can I publish the same HTML5 game on several portals?', 'Yes, as long as none of your deals is exclusive. CrazyGames, Playgama, GamePix, GameMonetize, itch.io, Game Jolt, Newgrounds and I Love Web Games are all non-exclusive. A Poki web-exclusive deal is the exception: it rules out other websites for the length of the deal (5 years by default), but not Steam, app stores or consoles.'],
     ['Which portal pays the most?', 'There is no single answer, because earnings depend on traffic, play time and ad shows per play, not just the percentage. Poki gives the best terms for traffic you bring yourself (100%), but only for games they pick and in exchange for web exclusivity. Among non-exclusive networks the published shares sit around 45 to 50%.'],
@@ -1555,8 +1555,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-12-01', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
-  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `<p class="lead">You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026, with sources linked at the bottom.</p>
-<p class="muted">We run one of these portals ourselves (${esc(cfg.name)}), so we say where we fit and where we don't. Terms change: check each portal's own page before you sign anything.</p>
+  const pubRaw = `<p class="muted">We run one of these portals ourselves (${esc(cfg.name)}), so we say where we fit and where we don't. Terms change: check each portal's own page before you sign anything.</p>
 <h2>The short version</h2>
 ${table}
 <h2>Portal by portal</h2>
@@ -1591,15 +1590,15 @@ ${table}
 <h3>Newgrounds</h3>
 <p>One of the oldest web game communities and still a great place for honest feedback. There is no ad revenue share for creators right now; money comes from monthly awards, contests and jams.</p>
 <h2>A sensible order</h2>
-<ol>
+<ol class="dev-steps">
 <li><strong>Get feedback first.</strong> Put the game on itch.io or Newgrounds and fix what players complain about. The first two minutes decide almost everything on every portal.</li>
 <li><strong>If it is strong, talk to Poki before anything else.</strong> Their deal is exclusive, so it has to come first or not at all.</li>
 <li><strong>Otherwise, spread it.</strong> CrazyGames, Playgama, GamePix and GameMonetize are all non-exclusive, so you can run them side by side.</li>
 <li><strong>Add curated portals that link back.</strong> Every page that embeds your game and links to you is another way players and search engines find you.</li>
 </ol>
 <h2>Questions developers ask</h2>
-${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
-<h2>Sources</h2>
+<div class="faq-list">${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<details class="faq-item pub-src"><summary>Sources (${17} links)</summary>
 <ul class="muted">
 <li>${ext('https://sdk.poki.com/deals', 'Poki for Developers: deals')}</li>
 <li>${ext('https://docs.crazygames.com/faq/', 'CrazyGames developer FAQ')}</li>
@@ -1618,10 +1617,19 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
 <li>${ext('https://itch.io/updates/introducing-open-revenue-sharing', 'itch.io: open revenue sharing')}</li>
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
-</ul>
-<p class="muted">Last updated: 1 December 2026 (Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>`,
+</ul></details>
+<p class="muted">Last updated: 1 December 2026 (Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
+<div class="dev-end"><p>Want your game on ${esc(cfg.name)}? Free, non-exclusive, played by a person within about two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`;
+  // Portal-by-portal: each h3 + paragraph becomes a card with an exclusivity chip taken from the table rows.
+  const exOf = name => { const r = rows.find(x => x[0] === name); if (!r) return ''; return r[2] === 'No' || r[2].startsWith('No ') ? '<span class="pub-chip ok">Non-exclusive</span>' : r[2].startsWith('Yes') ? '<span class="pub-chip ex">Exclusive</span>' : r[2].startsWith('Optional') ? '<span class="pub-chip">Exclusivity optional</span>' : ''; };
+  const [pubA, pubRest] = pubRaw.split('<h2>Portal by portal</h2>');
+  const [pubMid, pubB] = pubRest.split('<h2>A sensible order</h2>');
+  const pubCards = pubMid.replace(/<h3>([\s\S]*?)<\/h3>\n<p>([\s\S]*?)<\/p>/g, (m, t, body) => `<article class="pub-card${t === esc(cfg.name) ? ' us' : ''}"><h3>${t}${exOf(t)}</h3><p>${body}</p></article>`);
+  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `${pubA}<h2>Portal by portal</h2><div class="pub-grid">${pubCards}</div><h2>A sensible order</h2>${pubB}`,
     'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
-    [faqLd, artLd], 0.8);
+    [faqLd, artLd], 0.8,
+    { eyebrow: 'Developer guide', lead: `You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026, with sources linked at the bottom.`,
+      cta: `<a class="btn" href="#cmp">See the comparison</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 {
   // written by the Claude API (scripts/write-faq.mjs); the list below is the fallback
