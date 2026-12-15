@@ -85,6 +85,7 @@ with sync_playwright() as p:
         ctx = br.new_context(viewport={'width': W, 'height': H})
         ctx.add_init_script(f"(s => {{ for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); }})({save})")
         page = ctx.new_page()
+        for pattern, fn in getattr(bot, 'ROUTES', {}).items(): page.route(pattern, fn)
         page.goto(URL, wait_until='load'); time.sleep(1)
         page.mouse.click(5, 5)                                            # user gesture for the AudioContext
         page.evaluate(getattr(bot, 'AUDIO_UNLOCK', 'true'))
