@@ -295091,5 +295091,248 @@
     ]
    ]
   }
+ },
+ "gravity-shift": {
+  "description": "Gravity Shift é um jogo de quebra-cabeça em primeira pessoa onde o chão é o que você decidir que ele é. Cada uma das 12 câmaras tem um portão de saída e algo no caminho: um piso de espinhos vermelhos, lasers ou soquetes que precisam de um cubo antes que a porta se abra. Você pode inverter a gravidade em 180 graus e caminhar pelo teto, ou transformar qualquer parede no novo chão. A sala inicial, First Inversion, ensina tudo em um movimento: pise na plataforma azul, inverta, atravesse acima dos espinhos e inverta de volta perto da saída. Salas posteriores, como Falling Cube, Mirror Atrium e The Tesseract Core, acrescentam cubos, e cada uma tem uma marca de referência para trocas de gravidade e tempo.",
+  "instructions": "Mova-se com W A S D, olhe com o mouse e pule com Espaço. Pressione Q para inverter a gravidade em 180 graus, ou mire em uma superfície e pressione E ou o botão direito do mouse para torná-la o chão. R reinicia a sala. Controles de toque estão incluídos.",
+  "guide": {
+   "intro": "Gravity Shift começa com uma sala que você não consegue atravessar: toda a parte central do chão é de espinhos vermelhos. Pressione Q na plataforma azul e a sala vira de cabeça para baixo, então os espinhos ficam acima da sua cabeça e o teto se torna um caminho seguro até a saída. Essa primeira câmara tem uma marca de referência de duas trocas, e o painel no canto superior direito sempre mostra qual lado é para baixo.",
+   "tips": [
+    "Olhe o painel Gravity Down depois de cada inversão. É a forma mais rápida de manter a orientação.",
+    "Inverta de volta antes de chegar ao portão de saída, pois o portão fica no chão original na primeira sala.",
+    "Verifique onde um cubo vai cair antes de trocar a gravidade: os cubos também caem com a gravidade.",
+    "As medalhas contam trocas e tempo, então resolva a sala primeiro, depois reinicie com R e repita sem erros."
+   ],
+   "faq": [
+    [
+     "Quantas salas existem?",
+     "Doze, de First Inversion até The Tesseract Core."
+    ],
+    [
+     "Posso andar nas paredes e também nos tetos?",
+     "Sim. Mire em uma parede e pressione E ou o botão direito do mouse para torná-la seu novo chão."
+    ],
+    [
+     "E se eu ficar preso?",
+     "Pressione R para reiniciar a sala; nada mais é perdido."
+    ]
+   ]
+  }
+ },
+ "trazo-de-oro": {
+  "description": "Trazo de Oro é um jogo de ação com pintura em tinta sobre um guerreiro de porcelana que empunha um pincel gigante. Sempre que você arrasta e solta, o herói corta naquela direção e deixa um fio dourado no papel. Os tiros inimigos ricocheteiam nesses fios, então seu último movimento vira seu próximo escudo. Cruze dois fios e você ativa o Selo Kintsugi, uma onda de choque que também conserta uma rachadura no herói, e é assim que você se cura. A campanha tem 50 fases em cinco terras de tinta, começando em Kiln Court, com pássaros de papel que mergulham em você e combos de formas que você pode equipar. Também há um modo infinito.",
+  "instructions": "Arraste e solte com o mouse ou com o dedo para cortar e desviar naquela direção. Deixe fios para refletir tiros, e cruze dois fios para ativar o Selo Kintsugi e se curar. Equipe formas como Zigzag em Combos; elas custam foco.",
+  "guide": {
+   "intro": "Trazo de Oro lhe dá um pincel em vez de uma espada. Cada corte deixa um fio dourado, e esses fios fazem metade do trabalho: eles refletem tiros e, quando dois se cruzam, ativam uma onda de cura chamada Selo Kintsugi. A Fase 1, Kiln Court, tem três ondas curtas de pássaros de papel, o suficiente para aprender os dois truques.",
+   "tips": [
+    "Corte duas vezes em formato de X no início de uma onda. O cruzamento ativa o Selo Kintsugi, que atinge os inimigos ao seu redor e repara uma rachadura.",
+    "Não persiga pássaros isolados. Cortar três inimigos em um único traço também ativa o selo.",
+    "O combo Zigzag custa 24 de foco, e o foco vem dos acertos, então gaste quando a onda estiver cheia.",
+    "Use o botão View para olhar ao redor da arena: os pássaros costumam esperar logo fora da borda, marcados por pequenas setas."
+   ],
+   "faq": [
+    [
+     "Como eu me curo?",
+     "Cruze dois fios, feche um laço à mão livre ou corte três inimigos de uma vez. Cada um desses ativa o selo que conserta uma rachadura."
+    ],
+    [
+     "Quanto tempo dura a campanha?",
+     "São 50 fases em cinco terras de tinta, além de um modo infinito."
+    ],
+    [
+     "Posso jogar uma fase de novo?",
+     "Sim, o botão Map permite treinar qualquer fase que você já tenha desbloqueado."
+    ]
+   ]
+  }
+ },
+ "team-of-gears": {
+  "description": "Team of Gears é um sandbox de construção de física sobre fazer uma bola ir de um funil até uma caixa de chegada. Você coloca tábuas, engrenagens, motores, esteiras transportadoras, sensores e lâmpadas em uma grade, conecta tudo com fios e aperta Start para deixar a física assumir o controle. A primeira coisa que você vê é um laboratório de exemplo funcionando: uma bola desce uma rampa, aciona um interruptor, acende uma lâmpada e é levada embora por uma esteira. As execuções são cronometradas, lâmpadas que permanecem acesas tiram tempo do seu resultado, e você pode jogar no modo Competitive, onde as regras valem e os tempos válidos viram recordes, ou no modo Free, sem regra nenhuma. Você pode construir sozinho ou compartilhar a oficina com uma equipe.",
+  "instructions": "Escolha uma peça na barra de ferramentas inferior (Structures, Gears, Motors, Transport, Electronics, Lights) e coloque-a na grade. Use Wires para conectar as peças elétricas. Aperte Start para rodar a máquina e Build para voltar e alterá-la. Acelere uma execução com x2, x6 ou x15.",
+  "guide": {
+   "intro": "Team of Gears abre em um laboratório de exemplo que já funciona, que é o melhor tutorial do jogo. Aperte Start e a bola desce uma rampa, as engrenagens giram, uma lâmpada acende e uma esteira leva a bola até a caixa com a bandeira quadriculada. Nossa primeira execução desse laboratório terminou em 15,5 segundos, e a lâmpada acesa reduziu o tempo do resultado.",
+   "tips": [
+    "Execute o laboratório de exemplo uma vez antes de construir qualquer coisa e depois desmonte peça por peça para ver o que cada uma faz.",
+    "Mantenha as lâmpadas acesas: elas dão um bônus de tempo durante a execução, então um circuito pequeno vale o custo das peças.",
+    "Olhe o contador de peças ao lado do tamanho do laboratório: o laboratório de exemplo faz todo o trabalho com 20 peças, então você não precisa de muitas para começar.",
+    "Use os botões de velocidade x6 ou x15 para testar uma máquina lenta em vez de esperar por ela."
+   ],
+   "faq": [
+    [
+     "Preciso de uma conta?",
+     "Não. Você pode construir e executar máquinas como visitante; a conta só é necessária para salvar as máquinas online."
+    ],
+    [
+     "Qual é o objetivo?",
+     "Levar a bola do funil marcado com A até a caixa marcada com B, o mais rápido que puder."
+    ],
+    [
+     "Qual é a diferença entre Competitive e Free?",
+     "No Competitive as regras valem e os tempos válidos viram recordes. No Free nenhuma regra se aplica e nada é registrado."
+    ]
+   ]
+  }
+ },
+ "prism-rails": {
+  "description": "Prism Rails é um quebra-cabeça 3D de construção de trilhos em cânions de blocos. Cada fase oferece um túnel de mina, um cofre e um orçamento limitado de trilhos, e você precisa posicionar os trilhos para que os carrinhos cheguem ao cofre. Peças retas e curvas se conectam sozinhas; depois, as fases seguintes acrescentam rampas, impulsionadores, chaves de desvio, saltos sobre vãos e portais de prisma que tingem os carrinhos para que combinem com o cofre certo. São 15 fases em cinco lugares, do Redrock Canyon às caldeiras vulcânicas, cada uma com uma meta (par) para três estrelas. Quando os carrinhos estiverem em movimento, você pode trocar para a câmera de passeio em primeira pessoa, e um modo sandbox permite construir uma montanha-russa sem limites.",
+  "instructions": "Arraste com o botão esquerdo do mouse para posicionar os trilhos e clique com o botão direito (ou tecle X) para apagar. As teclas 1-6 escolhem a peça, R gira a peça, Q e E alteram a altura. Pressione Espaço para colocar os carrinhos em movimento e C para andar no carrinho da frente. Controles de toque estão incluídos.",
+  "guide": {
+   "intro": "Prism Rails pede que você conecte um túnel de mina a um cofre com o mínimo de trilhos possível. A fase 1, First Mile, tem pilares de rocha vermelha no meio, um orçamento de 18 pontos e três estrelas para usar 10 pontos ou menos. Cada trilho simples custa 1 ponto, enquanto prismas, chaves de desvio e saltos custam 3, então os desvios somam rápido.",
+   "tips": [
+    "Leia a mensagem após uma tentativa falha: ela indica o bloco exato onde o trilho terminou, para que você saiba qual vão preencher.",
+    "Planeje o caminho mais curto ao redor dos pilares antes de arrastar. Nossa primeira rota custou 12 pontos, dois acima da meta.",
+    "Posicione as peças de curva uma por uma. Os trilhos se curvam sozinhos assim que a próxima peça estiver no lugar.",
+    "Gire a câmera com o botão direito do mouse se um pilar esconder o bloco de que você precisa."
+   ],
+   "faq": [
+    [
+     "Quantas fases existem?",
+     "15 fases em cinco áreas, além de um modo sandbox livre para montanha-russa."
+    ],
+    [
+     "O que os portais de prisma fazem?",
+     "Eles mudam a cor de um carrinho, para que ele possa ser aceito pelo cofre da mesma cor."
+    ],
+    [
+     "Posso andar na pista?",
+     "Sim. Pressione C enquanto os carrinhos estiverem em movimento para a câmera de passeio em primeira pessoa."
+    ]
+   ]
+  }
+ },
+ "gun-exe": {
+  "description": "GUN.EXE é um shooter online em visão de cima que parece um antigo terminal de computador que deu problema. Você escolhe um modo em uma janela azul do sistema, entra numa partida em segundos e cai em corredores escuros de pedra, onde só enxerga o que está na sua linha de visão. Cinco modos rodam no navegador: 1v1 Duel (quem vencer dois rounds), Teams, um Battle Royale de dez jogadores, Infection e Survival. Você começa com uma pistola que nunca acaba a munição e depois pega armas melhores e granadas em baús e no chão. Passos fazem barulho, então andar furtivamente importa, e no Battle Royale uma zona que encolhe empurra todo mundo para perto uns dos outros.",
+  "instructions": "Mova-se com W A S D ou as setas do teclado, mire com o mouse e atire com o clique esquerdo ou a Barra de Espaço. Troque de arma com 1-4 ou Q/E, jogue uma granada com G e segure Shift para andar furtivamente. Em telas touch, o analógico esquerdo move e o direito mira e atira.",
+  "guide": {
+   "intro": "GUN.EXE é um shooter pixelado em visão de cima, onde as paredes escondem tudo que você não consegue ver de frente. No navegador você pode jogar 1v1 Duel, Teams, Battle Royale, Infection e Survival. No nosso teste de battle royale, o lobby lotou em menos de meio minuto e, em seguida, dez jogadores surgiram em corredores de pedra com uma zona que começa a encolher após cerca de 30 segundos.",
+   "tips": [
+    "Dê uma olhada no minimapa primeiro: o círculo branco é a zona segura, e você pode nascer fora dela.",
+    "Sua pistola no slot 1 tem munição infinita, então nunca segure o tiro para economizar; guarde os slots 2-4 para as armas que você encontrar no chão.",
+    "Abra os baús e passe por cima das armas com contorno logo no início; o loot fica em salas fora dos corredores principais.",
+    "Segure Shift para andar furtivamente quando alguém estiver por perto. Você anda mais devagar, mas seus passos ficam mais silenciosos."
+   ],
+   "faq": [
+    [
+     "Preciso de uma conta?",
+     "Não. Digite um apelido e clique em Jogar; sem fazer login, o histórico das suas partidas simplesmente não é salvo."
+    ],
+    [
+     "O que acontece se ninguém estiver online?",
+     "Bots preenchem as vagas vazias, então a partida começa mesmo assim."
+    ],
+    [
+     "Posso jogar com amigos?",
+     "Sim. Clique em Criar sala e compartilhe o código de convite."
+    ]
+   ]
+  }
+ },
+ "chronocraft": {
+  "description": "ChronoCraft é um quebra-cabeça em primeira pessoa com loop de tempo. Você tem 45 segundos em um cofre; tudo o que fizer é gravado, e quando você aperta T o tempo volta e uma cópia brilhante de você repete a ação. Depois você age ao lado dessa cópia, até cinco de uma vez. O primeiro cofre, Twin Seals, mostra por que isso importa: uma placa azul abre o portão só enquanto alguém estiver em cima dela, então uma versão sua segura a placa e a próxima passa pelo portão. Dez cofres vêm depois, acrescentando lasers, pontes de luz, elevadores e interruptores espelhados, e cada um tem um par para o número de ecos e o tempo.",
+  "instructions": "Ande com W A S D, pule com Espaço e corra com Shift. Aperte T para voltar no tempo e criar um eco, X para desfazer o último eco e R para reiniciar. E usa alavancas, e Q ou o botão direito do mouse levanta um escudo contra lasers. Controles de toque estão incluídos.",
+  "guide": {
+   "intro": "ChronoCraft dá 45 segundos por loop e permite que você reaproveite esse tempo. Aperte T e o tempo volta ao início, enquanto um eco repete tudo o que você acabou de fazer. Em Twin Seals, o primeiro cofre, você precisa de exatamente um eco: vá até a placa azul à esquerda, volte no tempo e corra pelo portão enquanto seu eco o mantém aberto.",
+   "tips": [
+    "Ande direto até a placa e fique parado antes de voltar no tempo. O eco copia também os seus desvios.",
+    "Use a linha do tempo na parte de baixo: cada eco tem sua própria barra, então você vê quando ele chegará ao seu lugar.",
+    "Aperte X se uma gravação deu errado. Ela remove apenas o último eco e mantém os outros.",
+    "O par do primeiro cofre é um eco e 14 segundos, então corra com Shift assim que o portão abrir."
+   ],
+   "faq": [
+    [
+     "Quantos ecos posso ter?",
+     "Até cinco em um cofre."
+    ],
+    [
+     "Quantos cofres existem?",
+     "Dez, de Twin Seals até Sanctum of Eternity."
+    ],
+    [
+     "Os lasers machucam meus ecos?",
+     "Os lasers estão ali para te impedir; levante o escudo com Q ou com o botão direito do mouse antes de atravessá-los."
+    ]
+   ]
+  }
+ },
+ "echo-depths": {
+  "description": "Echo Depths é um jogo de terror e furtividade jogado em quase total escuridão. Você não consegue ver a caverna até enviar um pulso de sonar, um anel azul que se espalha pelas paredes e pelo chão e mostra os túneis por um instante. O problema é que os Blind Stalkers lá embaixo caçam pelo som, então cada pulso, cada passo e cada golpe da picareta podem aproximá-los. Em cada andar você procura as relíquias de eco douradas e depois chega ao elevador. Iscas atraem os caçadores para longe, sinalizadores dão uma luz discreta, e agachar-se mantém você em silêncio. São dez andares, e os túneis mudam entre as partidas.",
+  "instructions": "Ande com W A S D e olhe com o mouse. Espaço envia um pulso de sonar, Shift agacha, E coleta e usa a picareta, Q arremessa uma isca e F arremessa um sinalizador. Encontre as relíquias e depois pegue o elevador. Controles de toque estão incluídos.",
+  "guide": {
+   "intro": "Echo Depths esconde tudo no escuro e te dá um sonar que também funciona como um sino de jantar. Um pulso em Whispering Basalt, o primeiro andar, pintou as paredes de azul por um segundo e levou o medidor de ruído para Loud, com o aviso de que algo ouviu. Seu objetivo ali é encontrar duas relíquias de eco e chegar ao elevador.",
+   "tips": [
+    "Fique de olho na barra Acoustic Signature no topo. Deixe-a cair abaixo de Loud antes de emitir outro pulso.",
+    "Escaneie uma vez, memorize o formato da sala e depois agache-se com Shift. Passos agachados são silenciosos para os Stalkers.",
+    "Arremesse um sinalizador com F quando precisar de luz constante: você começa com três, e eles não fazem barulho.",
+    "Guarde uma isca para o caminho até o elevador, quando você já tiver as duas relíquias e tiver mais a perder."
+   ],
+   "faq": [
+    [
+     "Quantos andares existem?",
+     "Dez, e o layout muda entre as partidas."
+    ],
+    [
+     "O que são os pedaços dourados no primeiro andar?",
+     "O dourado marca as relíquias de eco que você precisa; as formas verdes são fragmentos, contados separadamente."
+    ],
+    [
+     "É muito assustador?",
+     "É tenso e escuro, e não sangrento, mas não é uma boa escolha para crianças pequenas."
+    ]
+   ]
+  }
+ },
+ "the-lava-ladle": {
+  "description": "The Lava Ladle é um jogo de culinária idle e aconchegante sobre uma hospedaria construída em cima de uma masmorra. Cinder, um pequeno lagarto de chapéu de chef, te mostra o lugar enquanto você mexe um grande caldeirão. A sopa é o dinheiro aqui: ela paga por ajudantes como o Pot Newt, o Bellows Toad e o Spice Mimic, e desbloqueia ingredientes como Ember, Salt e Dew. Depois de preparar 10.000 de sopa no total, a Skillet acende, os hóspedes chegam e a masmorra se abre para expedições de coleta. A partir daí, você cozinha partes de monstros em 54 pratos, alimenta aventureiros ou desce você mesmo. Mais tarde, você pode mudar a hospedaria inteira para um vulcão e recomeçar com um bônus.",
+  "instructions": "Clique ou toque no caldeirão para fazer sopa e depois gaste-a em ajudantes e ingredientes na Cozinha. Chegue a 10.000 de sopa para abrir a Skillet e a Masmorra, cozinhar pratos ali e atender hóspedes na Hospedaria.",
+  "guide": {
+   "intro": "The Lava Ladle começa pequeno: uma mexida, uma sopa. O Pot Newt custa 15 de sopa e o Bellows Toad 100, e depois de meio minuto mexendo tínhamos 15 newts, 2 toads e 5 de sopa por segundo. O jogo de verdade começa com 10.000 de sopa preparada no total, quando a Skillet acende e a masmorra embaixo da hospedaria deixa você entrar.",
+   "tips": [
+    "Mire nos degraus de dobra impressos sob cada ajudante: um grupo de newts dobra a produção com 10 e de novo com 25.",
+    "Um Bellows Toad faz 1 de sopa por segundo contra 0,1 de um newt novo, então passe para os toads quando os newts ficarem caros.",
+    "Compre Ember primeiro (50 de sopa) para ter um ingrediente pronto quando a Skillet abrir.",
+    "A meta de 10.000 conta toda a sopa que você já preparou, então gastar não te atrasa."
+   ],
+   "faq": [
+    [
+     "O jogo continua rodando sem clicar?",
+     "Sim, seus ajudantes continuam preparando sopa a cada segundo."
+    ],
+    [
+     "Quando a masmorra abre?",
+     "Junto com a Skillet, com 10.000 de sopa acumulada."
+    ],
+    [
+     "O que acontece ao mudar para o Volcano?",
+     "É o passo de prestígio: você abre mão de sopa, ajudantes e ingredientes em troca de Obsidian, que deixa a próxima rodada mais forte."
+    ]
+   ]
+  }
+ },
+ "kaze-lightning-cut": {
+  "description": "KAZE: Lightning Cut (Corte del Rayo) é um jogo de ação com um dedo só, em que um pequeno espadachim mascarado enfrenta uma tempestade. Segurar o mouse ou o dedo deixa tudo em câmera lenta, estilo bullet time, enquanto você mira; soltar lança você pela arena, cortando cada inimigo que estiver na linha. Um acerto devolve seu dash na hora, então bons jogadores nunca param de se mexer, enquanto um erro deixa você esperando. O modo Classic envia ondas de demônios vermelhos por quatro mundos, distribui relíquias entre as lutas e termina com um chefe de duas fases chamado Zairon-09. Também há um desafio diário com a mesma seed para todos e um modo Practice.",
+  "instructions": "Segure o botão do mouse ou o dedo para mirar em câmera lenta, depois solte para dar dash e cortar. Acertar um inimigo restaura seu dash. Você tem três escudos; no Classic, você pode ativar o Second Wind para ganhar uma continuação grátis.",
+  "guide": {
+   "intro": "KAZE: Lightning Cut é construído sobre um único movimento: segure para desacelerar o tempo, solte para dar dash. Na nossa primeira partida no Classic, dois dashes limparam a onda um por 2.040 pontos e uma sequência x5, e ficar parado na onda dois custou os três escudos em segundos. O jogo recompensa alinhar os inimigos, não clicar rápido.",
+   "tips": [
+    "Espere meio segundo com o tempo desacelerado. Os demônios entram em linha uns com os outros, e um dash que atravessa três vale por três dashes.",
+    "Nunca termine um dash no meio da arena sem nada à frente; sem um acerto, seu dash precisa recarregar.",
+    "Deixe o Second Wind ativado nas primeiras partidas. Ele dá uma continuação com um escudo, e as pontuações assistidas ficam em um recorde separado.",
+    "Use o Practice para aprender a distância do dash antes de tentar o desafio diário."
+   ],
+   "faq": [
+    [
+     "É jogável no celular?",
+     "Sim, a arena é alta e o jogo inteiro é jogado com um dedo."
+    ],
+    [
+     "O jogo está em inglês?",
+     "Sim, os menus e o tutorial estão em inglês; só o logo mantém o subtítulo em espanhol."
+    ],
+    [
+     "O que é o desafio diário?",
+     "Uma partida com a mesma ordem de inimigos para todos os jogadores naquele dia."
+    ]
+   ]
+  }
  }
 }
