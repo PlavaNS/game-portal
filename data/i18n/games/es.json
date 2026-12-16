@@ -295201,8 +295201,31 @@
   }
  },
  "the-lava-ladle": {
-  "description": "The Lava Ladle is a cozy idle cooking game about an inn built above a dungeon. Cinder, a small lizard in a chef hat, shows you around while you stir a big cauldron. Soup is the money here: it pays for helpers such as the Pot Newt, the Bellows Toad and the Spice Mimic, and it unlocks ingredients like Ember, Salt and Dew. Once you have brewed 10,000 soup in total, the Skillet lights up, guests arrive and the dungeon opens for foraging trips. From there you cook monster parts into 54 dishes, feed adventurers, or go down yourself. Later you can move the whole inn to a volcano and start again with a bonus.",
-  "instructions": "Click or tap the cauldron to make soup, then spend it on helpers and ingredients in the Kitchen. Reach 10,000 soup to open the Skillet and the Dungeon, cook dishes there and serve guests in the Inn."
+  "description": "The Lava Ladle es un juego de cocina idle y acogedor sobre una posada construida encima de un calabozo. Cinder, un pequeño lagarto con gorro de chef, te enseña el lugar mientras remueves un gran caldero. La sopa es el dinero aquí: sirve para pagar ayudantes como el Pot Newt, el Bellows Toad y el Spice Mimic, y desbloquea ingredientes como Ember, Salt y Dew. Cuando hayas preparado 10.000 de sopa en total, se enciende la Skillet, llegan los huéspedes y el calabozo se abre para las expediciones de recolección. A partir de ahí cocinas partes de monstruos en 54 platos, das de comer a los aventureros o bajas tú mismo. Más adelante puedes trasladar toda la posada a un volcán y empezar de nuevo con un bonus.",
+  "instructions": "Haz clic o toca el caldero para preparar sopa, y luego gástala en ayudantes e ingredientes en la Cocina. Alcanza 10.000 de sopa para abrir la Skillet y el Calabozo, cocina platos allí y sirve a los huéspedes en la Posada.",
+  "guide": {
+   "intro": "The Lava Ladle empieza pequeño: una remoción, una sopa. El Pot Newt cuesta 15 de sopa y el Bellows Toad 100, y tras media hora removiendo teníamos 15 newts, 2 toads y 5 de sopa por segundo. El juego de verdad se abre al preparar 10.000 de sopa en total, cuando se enciende la Skillet y el calabozo bajo la posada te deja entrar.",
+   "tips": [
+    "Fíjate en los pasos de duplicación impresos bajo cada ayudante: un grupo de newts duplica su producción en 10 y de nuevo en 25.",
+    "Un Bellows Toad genera 1 de sopa por segundo frente a 0,1 de un newt nuevo, así que pasa a los toads cuando los newts se encarezcan.",
+    "Compra Ember primero (50 de sopa) para tener un ingrediente listo cuando se abra la Skillet.",
+    "La meta de 10.000 cuenta toda la sopa que hayas preparado, así que gastarla no te hace retroceder."
+   ],
+   "faq": [
+    [
+     "¿El juego sigue avanzando sin hacer clic?",
+     "Sí, tus ayudantes siguen preparando sopa cada segundo."
+    ],
+    [
+     "¿Cuándo se abre el calabozo?",
+     "Junto con la Skillet, al alcanzar 10.000 de sopa en total."
+    ],
+    [
+     "¿Qué pasa al trasladarte al Volcano?",
+     "Es el paso de prestigio: renuncias a la sopa, los ayudantes y los ingredientes a cambio de Obsidian, que hace más fuerte la siguiente partida."
+    ]
+   ]
+  }
  },
  "trazo-de-oro": {
   "description": "Trazo de Oro es un juego de acción pintado con tinta sobre un guerrero de porcelana que empuña un pincel gigante. Cada vez que arrastras y sueltas, el héroe corta en esa dirección y deja una cuerda dorada sobre el papel. Los disparos enemigos rebotan en esas cuerdas, así que tu último movimiento se convierte en tu próximo escudo. Cruza dos cuerdas y activarás el Kintsugi Seal, una onda de choque que además repara una grieta del héroe, y así es como te curas. La campaña tiene 50 niveles repartidos en cinco tierras de tinta, empezando en Kiln Court, con pájaros de papel que se lanzan en picado contra ti y combos de trazos que puedes equipar. También hay un modo infinito.",
@@ -295227,6 +295250,230 @@
     [
      "¿Puedo repetir un nivel?",
      "Sí, el botón Mapa te permite practicar cualquier nivel que hayas abierto."
+    ]
+   ]
+  }
+ },
+ "hardwood-hustle": {
+  "description": "Hardwood Hustle es un manager de baloncesto con mucho sentido del humor. La liga acaba de añadir un equipo número 31 y es tuyo, propiedad de Dewey Plunkett, que hizo su fortuna con salsa picante. Los otros 30 equipos protegen a sus cinco mejores jugadores, así que construyes una plantilla de 13 con los que quedan libres y mantienes la nómina por debajo de 135 millones de dólares. Después del draft tienes una oficina de gestión completa con traspasos, agentes libres, clasificación, estadísticas y hitos, y una temporada de 32 partidos jugada por capítulos. Antes de cada partido y otra vez en el descanso fijas el plan de juego, los emparejamientos y a quién se le da el balón en ataque. Los equipos y los jugadores son versiones de broma, no los reales.",
+  "instructions": "Haz clic o toca todo. Elige 13 jugadores en el draft de expansión o pulsa Auto-draft, y mantente por debajo del tope salarial. Abre el Plan de juego antes de cada partido y en el descanso para fijar tu alineación y los emparejamientos.",
+  "guide": {
+   "intro": "Hardwood Hustle empieza con un draft de expansión: 13 plazas, 135 millones de dólares y solo jugadores que los otros 30 equipos no protegieron. Usamos la plantilla del Auto-draft y entramos en el primer partido como los Seattle Hustlers, decimoquintos del Oeste, contra los Chicago Deep Dishes. Nuestros ocho mejores tienen una media de 71 y los suyos de 65, así que una primera victoria es realista.",
+   "tips": [
+    "Las estrellas del grupo cuestan entre 15 y 17 millones de dólares por una valoración en la zona baja de los 70. Dos o tres de ellas y jugadores de banquillo baratos encajan mejor en el tope que cinco de ellas.",
+    "Deja algo de nómina libre, porque los contratos de novatos salen del mismo tope.",
+    "Usa los filtros de posición (PG, SG, SF, PF, C) al fichar para no acabar con cuatro pívots.",
+    "Abre también el Plan de juego en el descanso. Puedes cambiar los emparejamientos ahí si uno de sus jugadores te está haciendo daño.",
+    "Crea tu propio jugador si quieres, pero ocupará una de las 13 plazas."
+   ],
+   "faq": [
+    [
+     "¿Cuánto dura una temporada?",
+     "32 partidos, divididos en capítulos de la historia. El primero se llama Leftovers."
+    ],
+    [
+     "¿Puedo saltarme el draft?",
+     "Sí, Auto-draft completa las 13 plazas dentro del tope y aun así puedes cambiar jugadores antes de terminar."
+    ],
+    [
+     "¿Son equipos y jugadores reales?",
+     "No. Los nombres son bromas y los equipos son inventados."
+    ]
+   ]
+  }
+ },
+ "abyssal-vault": {
+  "description": "Abyssal Vault: Demon Lord Defense le da la vuelta al tower defense. Tú juegas como el Señor Demonio, y las oleadas que avanzan por tus pasillos son héroes que quieren el oro de tu bóveda. Cada sala tiene huecos para secuaces de tres tribus, como el Arquero Esqueleto, el Orco y la Súcubo, y cada pasillo tiene casillas para trampas como Pinchos Emergentes y Flechas de Pared. Algunas salas están para hacerles perder el tiempo a los héroes: una taberna y una montaña rusa los desvían del camino mientras tus tropas hacen el trabajo. El oro paga las trampas, el Miedo paga al propio Señor Demonio, y los héroes capturados acaban como rehenes. El mapa 3D puede girarse para ver la mazmorra desde cualquiera de los dos lados.",
+  "instructions": "Haz clic en un hueco brillante para invocar a un secuaz y en una casilla del pasillo para construir una trampa. Gasta oro en trampas y Miedo en el Señor Demonio Supremo con los botones de la izquierda. Arrastra para mover la vista y reclama las recompensas de misiones arriba a la derecha.",
+  "guide": {
+   "intro": "Abyssal Vault: Demon Lord Defense te da un Orco gratis junto al trono y una trampa gratis en el pasillo, y luego envía a ocho héroes. Con un nuevo juego de Pinchos Emergentes junto a los secuaces iniciales, el número de rehenes pasó de uno a tres antes de que el último héroe hubiera entrado, y no habíamos gastado nada de oro.",
+   "tips": [
+    "Toma primero la invocación gratis y la trampa gratis. La barra de abajo te indica en qué hueco hacer clic.",
+    "Pon tu segunda trampa en el pasillo central. Los héroes que van hacia el trono pasan justo por encima.",
+    "Reclama las misiones arriba a la derecha en cuanto se iluminen: la primera dio 80 de oro y 40 de Miedo.",
+    "El Miedo crece solo, el oro no. Invierte el Miedo en la mejora del Señor Demonio Supremo (60) y guarda el oro para trampas (69 para el siguiente nivel de pinchos).",
+    "La línea naranja de la izquierda cuenta los huecos vacíos y las trampas sin construir, una forma rápida de ver qué se te ha olvidado."
+   ],
+   "faq": [
+    [
+     "¿Cuál es la diferencia entre oro y Miedo?",
+     "El oro construye y mejora trampas. El Miedo mejora al Señor Demonio e invoca secuaces."
+    ],
+    [
+     "¿Qué hacen la montaña rusa y la taberna?",
+     "Distraen a los héroes, que se detienen allí en vez de seguir camino a la bóveda."
+    ],
+    [
+     "¿Cuántos héroes hay en una oleada?",
+     "La primera oleada tiene ocho; el contador está junto al título."
+    ]
+   ]
+  }
+ },
+ "timberbell": {
+  "description": "Timberbell es una aventura en 3D sobre un pequeño oso con una bufanda roja. Trazas una línea a través de una isla y el oso corre siguiéndola, derribando todos los árboles que encuentra en el camino. Lleva suficientes troncos a la campana y aparecerá un puente hacia la siguiente isla. Doce campanas forman un viaje por la primavera, el verano, el otoño y el invierno. Los objetivos no dejan de cambiar: guía a tres patitos hasta casa, abre un prado de flores, enciende los faroles de una cala, haz rodar una bola de nieve para hacer un muñeco de nieve o compite contra Pip la ardilla. La miel impulsa tu progreso, y 420 de ella hacen eclosionar a un dragón llamado Dew.",
+  "instructions": "Arrastra un camino desde el oso, o toca un punto para que corra hasta allí. Las teclas de flechas y WASD también funcionan. Corre entre los árboles para recoger troncos y termina en la campana. Pulsa Esc o P para el equipo y los ajustes, y M para el sonido.",
+  "guide": {
+   "intro": "La primera isla de Timberbell necesita seis troncos. Una sola línea recta desde el oso, pasando por tres árboles hasta la campana, nos dio los seis, y el puente a la isla dos apareció. Allí la campana pide 13, así que una sola línea ya no basta.",
+   "tips": [
+    "Apunta tu línea a través de los árboles que hay entre tú y la campana. En la isla uno, tres árboles en el camino valen por todo el puente.",
+    "Cierra un bucle alrededor de un grupo de árboles. Cuando los extremos de tu línea se encuentren, recogerás todo lo que hay dentro.",
+    "En la isla dos, el medidor de rayos se llena mientras recoges. Llénalo y el oso se vuelve gigante por un momento y aplasta todo lo que tiene cerca.",
+    "Guarda miel: el dragón Dew eclosiona con 420.",
+    "En la carrera contra Pip conservas la campana aunque pierdas, pero ganar da 50 de miel."
+   ],
+   "faq": [
+    [
+     "¿Cuántas islas hay en un viaje?",
+     "Doce. Los viajes posteriores mezclan los objetivos con nuevos diseños y añaden dos vuelos extra cada uno."
+    ],
+    [
+     "¿Timberbell guarda mi progreso?",
+     "Sí, en el navegador en el que juegas. Un dispositivo nuevo o borrar los datos del sitio te hará empezar de nuevo."
+    ],
+    [
+     "Estoy perdido, ¿a dónde voy?",
+     "Deja de moverte durante unos segundos y aparecerá una mano que muestra el siguiente paso. La imagen sobre la campana se vuelve verde cuando es hora de ir allí."
+    ]
+   ]
+  }
+ },
+ "ski-game": {
+  "description": "Ski Game es un juego 3D de esquí y snowboard que funciona en el navegador. La pista principal es Zermatt Piste 36, de 2,59 km de largo y construida con datos reales de elevación, con 12 puertas que pasar, nueve saltos y un teleférico de montaña cruzando por encima de ti. Alrededor hay Pine Run, Ember Ridge y Aurora Bowl contra un rival de la CPU, un parque de rieles de 1.248 m llamado Switchback Park, un recorrido diario y el interminable White Rush. Cargas un salto antes del borde, agarras un esquí en el aire, giras o das volteretas, e intentas aterrizar limpio. Se incluyen dos esquiadores, snowboards y salas para hasta nueve amigos.",
+  "instructions": "Gira con A y D o con las flechas, agáchate con W, frena con S. Mantén Espacio y suéltalo en el borde para saltar, mantén Mayús en el aire para agarrar, y gira en el aire para girar o dar volteretas. R reinicia, C cambia la cámara. En el móvil, arrastra para girar y mantén pulsado el botón Pop.",
+  "guide": {
+   "intro": "Ski Game te deja en Zermatt Piste 36 a casi 80 km/h en menos de diez segundos. La primera puerta nos dio 100 puntos, la segunda nos llevó a 200, y luego aparecieron las flechas naranjas de la primera rampa con el aviso de mantener Espacio. A partir de ahí, la bajada trata de los aterrizajes, no de la velocidad.",
+   "tips": [
+    "No toques el giro en una rampa. Un giro brusco en el borde te manda hacia la valla, y volver a girar no lo cancela.",
+    "Mantén Espacio cuando aparezca el aviso y suéltalo cuando la barra se ponga dorada. Un impulso perfecto da más altura y 150 puntos.",
+    "Suelta W antes del borde. Mantener la posición agachada durante el despegue inicia un salto mortal hacia delante que quizá no quieras.",
+    "Los agarres cortos cuentan: mantén Mayús hasta dos segundos y luego lleva los esquíes de vuelta para el aterrizaje.",
+    "Los aterrizajes limpios seguidos pagan más cada vez, así que un derrape te cuesta doble: la mitad del salto y la racha."
+   ],
+   "faq": [
+    [
+     "¿Cómo desbloqueo Ember Ridge y Aurora Bowl?",
+     "Al principio están cerrados. Pine Run es la clasificatoria del Rival Tour, así que supera esa primero."
+    ],
+    [
+     "¿Puedo jugar a Ski Game con amigos?",
+     "Sí. Ride together abre una sala para hasta nueve riders."
+    ],
+    [
+     "¿Hay alguna diferencia entre los esquiadores?",
+     "Solo en el aspecto. Ambos esquiadores y todos los trajes usan la misma física y puntuación."
+    ]
+   ]
+  }
+ },
+ "happy-bistro-3d": {
+  "description": "Happy Bistro 3D es un juego de restaurante idle con un pequeño edificio en 3D que puedes observar desde cuatro ángulos: vista general, comedor, cocina y calle. Los clientes llegan a pie, en coche y en autobús, esperan a que les asignen mesa, comen y pagan, mientras tú decides en qué se gasta el dinero. Los chefs, camareros y cajeros se contratan y suben de nivel por separado, las mesas mejoran en calidad además de en número, y el propio edificio cambia de estilo a medida que crece, desde un bistró taiwanés hasta una machiya de Kioto y más allá. Hay 30 platos y 15 bebidas por desbloquear, y una lista de 15 objetivos que le indica a un principiante qué comprar a continuación.",
+  "instructions": "Haz clic o toca los botones de la derecha para contratar personal, comprar mesas y desbloquear platos. Toca a los chefs para que cocinen más rápido y las mesas para obtener propinas extra. Arrastra para mover la vista y desplázate para hacer zoom.",
+  "guide": {
+   "intro": "Happy Bistro 3D empieza con $500, dos chefs, un camarero y una mesa. El primer objetivo es una segunda mesa por $35, que devuelve $80, así que genera dinero de inmediato. Después añadimos un camarero por $80 y, en menos de un minuto, los clientes ya estaban sentados, esperando y comiendo.",
+   "tips": [
+    "Haz los objetivos en orden. El botón Go abre la pestaña correcta y la recompensa suele cubrir la siguiente compra.",
+    "Fíjate en el cartel Wait Seat sobre los clientes. Si lo ves, necesitas una mesa, no otro chef.",
+    "Toca al hombre del sombrero negro cuando aparezca VIP Investor. El primero valió $180.",
+    "Al principio, los niveles salen más baratos que las personas: un nivel de chef cuesta $12, un chef nuevo $120, y cocinar empieza en 12 segundos por plato.",
+    "Vigila el Stock de la parte superior. Cada plato lo usa y empiezas con 40."
+   ],
+   "faq": [
+    [
+     "¿Cuántos clientes puedo sentar?",
+     "El primer edificio tiene dos mesas. Mejora Restaurant Size por $650 para llegar a cuatro."
+    ],
+    [
+     "¿Qué significa Desire?",
+     "Cuántos transeúntes quieren entrar. Empieza en 20%, y con un deseo bajo los autobuses se quedan medio vacíos."
+    ],
+    [
+     "¿Puedo acelerar el juego?",
+     "Sí, hay un menú de velocidad junto al ajuste de idioma, en la parte superior."
+    ]
+   ]
+  }
+ },
+ "urban-gang": {
+  "description": "Urban Gang es un auto-battler dibujado en píxeles en blanco y negro, con solo tu pandilla azul y los rivales rojos en color. Tu base envía reclutas por su cuenta, y ellos recorren el mapa y capturan puntos en la calle. Tu parte es la estrategia: elige una de cuatro pandillas (Moto para velocidad, Heavy para resistencia, Shooter para alcance o Support para curación), gasta dinero en edificios y marcadores antes de la pelea, y llama a todos con All-In cuando sea el momento adecuado. Entre peleas eliges cartas de mejora, y eventos nocturnos como Acid Rain cambian las reglas. Hay 20 niveles en cuatro distritos, empezando en City Square.",
+  "instructions": "Elige una pandilla y luego un edificio con las teclas 1 a 4 o con los botones, y haz clic en el mapa para colocarlo. Pulsa Fight para empezar. Durante la pelea puedes abrir Build, cambiar la velocidad o pulsar All-In. Funciona con ratón, pantalla táctil o mando.",
+  "guide": {
+   "intro": "Urban Gang empieza en City Square con $45 y 17 puntos de territorio por los que luchar. Elegimos la pandilla Moto, pulsamos Fight sin construir nada y observamos: después de diez segundos la mayor parte del centro era nuestra, y después de veinte la pandilla roja había retrocedido por el lado derecho. Los edificios son lo que mantiene el terreno.",
+   "tips": [
+    "Gasta los $45 iniciales antes de pulsar Fight. Los edificios cuestan entre 10 y 30, así que puedes permitirte dos o tres cosas.",
+    "Un marcador amplía el área que capturas y abre una pequeña zona de construcción a su alrededor, así que es una buena primera compra.",
+    "Moto da un 20% más de velocidad y toma primero los puntos vacíos. Heavy, con un 18% más de salud, es mejor para mantenerlos.",
+    "Guarda All-In para cuando tus reclutas ya estén cerca de la base roja.",
+    "Revisa la línea de eventos debajo de la puntuación antes de colocar algo. Acid Rain estaba activo en nuestro primer nivel."
+   ],
+   "faq": [
+    [
+     "¿Controlo a los luchadores?",
+     "No. Ellos se mueven y luchan por su cuenta; tú eliges la pandilla, los edificios, las mejoras y el momento."
+    ],
+    [
+     "¿Cuántos niveles hay?",
+     "Veinte, en cuatro distritos de cinco."
+    ],
+    [
+     "¿Se puede jugar con mando?",
+     "Sí, los menús muestran los botones del mando junto a los del teclado."
+    ]
+   ]
+  }
+ },
+ "gumivoo": {
+  "description": "Gumivoo es un puzle de bloques en el que puedes cortar las piezas. Cada nivel te da un tablero cuadrado y unos cuantos bloques de gelatina que no se pueden girar y nunca encajan del todo. Coloca los que sí encajan, luego coge las tijeras, corta una gelatina por una línea recta y usa las dos mitades para cerrar los últimos huecos. Cada corte y cada colocación cuentan como un movimiento, y terminar con menos movimientos te da tres estrellas. Los niveles se reparten por islas de caramelo: Bahía de Fresa, Cielos de Macarón, Cayo de Pudín de Mango y Costa de Tarta de Limón. Hay un puzle diario en tres dificultades, y el Contrarreloj se abrirá más adelante.",
+  "instructions": "Arrastra una gelatina hasta el tablero. Para dividir una, pulsa Cortar, elige la gelatina, selecciona una línea y pulsa Cortar aquí. Usa la flecha para deshacer y la bombilla para una pista. Llena todos los cuadrados para completar el nivel.",
+  "guide": {
+   "intro": "Gumivoo se explica solo en el nivel 1. La L roja y la barra verde caen sobre sus contornos punteados, lo que llena seis de los nueve cuadrados, y luego sobra una gelatina azul de tres casillas sin sitio donde ir. Córtala una vez en una de uno y otra de dos, y ambas mitades encajan. Son cinco movimientos con el corte, justo el límite para las tres estrellas.",
+   "tips": [
+    "Coloca primero las piezas que encajan enteras. Los huecos que quedan abiertos te indican dónde cortar la última.",
+    "Cuenta el hueco antes de usar las tijeras. Un cuadrado libre más dos en columna significa un corte de 1 + 2.",
+    "Las piezas nunca giran, así que una barra tumbada no puede llenar un hueco vertical a menos que la cortes en cuadrados sueltos.",
+    "Usa Siguiente línea en la ventana de corte para ver todos los cortes posibles antes de pulsar Cortar aquí.",
+    "Desactiva los contornos con Ocultar contornos si quieres que los primeros niveles sean un puzle de verdad."
+   ],
+   "faq": [
+    [
+     "¿Cómo consigo tres estrellas?",
+     "Llena el tablero con no más movimientos que los que aparecen debajo de él. Tanto los cortes como las colocaciones cuentan."
+    ],
+    [
+     "¿Puedo girar una gelatina?",
+     "No. Las piezas mantienen su dirección, por eso el corte es tan importante."
+    ],
+    [
+     "¿Necesito una cuenta o pagar algo?",
+     "No. Todos los puzles son gratis y sin cuenta. La única compra es un paquete opcional de soluciones reveladas."
+    ]
+   ]
+  }
+ },
+ "turnbell": {
+  "description": "Turnbell es un pequeño puzle de lógica sobre una fila de campanas de latón. Algunas cuelgan boca abajo y las notas están desordenadas. Debajo de ellas hay corchetes: elige uno y las dos o tres campanas situadas encima intercambian su posición de extremo a extremo y se voltean al mismo tiempo. Iguala las notas objetivo de izquierda a derecha con todas las campanas en posición normal. Hay 16 niveles con nombres como Small Hours, Rain on Tin, The Night Train y Bellfounder, cada uno con un par, el menor número posible de turnos. Puedes escuchar el objetivo y tu propia fila, pero cada nota también se muestra con letras y colores, así que funciona con el sonido apagado.",
+  "instructions": "Haz clic o toca un corchete para girar las campanas situadas encima, o usa Tab y Enter. Iguala la fila objetivo con todas las campanas en posición normal. Deshacer, Reiniciar y Pista están debajo de las campanas, y el menú de arriba a la derecha permite elegir un nivel.",
+  "guide": {
+   "intro": "Turnbell empieza con G, E y C colgando boca abajo y D ya en su sitio. Un giro del primer corchete de tres campanas las pone en orden C, E, G y en posición normal en el mismo movimiento, que es el par del nivel uno. Ese doble efecto, orden y dirección a la vez, es todo el juego.",
+   "tips": [
+    "Cuenta primero las campanas boca abajo. Un corchete de dos cambia dos de ellas, un corchete de tres cambia tres.",
+    "Girar el mismo corchete dos veces te devuelve a donde estabas, así que nunca uses uno dos veces seguidas.",
+    "Un giro de tres campanas deja la campana del medio en su sitio y solo la voltea. Úsalo cuando una campana ya está en el lugar correcto pero boca abajo.",
+    "Termina un nivel como puedas, luego usa Reiniciar y busca el par.",
+    "Si pierdes la pista de las letras, sigue los colores: cada nota conserva el suyo."
+   ],
+   "faq": [
+    [
+     "¿Cuántos niveles tiene Turnbell?",
+     "Dieciséis, desde First Chime hasta Bellfounder, y puedes elegirlos desde el menú."
+    ],
+    [
+     "¿Necesito sonido?",
+     "No. Las notas se muestran con letras y colores, y el sonido es un extra."
+    ],
+    [
+     "¿Qué es el par?",
+     "El menor número de turnos en que se puede resolver un nivel. Superar el par también completa el nivel."
     ]
    ]
   }
