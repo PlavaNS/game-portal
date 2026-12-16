@@ -1015,3 +1015,6 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .st-for{margin:28px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
 .st-for h2{margin-top:0}
 .st-for pre{white-space:pre-wrap;word-break:break-all}
+.g-embed{margin:18px 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.g-embed summary{cursor:pointer;font-weight:700}
+.g-embed textarea{width:100%;box-sizing:border-box;font:12px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:8px 0;resize:vertical}

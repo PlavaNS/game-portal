@@ -1025,6 +1025,11 @@ function emitContent() {
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
       ${PLAY_NOTES[g.slug] ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
       ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
+      ${g.own ? (() => {
+        const src = /^https?:/.test(g.embed) ? g.embed : abs(g.embed.replace(/^\/(es|pt|de|fr|zh)\//, '/'));
+        const code = `<iframe src="${src}" width="960" height="540" style="border:0;max-width:100%;aspect-ratio:16/9;height:auto" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="lazy" title="${g.title}"></iframe>\n<p><a href="${abs('/games/' + g.slug + '/')}">Play ${g.title} on ${cfg.name}</a></p>`;
+        return `<details class="g-embed"><summary>${esc(tr('Embed this game on your site'))}</summary><p>${esc(tr('Free to use on your blog, class page or forum. Copy the code and paste it into your page.'))}</p><textarea readonly rows="4" onclick="this.select()">${esc(code)}</textarea><button type="button" class="btn" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied'">${esc(tr('Copy the code'))}</button></details>`;
+      })() : ''}
       ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
       <p class="chips">${catLinks}${tagText}</p>
       <h2>${esc(tr('Game info'))}</h2>
