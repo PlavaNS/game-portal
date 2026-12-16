@@ -1259,37 +1259,44 @@ if (LANG === 'en') {
     const badgeTarget = live.length > 1 ? abs(`/studio/${sslug}/`) : abs(`/games/${(live[0] || list[0]).slug}/`);
     const cards = list.map(g => {
       const href = u('/games/' + g.slug + '/');
-      const rating = g.studioRating && g.studioRating.note ? `<p class="st-note">&ldquo;${esc(g.studioRating.note)}&rdquo;</p>` : '';
-      const score = g.studioRating ? `<p class="st-score">Gameplay ${g.studioRating.gameplay}/10 &middot; Controls ${g.studioRating.controls}/10 &middot; Visuals ${g.studioRating.visuals}/10</p>` : '';
+      const img = esc(small(g.cover || g.thumb || ''));
+      const r = g.studioRating;
+      const note = r && r.note ? `<p class="st-note">&ldquo;${esc(r.note)}&rdquo;</p>` : '';
+      const score = r ? `<p class="st-score"><span>Gameplay <b>${r.gameplay}</b></span><span>Controls <b>${r.controls}</b></span><span>Visuals <b>${r.visuals}</b></span></p>` : '';
       const gone = !all.some(x => x.slug === g.slug);
-      return `<article class="st-game">
-  <a class="st-cover" href="${href}"><img src="${esc(g.thumb || '')}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-  <div class="st-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
-  <p>${esc(g.short || '')}</p>${rating}${score}
-  <p class="muted">Published ${esc(g.added || '')}${(g.tags || []).length ? ' &middot; ' + g.tags.slice(0, 4).map(t => esc(t)).join(', ') : ''}</p></div>
+      const cats = [g.category, ...(g.extraCats || [])].filter(Boolean).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
+      const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return g.added || ''; } })();
+      return `<article class="il-card">
+<a class="il-media" href="${href}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="il-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
+<p class="il-desc">${esc(g.short || '')}</p>${note}${score}
+<p class="il-cats">${cats}</p>
+<div class="il-foot"><span class="il-date">Added ${esc(day)}</span>${gone ? '' : `<a class="btn" href="${href}">\u25B6 Play</a>`}</div></div>
 </article>`;
     }).join('');
-    const siteLine = site
-      ? `<p><strong>${esc(name)} on the web:</strong> <a href="${esc(site)}" rel="noopener" target="_blank">${esc(site.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a></p>`
-      : `<p class="muted">We do not have a website on file for ${esc(name)}. If this is you, <a href="mailto:${esc(cfg.contactEmail)}">send us the link</a> and we will add it.</p>`;
+    const siteHost = site ? esc(site.replace(/^https?:\/\//, '').replace(/\/$/, '')) : '';
     const n = list.length;
-    const html = `<p class="lead">${esc(name)} has ${n === 1 ? 'one game' : n + ' games'} on ${esc(cfg.name)}. ${n === 1 ? 'It was' : 'They were'} sent in by the developer and played by a person here before going up, and the notes below are ours, written after playing.</p>
-${siteLine}
-<p class="muted">First published here ${esc(first.added || '')}${n > 1 ? `, most recently ${esc(latest.added || '')}` : ''}.</p>
+    const fmt = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return d || ''; } };
+    const html = `<div class="sg-proof"><div><b>${n}</b><span>${n === 1 ? 'game' : 'games'} on ${esc(cfg.name)}</span></div><div><b>${esc(fmt(first.added))}</b><span>first published here</span></div>${n > 1 ? `<div><b>${esc(fmt(latest.added))}</b><span>most recent</span></div>` : ''}<div><b>Played</b><span>by a person before going up</span></div></div>
 <h2>${n === 1 ? 'The game' : 'The games'}</h2>
-${cards}
-<h2>For ${esc(name)}</h2>
+<div class="il-grid">${cards}</div>
+${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)}. If this is you, <a href="mailto:${esc(cfg.contactEmail)}">send us the link</a> and we will add it.</p>`}
+<section class="st-for"><h2>For ${esc(name)}</h2>
 <p>This page is yours as much as ours. If you want to point at it from your own site or press kit, here is the badge:</p>
+<p><img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"></p>
 <pre class="bdg-code"><code>&lt;a href="${badgeTarget}" target="_blank" rel="noopener"&gt;&lt;img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"&gt;&lt;/a&gt;</code></pre>
-<p>More badges, including the Indie Game of the Week and Month ones, are on the <a href="${u('/badge/')}">badges page</a>. Made something new? <a href="${u('/submit-game/')}">Send it over</a> — same deal, free and non-exclusive.</p>`;
+<p>More badges, including the Indie Game of the Week and Month ones, are on the <a href="${u('/badge/')}">badges page</a>. Made something new? <a href="${u('/submit-game/')}">Send it over</a>: same deal, free and non-exclusive.</p></section>`;
+    const studioHero = { eyebrow: 'Indie studio', seoTitle: `${name}: games on ${cfg.name}`,
+      lead: `${n === 1 ? 'One game' : n + ' games'} by ${esc(name)}, sent in by the developer and played by a person here before going up. The notes are ours, written after playing.`,
+      cta: `${site ? `<a class="btn" href="${esc(site)}" rel="noopener" target="_blank">Visit ${siteHost}</a>` : ''}<a class="ghost-cta" href="${ur('/indie-games/')}">All indie games</a>` };
     const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} games on ${cfg.name}`,
       url: abs(`/studio/${sslug}/`),
       about: { '@type': 'Organization', name, ...(site ? { url: site } : {}) },
       hasPart: list.map(g => ({ '@type': 'VideoGame', name: g.title, url: abs('/games/' + g.slug + '/') })) };
-    textPage(`studio/${sslug}`, `${name} — games on ${cfg.name}`,
+    textPage(`studio/${sslug}`, name,
       html,
       `Every browser game by ${name} published on ${cfg.name}: what each one is, how it plays and where to find the developer. Free, no download.`,
-      [ld], 0.5);
+      [ld], 0.5, studioHero);
   }
 }
 

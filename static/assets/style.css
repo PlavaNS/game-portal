@@ -1007,3 +1007,11 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .g-note .g-note-by{margin-top:6px;font-size:13px;color:var(--muted)}
 .g-dev{border-left-color:#ffb020}
 .g-dev p:first-of-type{font-style:italic}
+/* studio pages: notes and scores inside il-card */
+.il-card .st-note{font-style:italic;color:var(--muted);font-size:.92rem;margin:.4rem 0}
+.il-card .st-score{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0;font-size:.8rem}
+.il-card .st-score span{background:var(--chip,rgba(127,127,127,.12));border-radius:999px;padding:.15rem .55rem;color:var(--muted)}
+.il-card .st-score b{color:var(--text,inherit)}
+.st-for{margin:28px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+.st-for h2{margin-top:0}
+.st-for pre{white-space:pre-wrap;word-break:break-all}
