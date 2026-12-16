@@ -28,14 +28,16 @@ VCLOCK = open(os.path.join(HERE, 'vclock.js')).read()
 
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-socketserver.ThreadingTCPServer.allow_reuse_address = True
-srv = socketserver.ThreadingTCPServer(('127.0.0.1', PORT), functools.partial(Q, directory=ROOT))
-srv.daemon_threads = True
-threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{PORT}/play/{slug}/'
 
 spec = importlib.util.spec_from_file_location('bot', os.path.join(HERE, 'bots', f'{slug}.py'))
 bot = importlib.util.module_from_spec(spec); spec.loader.exec_module(bot)
+W, H = getattr(bot, 'VIEW', (W, H))        # (1080, 850) fills the Short's game band 1:1, so nothing is upscaled
+OFFLINE = getattr(bot, 'OFFLINE_AUDIO', False)   # common.OFFLINE_AUDIO: the game's whole sound graph, rendered sample-exact
+socketserver.ThreadingTCPServer.allow_reuse_address = True
+srv = socketserver.ThreadingTCPServer(('127.0.0.1', PORT), functools.partial(Q, directory=getattr(bot, 'ROOT', ROOT)))
+srv.daemon_threads = True
+threading.Thread(target=srv.serve_forever, daemon=True).start()
 AUDIO = getattr(bot, 'AUDIO', [])          # e.g. ['audio.sfx', 'audio.music']: objects whose functions make sound
 
 # logs every call to a sound function with its virtual time (installed after the game scripts ran)
@@ -51,9 +53,10 @@ nframes = int(secs * FPS)
 
 with sync_playwright() as p:
     # ---------- pass 1: frames on a virtual clock ----------
-    br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    br = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', *getattr(bot, 'ARGS', [])])
     ctx = br.new_context(viewport={'width': W, 'height': H})
     ctx.add_init_script(VCLOCK)
+    if OFFLINE: ctx.add_init_script(OFFLINE)
     page = ctx.new_page()
     for pattern, fn in getattr(bot, 'ROUTES', {}).items(): page.route(pattern, fn)
     page.goto(URL, wait_until='load')
@@ -70,13 +73,17 @@ with sync_playwright() as p:
         page.screenshot(path=f'{frames}/f{i:05d}.jpg', type='jpeg', quality=92)
     alog = page.evaluate('window.__alog || []') if AUDIO else []
     save = page.evaluate("() => JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])))")
+    wav = os.path.join(tmp, 'a.wav')
+    if OFFLINE:
+        import base64
+        pcm = base64.b64decode(page.evaluate('a => window.__renderAudio(a[0], a[1])', [t0v / 1000, secs]))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 's16le', '-ar', '48000', '-ac', '2', '-i', '-', '-af', f'adelay=350:all=1', wav], input=pcm, check=True)
     br.close()
     events = [[(e[0] - t0v) / 1000.0] + e[1:] for e in alog]
     events = [e for e in events if -0.5 <= e[0] <= secs]
     print('frames', nframes, 'sound events', len(events), 'highlights', highlights)
 
     # ---------- pass 2: replay the same sounds in real time and record them ----------
-    wav = os.path.join(tmp, 'a.wav')
     if events:
         subprocess.run('pulseaudio --check || pulseaudio -D --exit-idle-time=-1 --system=false', shell=True)
         subprocess.run('pactl load-module module-null-sink sink_name=rec >/dev/null 2>&1; pactl set-default-sink rec', shell=True)
@@ -107,6 +114,6 @@ else:
     inputs += ['-f', 'lavfi', '-t', str(secs), '-i', 'anullsrc=r=48000:cl=stereo']; amap = ['-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-shortest']
 subprocess.run(['ffmpeg', '-y', '-v', 'error', *inputs, *amap, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16',
                 '-pix_fmt', 'yuv420p', '-r', str(FPS), out], check=True)
-json.dump({'highlights': highlights, 'sound_events': len(events)}, open(out + '.json', 'w'))
+json.dump({'highlights': highlights, 'sound_events': len(events), 'size': [W, H], **getattr(bot, 'META', {})}, open(out + '.json', 'w'))
 shutil.rmtree(tmp, ignore_errors=True)
 print('STATS', {'highlights': highlights, 'sound_events': len(events), 'out': out})

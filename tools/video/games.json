@@ -25,10 +25,17 @@
    "slug": "balls-of-glory",
    "title": "Balls of Glory",
    "bot": true,
-   "rig": "Capture with the Balls of Glory rig (repo PlavaNS/balls-of-glory-showcase, tools/shorts/, README there: headed Chromium + PulseAudio, window.__X hook, real human-like play). Then compose with tools/video/compose.py so the CTA says ilovewebgames.com. Rules from memory /areas/balls-of-glory.md: different skin AND different music/levels every clip, never blurry, no religious words, commentator never cut mid-sentence.",
+   "rig": "bots/balls-of-glory.py (real mouse play, needs PlavaNS/balls-of-glory-showcase cloned next to this repo). BOG_SKIN=<id> : different skin every clip; world, music and lines are random. Used skins: duck (2026-12-16). No religious words; commentator never cut mid-sentence (compose.py handles it); brand-named worlds are skipped.",
    "pitch": "Semi-vulgar comic 3D wall-dodger: squeeze your balls through the holes before the wall hits.",
-   "used_hooks": [],
-   "uploads": []
+   "used_hooks": [
+    "We publish weird. How weird is your web game?"
+   ],
+   "uploads": [
+    {
+     "date": "2026-12-16",
+     "url": "https://youtube.com/shorts/PBZQDgvMTS0"
+    }
+   ]
   },
   {
    "slug": "bubble-wrap",
@@ -48,10 +55,17 @@
   {
    "slug": "bonkers-arena",
    "title": "Bonkers Arena",
-   "bot": false,
+   "bot": true,
    "pitch": "Bump everyone off a shrinking neon platform. Last ball standing wins.",
-   "used_hooks": [],
-   "uploads": []
+   "used_hooks": [
+    "6 balls. 1 arena. Last one rolling wins."
+   ],
+   "uploads": [
+    {
+     "date": "2026-12-16",
+     "url": "https://youtube.com/shorts/5jCkVFHvbIk"
+    }
+   ]
   },
   {
    "slug": "forever-dunk",
@@ -71,10 +85,17 @@
   {
    "slug": "wall-of-riddles",
    "title": "Wall of Riddles",
-   "bot": false,
+   "bot": true,
    "pitch": "An escape-room wall of riddles from a real escape room studio.",
-   "used_hooks": [],
-   "uploads": []
+   "used_hooks": [
+    "This wall of chests is a web game. Where is yours?"
+   ],
+   "uploads": [
+    {
+     "date": "2026-12-16",
+     "url": "https://youtube.com/shorts/abOwO1FR5sE"
+    }
+   ]
   }
  ]
 }

@@ -34,13 +34,14 @@ CTA = {
 
 # ---- pick the best window ----
 length = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cap]).decode())
-hl = []
-try: hl = json.load(open(cap + '.json')).get('highlights', [])
-except Exception: pass
+meta = json.load(open(cap + '.json')) if os.path.exists(cap + '.json') else {}
+hl = meta.get('highlights', [])
 starts = [x / 2 for x in range(0, int(max(0, length - DUR) * 2) + 1)] or [0]
 score = lambda s: sum(1 for h in hl if s + 1.5 <= h <= s + DUR - END - .5)
-start = max(starts, key=lambda s: (score(s), -abs(s - 3)))
+cut = lambda s: sum(1 for x in meta.get('talk', []) if abs(x - s) < .1 or s + DUR - 1 <= x <= s + DUR)   # speech cut off at either end
+start = max(starts, key=lambda s: (score(s) - (1.5 if cut(s) else 0), -abs(s - 3)))
 gameplay = DUR - END
+band = 'copy' if meta.get('size', [0])[0] == 1080 else 'crop=960:720:120:0,scale=1080:810:flags=lanczos'   # 1080 wide captures go in 1:1
 
 # ---- overlays rendered from HTML (real fonts, crisp text) ----
 css = f"""@font-face{{font-family:L;src:url(data:font/woff2;base64,{b64(FONT)}) format('woff2')}}
@@ -50,7 +51,7 @@ pages = {
  'over': f"""<style>{css}
  .hook{{position:absolute;top:150px;left:60px;right:60px;text-align:center;font-size:84px;line-height:1.05}}
  .cta{{position:absolute;top:1385px;left:0;right:0;text-align:center}}
- .pill{{display:inline-block;background:linear-gradient(90deg,#ff3d8b,#8a3dff);border-radius:999px;padding:22px 48px;font-size:58px;box-shadow:0 10px 40px rgba(138,61,255,.55)}}
+ .pill{{display:inline-block;max-width:940px;background:linear-gradient(90deg,#ff3d8b,#8a3dff);border-radius:999px;padding:22px 48px;font-size:58px;box-shadow:0 10px 40px rgba(138,61,255,.55)}}
  .sub{{margin-top:22px;font-size:40px;opacity:.95}}</style>
  <div class="hook o">{hook}</div>
  <div class="cta"><div class="pill o">{CTA['pill']}</div><div class="sub o">{CTA['sub']}</div></div>""",
@@ -71,7 +72,7 @@ with sync_playwright() as p:
 fc = (
  f"[0:v]trim=start={start}:duration={DUR},setpts=PTS-STARTPTS,split=2[a][b];"
  "[a]scale=-2:1920,crop=1080:1920,boxblur=28:3,eq=brightness=-0.18:saturation=1.25[bg];"
- "[b]crop=960:720:120:0,scale=1080:810:flags=lanczos[fg];"
+ f"[b]{band}[fg];"
  "[bg][fg]overlay=0:520[v1];"
  f"[v1][1:v]overlay=0:0:enable='lt(t,{gameplay})'[v2];"
  f"[v2][2:v]overlay=0:0:enable='gte(t,{gameplay})'[v3];"
@@ -82,4 +83,4 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', cap, '-loop', '1', '-i', f'
     '-filter_complex', fc, '-map', '[v]', '-map', '[au]', '-t', str(DUR), '-r', '30',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '9M', '-bufsize', '18M', '-profile:v', 'high',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
-print(json.dumps({'out': out, 'start': start, 'highlights_in_clip': score(start), 'bytes': os.path.getsize(out), 'mode': MODE}))
+print(json.dumps({'out': out, 'start': start, 'highlights_in_clip': score(start), 'cuts_speech': cut(start), 'bytes': os.path.getsize(out), 'mode': MODE}))

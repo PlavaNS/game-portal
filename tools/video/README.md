@@ -15,7 +15,13 @@ python3 tools/video/compose.py /tmp/cap.mp4 <slug> "<Title>" "<hook, use <br> fo
   gameplay, "PLAY FREE: ilovewebgames.com" pill, end card with the site logo.
 - ALWAYS look at 4 frames of the result before uploading (blurry, empty or broken = do not upload).
 
+Balls of Glory needs no separate rig any more: clone PlavaNS/balls-of-glory-showcase next to this repo and run
+`BOG_SKIN=<skin id> python3 tools/video/capture.py balls-of-glory 48 /tmp/cap.mp4` (other skin every clip; world and music are random).
+Bots with `OFFLINE_AUDIO` (balls-of-glory, wall-of-riddles) need no xvfb/PulseAudio: the sound is rendered from the game's own audio graph.
+
 ## A new bot
+Helpers in `common.py`: `virtual_time` (timers and CSS animations follow the virtual clock), `show_cursor`, `google_fonts`
+(fonts.googleapis.com is blocked in the container), `OFFLINE_AUDIO`. Use `VIEW = (1080, 850)`: it fills the game band 1:1, nothing is upscaled.
 `bots/<slug>.py` defines `ROUTES` (inject `window.__X=c=>eval(c)` into the game script so the bot can
 read state, see ball-ball-away.py), optional `prepare(page)` and `play(page, secs)` returning
 `{'highlights': [seconds,...]}`. Input must be what a player does (mouse/keys), never state edits.
@@ -29,3 +35,7 @@ branch (force-replaced every run, never merged): push it, then in the Studio upl
 If Studio says "Oops, you don't have permission", switch channel at youtube.com/channel_switcher.
 Links in Shorts descriptions are not clickable; the on-screen URL and the channel links do the work,
 so the description link carries utm_source=youtube&utm_medium=shorts&utm_campaign=<slug> for GA4.
+
+Comments: YouTube does not allow comments on a scheduled (still private) video. Those entries carry `"comment": "pending"` in
+`data/shorts-log.json`: the next run starts by posting and pinning their first comment, then removes the field.
+youtube.com can be on another channel than Studio: switch at youtube.com/channel_switcher before commenting, switch back after.
