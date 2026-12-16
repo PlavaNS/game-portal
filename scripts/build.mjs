@@ -384,7 +384,7 @@ const community = readJSON(path.join(ROOT, 'data/community-games.json'), []).map
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
-  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null,
+  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 games.unshift(...community);
@@ -999,7 +999,7 @@ function emitContent() {
         <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="256" height="192">
         <h1>${esc(g.title)}</h1>${g.community ? `
         <p class="indie-badge">🧑‍💻 ${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
-        <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
+        ${g.external ? `<a class="btn big" href="${esc(g.embed)}" target="_blank" rel="noopener">▶ ${esc(tr('Play now'))} ↗</a>\n        <p class="desk-note">${esc(tr('Opens on the developer\'s site in a new tab'))}</p>` : `<button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>`}${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
       </div>
     </div>
     <div class="bar">
@@ -1025,11 +1025,6 @@ function emitContent() {
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
       ${PLAY_NOTES[g.slug] ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
       ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
-      ${g.own ? (() => {
-        const src = /^https?:/.test(g.embed) ? g.embed : abs(g.embed.replace(/^\/(es|pt|de|fr|zh)\//, '/'));
-        const code = `<iframe src="${src}" width="960" height="540" style="border:0;max-width:100%;aspect-ratio:16/9;height:auto" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="lazy" title="${g.title}"></iframe>\n<p><a href="${abs('/games/' + g.slug + '/')}">Play ${g.title} on ${cfg.name}</a></p>`;
-        return `<details class="g-embed"><summary>${esc(tr('Embed this game on your site'))}</summary><p>${esc(tr('Free to use on your blog, class page or forum. Copy the code and paste it into your page.'))}</p><textarea readonly rows="4" onclick="this.select()">${esc(code)}</textarea><button type="button" class="btn" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='Copied'">${esc(tr('Copy the code'))}</button></details>`;
-      })() : ''}
       ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
       <p class="chips">${catLinks}${tagText}</p>
       <h2>${esc(tr('Game info'))}</h2>

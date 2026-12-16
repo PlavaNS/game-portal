@@ -271,6 +271,7 @@ table.cmp tbody th{white-space:nowrap}
 :root[data-theme=light] .about p{color:#33365a}
 :root[data-theme=light] .card:hover,:root[data-theme=light] .card:focus-visible{box-shadow:0 10px 26px #1a1d4033}
 :root[data-theme=light] .indie-badge{color:#9a6a00}
+:root[data-theme=light] .stage-ui .indie-badge{color:#ffd23f;background:#0008;border-color:#ffd23f88}
 :root[data-theme=light] .indie-row{background:linear-gradient(180deg,#ffd23f22,transparent)}
 :root[data-theme=light] .sg-net{background:#fff}
 :root[data-theme=light] .consent{box-shadow:0 10px 40px #1a1d4033}
@@ -1015,6 +1016,3 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .st-for{margin:28px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
 .st-for h2{margin-top:0}
 .st-for pre{white-space:pre-wrap;word-break:break-all}
-.g-embed{margin:18px 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-.g-embed summary{cursor:pointer;font-weight:700}
-.g-embed textarea{width:100%;box-sizing:border-box;font:12px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:8px 0;resize:vertical}
