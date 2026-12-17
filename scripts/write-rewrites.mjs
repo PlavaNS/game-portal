@@ -26,7 +26,8 @@ const save = () => fs.writeFileSync(path.join(ROOT, FILE), JSON.stringify(out, n
 
 const prio = (() => { try { return fs.readFileSync(path.join(ROOT, 'data/priority-slugs.txt'), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).join(',').split(',').map(x => x.trim()).filter(Boolean); } catch { return []; } })();
 const rank = new Map(prio.map((s, i) => [s, i]));
-const cand = games.filter(g => g.slug && guides[g.slug] && !out[g.slug] && String(g.description || '').length >= 80);
+// our own and submitted games already have text written by us after playing them
+const cand = games.filter(g => g.slug && g.source !== 'community' && g.source !== 'ours' && !g.own && guides[g.slug] && !out[g.slug] && String(g.description || '').length >= 80);
 cand.sort((a, b) => (rank.has(a.slug) ? rank.get(a.slug) : 1e9) - (rank.has(b.slug) ? rank.get(b.slug) : 1e9));
 const todo = cand.slice(0, COUNT);
 console.log(`games: ${games.length}, rewritten: ${Object.keys(out).length}, candidates: ${cand.length}, writing now: ${todo.length}`);
