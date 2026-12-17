@@ -65,7 +65,7 @@ async function write(g) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     if (spent() >= BUDGET) return 'budget';
     const r = await fetch(`${API}/messages`, { method: 'POST', headers: HEADERS,
-      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system: SYSTEM, messages: [{ role: 'user', content: user }] }) });
+      body: JSON.stringify({ model: MODEL, max_tokens: 4000, thinking: { type: 'disabled' }, system: SYSTEM, messages: [{ role: 'user', content: user }] }) });
     if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 4000 * attempt)); continue; }
     if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
     const j = await r.json();
