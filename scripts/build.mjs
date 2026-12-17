@@ -409,6 +409,9 @@ for (const g of games) {
   if (g.community) g.firstSeen = g.added || firstSeen[g.slug] || TODAY;
   else g.firstSeen = firstSeen[g.slug] || TODAY;
 }
+// partner control lists that were wrong when we played the game (data/instructions.json: slug -> corrected text)
+const INSTRUCTIONS = readJSON(path.join(ROOT, 'data/instructions.json'), {});
+for (const g of games) if (INSTRUCTIONS[g.slug]) g.instructions = INSTRUCTIONS[g.slug];
 const all = [...ours, ...games];
 // 14.11.2026: marketing copy says "10,000+" (floor to the nearest thousand) instead of the exact,
 // slightly-fluctuating live count, to match the "Top 10,000" positioning without ever overclaiming.
