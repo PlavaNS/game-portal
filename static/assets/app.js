@@ -52,12 +52,15 @@
 
   // our own anonymous counter (no cookies, no personal data): which categories people open and which games they start.
   // The daily build reads the totals to order the menu and the Most played lists.
-  const count = (kind, slug) => { try {
+  // INP: a tap has to paint first. Anything that only reports what happened (counter, analytics,
+  // the recently-played list) runs after that frame, never inside the click handler itself.
+  const afterPaint = fn => requestAnimationFrame(() => setTimeout(fn, 0));
+  const count = (kind, slug) => afterPaint(() => { try {
     const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
     fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/site_events', { method: 'POST', keepalive: true,
       headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ kind, slug }) }).catch(() => {});
-  } catch {} };
+  } catch {} });
   { const m = location.pathname.match(/^\/(?:[a-z]{2}\/)?c\/([a-z0-9-]+)\/(?:\d+\/)?$/); if (m) count('cat', m[1]); }
   // recently played row
   const recent = store.get('recent', []);
@@ -114,8 +117,10 @@
       return f;
     };
     const play = () => {
-      remember();
-      try { window.gtag && gtag('event', 'play_game', { game_id: info.id, game_title: info.title }); } catch {}
+      afterPaint(() => {
+        remember();
+        try { window.gtag && gtag('event', 'play_game', { game_id: info.id, game_title: info.title }); } catch {}
+      });
       count('play', info.id);
       if (mobile()) {
         const ov = document.createElement('div');

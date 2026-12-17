@@ -1,6 +1,6 @@
 :root{
   --bg:#0d1117;--bg2:#161d27;--card:#1c2431;--line:rgba(255,255,255,0.09);--text:#f8fafc;--muted:#94a3b8;
-  --accent:#ff3d6e;--btn:#d81b4f;--topbg:#0d1117f0;--accent2:#ffd34d;--good:#3ddc97;--radius:14px;--side:0px;--top:60px;
+  --accent:#ff3d6e;--btn:#d81b4f;--topbg:#0d1117f0;--accent2:#ffd34d;--num1:#ff3d6e;--num2:#ffd34d;--good:#3ddc97;--radius:14px;--side:0px;--top:60px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -266,7 +266,7 @@ table.cmp tbody th{white-space:nowrap}
 :root[data-theme=light] .theme-btn .t-light{display:inline}
 :root[data-theme=light] .theme-btn .t-dark{display:none}
 /* light mode */
-:root[data-theme=light]{--bg:#f6f7fc;--bg2:#ffffff;--card:#e9ebf6;--line:#d8dbec;--text:#16182e;--muted:#5b6080;--topbg:#f6f7fcee;color-scheme:light}
+:root[data-theme=light]{--bg:#f6f7fc;--bg2:#ffffff;--card:#e9ebf6;--line:#d8dbec;--text:#16182e;--muted:#5b6080;--topbg:#f6f7fcee;color-scheme:light;--num1:#d81b4f;--num2:#c2410c}
 :root[data-theme=light] .text a,:root[data-theme=light] .about a,:root[data-theme=light] .consent a{color:#b81446}
 :root[data-theme=light] .about p{color:#33365a}
 :root[data-theme=light] .card:hover,:root[data-theme=light] .card:focus-visible{box-shadow:0 10px 26px #1a1d4033}
@@ -815,7 +815,7 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .sg-proof{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
 .sg-proof div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;text-align:center}
 .sg-proof b{display:block;font-size:1.7rem;line-height:1.05;font-weight:800;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  background:linear-gradient(135deg,var(--num1),var(--num2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sg-proof span{display:block;font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.35}
 /* the one paid thing on the site, so it gets a band of its own rather than a line in a list */
 .sg-feature{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
@@ -856,7 +856,7 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .ck li{counter-increment:c;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 22px 20px 74px}
 .ck li::before{content:counter(c,decimal-leading-zero);position:absolute;left:20px;top:17px;font-size:24px;font-weight:800;
-  line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  line-height:1;background:linear-gradient(135deg,var(--num1),var(--num2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ck h3{margin:0 0 6px;font-size:1.06rem}
 .ck p{margin:0;color:var(--muted);line-height:1.6}
 .text pre{background:#1d1030;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;overflow-x:auto;
