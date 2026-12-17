@@ -65,18 +65,19 @@ async function write(g) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     if (spent() >= BUDGET) return 'budget';
     const r = await fetch(`${API}/messages`, { method: 'POST', headers: HEADERS,
-      body: JSON.stringify({ model: MODEL, max_tokens: 1500, system: SYSTEM, messages: [{ role: 'user', content: user }] }) });
+      body: JSON.stringify({ model: MODEL, max_tokens: 4000, system: SYSTEM, messages: [{ role: 'user', content: user }] }) });
     if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 4000 * attempt)); continue; }
     if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
     const j = await r.json();
     inTok += j.usage?.input_tokens || 0; outTok += j.usage?.output_tokens || 0;
+    if (j.stop_reason === 'max_tokens') continue; // cut off mid-sentence: 215 live pages had this on 17.12.2026
     const text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('').replace(/[—–]/g, ', ').trim();
     const paras = text.split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
     const n = words(text).length;
     const a = shingles(words(g.description)), b = shingles(words(text));
     let same = 0; for (const s of b) if (a.has(s)) same++;
     const overlap = b.size ? same / b.size : 1;
-    if (paras.length < 1 || paras.length > 3 || n < 55 || n > 190 || BAD.test(text) || overlap > 0.2) continue;
+    if (paras.length < 1 || paras.length > 3 || !/[.!?)"'”’]$/.test(paras.at(-1)) || n < 55 || n > 190 || BAD.test(text) || overlap > 0.2) continue;
     return paras;
   }
   return null;
