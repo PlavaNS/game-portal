@@ -13,6 +13,8 @@ python3 tools/video/compose.py /tmp/cap.mp4 <slug> "<Title>" "<hook, use <br> fo
   with real mouse/keyboard input and records screen + game audio. Writes `<out>.json` with highlight times.
 - `compose.py` picks the 22 s window with the most highlights, builds 1080x1920: hook on top, zoomed
   gameplay, "PLAY FREE: ilovewebgames.com" pill, end card with the site logo.
+- Ball Ball Away: in some runs the ball wedges inside a ceiling spike and nothing moves for the rest of the clip (check.py still says
+  SMOOTH because the particles move). Highlights that stop early in `<out>.json` = record again.
 - ALWAYS look at 4 frames of the result before uploading (blurry, empty or broken = do not upload).
 
 Balls of Glory needs no separate rig any more: clone PlavaNS/balls-of-glory-showcase next to this repo and run
