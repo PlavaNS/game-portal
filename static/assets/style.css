@@ -769,7 +769,7 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .trio,.trio2,.trio-indie{background:none;border:0;box-shadow:none;margin:0 0 8px;gap:18px}
 .trio-head{padding:0;border:0;background:none!important;text-align:left}
 .trio-head .banner{margin-bottom:0}
-.trio-item{--tc:#ff3d6e;border:1px solid var(--line)!important;border-radius:18px}
+.trio-item{--tc:#ffd34d;border:1px solid var(--line)!important;border-radius:18px}
 .trio-own{--tc:#19b4cf}.trio-day,.trio-week,.trio-month{--tc:#22c55e}.trio-iday{--tc:#17b3d6}.trio-iweek{--tc:#a855f7}.trio-imonth{--tc:#ff9f1c}
 .trio-item:hover{transform:translateY(-6px);border-color:var(--tc)!important;box-shadow:0 22px 44px -16px color-mix(in srgb,var(--tc) 70%,transparent)!important}
 .trio-media{border-radius:0;aspect-ratio:16/9}
@@ -984,7 +984,7 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .home-hero .hero-cta a.btn{color:#fff;text-decoration:none}
 /* Homepage cards match the /indie-games/ cards (14.12.2026): flat card colour, thin border, 4:3 cover, accent title, small Play button */
 .trio-item,:root[data-theme=light] .trio-item{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px;box-shadow:none!important}
-.trio-item:hover{transform:translateY(-3px);border-color:var(--accent)!important;box-shadow:0 12px 26px #0000002e!important}
+.trio-item:hover{transform:translateY(-3px);border-color:#ffd34d!important;box-shadow:0 12px 26px #0000002e!important}
 .trio-item:hover .trio-media img,.trio-item:hover .trio-media video{transform:none}
 .trio-media{aspect-ratio:4/3}
 .trio-text{padding:14px 16px 16px}
@@ -1130,3 +1130,5 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .top-nav a:hover{color:var(--accent2);border-bottom-color:var(--accent2)}
 .top-nav a.tn-hot{color:var(--accent2)}
 }
+/* Gold hover frame on game cards, matching the gold menu accent (Marko 18.12.2026) */
+.card:hover,.card:focus-visible{box-shadow:0 0 0 2px #ffd34d,0 12px 32px rgba(0,0,0,0.5)}
