@@ -795,6 +795,10 @@ function emitContent() {
       return `<a class="banner ${cls}" href="${href}"><img class="bn-art l" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span><img class="bn-art r" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"></a>`; };
     const bnOwn = banner('bn-own', ur('/our-games/'), tr('Our games'), `${ours.length} ${tr('games made by')} ${cfg.studio}`, ours);
     const bnTrend = banner('bn-trend', u('/popular/'), tr('Trending now'), tr('The games everyone is opening today'), top('hot', 4));
+    // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
+    const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
+      || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 14);
+    const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending indie games'), tr('Made by independent developers, picked by our players'), indieHot) : '';
     const bnPop = banner('bn-pop', u('/popular/'), tr('Popular games'), tr('Played the most on our site'), mostPlayed(4));
     const bnNew = banner('bn-new', u('/new/'), tr('New games'), tr('Added in the last few days'), newestOnSite(4));
     const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)} ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean));
@@ -824,6 +828,8 @@ function emitContent() {
   ${bnOwn}
   <section class="trio">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${(gotd || gotwFeat || gotm) ? `<section class="trio trio2">${featHead}${gotd}${gotwFeat}${gotm}</section>` : ''}
+  ${bnIndie}
+  ${bnIndie ? grid(indieHot) : ''}
   ${bnTrend}
   ${grid(top('hot', 18), true)}
   ${bnPop}
