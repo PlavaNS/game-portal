@@ -1162,3 +1162,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .trio-item:hover,:root[data-theme=light] .trio-item:hover{border-color:var(--hov)!important}
 /* Our games: teal marker outline turns gold on hover like every other card (18.12.2026) */
 .card.own:hover,.card.own:focus-visible{outline-color:var(--hov)}
+/* Our games marker: gold instead of teal, same accent as the rest of the site (18.12.2026) */
+.card.own{outline-color:#e0a800}
+.card.own:hover,.card.own:focus-visible{outline-color:#ffd34d}
+.card.own .badge{background:linear-gradient(135deg,#ffd34d,#e0a800);color:#1a1200}
