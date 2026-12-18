@@ -6,10 +6,11 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(D, "src")
 W, H, FPS, SR = 1080, 1920, 30, 48000
-HEAD = "/home/claude/cover/m900.ttf"            # Montserrat 900 = the site's heading font
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+HEAD = os.path.join(REPO, "tools", "video", "fonts", "Montserrat-Black.ttf")            # Montserrat 900 = the site's heading font
 GOLD = (255, 211, 77); PINK = (255, 61, 113); PURP = (168, 85, 247); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
 LINE_GAP = 0.22
-LOGO = Image.open("/home/claude/game-portal/static/assets/icon-192.png").convert("RGBA").resize((86, 86), Image.LANCZOS)
+LOGO = Image.open(os.path.join(REPO, "static", "assets", "icon-192.png")).convert("RGBA").resize((86, 86), Image.LANCZOS)
 
 def voice_lens(n):
     out = []

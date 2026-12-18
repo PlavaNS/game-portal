@@ -26,3 +26,8 @@ Marko
 I Love Web Games
 
 Check before queueing: /games/{slug}/ and /studio/{studio}/ both return 200.
+
+Submissions since 18.12.2026 can carry `screenshots` (text[], up to 3 images in the private Supabase bucket submission-shots;
+read them with the anon key as apikey + Bearer header) and `studio_about` (up to 600 chars). Before publishing: use the
+screenshots for the cover (cover standard in the ILWG plan) and the game page `screens`; copy `studio_about` unchanged into
+`"studioAbout"` of that game in data/community-games.json (it shows as "About <studio>" on the studio page).

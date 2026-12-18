@@ -7,9 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from music_upbeat import make as make_music
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
-HEAD = "/home/claude/cover/m900.ttf"
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+HEAD = os.path.join(REPO, "tools", "video", "fonts", "Montserrat-Black.ttf")
 GOLD = (255, 211, 77); PINK = (255, 61, 113); PURP = (168, 85, 247); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
-LOGO = Image.open("/home/claude/game-portal/static/assets/icon-192.png").convert("RGBA").resize((86, 86), Image.LANCZOS)
+LOGO = Image.open(os.path.join(REPO, "static", "assets", "icon-192.png")).convert("RGBA").resize((86, 86), Image.LANCZOS)
 FW, FH, FX, FY = 980, 930, 50, 330          # game card on screen
 def font(sz): return ImageFont.truetype(HEAD, sz)
 

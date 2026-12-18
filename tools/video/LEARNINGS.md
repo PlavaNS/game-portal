@@ -18,7 +18,7 @@ nightly task. Every Short description ends with 13-15 hashtags (never more than 
 #satisfying #idlegame, #riddles, #arcadegame #funnygames) + #gamedev #indiedev on submit Shorts. All 14 existing Shorts
 were re-tagged this way on 18.12.2026.
 
-Length: 8-12 s and different every time (compose.py now picks it); never the same 22 s template again.
+Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
 ## 2026-12-18 · Vela Mundi (FEATURED) · https://youtube.com/shorts/fx6jSF5ftaI
 Version published: the first 22 s cut (one gameplay shot, hook text, no voice), on Marko's call.
@@ -31,3 +31,9 @@ Version published: the first 22 s cut (one gameplay shot, hook text, no voice), 
   sailing at the midpoint; one clear subject on the cover frame.
 Apply next time: open on the single strongest visual with one subject, put a question/open loop in the first line,
 a hard visual change by second 3-6, no calm b-roll, end card on our site.
+
+## 2026-12-18 · Vela Mundi (FEATURED, approved clip style) · https://youtube.com/shorts/3qJuU09xGRU
+
+Viral IQ 58 (first Vela Short: 56), retention 68 (62). Weakest: thumbnail CTR (first frame had 2 focal points).
+Simulation with all 6 presets: +14 Viral IQ, +23% retention; biggest single gain = a pattern interrupt at ~6 s.
+Apply on the next clip Short: frame 0 = one object + max 4 words; hook leaves a question open; a hard visual change / zoom punch at ~6 s.

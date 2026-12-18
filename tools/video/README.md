@@ -1,5 +1,27 @@
 # @ILoveWebGames Shorts rig
 
+## APPROVED STYLE (Marko, 18.12.2026: "Meni je OK") - use this for every game Short from now on
+Real gameplay clips that show what the game is about, in the look of ilovewebgames.com, max 30 s (vary the length),
+voice-over + word-by-word captions, NEW upbeat music (never the Unsolved Codes underscore). First one: Vela Mundi
+https://youtube.com/shorts/3qJuU09xGRU. Marko wants to see a Featured (paid) game's video before it goes public.
+1. Footage: record the real game (capture.py, or a screen recording of the game page in Chrome). Video only is fine.
+2. Script: 6-9 short lines, every claim must be true for that game (from its description / from playing it).
+   Line 1 = hook with an open question; a hard visual change around 6 s; last line "<Game>. Play free on I Love Web Games."
+3. Voice: one wav per line, normal speed (edge-tts en-US-AndrewNeural on Marko's PC, or Kokoro). "dot com" is spoken, the
+   text on screen says ilovewebgames.com.
+4. Episode JSON (see the Vela example in engine_clip.py's docstring: game, studio, sponsored, vo, sources{file,crop,bright},
+   lines[{t, shots[{src, at}]}]) -> `python3 tools/video/engine_clip.py ep.json out.mp4 --preview` (look at the frames),
+   then without --preview. Music = music_upbeat.py (code-made, no licences). Sponsored games get the SPONSORED tag.
+5. Hover clip for the site (Marko: the video also goes on the site as the hover preview): 8 s, no audio, 640x480, from the
+   best footage: `ffmpeg -ss <t> -i <raw> -t 8 -vf "crop=<w>:<h>:<x>:<y>,scale=640:480,fps=24" -an -c:v libx264 -crf 30
+   -pix_fmt yuv420p -movflags +faststart static/assets/community/<slug>-preview.mp4`, then add
+   `"video": "/assets/community/<slug>-preview.mp4"` to that game in data/community-games.json (insert one line, do not
+   re-serialise the file). Cards and the Sponsored row play it on hover.
+6. Upload (section Upload below), first comment pinned, VHA loop (LEARNINGS.md), log in data/shorts-log.json.
+
+The older compose.py flow below (one shot + hook text, 8-12 s) is kept only for quick submit-CTA clips.
+
+
 
 Before making a Short read tools/video/LEARNINGS.md and apply it; after uploading, run the Viral Hook Analyzer loop described there and add the results.
 Goal: real gameplay Shorts of our own games that send viewers to ilovewebgames.com.
@@ -47,7 +69,3 @@ youtube.com can be on another channel than Studio: switch at youtube.com/channel
 ## Developer trailers (Marko 18.12.2026)
 Developers may send a trailer link (optional): column `trailer_url` in public.game_submissions, or in an email/receipt reply for a Featured/Boost/Month buy. If there is one, cut the Short from the trailer plus our own gameplay, in our style (LEARNINGS.md rules). Only use a trailer the developer sent us themselves. No trailer = record gameplay as usual.
 
-## VHA lessons, Vela Mundi Short 3qJuU09xGRU (18.12.2026, clip style)
-Viral IQ 58 (first Vela Short: 56), retention 68 (62). Weakest: thumbnail CTR (first frame had 2 focal points).
-Simulation with all 6 presets: +14 Viral IQ, +23% retention; biggest single gain = a pattern interrupt at ~6 s.
-Apply on the next clip Short: frame 0 = one object + max 4 words; hook leaves a question open; a hard visual change / zoom punch at ~6 s.
