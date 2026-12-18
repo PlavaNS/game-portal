@@ -31,3 +31,5 @@ Submissions since 18.12.2026 can carry `screenshots` (text[], up to 3 images in 
 read them with the anon key as apikey + Bearer header) and `studio_about` (up to 600 chars). Before publishing: use the
 screenshots for the cover (cover standard in the ILWG plan) and the game page `screens`; copy `studio_about` unchanged into
 `"studioAbout"` of that game in data/community-games.json (it shows as "About <studio>" on the studio page).
+
+HTML: ilwg-cron.php wraps every mail in the site style (server/ilwg-mail-html.php, copied to /home/escapero1/ilwg-mail-html.php; payload html => ilwg_html_mail($text)). Keep writing plain text in the outbox; links, the badge code and buttons are added automatically. If you change the template, upload it there too.
