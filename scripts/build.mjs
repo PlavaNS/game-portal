@@ -1376,6 +1376,8 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best.</small></div>
 <div class="sg-row"><label for="sg-trailer">Trailer link (optional)</label><input id="sg-trailer" name="trailer_url" type="url" maxlength="400" placeholder="https://youtube.com/&hellip;" autocomplete="off"><small>YouTube, itch, a video file, anything. If your game gets a YouTube Short on our channel, we cut it from your trailer in our style.</small></div>
+<div class="sg-row"><label for="sg-shots">Screenshots (optional)</label><input id="sg-shots" name="shots" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Up to 3 images from the game, JPG, PNG or WebP, 2 MB each. We use them on your game page and for the cover.</small></div>
+<div class="sg-row"><label for="sg-studioabout">About your studio (optional)</label><textarea id="sg-studioabout" name="studio_about" rows="3" maxlength="600" placeholder="Who you are, where you are based, what else you have made&hellip;"></textarea><small>A few lines for your studio page on our site.</small></div>
 <label class="sg-check"><input type="checkbox" id="sg-rights" name="rights" required> <span>I made this game or I have the rights to publish it, and it contains no adult content, gambling or hate. <b>*</b></span></label>
 <p class="sg-hp"><label>Leave this field empty <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
@@ -1430,7 +1432,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
-              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     if (!/^https?:\\/\\/.+\\..+/i.test(d.url)) return say('Please add a full link to the playable game, starting with https://', false);
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)) return say('Please add an email address we can reply to.', false);
@@ -1440,8 +1442,19 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
     if (d.network_url && !/^https?:\\/\\//i.test(d.network_url)) return say('The network link should start with https://', false);
     if (d.thumb && !/^https?:\\/\\//i.test(d.thumb)) return say('The thumbnail link should start with https://', false);
     if (d.trailer_url && !/^https?:\\/\\//i.test(d.trailer_url)) return say('The trailer link should start with https://', false);
-    btn.disabled = true; say('Sending…', true);
-    fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) })
+    var files = Array.prototype.slice.call((f.elements['shots'] && f.elements['shots'].files) || []);
+    if (files.length > 3) return say('Please choose up to 3 screenshots.', false);
+    for (var i = 0; i < files.length; i++) {
+      if (!/^image\\/(jpeg|png|webp)$/.test(files[i].type)) return say('Screenshots must be JPG, PNG or WebP.', false);
+      if (files[i].size > 2097152) return say('Each screenshot must be under 2 MB.', false);
+    }
+    btn.disabled = true; say(files.length ? 'Uploading screenshots…' : 'Sending…', true);
+    var folder = d.id || String(Date.now());
+    Promise.all(files.map(function(file, i){
+      var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
+      return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
+        .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
+    })).then(function(urls){ if (urls.length) d.screenshots = urls; say('Sending…', true); return fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) }); })
       .then(function(r){
         if (!r.ok) throw new Error('http ' + r.status);
         f.hidden = true; document.getElementById('sg-done').hidden = false;
