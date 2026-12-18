@@ -5,11 +5,11 @@
   if (window.__ilwgBot) return; window.__ilwgBot = 1;
   var A = '/assets/';
   var KB = null, GAMES = null, opened = false;
-  var css = '.lb-btn{position:fixed;right:16px;bottom:16px;z-index:60;width:78px;height:90px;border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 8px 18px rgba(255,45,85,.45));transition:transform .2s}' +
-    '.lb-btn:hover{transform:translateY(-4px) rotate(-4deg)}.lb-btn img{width:100%;height:100%}' +
+  var css = '.lb-btn{position:fixed;right:14px;bottom:14px;z-index:60;width:84px;height:84px;border:0;background:none;cursor:pointer;padding:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));transition:transform .2s}' +
+    '.lb-btn:hover{transform:translateY(-4px) scale(1.05)}.lb-btn img{width:100%;height:100%;display:block}' +
     '.lb-tip{position:fixed;right:100px;bottom:62px;z-index:60;background:#fff;color:#1b0b3a;font:700 14px/1.3 system-ui,sans-serif;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:200px;cursor:pointer}' +
     '.lb-panel{position:fixed;right:16px;bottom:16px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 90px));display:flex;flex-direction:column;background:var(--card,#161a26);color:var(--text,#fff);border:1px solid var(--line,#2a2f40);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
-    '.lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#05060b;color:#fff;border-bottom:2px solid var(--accent,#ff3d6e)}.lb-head img{width:40px;height:46px}.lb-head b{font-family:var(--head,system-ui);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:16px;display:block}.lb-head small{opacity:.9;font-size:12px}' +
+    '.lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#05060b;color:#fff;border-bottom:2px solid var(--accent,#ff3d6e)}.lb-head img{width:44px;height:44px}.lb-head b{font-family:var(--head,system-ui);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:16px;display:block}.lb-head small{opacity:.9;font-size:12px}' +
     '.lb-x{margin-left:auto;background:#ffffff26;border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}' +
     '.lb-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}' +
     '.lb-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}.lb-m a{color:inherit;font-weight:700}' +
@@ -19,10 +19,10 @@
     '.lb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.lb-chips button{background:transparent;border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:6px 11px;font:700 12px system-ui,sans-serif;cursor:pointer}.lb-chips button:hover{border-color:var(--accent,#ff3d6e)}' +
     '.lb-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#2a2f40)}.lb-in input{flex:1;min-width:0;background:var(--bg2,#0f1220);border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:10px 14px;font-size:14px;outline:none}.lb-in button{background:var(--btn,#d81b4f);color:#fff;border:0;border-radius:999px;padding:0 16px;font-family:var(--head,system-ui);font-weight:900;cursor:pointer}' +
     '.lb-panel[hidden],.lb-btn[hidden]{display:none!important}' +
-    '@media(max-width:600px){.lb-btn{width:60px;height:70px;right:10px;bottom:10px}.lb-tip{right:76px;bottom:44px}.lb-panel{right:8px;bottom:8px}}';
+    '@media(max-width:600px){.lb-btn{width:64px;height:64px;right:8px;bottom:8px}.lb-tip{right:76px;bottom:44px}.lb-panel{right:8px;bottom:8px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  var btn = document.createElement('button'); btn.className = 'lb-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask Lovey, our game helper');
-  btn.innerHTML = '<img src="' + A + 'bot.svg" alt="" width="78" height="90">'; document.body.appendChild(btn);
+  var btn = document.createElement('button'); btn.className = 'lb-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask Wolf, our game finder');
+  btn.innerHTML = '<img src="' + A + 'bot-wolf.webp" alt="" width="84" height="84">'; document.body.appendChild(btn);
   var tip = null;
   try { if (!sessionStorage.getItem('lb-tip')) setTimeout(function () { if (opened) return; tip = document.createElement('div'); tip.className = 'lb-tip'; tip.textContent = 'Need a game? Ask me.'; tip.onclick = open; document.body.appendChild(tip); sessionStorage.setItem('lb-tip', '1'); setTimeout(function () { if (tip) tip.remove(); }, 9000); }, 7000); } catch (e) {}
   var panel, log, input;
@@ -37,7 +37,7 @@
   function open() {
     opened = true; if (tip) { tip.remove(); tip = null; }
     if (panel) { panel.hidden = false; btn.hidden = true; input.focus(); return; }
-    panel = el('<div class="lb-panel" role="dialog" aria-label="Lovey, game helper"><div class="lb-head"><img src="' + A + 'bot.svg" alt=""><div><b>Lovey</b><small>Game finder · I Love Web Games</small></div><button class="lb-x" type="button" aria-label="Close">✕</button></div><div class="lb-log"></div><div class="lb-chips"></div><form class="lb-in"><input placeholder="Ask about games, or type a game name…" aria-label="Your question" maxlength="200"><button>Send</button></form></div>');
+    panel = el('<div class="lb-panel" role="dialog" aria-label="Wolf, game finder"><div class="lb-head"><img src="' + A + 'bot-wolf-head.webp" alt=""><div><b>Wolf</b><small>Game finder · I Love Web Games</small></div><button class="lb-x" type="button" aria-label="Close">✕</button></div><div class="lb-log"></div><div class="lb-chips"></div><form class="lb-in"><input placeholder="Ask about games, or type a game name…" aria-label="Your question" maxlength="200"><button>Send</button></form></div>');
     document.body.appendChild(panel); btn.hidden = true;
     log = panel.querySelector('.lb-log'); input = panel.querySelector('input');
     function close() { panel.hidden = true; btn.hidden = false; }
