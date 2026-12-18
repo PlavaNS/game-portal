@@ -561,7 +561,6 @@ ${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.ad
 <link rel="dns-prefetch" href="https://static.playgama.com">
 <link rel="dns-prefetch" href="https://img.gamepix.com">
 <link rel="stylesheet" href="${ur('/assets/style.css')}?v=${BUILD_ID}">
-${LANG === 'en' ? `<script src="${ur('/assets/bot.js')}?v=${BUILD_ID}" defer></script>` : ''}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${bodyClass}">
@@ -846,12 +845,12 @@ function emitContent() {
   <section class="seo-text about-site">
     <div class="as-head">${ICON_SVG_INTRO}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games, playable the second you click. No downloads, no sign-up.'))}</p></div></div>
     <div class="as-cols">
-      <div><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))}</p></div>
-      <div><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
-      <div><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${u('/popular/')}">${esc(tr('Most played'))}</a>.</p></div>
-      <div><h3>${esc(tr('Made by a real studio'))}</h3><p>${esc(tr('The site is run by'))} ${esc(cfg.studio)}, ${esc(tr('an escape room and game studio from Novi Sad, Serbia. We build our own games too'))} &mdash; <a href="${ur('/our-games/')}">${ours.map(o => esc(o.title)).join(', ')}</a> &mdash; ${esc(tr('and a real person plays every game sent in by a developer before it goes live.'))}</p></div>
-      <div><h3>${esc(tr('Are the games safe?'))}</h3><p>${esc(tr('We only publish family-friendly games: no adult content, no gambling, no hate. Games for younger players sit in'))} <a href="${cHref('kids')}">${esc(tr('Kids'))}</a>. ${esc(tr('Short ads inside the games are what keeps everything free. More answers on the'))} <a href="${ur('/faq/')}">FAQ</a>.</p></div>
-      <div><h3>${esc(tr('Made a game?'))}</h3><p>${esc(tr('Send it to us: free, non-exclusive, your own build stays on your own server, and your page credits you and links back.'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> ${esc(tr('or read our guide on'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('where to publish an HTML5 game'))}</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/gamepad.svg)"><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))}</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/compass.svg)"><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/stopwatch.svg)"><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${u('/popular/')}">${esc(tr('Most played'))}</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/house.svg)"><h3>${esc(tr('Made by a real studio'))}</h3><p>${esc(tr('The site is run by'))} ${esc(cfg.studio)}, ${esc(tr('an escape room and game studio from Novi Sad, Serbia. We build our own games too'))} &mdash; <a href="${ur('/our-games/')}">${ours.map(o => esc(o.title)).join(', ')}</a> &mdash; ${esc(tr('and a real person plays every game sent in by a developer before it goes live.'))}</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/lock.svg)"><h3>${esc(tr('Are the games safe?'))}</h3><p>${esc(tr('We only publish family-friendly games: no adult content, no gambling, no hate. Games for younger players sit in'))} <a href="${cHref('kids')}">${esc(tr('Kids'))}</a>. ${esc(tr('Short ads inside the games are what keeps everything free. More answers on the'))} <a href="${ur('/faq/')}">FAQ</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/upload.svg)"><h3>${esc(tr('Made a game?'))}</h3><p>${esc(tr('Send it to us: free, non-exclusive, your own build stays on your own server, and your page credits you and links back.'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> ${esc(tr('or read our guide on'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('where to publish an HTML5 game'))}</a>.</p></div>
     </div>
   </section>`;
     write('index.html', layout({
@@ -1671,25 +1670,6 @@ ${table}
     ['How do I report a bug or suggest a game?', `Email ${cfg.contactEmail}. We read everything, and game suggestions from players are one of the main ways new games end up here.`],
   ];
   const faqHtml = qs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
-  // Knowledge base for the site helper bot (Marko 18.12.2026): FAQ + developer answers + categories, read by /assets/bot.js
-  if (LANG === 'en') {
-    const PK = (FEATURED.packages || []).map(k => `${k.name}: ${k.items.join(', ')}. ${FEATURED_PROMO && k.promoPrice ? `${k.promoPrice} until ${FEATURED_PROMO.until} (normally ${k.price})` : k.price}.`).join(' ');
-    const dev = [
-      ['How do I submit my game? publish upload send my game developer', `Send it through the submit form, it is free and non-exclusive. A real person plays every game, usually within two days, and if it fits you get your own game page and studio page with a link back to your site.`, ur('/submit-game/'), 'Submit your game'],
-      ['How can I promote or feature my game? sponsored advertise package price boost month cost', `Already published here? You can put your game in the Sponsored row at the top of our homepage. ${PK} It never buys a review or a rating.`, ur('/featured/'), 'Feature your game'],
-      ['Can you use my trailer? video short youtube', `Yes, optional: add the trailer link in the submit form or at checkout and we cut the YouTube Short from it in our style.`, ur('/featured/'), 'Packages'],
-      ['Badge for my website link back', `Every published game gets a ready-made badge that links straight to its page. Copy the code from the badges page.`, ur('/badge/'), 'Badges'],
-      ['Do you take a revenue share? money earn ads network playgama gamemonetize gamepix', `No fees and no revenue cut. If your game is on Playgama, GameMonetize or GamePix we embed that version, so the network pays you for plays here too.`, ur('/developers/'), 'For developers'],
-      ['Where should I publish my HTML5 game? portals list', `We compared the main portals (Poki, CrazyGames, Playgama, GamePix, itch.io and more) on revenue share, exclusivity and review.`, ur('/publish-html5-game/'), 'Where to publish'],
-      ['contact email talk to a human support', `Write to ${cfg.contactEmail}, a real person answers.`, `mailto:${cfg.contactEmail}`, cfg.contactEmail],
-    ];
-    write('assets/bot-kb.json', JSON.stringify({
-      name: cfg.name, games: all.length, email: cfg.contactEmail,
-      faq: qs.map(([q, a]) => [q, a, ur('/faq/'), 'FAQ']).concat(dev),
-      cats: activeCats.map(c => [c.slug, c.name, cHref(c.slug), byCat[c.slug].length]),
-      links: { new: u('/new/'), popular: u('/popular/'), all: u('/all/'), indie: ur('/indie-games/'), ours: ur('/our-games/'), search: u('/search/') }
-    }));
-  }
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   textPage('faq', 'Frequently Asked Questions', `<p class="lead">Everything players ask us about ${esc(cfg.name)}: what it costs, what you need, and what to do when something does not work.</p>
 ${faqHtml}

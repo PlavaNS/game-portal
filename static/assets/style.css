@@ -1137,3 +1137,18 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .sg-proof>a:hover,.sg-proof>a:focus-visible{transform:translateY(-3px);border-color:#ffd34d;box-shadow:0 12px 26px -12px #ffd34d88}
 .sg-proof>a:hover span{color:#ffd34d}
 :root[data-theme=light] .sg-proof>a:hover span{color:#a16207}:root[data-theme=light] .sg-proof>a:hover{border-color:#e0a800}
+/* Homepage "about" block as cards (Marko 18.12.2026) */
+.seo-text.about-site{max-width:none}
+.about-site .as-cols{grid-template-columns:repeat(3,1fr);gap:14px}
+.about-site .as-c{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;transition:border-color .15s,transform .15s}
+.about-site .as-c:hover{border-color:#ffd34d;transform:translateY(-2px)}
+.about-site .as-c::before{content:"";display:block;width:44px;height:44px;margin:0 0 12px;border-radius:13px;background:var(--ico) center/58% no-repeat,linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 16px color-mix(in srgb,var(--g2) 40%,transparent)}
+.about-site .as-c:nth-child(1){--g1:#7c4dff;--g2:#4527a0}.about-site .as-c:nth-child(2){--g1:#66bb6a;--g2:#2e7d32}.about-site .as-c:nth-child(3){--g1:#00b894;--g2:#00796b}
+.about-site .as-c:nth-child(4){--g1:#ff3d6e;--g2:#c2185b}.about-site .as-c:nth-child(5){--g1:#29b6f6;--g2:#1565c0}.about-site .as-c:nth-child(6){--g1:#ffb300;--g2:#ef6c00}
+.about-site .as-c h3{margin:0 0 8px;font-size:16px;color:var(--text);text-transform:uppercase;letter-spacing:.01em}
+.about-site .as-c p{margin:0;font-size:14px;line-height:1.6}
+.about-site .as-c a{color:var(--text);text-decoration:none;border-bottom:1px solid #ffd34d88;transition:color .15s,border-color .15s}
+.about-site .as-c a:hover{color:#ffd34d;border-bottom-color:#ffd34d}
+:root[data-theme=light] .about-site .as-c a{border-bottom-color:#e0a80099}:root[data-theme=light] .about-site .as-c a:hover{color:#a16207}
+@media(max-width:900px){.about-site .as-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.about-site .as-cols{grid-template-columns:1fr}}
