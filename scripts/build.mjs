@@ -382,7 +382,7 @@ const ours = readJSON(path.join(ROOT, 'data/our-games.json'), []).map(o => ({
 // games submitted by outside developers (data/community-games.json), embedded from their own site
 const community = readJSON(path.join(ROOT, 'data/community-games.json'), []).map(o => ({
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
-  embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: null, screens: o.screens || [],
+  embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
   w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
