@@ -1791,7 +1791,7 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
 <a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
-<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
+<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
 </article>`; };
   // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
   const preview = exG ? `<h2>How your slot looks</h2>
