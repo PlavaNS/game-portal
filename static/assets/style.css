@@ -1167,3 +1167,12 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .card.own:hover,.card.own:focus-visible{outline-color:#ffd34d}
 .card.own .badge{background:linear-gradient(135deg,#ffd34d,#e0a800);color:#1a1200}
 .bn-indie{background:linear-gradient(110deg,#c026d3,#f59e0b);border:1.5px solid rgba(245,158,11,0.55)!important;box-shadow:0 0 28px rgba(217,70,239,0.22),inset 0 0 0 1px #ffffff11;--bn:linear-gradient(180deg,#f59e0b,#c026d3);--bg1:#d946ef}
+/* Pick labels (18.12.2026): clean coloured text plus a small date chip instead of a pill that wraps into two lines */
+.trio-text .eyebrow{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0;flex-wrap:wrap;gap:6px 10px;font-size:12px;letter-spacing:.09em;line-height:1.25;color:var(--ec,#ffd34d)!important;margin:0 0 10px}
+.trio-text .eyebrow time{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;background:#ffffff1a;color:#fff;font-size:11px;letter-spacing:.03em;text-transform:uppercase}
+.trio-own{--ec:#5eead4}.trio-day,.trio-week,.trio-month{--ec:#4ade80}
+.trio-iday{--ec:#38d6f5}.trio-iweek{--ec:#c084fc}.trio-imonth{--ec:#ffb547}.trio-spon{--ec:#ff7aa2}
+:root[data-theme=light] .trio-text .eyebrow time{background:#0000000f;color:#1f2333}
+:root[data-theme=light] .trio-own{--ec:#0f766e}:root[data-theme=light] .trio-day,:root[data-theme=light] .trio-week,:root[data-theme=light] .trio-month{--ec:#15803d}
+:root[data-theme=light] .trio-iday{--ec:#0e7490}:root[data-theme=light] .trio-iweek{--ec:#7e22ce}:root[data-theme=light] .trio-imonth{--ec:#b45309}:root[data-theme=light] .trio-spon{--ec:#be185d}
+.ft-preview{--ec:#ff7aa2}:root[data-theme=light] .ft-preview{--ec:#be185d}
