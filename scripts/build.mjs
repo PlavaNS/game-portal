@@ -1736,10 +1736,12 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? ' No waiting: your slot starts within 24 hours, or on the date you pick.' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
   // Preview uses a real published indie game, clearly marked as an example.
   const gwF = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
-  const exG = (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
+  // Example slot = the most recent paying sponsor (Marko 18.12.2026), else the indie Game of the Week
+  const lastSpon = [...(FEATURED.active || [])].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
+  const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const preview = exG ? `<h2>How your slot looks</h2>
-<p class="muted small" id="ft-pv-note">Example with a game already published here. Choose your game above to see it in this place.</p>
+<p class="muted small" id="ft-pv-note">${lastSpon ? `Our latest sponsor, ${esc(lastSpon.title)}, as it appears on the homepage.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
 <div class="ft-preview"><article class="trio-item trio-spon-ex">
 <a class="trio-media" id="ft-pv-media" href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img id="ft-pv-img" src="${esc(exImg)}" alt="${esc(exG.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a id="ft-pv-title" href="${gHref(exG)}">${esc(exG.title)}</a></h2><p class="trio-by" id="ft-pv-by">${exG.studio ? `by ${esc(exG.studio)}` : ''}</p><p class="trio-desc" id="ft-pv-desc">${esc(String(exG.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
