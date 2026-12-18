@@ -1099,3 +1099,11 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .faq-item summary{font-size:15px;letter-spacing:.005em}
 .text>h3,.faq-item summary{text-transform:uppercase}
 @media(max-width:680px){.stage-ui h1{font-size:23px}.trio-text h2{font-size:18px}}
+/* Display font also on header logo, Submit button, menu, game bar title, badges, eyebrows (Marko 18.12.2026) */
+.logo span,.sg-btn span,.drawer-top b,.drawer-nav a,.player .bar strong,.eyebrow,.badge,.rate-q,.sg-proof span{font-family:var(--head);font-weight:900}
+.logo span,.sg-btn span,.drawer-top b,.drawer-nav a,.player .bar strong{text-transform:uppercase}
+.logo{font-size:17px;letter-spacing:.01em}
+.sg-btn{font-size:13px;letter-spacing:.03em}
+.drawer-nav a{font-size:13.5px;letter-spacing:.03em}
+.player .bar strong{font-size:14px;letter-spacing:.02em}
+.sg-proof span{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.04em}

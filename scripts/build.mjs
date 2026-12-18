@@ -819,9 +819,9 @@ function emitContent() {
     const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
   <div class="sg-proof home-proof"><div><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></div><div><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></div><div><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></div><div><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></div></div>
   ${sponHtml}
+  <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}</section>
   ${bnOwn}
   <section class="trio">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
-  <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}</section>
   ${(gotd || gotwFeat || gotm) ? `<section class="trio trio2">${featHead}${gotd}${gotwFeat}${gotm}</section>` : ''}
   ${bnTrend}
   ${grid(top('hot', 18), true)}
