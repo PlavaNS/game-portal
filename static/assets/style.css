@@ -142,7 +142,8 @@ body.noscroll{overflow:hidden}
   .top{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:0 10px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
   .card{border-radius:11px}
-  .stage{height:62vw;min-height:240px}
+  .stage{height:62vw;min-height:340px}
+  .stage-ui{gap:10px;padding:14px}
   .stage-thumb{width:150px;height:112px}
   .stage-ui h1{font-size:22px}
   .consent{flex-direction:column;align-items:stretch}
