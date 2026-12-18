@@ -1166,7 +1166,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .card.own{outline-color:#e0a800}
 .card.own:hover,.card.own:focus-visible{outline-color:#ffd34d}
 .card.own .badge{background:linear-gradient(135deg,#ffd34d,#e0a800);color:#1a1200}
-.bn-indie{background:linear-gradient(110deg,#c026d3,#f59e0b);border:1.5px solid rgba(245,158,11,0.55)!important;box-shadow:0 0 28px rgba(217,70,239,0.22),inset 0 0 0 1px #ffffff11;--bn:linear-gradient(180deg,#f59e0b,#c026d3);--bg1:#d946ef}
+.bn-indie{--bn:linear-gradient(180deg,#f59e0b,#c026d3);--bg1:#d946ef}
 /* Pick labels (18.12.2026): clean coloured text plus a small date chip instead of a pill that wraps into two lines */
 .trio-text .eyebrow{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0;flex-wrap:wrap;gap:6px 10px;font-size:12px;letter-spacing:.09em;line-height:1.25;color:var(--ec,#ffd34d)!important;margin:0 0 10px}
 .trio-text .eyebrow time{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;background:#ffffff1a;color:#fff;font-size:11px;letter-spacing:.03em;text-transform:uppercase}
@@ -1182,3 +1182,6 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 :root[data-theme=light] .trio-text .eyebrow{background:#475569!important;color:#fff!important}
 :root[data-theme=light] .trio-text .eyebrow time{background:none;color:#e2e8f0}
 @media (max-width:380px){.trio-text .eyebrow{font-size:10px;letter-spacing:.04em;padding:4px 10px!important}}
+/* Card hover (18.12.2026): lift only, no scale or filter, so the title text stays sharp and does not shake */
+.card{backface-visibility:hidden;will-change:transform}
+.card:hover,.card:focus-visible{transform:translateY(-3px);filter:none}

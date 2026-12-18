@@ -797,7 +797,7 @@ function emitContent() {
     const bnTrend = banner('bn-trend', u('/popular/'), tr('Trending now'), tr('The games everyone is opening today'), top('hot', 4));
     // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
     const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
-      || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 14);
+      || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
     const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending indie games'), tr('Made by independent developers, picked by our players'), indieHot) : '';
     const bnPop = banner('bn-pop', u('/popular/'), tr('Popular games'), tr('Played the most on our site'), mostPlayed(4));
     const bnNew = banner('bn-new', u('/new/'), tr('New games'), tr('Added in the last few days'), newestOnSite(4));
