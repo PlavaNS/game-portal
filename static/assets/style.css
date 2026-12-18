@@ -1152,3 +1152,11 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 :root[data-theme=light] .about-site .as-c a{border-bottom-color:#e0a80099}:root[data-theme=light] .about-site .as-c a:hover{color:#a16207}
 @media(max-width:900px){.about-site .as-cols{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.about-site .as-cols{grid-template-columns:1fr}}
+/* One gold hover frame everywhere (Marko 18.12.2026): game cards, indie list, tiles, tags, chips, header buttons */
+:root{--hov:#ffd34d}:root[data-theme=light]{--hov:#e0a800}
+.card:hover,.card:focus-visible,:root[data-theme=light] .card:hover,:root[data-theme=light] .card:focus-visible{box-shadow:0 0 0 2px var(--hov),0 12px 30px rgba(0,0,0,.45)}
+.il-card:hover,.dev-tile:hover,a.dev-tile:hover,.cats a:hover,a.chip:hover,.cat-more:hover,.icon:hover,.theme-btn:hover,.burger:hover,.ft-pkg:hover .ft-pkg-in{border-color:var(--hov)}
+.burger:hover span{background:var(--hov)}
+.tag:hover{border-color:var(--hov);color:var(--hov)}
+:root[data-theme=light] .tag:hover{color:#a16207}
+.trio-item:hover,:root[data-theme=light] .trio-item:hover{border-color:var(--hov)!important}
