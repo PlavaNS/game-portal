@@ -561,6 +561,7 @@ ${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.ad
 <link rel="dns-prefetch" href="https://static.playgama.com">
 <link rel="dns-prefetch" href="https://img.gamepix.com">
 <link rel="stylesheet" href="${ur('/assets/style.css')}?v=${BUILD_ID}">
+${LANG === 'en' ? `<script src="${ur('/assets/bot.js')}?v=${BUILD_ID}" defer></script>` : ''}
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${bodyClass}">
@@ -574,6 +575,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
+<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Indie games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/developers/')}">For developers</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a></nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
@@ -1669,6 +1671,25 @@ ${table}
     ['How do I report a bug or suggest a game?', `Email ${cfg.contactEmail}. We read everything, and game suggestions from players are one of the main ways new games end up here.`],
   ];
   const faqHtml = qs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
+  // Knowledge base for the site helper bot (Marko 18.12.2026): FAQ + developer answers + categories, read by /assets/bot.js
+  if (LANG === 'en') {
+    const PK = (FEATURED.packages || []).map(k => `${k.name}: ${k.items.join(', ')}. ${FEATURED_PROMO && k.promoPrice ? `${k.promoPrice} until ${FEATURED_PROMO.until} (normally ${k.price})` : k.price}.`).join(' ');
+    const dev = [
+      ['How do I submit my game? publish upload send my game developer', `Send it through the submit form, it is free and non-exclusive. A real person plays every game, usually within two days, and if it fits you get your own game page and studio page with a link back to your site.`, ur('/submit-game/'), 'Submit your game'],
+      ['How can I promote or feature my game? sponsored advertise package price boost month cost', `Already published here? You can put your game in the Sponsored row at the top of our homepage. ${PK} It never buys a review or a rating.`, ur('/featured/'), 'Feature your game'],
+      ['Can you use my trailer? video short youtube', `Yes, optional: add the trailer link in the submit form or at checkout and we cut the YouTube Short from it in our style.`, ur('/featured/'), 'Packages'],
+      ['Badge for my website link back', `Every published game gets a ready-made badge that links straight to its page. Copy the code from the badges page.`, ur('/badge/'), 'Badges'],
+      ['Do you take a revenue share? money earn ads network playgama gamemonetize gamepix', `No fees and no revenue cut. If your game is on Playgama, GameMonetize or GamePix we embed that version, so the network pays you for plays here too.`, ur('/developers/'), 'For developers'],
+      ['Where should I publish my HTML5 game? portals list', `We compared the main portals (Poki, CrazyGames, Playgama, GamePix, itch.io and more) on revenue share, exclusivity and review.`, ur('/publish-html5-game/'), 'Where to publish'],
+      ['contact email talk to a human support', `Write to ${cfg.contactEmail}, a real person answers.`, `mailto:${cfg.contactEmail}`, cfg.contactEmail],
+    ];
+    write('assets/bot-kb.json', JSON.stringify({
+      name: cfg.name, games: all.length, email: cfg.contactEmail,
+      faq: qs.map(([q, a]) => [q, a, ur('/faq/'), 'FAQ']).concat(dev),
+      cats: activeCats.map(c => [c.slug, c.name, cHref(c.slug), byCat[c.slug].length]),
+      links: { new: u('/new/'), popular: u('/popular/'), all: u('/all/'), indie: ur('/indie-games/'), ours: ur('/our-games/'), search: u('/search/') }
+    }));
+  }
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   textPage('faq', 'Frequently Asked Questions', `<p class="lead">Everything players ask us about ${esc(cfg.name)}: what it costs, what you need, and what to do when something does not work.</p>
 ${faqHtml}
