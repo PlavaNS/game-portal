@@ -1160,3 +1160,5 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .tag:hover{border-color:var(--hov);color:var(--hov)}
 :root[data-theme=light] .tag:hover{color:#a16207}
 .trio-item:hover,:root[data-theme=light] .trio-item:hover{border-color:var(--hov)!important}
+/* Our games: teal marker outline turns gold on hover like every other card (18.12.2026) */
+.card.own:hover,.card.own:focus-visible{outline-color:var(--hov)}
