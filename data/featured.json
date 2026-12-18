@@ -29,5 +29,50 @@
     "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
     "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
     "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
-  }
+  },
+  "packages": [
+    {
+      "id": "featured",
+      "name": "Featured",
+      "price": "$9",
+      "promoPrice": "$4.50",
+      "days": 7,
+      "items": [
+        "7 days in the Sponsored row on our homepage",
+        "A YouTube Short of your game on our channel"
+      ],
+      "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2",
+      "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA"
+    },
+    {
+      "id": "boost",
+      "name": "Boost",
+      "price": "$15",
+      "promoPrice": "$9",
+      "days": 7,
+      "tag": "Most reach",
+      "items": [
+        "Everything in Featured",
+        "We promote your Short on YouTube",
+        "A search ad that sends players to your game page",
+        "A report with the numbers when it ends"
+      ],
+      "regularLink": "",
+      "promoLink": ""
+    },
+    {
+      "id": "month",
+      "name": "Month",
+      "price": "$29",
+      "promoPrice": "$19",
+      "days": 30,
+      "items": [
+        "30 days in the Sponsored row",
+        "2 YouTube Shorts of your game, both promoted",
+        "Reports after 15 and 30 days"
+      ],
+      "regularLink": "",
+      "promoLink": ""
+    }
+  ]
 }

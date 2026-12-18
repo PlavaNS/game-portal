@@ -1708,7 +1708,7 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: ${today}</p>
 <h2>4. Intellectual property</h2><p>The Site's design, text and our own games (made by ${esc(cfg.studio)}) are protected by copyright. If you believe content on the Site infringes your rights, contact us at <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and we will respond promptly.</p>
 <h2>5. No warranty</h2><p>The Site and games are provided "as is" without warranties of any kind. Games may be changed or removed at any time.</p>
 <h2>6. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for any damages arising from your use of the Site.</p>
-<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days in a row marked "Sponsored" on the homepage, and we publish one short gameplay video about it on our YouTube channel. A slot does not buy publication, a review or a rating, and we do not promise any number of visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
+<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days in a row marked "Sponsored" on the homepage, and we publish one short gameplay video about it on our YouTube channel. The Boost and Month packages also include promotion of that video and a search ad pointing to the game page, with a report of the real numbers. No package buys publication, a review or a rating, and we do not promise any number of views, visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
 textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${today}</p>
@@ -1765,16 +1765,26 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const gameSelect = `<label for="ft-game"><strong>Which game?</strong></label>
 <input id="ft-find" type="search" placeholder="Type to find your game or studio" autocomplete="off" aria-label="Find your game">
 <select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>`;
+  // Packages (Marko 18.12.2026): Featured / Boost / Month, each with its own PayPal link (promo link while the offer runs).
+  const PKGS = (FEATURED.packages || []).map(k => ({ ...k, now: PR ? (k.promoPrice || k.price) : k.price, link: (PR ? k.promoLink : k.regularLink) || '' }));
+  const pkgCards = PKGS.map((k, i) => `<label class="ft-pkg"><input type="radio" name="ft-pkg" value="${esc(k.id)}"${i === 0 ? ' checked' : ''}><span class="ft-pkg-in">${k.tag ? `<em class="ft-pkg-tag">${esc(k.tag)}</em>` : ''}<b class="ft-pkg-n">${esc(k.name)}</b><span class="ft-pkg-p">${PR && k.promoPrice ? `<s>${esc(k.price)}</s> ` : ''}<strong>${esc(k.now)}</strong> <small>/ ${k.days} days</small></span><ul>${k.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></span></label>`).join('');
   const buy = `<div class="ft-buy" id="ft-buy">
-${gameSelect}
-<button class="btn big" id="ft-pay" type="button">${FEATURED_PAY_LINK ? `Pay ${esc(FEATURED_PRICE_NOW)} with PayPal or card` : `Request a slot for ${esc(FEATURED_PRICE_NOW)}`}</button>
-<p class="muted small" id="ft-msg">${FEATURED_PAY_LINK ? 'One-time payment, no subscription. Secure checkout by PayPal, card accepted without an account.' : 'One-time payment, no subscription. We reply with a payment link, usually the same day.'}</p>
+<p class="ft-step"><strong>1. Pick a package</strong></p>
+<div class="ft-pkgs">${pkgCards}</div>
+<p class="ft-step"><strong>2. Pick your game</strong></p>
+${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>', '')}
+<button class="btn big" id="ft-pay" type="button">Pay with PayPal or card</button>
+<p class="muted small" id="ft-msg">One-time payment, no subscription. Secure checkout by PayPal, card accepted without an account.</p>
 </div>
 <script>
 (function(){
-  var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg'), sel=document.getElementById('ft-game');
-  var link=${JSON.stringify(FEATURED_PAY_LINK)}, mail=${JSON.stringify(cfg.contactEmail)};
+  var done=document.getElementById('ft-done'), box=document.getElementById('ft-buy'), msg=document.getElementById('ft-msg'), sel=document.getElementById('ft-game'), pay=document.getElementById('ft-pay');
+  var P=${JSON.stringify(Object.fromEntries(PKGS.map(k => [k.id, { n: k.name, p: k.now, d: k.days, l: k.link }]))).replace(/</g, '\\u003c')}, mail=${JSON.stringify(cfg.contactEmail)};
   if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
+  function pk(){ var r=box.querySelector('input[name=ft-pkg]:checked'); return P[r?r.value:'featured']; }
+  function label(){ var k=pk(); pay.textContent = k.l ? 'Pay '+k.p+' with PayPal or card' : 'Request '+k.n+' for '+k.p; }
+  [].forEach.call(box.querySelectorAll('input[name=ft-pkg]'), function(r){ r.addEventListener('change', label); });
+  label();
   var allOpts=[].slice.call(sel.options), msg0=msg.textContent, find=document.getElementById('ft-find');
   find.addEventListener('input', function(){
     var q=find.value.trim().toLowerCase(), cur=sel.value;
@@ -1785,19 +1795,19 @@ ${gameSelect}
     if (sel.value!==cur) sel.dispatchEvent(new Event('change'));
     msg.textContent = q && !hits ? 'No published game matches. Not listed? Submit it for free first.' : msg0;
   });
-  document.getElementById('ft-pay').addEventListener('click', function(){
+  pay.addEventListener('click', function(){
     if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
-    var name=sel.options[sel.selectedIndex].textContent;
-    // record which game was picked, so a PayPal payment (which carries no game) can be matched by time
+    var name=sel.options[sel.selectedIndex].textContent, k=pk();
+    // record which game was picked, so a PayPal payment (which carries no game) can be matched by time; the amount tells the package
     try { var K='sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k'; fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:'featured',slug:sel.value})}).catch(function(){}); } catch(e) {}
-    var mailto='mailto:'+mail+'?subject='+encodeURIComponent('Featured slot: '+name);
-    if (link) {
-      window.open(link,'_blank','noopener');
-      msg.innerHTML='PayPal opened in a new tab. After paying, reply to the PayPal receipt or <a href="'+mailto+'">email us</a> with <strong></strong> so we know which game to feature.';
+    var mailto='mailto:'+mail+'?subject='+encodeURIComponent(k.n+': '+name);
+    if (k.l) {
+      window.open(k.l,'_blank','noopener');
+      msg.innerHTML='PayPal opened in a new tab. After paying, reply to the PayPal receipt or <a href="'+mailto+'">email us</a> with <strong></strong> so we know which game it is.';
       msg.querySelector('strong').textContent=name;
     } else {
-      location.href=mailto+'&body='+encodeURIComponent("I'd like a Sponsored slot for "+name+" (${days} days, ${FEATURED_PRICE_NOW}).\\n\\nPlease send me a payment link.\\n");
-      msg.textContent='Your email app should open. If it does not, write to '+mail+' with your game name.';
+      location.href=mailto+'&body='+encodeURIComponent("I'd like the "+k.n+" package for "+name+" ("+k.d+" days, "+k.p+").\\n\\nPlease send me a payment link.\\n");
+      msg.textContent='Your email app should open. If it does not, write to '+mail+' with your game name and the package.';
     }
   });
 })();
@@ -1807,11 +1817,11 @@ ${thanks}
 ${slotsNote}
 ${buy}
 ${preview}
-<h2>What you get</h2>
+<h2>What every package includes</h2>
 <ul>
-<li><strong>${days} days at the top of the homepage</strong>, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row at a time.</li>
+<li><strong>Days at the top of the homepage</strong> (7, or 30 with Month), in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row at a time.</li>
 <li><strong>Your cover, title, short description and a play button</strong> in that row, linking to your game page here, plus a link to your own site.</li>
-<li><strong>A YouTube Short about your game</strong> on our channel <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>: real gameplay we record ourselves, with a link to your game.</li>
+<li><strong>A YouTube Short about your game</strong> (two with Month) on our channel <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>: real gameplay we record ourselves, with a link to your game.</li>
 <li><strong>It starts within 24 hours</strong> of payment, and we email you when it is live.</li>
 <li><strong>Already included for every published game, paid or not:</strong> your game page in six languages, a guide written from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month.</li>
 </ul>
@@ -1823,11 +1833,11 @@ ${preview}
 <h3>Do I need a PayPal account?</h3><p>No. The PayPal page also takes a debit or credit card without an account.</p>
 <h3>How do you know which game I paid for?</h3><p>Reply to the PayPal receipt or email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the game name. We match it to your payment and start the slot.</p>
 <h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
-<h3>Can I book more than one week?</h3><p>Yes. Each payment is one week, and weeks run back to back.</p>
+<h3>Can I book longer?</h3><p>Yes. Month gives you 30 days. Featured and Boost are 7 days each, and paid weeks run back to back.</p><h3>What is in the report?</h3><p>Boost and Month come with the real numbers: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</p>
 <h2>Payment and refunds</h2>
-<p>Payment is a one-time ${esc(FEATURED_PRICE_NOW)}${FEATURED_PROMO ? ` (${esc(FEATURED.price || '$9')} after the offer ends)` : ''}, through PayPal. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
-      lead: `Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage for ${days} days, for ${priceHtml}.`,
-      cta: `<a class="btn" href="#ft-buy">Choose your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
+<p>Each package is a one-time payment through PayPal, at the price shown on its card. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
+      lead: `Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage. Three packages, from ${priceHtml}.`,
+      cta: `<a class="btn" href="#ft-buy">Choose a package</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
