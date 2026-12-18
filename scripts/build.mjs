@@ -1298,6 +1298,7 @@ if (LANG === 'en') {
     const n = list.length;
     const fmt = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return d || ''; } };
     const html = `<div class="sg-proof"><div><b>${n}</b><span>${n === 1 ? 'game' : 'games'} on ${esc(cfg.name)}</span></div><div><b>${esc(fmt(first.added))}</b><span>first published here</span></div>${n > 1 ? `<div><b>${esc(fmt(latest.added))}</b><span>most recent</span></div>` : ''}<div><b>Played</b><span>by a person before going up</span></div></div>
+${(() => { const ab = (list.find(g => g.studioAbout) || {}).studioAbout; return ab ? `<div class="g-note g-dev"><h2>About ${esc(name)}</h2><p>${esc(ab)}</p><p class="g-note-by">&mdash; in their own words</p></div>` : ''; })()}
 <h2>${n === 1 ? 'The game' : 'The games'}</h2>
 <div class="il-grid">${cards}</div>
 ${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)}. If this is you, <a href="mailto:${esc(cfg.contactEmail)}">send us the link</a> and we will add it.</p>`}
