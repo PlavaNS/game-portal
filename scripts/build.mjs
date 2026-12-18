@@ -307,11 +307,11 @@ try {
   console.log(`play counts (90 days): ${Object.keys(PLAY_90).length} games`);
 } catch (e) { console.log('90-day play counts unavailable:', e.message); }
 // how many games developers have sent us (Supabase rpc submission_counts); shown rounded down, e.g. "1,350+"
-let SUBMITTED = 0;
+let SUBMITTED = 0, SUB_PUBLISHED = 0;
 try {
   const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
   const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/submission_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(15000) });
-  if (r.ok) SUBMITTED = Number((await r.json()).total) || 0;
+  if (r.ok) { const j = await r.json(); SUBMITTED = Number(j.total) || 0; SUB_PUBLISHED = Number(j.published) || 0; }
   console.log(`submissions: ${SUBMITTED}`);
 } catch (e) { console.log('submission count unavailable:', e.message); }
 const submittedLabel = () => SUBMITTED >= 100 ? (Math.floor(SUBMITTED / 50) * 50).toLocaleString('en-US') + '+' : '';
@@ -1877,7 +1877,7 @@ ${thanks}
 ${slotsNote}
 ${buy}
 ${preview}
-${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${all.filter(g => g.community).length}</b><span>indie games published</span></div><div><b>${new Set(all.filter(g => g.community).map(g => g.studio).filter(Boolean)).size}</b><span>independent developers</span></div><div><b>${FEATURED.maxActive || 3}</b><span>sponsored slots at most</span></div></div>` : ''}
+${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${all.filter(g => g.community).length}</b><span>indie games published</span></div><div><b>${new Set(all.filter(g => g.community).map(g => g.studio).filter(Boolean)).size}</b><span>independent developers</span></div>${SUB_PUBLISHED ? `<div><b>1 in ${Math.round(SUBMITTED / SUB_PUBLISHED)}</b><span>submissions accepted</span></div>` : ''}</div>` : ''}
 <h2>What every package includes</h2>
 <div class="dev-hub sg-get">
 <div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row.</span></div>
