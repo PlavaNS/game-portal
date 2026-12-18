@@ -306,6 +306,15 @@ try {
   if (r.ok) for (const x of await r.json()) if (x.kind === 'play') PLAY_90[x.slug] = Number(x.n) || 0;
   console.log(`play counts (90 days): ${Object.keys(PLAY_90).length} games`);
 } catch (e) { console.log('90-day play counts unavailable:', e.message); }
+// how many games developers have sent us (Supabase rpc submission_counts); shown rounded down, e.g. "1,350+"
+let SUBMITTED = 0;
+try {
+  const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
+  const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/submission_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(15000) });
+  if (r.ok) SUBMITTED = Number((await r.json()).total) || 0;
+  console.log(`submissions: ${SUBMITTED}`);
+} catch (e) { console.log('submission count unavailable:', e.message); }
+const submittedLabel = () => SUBMITTED >= 100 ? (Math.floor(SUBMITTED / 50) * 50).toLocaleString('en-US') + '+' : '';
 games.sort((a, b) => a.score - b.score);
 // every game page we ever published (data/published.txt) stays published while the game is still in a feed,
 // so pages don't flip between 200 and 404 when feed rankings shift around the maxGames cut-off
@@ -1492,7 +1501,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
   const sgIndie = all.filter(g => g.community).sort((a, b) => String(b.added).localeCompare(String(a.added)));
   const sgStudios = new Set(sgIndie.map(g => g.studio).filter(Boolean)).size;
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
-<div class="sg-proof"><div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>${sgStudios}</b><span>independent developers</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
+<div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${sgStudios}</b><span>independent developers</span></div>`}<div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
 <aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
@@ -1868,6 +1877,7 @@ ${thanks}
 ${slotsNote}
 ${buy}
 ${preview}
+${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${all.filter(g => g.community).length}</b><span>indie games published</span></div><div><b>${new Set(all.filter(g => g.community).map(g => g.studio).filter(Boolean)).size}</b><span>independent developers</span></div><div><b>${FEATURED.maxActive || 3}</b><span>sponsored slots at most</span></div></div>` : ''}
 <h2>What every package includes</h2>
 <div class="dev-hub sg-get">
 <div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row.</span></div>
