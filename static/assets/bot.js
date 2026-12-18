@@ -9,12 +9,12 @@
     '.lb-btn:hover{transform:translateY(-4px) rotate(-4deg)}.lb-btn img{width:100%;height:100%}' +
     '.lb-tip{position:fixed;right:100px;bottom:62px;z-index:60;background:#fff;color:#1b0b3a;font:700 14px/1.3 system-ui,sans-serif;padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:200px;cursor:pointer}' +
     '.lb-panel{position:fixed;right:16px;bottom:16px;z-index:61;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 90px));display:flex;flex-direction:column;background:var(--card,#161a26);color:var(--text,#fff);border:1px solid var(--line,#2a2f40);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}' +
-    '.lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#ff5c8a,#8a3dff);color:#fff}.lb-head img{width:40px;height:46px}.lb-head b{font-family:var(--head,system-ui);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:16px;display:block}.lb-head small{opacity:.9;font-size:12px}' +
+    '.lb-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#05060b;color:#fff;border-bottom:2px solid var(--accent,#ff3d6e)}.lb-head img{width:40px;height:46px}.lb-head b{font-family:var(--head,system-ui);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:16px;display:block}.lb-head small{opacity:.9;font-size:12px}' +
     '.lb-x{margin-left:auto;background:#ffffff26;border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}' +
     '.lb-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}' +
     '.lb-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}.lb-m a{color:inherit;font-weight:700}' +
     '.lb-bot{background:var(--bg2,#0f1220);border:1px solid var(--line,#2a2f40);border-bottom-left-radius:4px;align-self:flex-start}' +
-    '.lb-me{background:linear-gradient(135deg,#ff3d8b,#8a3dff);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}' +
+    '.lb-me{background:var(--btn,#d81b4f);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}' +
     '.lb-games{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.lb-games a{display:block;text-decoration:none;color:inherit;font-size:11px;font-weight:700;line-height:1.2}.lb-games img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:3px}' +
     '.lb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.lb-chips button{background:transparent;border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:6px 11px;font:700 12px system-ui,sans-serif;cursor:pointer}.lb-chips button:hover{border-color:var(--accent,#ff3d6e)}' +
     '.lb-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#2a2f40)}.lb-in input{flex:1;min-width:0;background:var(--bg2,#0f1220);border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:10px 14px;font-size:14px;outline:none}.lb-in button{background:var(--btn,#d81b4f);color:#fff;border:0;border-radius:999px;padding:0 16px;font-family:var(--head,system-ui);font-weight:900;cursor:pointer}' +
@@ -23,7 +23,7 @@
   var btn = document.createElement('button'); btn.className = 'lb-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask Lovey, our game helper');
   btn.innerHTML = '<img src="' + A + 'bot.svg" alt="" width="78" height="90">'; document.body.appendChild(btn);
   var tip = null;
-  try { if (!sessionStorage.getItem('lb-tip')) setTimeout(function () { if (opened) return; tip = document.createElement('div'); tip.className = 'lb-tip'; tip.textContent = 'Hi! Looking for a game? Ask me 👋'; tip.onclick = open; document.body.appendChild(tip); sessionStorage.setItem('lb-tip', '1'); setTimeout(function () { if (tip) tip.remove(); }, 9000); }, 7000); } catch (e) {}
+  try { if (!sessionStorage.getItem('lb-tip')) setTimeout(function () { if (opened) return; tip = document.createElement('div'); tip.className = 'lb-tip'; tip.textContent = 'Need a game? Ask me.'; tip.onclick = open; document.body.appendChild(tip); sessionStorage.setItem('lb-tip', '1'); setTimeout(function () { if (tip) tip.remove(); }, 9000); }, 7000); } catch (e) {}
   var panel, log, input;
   function el(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -36,15 +36,15 @@
   function open() {
     opened = true; if (tip) { tip.remove(); tip = null; }
     if (panel) { panel.hidden = false; btn.hidden = true; input.focus(); return; }
-    panel = el('<div class="lb-panel" role="dialog" aria-label="Lovey, game helper"><div class="lb-head"><img src="' + A + 'bot.svg" alt=""><div><b>Lovey</b><small>Your game buddy on I Love Web Games</small></div><button class="lb-x" type="button" aria-label="Close">✕</button></div><div class="lb-log"></div><div class="lb-chips"></div><form class="lb-in"><input placeholder="Ask about games, or type a game name…" aria-label="Your question" maxlength="200"><button>Send</button></form></div>');
+    panel = el('<div class="lb-panel" role="dialog" aria-label="Lovey, game helper"><div class="lb-head"><img src="' + A + 'bot.svg" alt=""><div><b>Lovey</b><small>Game finder · I Love Web Games</small></div><button class="lb-x" type="button" aria-label="Close">✕</button></div><div class="lb-log"></div><div class="lb-chips"></div><form class="lb-in"><input placeholder="Ask about games, or type a game name…" aria-label="Your question" maxlength="200"><button>Send</button></form></div>');
     document.body.appendChild(panel); btn.hidden = true;
     log = panel.querySelector('.lb-log'); input = panel.querySelector('input');
     panel.querySelector('.lb-x').onclick = function () { panel.hidden = true; btn.hidden = false; };
-    var chips = ['🎲 Random game', '🧩 Puzzle games', '👥 2 player games', '🔥 Most played', '🎮 Submit my game', '📣 Feature my game'];
+    var chips = ['Random game', 'Puzzle', 'Racing', '2 player', 'Most played', 'Submit my game', 'Feature my game'];
     var cw = panel.querySelector('.lb-chips');
-    chips.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = function () { ask(c.replace(/^\S+\s/, '')); }; cw.appendChild(b); });
+    chips.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = function () { ask(c); }; cw.appendChild(b); });
     panel.querySelector('form').onsubmit = function (e) { e.preventDefault(); var q = input.value.trim(); if (q) { input.value = ''; ask(q); } };
-    say('Hi, I am <b>Lovey</b> 💖 I know every game on this site. Tell me what you like (racing, puzzle, 2 player…), a game name, or ask me anything about the site.');
+    say('Tell me a genre, a game name or a question about the site, and I will point you to the right page.');
     load(); input.focus();
   }
   btn.onclick = open;
@@ -58,12 +58,12 @@
   }
   function answer(q) {
     var l = q.toLowerCase(), t = toks(q), L = KB.links;
-    if (/^(hi|hello|hey|yo|hej|zdravo|cao|ćao)\b/.test(l)) return 'Hey! 👋 What kind of game are you in the mood for?';
-    if (/random|surprise|bored|anything|dosadno/.test(l)) { var r = GAMES[Math.floor(Math.random() * Math.min(GAMES.length, 600))]; return 'Try this one 🎲' + gamesHtml([r]) + '<br>Want another? Just say <b>random</b> again.'; }
-    if (/most played|popular|best|top|trending/.test(l) && !/my game/.test(l)) return 'Players love these right now 🔥' + gamesHtml(GAMES.slice(0, 6)) + '<br>More: <a href="' + L.popular + '">Most played</a>';
-    if (/\bnew\b|latest|newest/.test(l) && !/my game/.test(l)) return 'Fresh games are here: <a href="' + L.new + '">New games</a> 🆕';
+    if (/^(hi|hello|hey|yo|hej|zdravo|cao|ćao)\b/.test(l)) return 'Hey. What do you feel like playing?';
+    if (/random|surprise|bored|anything|dosadno/.test(l)) { var r = GAMES[Math.floor(Math.random() * Math.min(GAMES.length, 600))]; return 'Try this one:' + gamesHtml([r]) + 'Say <b>random</b> again for another.'; }
+    if (/most played|popular|best|top|trending/.test(l) && !/my game/.test(l)) return 'Most played right now:' + gamesHtml(GAMES.slice(0, 6)) + '<br>More: <a href="' + L.popular + '">Most played</a>';
+    if (/\bnew\b|latest|newest/.test(l) && !/my game/.test(l)) return 'Newest games: <a href="' + L.new + '">New games</a>';
     if (/indie|independent/.test(l) && !/my game|submit/.test(l)) return 'Games sent to us by independent developers: <a href="' + L.indie + '">Indie games</a>';
-    if (/your games|door 404|made by you/.test(l)) return 'Our own games: <a href="' + L.ours + '">Our games</a> ⭐';
+    if (/your games|door 404|made by you/.test(l)) return 'Our own games: <a href="' + L.ours + '">Our games</a>';
     // site & developer questions
     var dev = /my game|developer|submit|publish|feature|sponsor|promot|package|price|cost|badge|trailer|revenue|earn|boost/.test(l);
     var best = null, bs = 0;
@@ -81,7 +81,7 @@
       if (hit.length) {
         var g = hit[0], tags = (g[4] || '').toLowerCase().split(' ');
         var sim = GAMES.filter(function (r) { return r[0] !== g[0] && r[3] === g[3] && tags.some(function (x) { return x && (r[4] || '').toLowerCase().indexOf(x) > -1; }); });
-        return 'Found it! ' + gamesHtml([g]) + (sim.length ? '<br>If you like it, try these too:' + gamesHtml(sim.slice(0, 3)) : '');
+        return gamesHtml([g]) + (sim.length ? '<br>If you like it, try these too:' + gamesHtml(sim.slice(0, 3)) : '');
       }
     }
     // a category or a tag
@@ -89,9 +89,9 @@
     var byTag = GAMES.filter(function (r) { var h = (r[1] + ' ' + r[3] + ' ' + r[4]).toLowerCase(); return t.length && t.every(function (w) { return h.indexOf(w.replace(/s$/, '')) > -1; }); });
     if (cat || byTag.length) {
       var rows = byTag.length ? byTag : GAMES.filter(function (r) { return r[3] === cat[0]; });
-      return 'Here you go 🎮' + gamesHtml(rows) + (cat ? '<br>All ' + cat[3] + ' in <a href="' + cat[2] + '">' + esc(cat[1]) + '</a>' : '<br><a href="' + L.search + '?q=' + encodeURIComponent(q) + '">See all results</a>');
+      return gamesHtml(rows) + (cat ? '<br>All ' + cat[3] + ' in <a href="' + cat[2] + '">' + esc(cat[1]) + '</a>' : '<br><a href="' + L.search + '?q=' + encodeURIComponent(q) + '">See all results</a>');
     }
     if (best && bs >= 2) return esc(best[1]) + '<br><a href="' + best[2] + '">' + esc(best[3]) + ' →</a>';
-    return 'Hmm, I am not sure about that one. Try the <a href="' + L.search + '?q=' + encodeURIComponent(q) + '">search</a>, or write to <a href="mailto:' + KB.email + '">' + KB.email + '</a> and a real person will answer. 💌';
+    return 'Hmm, I am not sure about that one. Try the <a href="' + L.search + '?q=' + encodeURIComponent(q) + '">search</a>, or write to <a href="mailto:' + KB.email + '">' + KB.email + '</a> and a real person will answer.';
   }
 })();
