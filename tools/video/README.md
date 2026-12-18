@@ -1,5 +1,7 @@
 # @ILoveWebGames Shorts rig
 
+
+Before making a Short read tools/video/LEARNINGS.md and apply it; after uploading, run the Viral Hook Analyzer loop described there and add the results.
 Goal: real gameplay Shorts of our own games that send viewers to ilovewebgames.com.
 Channel: https://www.youtube.com/@ILoveWebGames (UCld5TX0kD6CG9TsW_7KT4Fw), not made for kids.
 

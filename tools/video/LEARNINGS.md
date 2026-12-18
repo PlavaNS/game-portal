@@ -1,0 +1,24 @@
+# Shorts learnings (Viral Hook Analyzer loop)
+
+Marko, 18.12.2026: after every Short goes up, paste its YouTube URL into Viral Hook Analyzer
+(viralhookanalyzer.com/dashboard/analyzer, Marko's account in his Chrome), let the analysis finish, select all six
+"Quick presets · AI improvements" (pattern interrupt @6s, emotional contrast, open curiosity loop, stronger CTA/loop
+ending, tighten pacing, concrete numbers/stakes), click Run Simulation, then write the numbers and the lessons below.
+Every next Short applies these lessons, in our own style. Newest first.
+
+Marko's standing feedback on style (18.12.2026, Vela Mundi): max 10 s; fast cuts; voiceover at normal speed (do not speed it up);
+burned-in captions; the voice may say "dot com" but the screen text writes "ilovewebgames.com"; end on a still of OUR site
+(the game in the Sponsored row or its game page); no generic lines; no clip with visible flaws (night/dark scenes, static
+same-angle shots, broken UI).
+
+## 2026-12-18 · Vela Mundi (FEATURED) · https://youtube.com/shorts/fx6jSF5ftaI
+Version published: the first 22 s cut (one gameplay shot, hook text, no voice), on Marko's call.
+- Viral IQ 56 (niche avg 64, top 10% 84). CTR potential 23/100 (modeled). Retention 62 (best pillar). Confidence 81%.
+- Watch out: modeled only 12% still watching at the 10% mark; the intro loses people. Hook had no open loop.
+- Thumbnail/first frame: 3 focal points, no clear subject, clarity 58 vs 88 top 1%.
+- AI hook rewrite: "Every single player shares this one live ocean in Vela Mundi." (+14% retention modeled)
+- Simulation with all presets: retention +23%, Viral IQ +14, reach +25%; the 6 s pattern interrupt alone ~24% of the gain.
+- Strategist: show the shared world (other boats, fleet, nameplates) in the first 3 s instead of calm b-roll; cut calm
+  sailing at the midpoint; one clear subject on the cover frame.
+Apply next time: open on the single strongest visual with one subject, put a question/open loop in the first line,
+a hard visual change by second 3-6, no calm b-roll, end card on our site.
