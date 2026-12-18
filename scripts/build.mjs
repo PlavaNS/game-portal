@@ -1135,7 +1135,7 @@ textPage('our-games', 'Our Games', `<p class="lead">We are ${esc(cfg.studio)}, a
 ${ours.map(o => `<h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
 <p>${esc(o.description || o.short || '')}</p>
 ${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>` : ''}
-<p><a class="btn" href="${u(`/games/${o.slug}/`)}">&#9654; Play ${esc(o.title)} free</a></p>`).join('\n')}
+<p><a class="btn" href="${u(`/games/${o.slug}/`)}">&#9654; Play</a></p>`).join('\n')}
 <h2>Who is Door 404?</h2>
 <p>${esc(cfg.studio)} started as a live escape room studio in Novi Sad, Serbia. We designed physical puzzle rooms for years before we started making browser games. That background shows up in everything we build: our games reward curiosity, have clear mechanics and always tell you what just happened. <a href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank">Visit our escape room site</a> if you want to see where we come from.</p>
 <p>We launched ${esc(cfg.name)} in October 2026 as a home for the best free web games — not just ours, but the greatest browser games ever made. The site has ${roundedCount.toLocaleString('en-US')}+ games, human-curated, with no clutter and no paywalls. Our own games sit alongside classics from Miniclip, Armor Games, Nitrome and hundreds of independent developers.</p>
