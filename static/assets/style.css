@@ -1107,3 +1107,10 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .drawer-nav a{font-size:13.5px;letter-spacing:.03em}
 .player .bar strong{font-size:14px;letter-spacing:.02em}
 .sg-proof span{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+/* Display font: random box, family/friends boxes, form labels, prices (Marko 18.12.2026) */
+.rnd-in>b,.duo-h b,.duo-opts span,.duo-opts em,.sg-row label,.sg-net legend,.ft-pkg-p strong,.ft-buy label{font-family:var(--head);font-weight:900}
+.rnd-in>b,.duo-h b,.duo-opts span,.duo-opts em,.sg-row label,.sg-net legend{text-transform:uppercase;letter-spacing:.02em}
+.duo-opts span{font-size:12.5px}
+.duo-opts em{font-size:11px;letter-spacing:.05em}
+.sg-row label,.sg-net legend{font-size:.85rem}
+.sg-row label b{font-family:inherit}
