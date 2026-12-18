@@ -1199,3 +1199,9 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .ab-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px!important}
 .il-own .il-by{color:#e0a800}
 @media (max-width:640px){.ab-who{flex-direction:column;padding:18px}.ab-badge{width:64px;height:64px;font-size:24px;border-radius:18px}}
+/* Submit form: screenshot picker in site style (18.12.2026) */
+#sg-shots{width:100%;padding:14px;border:1.5px dashed var(--line);border-radius:12px;background:#ffffff06;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+#sg-shots:hover{border-color:var(--hov)}
+#sg-shots::file-selector-button{margin-right:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.04em;cursor:pointer}
+#sg-shots::file-selector-button:hover{border-color:var(--hov);color:var(--hov)}
+:root[data-theme=light] #sg-shots{background:#00000004}
