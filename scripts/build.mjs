@@ -935,7 +935,10 @@ function emitContent() {
     if (!catOK('topic:' + t.slug)) continue;
     const TT = catTr('topic:' + t.slug) || {};
     const TG0 = LANG === 'en' ? TGUIDES[t.slug] : ((catTr('topic:' + t.slug) || {}).guide || null);
-    const TG = TG0 ? (() => { const picks = (TG0.picks || []).filter(p => slugSet.has(p.slug)); return picks.length >= 3 ? { ...TG0, picks } : null; })() : null;
+    // Picks whose game was retired are topped up from the collection itself, so the FAQ block never silently disappears (18.12.2026)
+    const TG = TG0 ? (() => { const picks = (TG0.picks || []).filter(p => slugSet.has(p.slug));
+      for (const g of t.list) { if (picks.length >= 3) break; const ln = String(g.short || g.description || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim().split(/(?<=\.)\s/)[0].slice(0, 160); if (!picks.some(p => p.slug === g.slug) && ln) picks.push({ slug: g.slug, title: g.title, line: ln }); }
+      return picks.length >= 3 && (TG0.faq || []).length ? { ...TG0, picks } : null; })() : null;
     const th1 = TT.h1 || t.h1, tkw = TT.kw || t.kw;
     const tintro = Array.isArray(TT.intro) ? TT.intro : (typeof TT.intro === 'string' ? [TT.intro] : t.intro);
     const others = topics.filter(o => o.slug !== t.slug).slice(0, 12);
