@@ -1742,27 +1742,27 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const lastSpon = [...(FEATURED.active || [])].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
-  const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv" hidden' : ''}>
+  const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
 <a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
 </article>`; };
-  // Preview (Marko 18.12.2026): the latest paying sponsor always stays visible; the buyer's chosen game appears next to it.
+  // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
   const preview = exG ? `<h2>How your slot looks</h2>
-<p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above and it appears next to it.</p>
-<div class="ft-preview">${pvCard(exG, false)}${pvCard(exG, true)}</div>
+<p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
+<div class="ft-preview">${pvCard(exG, true)}</div>
 <p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
 <script>
 (function(){
   var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g)]]))).replace(/</g, '\\u003c')};
   var sel=document.getElementById('ft-game');
   sel.addEventListener('change', function(){
-    var d=G[sel.value], card=document.getElementById('ft-pv'); if(!d) { card.hidden=true; return; }
+    var d=G[sel.value]; if(!d) return;
     var img=document.getElementById('ft-pv-img'), m=document.getElementById('ft-pv-media'), t=document.getElementById('ft-pv-title');
     img.src=d[2]; img.alt=d[0]; m.href=d[4]; m.style.setProperty('--t',"url('"+d[2]+"')");
     t.textContent=d[0]; t.href=d[4];
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
     document.getElementById('ft-pv-desc').textContent=d[3];
-    card.hidden=false;
+    document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look in the Sponsored row.';
   });
 })();
 </script>` : '';
