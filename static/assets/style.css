@@ -1190,3 +1190,12 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 :root[data-theme=light] .ft-pkg input:checked+.ft-pkg-in{border-color:#16a34a;box-shadow:0 0 0 3px #16a34a2e}
 .dev-end{margin-bottom:48px}
 @media (max-width:640px){.dev-end{margin-bottom:36px}}
+/* About page: founder card (18.12.2026) */
+.ab-who{display:flex;gap:22px;align-items:flex-start;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,#ffffff08,transparent);margin:0 0 10px}
+.ab-badge{flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:30px;color:#1a1200;background:linear-gradient(135deg,#ffd34d,#e0a800);box-shadow:0 8px 24px #e0a80033}
+.ab-who-t p{margin:0 0 10px}
+.ab-name{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:20px;line-height:1.2}
+.ab-name span{display:block;font-family:inherit;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.ab-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px!important}
+.il-own .il-by{color:#e0a800}
+@media (max-width:640px){.ab-who{flex-direction:column;padding:18px}.ab-badge{width:64px;height:64px;font-size:24px;border-radius:18px}}

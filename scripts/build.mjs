@@ -1128,19 +1128,26 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);
-textPage('our-games', 'Our Games', `<p class="lead">We are ${esc(cfg.studio)}, a game studio and real escape room company from Novi Sad, Serbia. Every game on this list is ours — built by our own team, free to play, with no download and no sign-up. We also run ${esc(cfg.name)}, where these games live alongside ${roundedCount.toLocaleString('en-US')}+ others from around the web.</p>
-<div class="grid">${ours.map(o => card(o)).join('')}</div>
+textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}</b><span>games made by us</span></div><div><b>0</b><span>downloads needed</span></div><div><b>2016</b><span>making puzzles since</span></div><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>more games on the site</span></a></div>
+<div class="il-grid">${ours.map(o => { const gameUrl = u(`/games/${o.slug}/`); const img = esc(small(o.cover || o.thumb || ''));
+  const cats = [...new Set([o.rawCat, ...(o.tags || [])].filter(Boolean).map(c => String(c).toLowerCase()))].slice(0, 3).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
+  return `<article class="il-card il-own">
+<a class="il-media" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(o.title)}"><img src="${img}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="il-body"><h3><a href="${gameUrl}">${esc(o.title)}</a></h3>
+<p class="il-by">by ${esc(cfg.studio)}</p>
+<p class="il-desc">${esc(o.short || '')}</p>
+<p class="il-cats">${cats}</p>
+<div class="il-foot"><span class="il-date">Free \u00b7 no download</span><a class="btn" href="${gameUrl}">\u25B6 Play</a></div></div>
+</article>`; }).join('')}</div>
+<h2>Who is ${esc(cfg.studio)}?</h2>
+<div class="dev-hub">
+<a class="dev-tile" data-ico="\u{1F512}" href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank"><b>Escape room roots</b><span>${esc(cfg.studio)} started as a live escape room in Novi Sad, Serbia. Years of building puzzle rooms taught us clear rules, fair challenges and instant feedback.</span></a>
+<div class="dev-tile" data-ico="\u{1F3AE}"><b>Built in-house</b><span>Artwork, code, music and mechanics, all made by our own team. Every game runs at full speed in Chrome, Firefox, Safari and Edge, on desktop and phone.</span></div>
+<div class="dev-tile" data-ico="\u{23F1}"><b>Free, instant, no sign-up</b><span>No app store, no install, no account. Open a game and you are playing in seconds.</span></div>
+</div>
 <h2>About our games</h2>
-<p>All six games below are browser-native: they run at full speed in Chrome, Firefox, Safari and Edge on desktop, tablet and phone, with no app store, no install and no account. We build everything ourselves — artwork, code, music, mechanics — in-house in Novi Sad.</p>
-${ours.map(o => `<h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
-<p>${esc(o.description || o.short || '')}</p>
-${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>` : ''}
-<p><a class="btn" href="${u(`/games/${o.slug}/`)}">&#9654; Play</a></p>`).join('\n')}
-<h2>Who is Door 404?</h2>
-<p>${esc(cfg.studio)} started as a live escape room studio in Novi Sad, Serbia. We designed physical puzzle rooms for years before we started making browser games. That background shows up in everything we build: our games reward curiosity, have clear mechanics and always tell you what just happened. <a href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank">Visit our escape room site</a> if you want to see where we come from.</p>
-<p>We launched ${esc(cfg.name)} in October 2026 as a home for the best free web games — not just ours, but the greatest browser games ever made. The site has ${roundedCount.toLocaleString('en-US')}+ games, human-curated, with no clutter and no paywalls. Our own games sit alongside classics from Miniclip, Armor Games, Nitrome and hundreds of independent developers.</p>
-<h2>Play more free games</h2>
-<p>Not in the mood for one of ours? Browse the full catalogue on ${esc(cfg.name)} — ${roundedCount.toLocaleString('en-US')}+ free browser games, sorted by genre, popularity and what is trending today. No account, no download, plays instantly in your browser.</p>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`);
+<div class="faq-list">${ours.map(o => `<details class="faq-item"><summary>${esc(o.title)}</summary><p>${esc(o.description || o.short || '')}</p>${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>` : ''}<p><a class="btn" href="${u(`/games/${o.slug}/`)}">\u25B6 Play</a></p></details>`).join('')}</div>
+<div class="dev-end"><p>Want more? ${roundedCount.toLocaleString('en-US')}+ free browser games from around the web.</p><a class="btn" href="${u('/all/')}">Browse all games</a></div>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`, [], 0.5, { eyebrow: `Made by ${cfg.studio}`, lead: `Every game on this page is ours, built by our own team in Novi Sad, Serbia. Free to play, with no download and no sign-up.`, cta: `<a class="btn" href="${u('/all/')}">All games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
 
 {
   const badgeBlock = (file, w, h, label, slug, blurb) => {
@@ -1313,17 +1320,29 @@ ${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)
   }
 }
 
-textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games website made by <strong>${esc(cfg.studio)}</strong>, an independent game studio from Novi Sad, Serbia. We build our own browser games (like <a href="${u('/games/bubble-wrap/')}">Bubble Wrap</a>) and offer free HTML5 games from trusted distribution partners and independent developers, so you can play instantly on any device.</p>
+textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
 <h2>Who runs this site</h2>
-<p>My name is Marko Plav\u0161i\u0107. I am a graduate engineer in entrepreneurial management, and since 2016 I have owned and run <a href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank">Door 404</a>, an escape room in Novi Sad, Serbia.</p>
-<p>Designing an escape room is the same work as designing a game: you build a set of puzzles, watch real people try them, and rewrite whatever does not work. I have been doing that since 2016, and it is why every game a developer sends us gets played by a person before it goes up.</p>
-<p>Alongside the escape room I design escape games and outdoor adventures, I have published Android and web games, I wrote a book, and I have run the SEO and Google Ads for my own businesses since 2016 (Google Ads certified, 2016). Before all that I spent six years in banking, as a credit analyst and then a portfolio office manager. And I have been a gamer my whole life, which is the real reason this site exists.</p>
-<p>You can check who I am on <a href="https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/" rel="noopener" target="_blank">LinkedIn</a>, or write to me at <a href="${u('/contact/')}">contact@ilovewebgames.com</a>.</p>
+<div class="ab-who"><div class="ab-badge" aria-hidden="true">MP</div><div class="ab-who-t">
+<p class="ab-name">Marko Plav\u0161i\u0107 <span>Founder, ${esc(cfg.studio)} \u00b7 Novi Sad, Serbia</span></p>
+<p>Graduate engineer in entrepreneurial management. Since 2016 I have owned and run <a href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank">Door 404</a>, an escape room in Novi Sad.</p>
+<p>Designing an escape room is the same work as designing a game: you build puzzles, watch real people try them, and rewrite whatever does not work. That is why every game a developer sends us gets played by a person before it goes up.</p>
+<p>I also design escape games and outdoor adventures, have published Android and web games, wrote a book, and have run SEO and Google Ads for my own businesses since 2016 (Google Ads certified). Before that, six years in banking. And a gamer my whole life, which is the real reason this site exists.</p>
+<p class="ab-links"><a class="ghost-cta" href="https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/" rel="noopener" target="_blank">LinkedIn</a><a class="ghost-cta" href="${u('/contact/')}">contact@ilovewebgames.com</a></p>
+</div></div>
 <h2>How a game gets on this site</h2>
-<p>Two ways. Most of the catalogue comes from distribution partners (Playgama, GameMonetize, GamePix): those games are added automatically and the list refreshes every day, with filters for family-friendly content, and we write our own tips and FAQ for each game page. The other way is a developer sending a game through the <a href="${ur('/submit-game/')}">submit form</a>. Those games are opened and played by a person, who checks that they run, load in an iframe and are family-friendly. Games that copy someone else's characters, games with no depth, and games that are not in English get turned down. A game accepted from a developer gets its own page that credits the developer and links back to their site, and we take no share of what the developer earns.</p>
-<h2>What makes us different</h2><ul><li><strong>Family-friendly.</strong> We filter out adult content, gambling and hate, and games for younger players sit in their own Kids category.</li><li><strong>Instant play.</strong> No downloads, no account, no installs.</li><li><strong>Fast on phones.</strong> The site is lightweight and works on slow connections.</li></ul>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F501}"><b>From our partners, every day</b><span>Most of the catalogue comes from Playgama, GameMonetize and GamePix. The list refreshes daily, family filters run on every game, and we write our own tips and FAQ for each page.</span></div>
+<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/submit-game/')}"><b>From developers, played by a person</b><span>Games sent through the submit form are opened and played by a human, who checks that they run, embed and are family-friendly. Copies of other people's characters, empty games and non-English games are turned down.</span></a>
+<div class="dev-tile" data-ico="\u{1F3C5}"><b>Credit where it belongs</b><span>Every accepted indie game gets its own page that names the developer and links back to them. We take no share of what the developer earns.</span></div>
+</div>
+<h2>What makes us different</h2>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F512}"><b>Family-friendly</b><span>No adult content, gambling or hate. Games for younger players have their own Kids category.</span></div>
+<div class="dev-tile" data-ico="\u{23F1}"><b>Instant play</b><span>No downloads, no account, no installs. Click and play.</span></div>
+<div class="dev-tile" data-ico="\u{1F30D}"><b>Fast on phones</b><span>A light site that works on slow connections, in six languages.</span></div>
+</div>
 <p>The games are free for you because they show short ads, which support the developers who make them and keep this site running.</p>
-<p>Questions or ideas? <a href="${u('/contact/')}">Get in touch</a>.</p>`, `About ${cfg.name}: free online games by ${cfg.studio}.`);
+<div class="dev-end"><p>Questions, ideas or a game of your own?</p><a class="btn" href="${u('/contact/')}">Get in touch</a></div>`, `About ${cfg.name}: free online games by ${cfg.studio}.`, [], 0.2, { eyebrow: 'About us', lead: `${esc(cfg.name)} is a free online games website made by <strong>${esc(cfg.studio)}</strong>, an independent game studio from Novi Sad, Serbia. We build our own browser games and bring you the best free HTML5 games from trusted partners and indie developers.`, cta: `<a class="btn" href="${ur('/our-games/')}">Our games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
 
 {
   const subj = encodeURIComponent('Game submission: <your game title>');
