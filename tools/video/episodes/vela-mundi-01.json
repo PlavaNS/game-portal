@@ -1,0 +1,135 @@
+{
+ "game": "Vela Mundi",
+ "studio": "Underground Interactive",
+ "sponsored": true,
+ "vo": "vo_vela",
+ "sources": {
+  "day": {
+   "file": "raw/vela-day.webm",
+   "crop": [
+    0,
+    0,
+    1050,
+    1000
+   ]
+  },
+  "dlg": {
+   "file": "raw/vela-day.webm",
+   "crop": [
+    285,
+    170,
+    820,
+    780
+   ]
+  },
+  "night": {
+   "file": "raw/vela-night.mkv",
+   "crop": [
+    0,
+    0,
+    774,
+    667
+   ],
+   "bright": 1.35
+  }
+ },
+ "lines": [
+  {
+   "t": "One ocean. Every player on it, live.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 40
+    },
+    {
+     "src": "day",
+     "at": 64
+    }
+   ]
+  },
+  {
+   "t": "Pick a boat, and any harbour on Earth.",
+   "shots": [
+    {
+     "src": "dlg",
+     "at": 6.5
+    }
+   ]
+  },
+  {
+   "t": "Raise the sails.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 25
+    }
+   ]
+  },
+  {
+   "t": "Wind and waves hit every skipper the same.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 50
+    },
+    {
+     "src": "day",
+     "at": 58
+    }
+   ]
+  },
+  {
+   "t": "Plot a route. The autopilot keeps sailing, even after you close the tab.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 82
+    },
+    {
+     "src": "day",
+     "at": 89
+    }
+   ]
+  },
+  {
+   "t": "Crossings run in real time. Day and night.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 94
+    },
+    {
+     "src": "day",
+     "at": 70
+    }
+   ]
+  },
+  {
+   "t": "Seventeen more boats unlock as you sail.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 34
+    }
+   ]
+  },
+  {
+   "t": "Vela Mundi. Play free on I Love Web Games.",
+   "shots": [
+    {
+     "src": "day",
+     "at": 76
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.5,
+  4,
+  7,
+  12,
+  17,
+  21,
+  25
+ ]
+}

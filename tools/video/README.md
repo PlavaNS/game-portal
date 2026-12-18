@@ -9,7 +9,7 @@ https://youtube.com/shorts/3qJuU09xGRU. Marko wants to see a Featured (paid) gam
    Line 1 = hook with an open question; a hard visual change around 6 s; last line "<Game>. Play free on I Love Web Games."
 3. Voice: one wav per line, normal speed (edge-tts en-US-AndrewNeural on Marko's PC, or Kokoro). "dot com" is spoken, the
    text on screen says ilovewebgames.com.
-4. Episode JSON (see the Vela example in engine_clip.py's docstring: game, studio, sponsored, vo, sources{file,crop,bright},
+4. Episode JSON (example: tools/video/episodes/vela-mundi-01.json - game, studio, sponsored, vo, sources{file,crop,bright},
    lines[{t, shots[{src, at}]}]) -> `python3 tools/video/engine_clip.py ep.json out.mp4 --preview` (look at the frames),
    then without --preview. Music = music_upbeat.py (code-made, no licences). Sponsored games get the SPONSORED tag.
 5. Hover clip for the site (Marko: the video also goes on the site as the hover preview): 8 s, no audio, 640x480, from the
