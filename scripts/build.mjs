@@ -1786,6 +1786,8 @@ ${gameSelect}
   document.getElementById('ft-pay').addEventListener('click', function(){
     if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
     var name=sel.options[sel.selectedIndex].textContent;
+    // record which game was picked, so a PayPal payment (which carries no game) can be matched by time
+    try { var K='sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k'; fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:'featured',slug:sel.value})}).catch(function(){}); } catch(e) {}
     var mailto='mailto:'+mail+'?subject='+encodeURIComponent('Featured slot: '+name);
     if (link) {
       window.open(link,'_blank','noopener');
