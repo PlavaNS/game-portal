@@ -18,6 +18,7 @@
     '.lb-games{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.lb-games a{display:block;text-decoration:none;color:inherit;font-size:11px;font-weight:700;line-height:1.2}.lb-games img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:3px}' +
     '.lb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.lb-chips button{background:transparent;border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:6px 11px;font:700 12px system-ui,sans-serif;cursor:pointer}.lb-chips button:hover{border-color:var(--accent,#ff3d6e)}' +
     '.lb-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#2a2f40)}.lb-in input{flex:1;min-width:0;background:var(--bg2,#0f1220);border:1px solid var(--line,#2a2f40);color:var(--text,#fff);border-radius:999px;padding:10px 14px;font-size:14px;outline:none}.lb-in button{background:var(--btn,#d81b4f);color:#fff;border:0;border-radius:999px;padding:0 16px;font-family:var(--head,system-ui);font-weight:900;cursor:pointer}' +
+    '.lb-panel[hidden],.lb-btn[hidden]{display:none!important}' +
     '@media(max-width:600px){.lb-btn{width:60px;height:70px;right:10px;bottom:10px}.lb-tip{right:76px;bottom:44px}.lb-panel{right:8px;bottom:8px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement('button'); btn.className = 'lb-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Ask Lovey, our game helper');
@@ -39,7 +40,9 @@
     panel = el('<div class="lb-panel" role="dialog" aria-label="Lovey, game helper"><div class="lb-head"><img src="' + A + 'bot.svg" alt=""><div><b>Lovey</b><small>Game finder · I Love Web Games</small></div><button class="lb-x" type="button" aria-label="Close">✕</button></div><div class="lb-log"></div><div class="lb-chips"></div><form class="lb-in"><input placeholder="Ask about games, or type a game name…" aria-label="Your question" maxlength="200"><button>Send</button></form></div>');
     document.body.appendChild(panel); btn.hidden = true;
     log = panel.querySelector('.lb-log'); input = panel.querySelector('input');
-    panel.querySelector('.lb-x').onclick = function () { panel.hidden = true; btn.hidden = false; };
+    function close() { panel.hidden = true; btn.hidden = false; }
+    panel.querySelector('.lb-x').onclick = close;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
     var chips = ['Random game', 'Puzzle', 'Racing', '2 player', 'Most played', 'Submit my game', 'Feature my game'];
     var cw = panel.querySelector('.lb-chips');
     chips.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = function () { ask(c); }; cw.appendChild(b); });
