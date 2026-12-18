@@ -1056,3 +1056,31 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .text>h1{font-size:clamp(28px,4.4vw,44px);line-height:1}
 .text>h2,.text.wide>h2{font-size:clamp(22px,3vw,30px);line-height:1.04;margin-top:40px}
 .text>h3{font-size:16px;line-height:1.15;margin-top:22px}
+
+/* dev-tile icons: gaming-style gradient badges instead of emoji (Marko 18.12.2026) */
+.dev-tile::before{content:"";display:block;width:46px;height:46px;margin:0 0 12px;border-radius:13px;background:var(--ico) center/58% no-repeat,linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 16px color-mix(in srgb,var(--g2) 40%,transparent),inset 0 1px 0 #ffffff40;--g1:#ff3d6e;--g2:#c2185b;--ico:none}
+a.dev-tile:hover::before{transform:rotate(-6deg) scale(1.06);transition:transform .2s}
+.dev-tile[data-ico="💸"]::before{--ico:url(ico/coin.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="🔒"]::before{--ico:url(ico/lock.svg);--g1:#7c4dff;--g2:#4527a0}
+.dev-tile[data-ico="🔁"]::before{--ico:url(ico/repeat.svg);--g1:#00b894;--g2:#00796b}
+.dev-tile[data-ico="💰"]::before{--ico:url(ico/bag.svg);--g1:#ffb300;--g2:#ef6c00}
+.dev-tile[data-ico="📄"]::before{--ico:url(ico/page.svg);--g1:#29b6f6;--g2:#1565c0}
+.dev-tile[data-ico="📝"]::before{--ico:url(ico/pencil.svg);--g1:#ff7043;--g2:#d84315}
+.dev-tile[data-ico="🏠"]::before{--ico:url(ico/house.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="🌍"]::before{--ico:url(ico/globe.svg);--g1:#26c6da;--g2:#00838f}
+.dev-tile[data-ico="🌐"]::before{--ico:url(ico/globe.svg);--g1:#26c6da;--g2:#00838f}
+.dev-tile[data-ico="🔗"]::before{--ico:url(ico/link.svg);--g1:#7c4dff;--g2:#4527a0}
+.dev-tile[data-ico="🧭"]::before{--ico:url(ico/compass.svg);--g1:#66bb6a;--g2:#2e7d32}
+.dev-tile[data-ico="🏆"]::before{--ico:url(ico/trophy.svg);--g1:#ffca28;--g2:#f57f17}
+.dev-tile[data-ico="🔎"]::before{--ico:url(ico/search.svg);--g1:#29b6f6;--g2:#1565c0}
+.dev-tile[data-ico="📣"]::before{--ico:url(ico/megaphone.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="📤"]::before{--ico:url(ico/upload.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="✅"]::before{--ico:url(ico/check.svg);--g1:#00b894;--g2:#00796b}
+.dev-tile[data-ico="🎮"]::before{--ico:url(ico/gamepad.svg);--g1:#7c4dff;--g2:#4527a0}
+.dev-tile[data-ico="🏅"]::before{--ico:url(ico/medal.svg);--g1:#ffca28;--g2:#f57f17}
+.dev-tile[data-ico="🖼"]::before{--ico:url(ico/picture.svg);--g1:#29b6f6;--g2:#1565c0}
+.dev-tile[data-ico="🎬"]::before{--ico:url(ico/clapper.svg);--g1:#ff7043;--g2:#d84315}
+.dev-tile[data-ico="⏱"]::before{--ico:url(ico/stopwatch.svg);--g1:#00b894;--g2:#00796b}
+.dev-tile[data-ico="📊"]::before{--ico:url(ico/chart.svg);--g1:#7c4dff;--g2:#4527a0}
+.dev-tile[data-ico="🎁"]::before{--ico:url(ico/gift.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="✉️"]::before{--ico:url(ico/mail.svg);--g1:#29b6f6;--g2:#1565c0}
