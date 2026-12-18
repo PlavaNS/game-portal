@@ -819,7 +819,7 @@ function emitContent() {
     const heroTitle = esc(tr('The Top 10,000 Web Games, Ever.')).replace(/10[.,\s\u00a0\u202f]?000|1万/, m => `<span class="hero-num">${m === '1万' ? TOPN.replace(/,/g, '') : TOPN}</span>`);
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
-  <div class="sg-proof home-proof"><div><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></div><div><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></div><div><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></div><div><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></div></div>
+  <div class="sg-proof home-proof"><a href="${u('/new/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></a><a href="${ur('/submit-game/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}</section>
   ${bnOwn}

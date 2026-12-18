@@ -1132,3 +1132,8 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 }
 /* Gold hover frame on game cards, matching the gold menu accent (Marko 18.12.2026) */
 .card:hover,.card:focus-visible{box-shadow:0 0 0 2px #ffd34d,0 12px 32px rgba(0,0,0,0.5)}
+/* Homepage stat tiles are links (Marko 18.12.2026) */
+.sg-proof>a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;text-align:center;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.sg-proof>a:hover,.sg-proof>a:focus-visible{transform:translateY(-3px);border-color:#ffd34d;box-shadow:0 12px 26px -12px #ffd34d88}
+.sg-proof>a:hover span{color:#ffd34d}
+:root[data-theme=light] .sg-proof>a:hover span{color:#a16207}:root[data-theme=light] .sg-proof>a:hover{border-color:#e0a800}
