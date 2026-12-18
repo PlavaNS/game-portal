@@ -750,7 +750,7 @@ function emitContent() {
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
-    const sponHtml = sponGames.length ? `<section class="trio trio-spon"><div class="trio-head"><p class="spon-label">${esc(tr('Sponsored'))} &middot; <a href="${B}/featured/">${esc(tr('Feature your game here'))}</a></p></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
+    const sponHtml = sponGames.length ? `<section class="trio trio-spon"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><img class="bn-art l" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
     const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('submitted by independent developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
@@ -818,9 +818,9 @@ function emitContent() {
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
   <div class="sg-proof home-proof"><div><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></div><div><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></div><div><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></div><div><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></div></div>
+  ${sponHtml}
   ${bnOwn}
   <section class="trio">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
-  ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}</section>
   ${(gotd || gotwFeat || gotm) ? `<section class="trio trio2">${featHead}${gotd}${gotwFeat}${gotm}</section>` : ''}
   ${bnTrend}

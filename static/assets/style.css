@@ -1016,3 +1016,6 @@ div.dev-tile:hover{transform:none;border-color:var(--line);box-shadow:none}
 .st-for{margin:28px 0 0;padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
 .st-for h2{margin-top:0}
 .st-for pre{white-space:pre-wrap;word-break:break-all}
+/* sponsored row heading: same banner style as other homepage sections */
+.bn-spon{--bn:linear-gradient(180deg,#ff5c8a,#d6245a);--bg1:#ff3d71;backdrop-filter:none}
+.trio-spon .trio-head{padding:0}
