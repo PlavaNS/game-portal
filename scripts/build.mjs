@@ -704,6 +704,9 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 // declined the domain 14.12.2026): one link for the promo price, one for the regular price.
 const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paypal: {} });
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
+// Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
+const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
+const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 const FEATURED_PAY_LINK = ((FEATURED.paypal || {})[FEATURED_PROMO ? 'promoLink' : 'regularLink']) || '';
 // Everything below is produced once per language: English at the root, each other language under /<code>/.
@@ -884,11 +887,12 @@ function emitContent() {
     const size = cfg.gridPageSize;
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
-      const slice = list.slice((p - 1) * size, p * size);
+      const spon = p === 1 ? list.filter(g => SPON_NOW.has(g.slug)) : [];
+      const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !SPON_NOW.has(g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
       const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(h1)}</span></nav>
   <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>` : ''}</header>
-  <div class="grid">${slice.map((g, i) => card(g, i < 8)).join('')}</div>
+  <div class="grid">${slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8)).join('')}</div>
   ${pager(u(basePath), p, pages)}${p === 1 && guide ? `
   <section class="topic-guide">
     <h2>${esc(tr('Most played'))}: ${esc(h1)}</h2>
