@@ -43,3 +43,6 @@ so the description link carries utm_source=youtube&utm_medium=shorts&utm_campaig
 Comments: YouTube does not allow comments on a scheduled (still private) video. Those entries carry `"comment": "pending"` in
 `data/shorts-log.json`: the next run starts by posting and pinning their first comment, then removes the field.
 youtube.com can be on another channel than Studio: switch at youtube.com/channel_switcher before commenting, switch back after.
+
+## Developer trailers (Marko 18.12.2026)
+Developers may send a trailer link (optional): column `trailer_url` in public.game_submissions, or in an email/receipt reply for a Featured/Boost/Month buy. If there is one, cut the Short from the trailer plus our own gameplay, in our style (LEARNINGS.md rules). Only use a trailer the developer sent us themselves. No trailer = record gameplay as usual.

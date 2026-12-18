@@ -1346,6 +1346,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best.</small></div>
+<div class="sg-row"><label for="sg-trailer">Trailer link (optional)</label><input id="sg-trailer" name="trailer_url" type="url" maxlength="400" placeholder="https://youtube.com/&hellip;" autocomplete="off"><small>YouTube, itch, a video file, anything. If your game gets a YouTube Short on our channel, we cut it from your trailer in our style.</small></div>
 <label class="sg-check"><input type="checkbox" id="sg-rights" name="rights" required> <span>I made this game or I have the rights to publish it, and it contains no adult content, gambling or hate. <b>*</b></span></label>
 <p class="sg-hp"><label>Leave this field empty <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
@@ -1400,7 +1401,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
-              found_via: v('found_via') || null, dev_note: v('dev_note') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     if (!/^https?:\\/\\/.+\\..+/i.test(d.url)) return say('Please add a full link to the playable game, starting with https://', false);
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)) return say('Please add an email address we can reply to.', false);
@@ -1409,6 +1410,7 @@ textPage('about', 'About us', `<p>${esc(cfg.name)} is a free online games websit
     if (d.site && !/^https?:\\/\\//i.test(d.site)) return say('Your website link should start with https://', false);
     if (d.network_url && !/^https?:\\/\\//i.test(d.network_url)) return say('The network link should start with https://', false);
     if (d.thumb && !/^https?:\\/\\//i.test(d.thumb)) return say('The thumbnail link should start with https://', false);
+    if (d.trailer_url && !/^https?:\\/\\//i.test(d.trailer_url)) return say('The trailer link should start with https://', false);
     btn.disabled = true; say('Sending…', true);
     fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) })
       .then(function(r){
@@ -1803,10 +1805,10 @@ ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>'
     var mailto='mailto:'+mail+'?subject='+encodeURIComponent(k.n+': '+name);
     if (k.l) {
       window.open(k.l,'_blank','noopener');
-      msg.innerHTML='PayPal opened in a new tab. After paying, reply to the PayPal receipt or <a href="'+mailto+'">email us</a> with <strong></strong> so we know which game it is.';
+      msg.innerHTML='PayPal opened in a new tab. After paying, reply to the PayPal receipt or <a href="'+mailto+'">email us</a> with <strong></strong> so we know which game it is. Got a trailer? Add the link (optional) and we cut your Short from it in our style.';
       msg.querySelector('strong').textContent=name;
     } else {
-      location.href=mailto+'&body='+encodeURIComponent("I'd like the "+k.n+" package for "+name+" ("+k.d+" days, "+k.p+").\\n\\nPlease send me a payment link.\\n");
+      location.href=mailto+'&body='+encodeURIComponent("I'd like the "+k.n+" package for "+name+" ("+k.d+" days, "+k.p+").\\n\\nTrailer link (optional):\\n\\nPlease send me a payment link.\\n");
       msg.textContent='Your email app should open. If it does not, write to '+mail+' with your game name and the package.';
     }
   });
@@ -1832,7 +1834,7 @@ ${preview}
 <h2>Questions</h2>
 <h3>Do I need a PayPal account?</h3><p>No. The PayPal page also takes a debit or credit card without an account.</p>
 <h3>How do you know which game I paid for?</h3><p>Reply to the PayPal receipt or email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the game name. We match it to your payment and start the slot.</p>
-<h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
+<h3>Can you use my trailer?</h3><p>Yes, if you want. Send the link with your game name (optional). We cut the Short from your trailer and our own gameplay, in our style. No trailer? We record the gameplay ourselves.</p><h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
 <h3>Can I book longer?</h3><p>Yes. Month gives you 30 days. Featured and Boost are 7 days each, and paid weeks run back to back.</p><h3>What is in the report?</h3><p>Boost and Month come with the real numbers: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</p>
 <h2>Payment and refunds</h2>
 <p>Each package is a one-time payment through PayPal, at the price shown on its card. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',

@@ -1,6 +1,7 @@
 # Mail to a developer when their game goes live (Marko approved 18.12.2026)
 
 Every publish mail carries ALL of this, and stays short ("taman"). English. Sent from contact@ilovewebgames.com via ilwg-outbox.jsonl (cron sends 01-05 Belgrade).
+If they already gave a trailer_url in the form, drop the trailer sentence.
 Never: advice on how to earn money, promotion spend amounts, rejection mails.
 
 Subject: {Game} is live on I Love Web Games
@@ -19,6 +20,7 @@ If you'd like to help players find it, a link from your site or itch page to you
 If it ever goes up on Playgama, GameMonetize or GamePix, send me the link and I'll swap the embed over.
 
 Want more eyes on it? You can put it in the Sponsored row on our homepage, with a YouTube Short of your game: https://ilovewebgames.com/featured/
+Got a trailer? Send me the link (optional) and we'll cut the Short from it in our style.
 
 Marko
 I Love Web Games
