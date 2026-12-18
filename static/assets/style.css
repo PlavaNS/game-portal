@@ -1185,3 +1185,8 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 /* Card hover (18.12.2026): lift only, no scale or filter, so the title text stays sharp and does not shake */
 .card{backface-visibility:hidden;will-change:transform}
 .card:hover,.card:focus-visible{transform:translateY(-3px);filter:none}
+/* Selected package: green frame; space between the closing CTA and what follows (18.12.2026) */
+.ft-pkg input:checked+.ft-pkg-in{border-color:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+:root[data-theme=light] .ft-pkg input:checked+.ft-pkg-in{border-color:#16a34a;box-shadow:0 0 0 3px #16a34a2e}
+.dev-end{margin-bottom:48px}
+@media (max-width:640px){.dev-end{margin-bottom:36px}}
