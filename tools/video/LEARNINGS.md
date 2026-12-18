@@ -11,6 +11,15 @@ burned-in captions; the voice may say "dot com" but the screen text writes "ilov
 (the game in the Sponsored row or its game page); no generic lines; no clip with visible flaws (night/dark scenes, static
 same-angle shots, broken UI).
 
+Hashtags (Marko 18.12.2026: "hashtags su ti užasni, pojačaj maksimalno"): this replaces the 3-hashtag line in the
+nightly task. Every Short description ends with 13-15 hashtags (never more than 15, YouTube ignores all of them past 15):
+#shorts #browsergames #webgames #freegames #onlinegames #html5games #indiegames #gaming #playonline #nodownload #ilovewebgames
++ 2 for the game's genre (e.g. #physicsgame #puzzlegame, #multiplayergame #iogames, #sailing, #basketballgame #sportsgames,
+#satisfying #idlegame, #riddles, #arcadegame #funnygames) + #gamedev #indiedev on submit Shorts. All 14 existing Shorts
+were re-tagged this way on 18.12.2026.
+
+Length: 8-12 s and different every time (compose.py now picks it); never the same 22 s template again.
+
 ## 2026-12-18 · Vela Mundi (FEATURED) · https://youtube.com/shorts/fx6jSF5ftaI
 Version published: the first 22 s cut (one gameplay shot, hook text, no voice), on Marko's call.
 - Viral IQ 56 (niche avg 64, top 10% 84). CTR potential 23/100 (modeled). Retention 62 (best pillar). Confidence 81%.

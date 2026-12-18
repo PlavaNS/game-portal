@@ -15,7 +15,9 @@ import json, os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 cap, slug, title, hook, out = sys.argv[1:6]
-DUR = float(sys.argv[6]) if len(sys.argv) > 6 else 22.0
+# Marko 18.12.2026: every Short was 22-23 s and looked machine-made. Default is now 8-12 s and varies per clip.
+import random
+DUR = float(sys.argv[6]) if len(sys.argv) > 6 else round(random.uniform(8, 12) * 2) / 2
 MODE = sys.argv[7] if len(sys.argv) > 7 else 'play'
 END = 2.6                                   # end card length (inside DUR)
 HERE = os.path.dirname(os.path.abspath(__file__))
