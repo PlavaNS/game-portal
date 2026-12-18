@@ -1084,3 +1084,18 @@ a.dev-tile:hover::before{transform:rotate(-6deg) scale(1.06);transition:transfor
 .dev-tile[data-ico="📊"]::before{--ico:url(ico/chart.svg);--g1:#7c4dff;--g2:#4527a0}
 .dev-tile[data-ico="🎁"]::before{--ico:url(ico/gift.svg);--g1:#ff3d6e;--g2:#c2185b}
 .dev-tile[data-ico="✉️"]::before{--ico:url(ico/mail.svg);--g1:#29b6f6;--g2:#1565c0}
+/* One display font for the whole site (Marko 18.12.2026): every heading, card name, banner, category tile and button */
+:root{--head:"ILWG Head",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3,.bn-text b,.ct-text b,.card span,.btn,.ghost-cta,.trio-text h2,.text .dev-tile b,.faq-item summary,.sg-proof b,.stage-ui h1,.ft-pkg-n,.ft-step strong,.sg-feature-k{font-family:var(--head);font-weight:900}
+h1,h2,.bn-text b,.ct-text b,.card span,.btn,.ghost-cta,.trio-text h2,.stage-ui h1,.ft-pkg-n,.sg-feature-k{text-transform:uppercase}
+h1,h2,h3{letter-spacing:.005em;line-height:1.05}
+.btn,.ghost-cta{letter-spacing:.03em;font-size:14px}
+.btn.big{font-size:16px}
+.card span{font-size:12px;letter-spacing:.02em;line-height:1.15}
+.bn-text b{letter-spacing:.015em}
+.trio-text h2{font-size:21px;line-height:1.05}
+.stage-ui h1{font-size:32px;line-height:1}
+.text .dev-tile b{font-size:1.02rem;line-height:1.15}
+.faq-item summary{font-size:15px;letter-spacing:.005em}
+.text>h3,.faq-item summary{text-transform:uppercase}
+@media(max-width:680px){.stage-ui h1{font-size:23px}.trio-text h2{font-size:18px}}
