@@ -46,3 +46,8 @@ youtube.com can be on another channel than Studio: switch at youtube.com/channel
 
 ## Developer trailers (Marko 18.12.2026)
 Developers may send a trailer link (optional): column `trailer_url` in public.game_submissions, or in an email/receipt reply for a Featured/Boost/Month buy. If there is one, cut the Short from the trailer plus our own gameplay, in our style (LEARNINGS.md rules). Only use a trailer the developer sent us themselves. No trailer = record gameplay as usual.
+
+## VHA lessons, Vela Mundi Short 3qJuU09xGRU (18.12.2026, clip style)
+Viral IQ 58 (first Vela Short: 56), retention 68 (62). Weakest: thumbnail CTR (first frame had 2 focal points).
+Simulation with all 6 presets: +14 Viral IQ, +23% retention; biggest single gain = a pattern interrupt at ~6 s.
+Apply on the next clip Short: frame 0 = one object + max 4 words; hook leaves a question open; a hard visual change / zoom punch at ~6 s.
