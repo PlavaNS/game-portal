@@ -1742,25 +1742,27 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const lastSpon = [...(FEATURED.active || [])].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
+  const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv" hidden' : ''}>
+<a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
+</article>`; };
+  // Preview (Marko 18.12.2026): the latest paying sponsor always stays visible; the buyer's chosen game appears next to it.
   const preview = exG ? `<h2>How your slot looks</h2>
-<p class="muted small" id="ft-pv-note">${lastSpon ? `Our latest sponsor, ${esc(lastSpon.title)}, as it appears on the homepage.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
-<div class="ft-preview"><article class="trio-item trio-spon-ex">
-<a class="trio-media" id="ft-pv-media" href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img id="ft-pv-img" src="${esc(exImg)}" alt="${esc(exG.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
-<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a id="ft-pv-title" href="${gHref(exG)}">${esc(exG.title)}</a></h2><p class="trio-by" id="ft-pv-by">${exG.studio ? `by ${esc(exG.studio)}` : ''}</p><p class="trio-desc" id="ft-pv-desc">${esc(String(exG.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now \u2014 free</span></div>
-</article></div>
+<p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above and it appears next to it.</p>
+<div class="ft-preview">${pvCard(exG, false)}${pvCard(exG, true)}</div>
 <p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
 <script>
 (function(){
   var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g)]]))).replace(/</g, '\\u003c')};
   var sel=document.getElementById('ft-game');
   sel.addEventListener('change', function(){
-    var d=G[sel.value]; if(!d) return;
+    var d=G[sel.value], card=document.getElementById('ft-pv'); if(!d) { card.hidden=true; return; }
     var img=document.getElementById('ft-pv-img'), m=document.getElementById('ft-pv-media'), t=document.getElementById('ft-pv-title');
     img.src=d[2]; img.alt=d[0]; m.href=d[4]; m.style.setProperty('--t',"url('"+d[2]+"')");
     t.textContent=d[0]; t.href=d[4];
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
     document.getElementById('ft-pv-desc').textContent=d[3];
-    document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look in the Sponsored row.';
+    card.hidden=false;
   });
 })();
 </script>` : '';
@@ -1820,24 +1822,29 @@ ${slotsNote}
 ${buy}
 ${preview}
 <h2>What every package includes</h2>
-<ul>
-<li><strong>Days at the top of the homepage</strong> (7, or 30 with Month), in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row at a time.</li>
-<li><strong>Your cover, title, short description and a play button</strong> in that row, linking to your game page here, plus a link to your own site.</li>
-<li><strong>A YouTube Short about your game</strong> (two with Month) on our channel <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>: real gameplay we record ourselves, with a link to your game.</li>
-<li><strong>It starts within 24 hours</strong> of payment, and we email you when it is live.</li>
-<li><strong>Already included for every published game, paid or not:</strong> your game page in six languages, a guide written from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month.</li>
-</ul>
-<h2>Who can buy a slot</h2>
-<p>Only developers of games that are already published here. Money does not buy publication, a review or a better rating: every game is played and accepted for free first. Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing.</p>
-<h2>Honest expectations</h2>
-<p>We are a portal built around indie browser games. A slot gives your game the most visible place on our homepage; we do not promise a number of visits or plays.</p>
+<div class="dev-hub sg-get">
+<div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row.</span></div>
+<div class="dev-tile" data-ico="\u{1F5BC}"><b>Your game, front and center</b><span>Cover, title, short description and a play button that take players to your game page, plus a link to your own site.</span></div>
+<div class="dev-tile" data-ico="\u{1F3AC}"><b>A YouTube Short of your game</b><span>Two with Month, on <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>. Real gameplay we record ourselves, or cut from your trailer if you send one.</span></div>
+<div class="dev-tile" data-ico="\u{23F1}"><b>Live within 24 hours</b><span>Your slot starts within a day of payment, or on the date you pick, and we email you when it is live.</span></div>
+<div class="dev-tile" data-ico="\u{1F4CA}"><b>Real numbers</b><span>Boost and Month come with a report: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</span></div>
+<div class="dev-tile" data-ico="\u{1F381}"><b>Everything free stays free</b><span>Your game page in six languages, a guide from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month. Paid or not.</span></div>
+</div>
+<h2>Who can buy</h2>
+<ul class="dev-nots dev-yes"><li>Developers of games already published on ${esc(cfg.name)}</li><li>Every game is played and accepted for free first</li><li>Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing</li></ul>
+<h2>What money does not buy</h2>
+<ul class="dev-nots"><li>Publication, a review or a better rating</li><li>A promised number of views, visits or plays</li><li>Any badge or award</li></ul>
 <h2>Questions</h2>
-<h3>Do I need a PayPal account?</h3><p>No. The PayPal page also takes a debit or credit card without an account.</p>
-<h3>How do you know which game I paid for?</h3><p>Reply to the PayPal receipt or email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the game name. We match it to your payment and start the slot.</p>
-<h3>Can you use my trailer?</h3><p>Yes, if you want. Send the link with your game name (optional). We cut the Short from your trailer and our own gameplay, in our style. No trailer? We record the gameplay ourselves.</p><h3>Can I pick the start date?</h3><p>Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.</p>
-<h3>Can I book longer?</h3><p>Yes. Month gives you 30 days. Featured and Boost are 7 days each, and paid weeks run back to back.</p><h3>What is in the report?</h3><p>Boost and Month come with the real numbers: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</p>
-<h2>Payment and refunds</h2>
-<p>Each package is a one-time payment through PayPal, at the price shown on its card. You can pay with a PayPal account or a card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase. See our <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
+<div class="faq-list">${[
+  ['Do I need a PayPal account?', 'No. The PayPal page also takes a debit or credit card without an account.'],
+  ['How do you know which game I paid for?', 'The PayPal checkout asks for your game. You can also reply to the receipt or email ' + cfg.contactEmail + '.'],
+  ['Can you use my trailer?', 'Yes, if you want. Add the link at checkout or by email (optional). We cut the Short from your trailer and our own gameplay, in our style. No trailer? We record the gameplay ourselves.'],
+  ['Can I pick the start date?', 'Yes. Write the date in your email. Without a date, the slot starts within 24 hours of payment.'],
+  ['Can I book longer?', 'Yes. Month gives you 30 days. Featured and Boost are 7 days each, and paid weeks run back to back.'],
+  ['What about refunds?', 'Each package is a one-time payment through PayPal, by PayPal account or card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase.']
+].map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<p class="muted small">Details: <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>
+<div class="dev-end"><p>Pick a package and your game. It takes a minute.</p><a class="btn" href="#ft-buy">Choose a package</a></div>`, `Promote your HTML5 browser game: put your published indie game in the Sponsored row of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
       lead: `Already published on ${esc(cfg.name)}? Put your game in the <strong>Sponsored</strong> row at the top of our homepage. Three packages, from ${priceHtml}.`,
       cta: `<a class="btn" href="#ft-buy">Choose a package</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
