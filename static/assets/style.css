@@ -1279,3 +1279,5 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .trio-item.trio-open,:root[data-theme=light] .trio-item.trio-open{background:transparent!important;border:2px dashed rgba(255,122,162,.55)!important}
 :root[data-theme=light] .trio-item.trio-open{border-color:rgba(190,24,93,.5)!important}
 .trio-item.trio-open:hover{border-color:var(--ec)!important}
+/* transparent outline magnifier in header search (19.12.2026) */
+.top .search input{padding-left:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center;background-size:17px}
