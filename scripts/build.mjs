@@ -1526,7 +1526,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
     textPage('game-check', 'Is your HTML5 game portal-ready?', `
 <form class="gc-form" id="gc-form" autocomplete="off">
 <label for="gc-url">Your game's link</label>
-<div class="gc-row"><input id="gc-url" name="url" type="url" inputmode="url" placeholder="https://yourgame.com/" required><button class="btn" type="submit">Check my game</button></div>
+<div class="gc-row"><input id="gc-url" name="url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://yourgame.com/" required><button class="btn" type="submit">Check my game</button></div>
 <small>The same link you would give a portal to embed. We load it once, the way a portal does; nothing is stored.</small>
 </form>
 <div class="gc-out" id="gc-out" hidden></div>
