@@ -2,7 +2,7 @@
  "price": "$9",
  "days": 7,
  "maxActive": 3,
- "promoRule": "Marko 19.12.2026 (replaces the 18.12 '50% of net' rule, 'previse'): fixed paid promotion per package, cheapest models only (YouTube Promote goal = views; Google Ads Search, Maximize clicks with max CPC EUR 0.03), every promotion runs for the whole paid period. Featured: no paid ads. Boost: YT Promote EUR 1 on the Short + Google Ads EUR 1 campaign total (EUR 2). Month: YT Promote EUR 2 on each of the 2 Shorts + Google Ads EUR 2 campaign total (EUR 6). Roughly 15-25% of the regular price, 25-37% at Christmas prices. Ads account: Escape Room Novi Sad (Marko pays). Never stated on the site or in package texts.",
+ "promoRule": "Marko 19.12.2026 (final, replaces the 18.12 '50% of net' rule): every paid ad is USD 2 (about EUR 1.75; EUR 2 is fine for YT where the minimum step allows), cheapest model only (YouTube Promote goal = views; Google Ads Search, Maximize clicks, max CPC EUR 0.03), and every ad runs for the whole paid sponsorship period. Featured: YT boost on its Short = USD 2. Boost: YT boost on the Short + Google Ads Search = USD 4. Month: YT boost on each of the 2 Shorts + Google Ads Search USD 4 (one campaign, double budget) = USD 8. About 25% of the regular price, about 45% of net at Christmas prices (accepted until 06.01.2027 as investment in first sponsors). Ads account: Escape Room Novi Sad (Marko pays). Never stated on the site or in package texts. Log every ad in the sponsor's 'ads' list (channel, id, budget, currency, from, until, goal) and add results at report time - used for future stats and pricing.",
  "paddleRejected": {
   "on": "2026-12-14",
   "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
@@ -18,8 +18,41 @@
    "buyer": "Kamil Przychodzki",
    "paypalTx": "6DS00677WM733033C",
    "paid": "USD 19.00 (Month, Christmas price)",
-   "promoBudget": "Month rule: YT EUR 2 per Short x2 (views) + Google Ads search EUR 2 (campaign 24652655273, max CPC 0.03), all until 18.01.2027 = EUR 6",
-   "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves"
+   "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves",
+   "ads": [
+    {
+     "channel": "youtube_promote",
+     "what": "Short 1 kOb9Xj9fhfY",
+     "id": "24652500872",
+     "budget": 2.0,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-19",
+     "until": "2027-01-18"
+    },
+    {
+     "channel": "youtube_promote",
+     "what": "Short 2 h-u6SHGfVCY",
+     "id": null,
+     "budget": 2.0,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-19",
+     "until": "2027-01-18",
+     "note": "set up when the Short goes public 19.12 18:00"
+    },
+    {
+     "channel": "google_ads_search",
+     "what": "/games/envara/",
+     "id": "24652655273",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.03",
+     "from": "2026-12-19",
+     "until": "2027-01-18"
+    }
+   ],
+   "adsTotal": "EUR 7.50 (about USD 8)"
   },
   {
    "slug": "vela-mundi",
@@ -29,7 +62,28 @@
    "paypalTx": "6XR41231GG3886620",
    "short": "https://youtube.com/shorts/fx6jSF5ftaI",
    "paidPromo": "Marko 18.12: YT Promote EUR 0.85 total (views, 18-21 Dec, ID/PH/IQ/UA) + Google Ads Search campaign 24643907717 EUR 0.85 total, max CPC 0.05, to /games/vela-mundi/; both on Ads account Escape Room Novi Sad",
-   "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves"
+   "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves",
+   "ads": [
+    {
+     "channel": "youtube_promote",
+     "what": "Short fx6jSF5ftaI",
+     "budget": 0.85,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-18",
+     "until": "2026-12-21"
+    },
+    {
+     "channel": "google_ads_search",
+     "what": "/games/vela-mundi/",
+     "id": "24643907717",
+     "budget": 0.85,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.05",
+     "from": "2026-12-18",
+     "until": "2026-12-25"
+    }
+   ]
   }
  ],
  "promo": {
