@@ -352,6 +352,7 @@ function passPortal(st) {
   const c0 = st.golden ? '#ffd21f' : th.portal[0];
   ring(st.ringX, st.ringY, c0, RING_RY * .6, 520, 10); ring(st.ringX, st.ringY, th.portal[1], RING_RY * .3, 380, 6); ring(st.ringX, st.ringY, '#ffffff', 8, 260, 4);
   for (let i = 0; i < 18; i++) { const a = (Math.random() - .5) * 1.2, v = 300 + Math.random() * 420; particles.push({ x: st.ringX, y: st.ringY + (Math.random() - .5) * RING_RY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .8 + Math.random() * .4, col: i % 2 ? c0 : '#ffffff', r: 2 + Math.random() * 3, g: 120 }); } // forward spray out of the ring
+  ball.vx = Math.max(ball.vx, 340); ball.vy = Math.min(ball.vy * .3, -430); ball.sq = 1; // the portal kicks the ball on into a fresh bounce, so the flight never stalls
   shake = Math.min(14, 6 + combo); flash = st.golden ? .8 : .45; hitstop = perfect || st.golden ? .09 : .05; bumpScore();
   cur++;
   if (!stages[cur + 1]) stages.push(nextStage(stages[cur]));
