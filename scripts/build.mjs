@@ -1561,7 +1561,7 @@ ${buyBtn}
 <ul><li><b>0:00\u20130:40</b> The menu is clear and the first level starts fast.</li><li><b>2:10</b> We did not know where to go next. A new player would leave here.</li><li><b>6:00</b> The first boss is the best moment so far. Show it in your cover.</li></ul>
 <p><b>Top 5 fixes</b> 1. Add an arrow to the first goal \u00b7 2. Bigger touch buttons \u00b7 3. \u2026</p>
 <p><b>Your portal listing, rewritten</b> A new title and a 2-line description that say what the game is in one look.</p>
-<p class="muted">Example layout. Your report is written for your game after we play it.</p>
+<p class="muted">Example layout. Your report is written for your game after we play it. <a href="${ur('/game-review/sample/')}">Read a full sample report \u2192</a></p>
 </div>
 <h2>How it works</h2>
 <ol class="dev-steps"><li><strong>Order and paste your game link</strong> at checkout.</li><li><strong>We play it</strong> twice: once as a new player, once on a phone, and record the first session.</li><li><strong>You get the report</strong> by email within ${RV.days || 2} days, with the video link.</li></ol>
@@ -1571,7 +1571,8 @@ ${buyBtn}
 <details class="faq-item"><summary>Does a review help my game get published here?</summary><p>No. Publishing is free and every submitted game is judged the same way. A review is only for you.</p></details>
 <details class="faq-item"><summary>What if my game does not load?</summary><p>We tell you what went wrong and refund you in full, or review it once you send a working link.</p></details>
 </div>
-<div class="dev-end"><p>Not sure portals can embed your build? Start with the free check.</p><a class="btn" href="${ur('/game-check/')}">Free game check</a></div>`, 'HTML5 game review by real players: our team plays your browser game for 30+ minutes on desktop and phone and sends a report with a score, bugs, top fixes and a playthrough video.', [], 0.6, { eyebrow: 'For game developers', seoTitle: 'HTML5 Game Review Service: Real Players, Report in 2 Days', lead: 'Find out how a new player really meets your game before you send it to Poki, CrazyGames or Playgama. Score, bugs, top 5 fixes and a video of our playthrough.', cta: `<a class="btn" href="#order">Order a review \u2014 ${esc(price)}</a><a class="ghost-cta" href="${ur('/game-check/')}">Free check first</a>` });
+<div class="dev-end"><p>Not sure portals can embed your build? Start with the free check.</p><a class="btn" href="${ur('/game-check/')}">Free game check</a></div>`, 'HTML5 game review by real players: our team plays your browser game for 30+ minutes on desktop and phone and sends a report with a score, bugs, top fixes and a playthrough video.', [], 0.6, { eyebrow: 'For game developers', seoTitle: 'HTML5 Game Review Service: Real Players, Report in 2 Days', lead: 'Find out how a new player really meets your game before you send it to Poki, CrazyGames or Playgama. Score, bugs, top 5 fixes and a video of our playthrough.', cta: `<a class="btn" href="#order">Order a review \u2014 ${esc(price)}</a><a class="ghost-cta" href="${ur('/game-review/sample/')}">See a sample report</a>` });
+    textPage('game-review/sample', 'Sample game review: Ball Ball Away', fs.readFileSync(path.join(ROOT, 'data/review-sample.html'), 'utf8') + `<div class="dev-end"><p>Want this report for your game? Our team plays it for 30+ minutes on desktop and phone.</p><a class="btn" href="${ur('/game-review/')}#order">Order a review \u2014 ${esc(price)}</a></div>`, 'A real sample of our HTML5 game review: score, first-play diary, first 10 seconds, new title and description, difficulty, bugs with steps, phone check, portal readiness, top 5 fixes and a playthrough video.', [], 0.5, { eyebrow: 'Sample report', seoTitle: 'Sample HTML5 Game Review Report (Ball Ball Away)', lead: 'This is what a review from our team looks like, done on one of our own games. Every section, every bug and every screenshot is from real play.', cta: `<a class="btn" href="${ur('/game-review/')}#order">Get a review for your game</a><a class="ghost-cta" href="#rv-video">Watch the playthrough</a>` });
     textPage('game-check', 'Is your HTML5 game portal-ready?', `
 <form class="gc-form" id="gc-form" autocomplete="off">
 <label for="gc-url">Your game's link</label>
@@ -2097,6 +2098,7 @@ ${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
 ## Tools for developers
 - [Free HTML5 game portal checker](${abs('/game-check/')}): can portals embed your game? Iframe rules, HTTPS, mobile, speed
 - [HTML5 game review](${abs('/game-review/')}): our team plays your game 30+ minutes on desktop and phone; report with score, bugs, top fixes and a playthrough video
+- [Sample game review report](${abs('/game-review/sample/')}): a full real example of the review, done on our own game Ball Ball Away
 
 ## Collections
 Hand-picked pages for a kind of game, each with where to start and an FAQ.
