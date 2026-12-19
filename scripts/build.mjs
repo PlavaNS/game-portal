@@ -392,7 +392,11 @@ const ours = readJSON(path.join(ROOT, 'data/our-games.json'), []).map(o => ({
 // data/embed-status.json (scripts/check-embeds.mjs, run before every CI build) lists sites that refuse to be framed:
 // those open on the developer's site in a new tab instead of showing "refused to connect" in our player.
 const EMBED_STATUS = readJSON(path.join(ROOT, 'data/embed-status.json'), {});
-const community = readJSON(path.join(ROOT, 'data/community-games.json'), []).map(o => ({
+// A game whose page is gone (404/410) leaves at once; one that does not answer leaves after failing on two different days.
+// Rate limits (429) never count. Hidden games become the usual retired redirect.
+const embedDead = s => { const x = EMBED_STATUS[s]; if (!x || x.status !== 'error' || /429/.test(x.reason)) return false; return /HTTP 40[4]|HTTP 410/.test(x.reason) || x.since < x.checked; };
+const COMMUNITY_RAW = readJSON(path.join(ROOT, 'data/community-games.json'), []).filter(o => !o.hidden && !embedDead(o.slug));
+const community = COMMUNITY_RAW.map(o => ({
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
@@ -1230,7 +1234,7 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
 
 // /indie-games/ — chronological list of all community-submitted indie games
 {
-  const communityGames = readJSON(path.join(ROOT, 'data/community-games.json'), []);
+  const communityGames = COMMUNITY_RAW;
   const sorted = [...communityGames].sort((a, b) => (b.added || '').localeCompare(a.added || ''));
   const byMonth = {};
   for (const g of sorted) {
@@ -1275,7 +1279,7 @@ ${indieRows}`;
 // a followed link to their own site, and badge code already pointing at their page here. English only:
 // a translated copy would be thin, and these pages exist to be linked to by the developer.
 if (LANG === 'en') {
-  const cg = readJSON(path.join(ROOT, 'data/community-games.json'), []);
+  const cg = COMMUNITY_RAW;
   const byStudio = new Map();
   for (const g of cg) {
     const name = (g.studio || '').trim();
