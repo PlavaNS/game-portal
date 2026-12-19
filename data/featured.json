@@ -1,92 +1,92 @@
 {
-  "price": "$9",
-  "days": 7,
-  "maxActive": 3,
-  "promoRule": "Marko 18.12.2026: 50% of what stays after PayPal and bank fees from each sponsorship is spent promoting THAT sponsor's game during its slot (YouTube Promote + Google Ads, about half each). Marko pays the ad budget; Claude tells him the amount when a payment arrives. Never stated on the site or in package texts. Review the rule with Marko after 4 sponsors (cost per play, renewals).",
-  "paddleRejected": {
-    "on": "2026-12-14",
-    "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
-    "clientToken": "live_3e298c4da1db9266f86e8a8f1f9",
-    "priceId": "pri_01m9skz37cvgpnqk38drakq14p"
+ "price": "$9",
+ "days": 7,
+ "maxActive": 3,
+ "promoRule": "Marko 19.12.2026 (replaces the 18.12 '50% of net' rule, 'previse'): fixed paid promotion per package, cheapest models only (YouTube Promote goal = views; Google Ads Search, Maximize clicks with max CPC EUR 0.03), every promotion runs for the whole paid period. Featured: no paid ads. Boost: YT Promote EUR 1 on the Short + Google Ads EUR 1 campaign total (EUR 2). Month: YT Promote EUR 2 on each of the 2 Shorts + Google Ads EUR 2 campaign total (EUR 6). Roughly 15-25% of the regular price, 25-37% at Christmas prices. Ads account: Escape Room Novi Sad (Marko pays). Never stated on the site or in package texts.",
+ "paddleRejected": {
+  "on": "2026-12-14",
+  "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
+  "clientToken": "live_3e298c4da1db9266f86e8a8f1f9",
+  "priceId": "pri_01m9skz37cvgpnqk38drakq14p"
+ },
+ "active": [
+  {
+   "slug": "envara",
+   "from": "2026-12-19",
+   "until": "2027-01-18",
+   "package": "month",
+   "buyer": "Kamil Przychodzki",
+   "paypalTx": "6DS00677WM733033C",
+   "paid": "USD 19.00 (Month, Christmas price)",
+   "promoBudget": "Month rule: YT EUR 2 per Short x2 (views) + Google Ads search EUR 2 (campaign 24652655273, max CPC 0.03), all until 18.01.2027 = EUR 6",
+   "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves"
   },
-  "active": [
-    {
-      "slug": "envara",
-      "from": "2026-12-19",
-      "until": "2027-01-18",
-      "package": "month",
-      "buyer": "Kamil Przychodzki",
-      "paypalTx": "6DS00677WM733033C",
-      "paid": "USD 19.00 (Month, Christmas price)",
-      "promoBudget": "50% of net after PayPal fees, about EUR 8.4, Marko pays; YouTube Promote + Google Ads about half each",
-      "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves"
-    },
-    {
-      "slug": "vela-mundi",
-      "from": "2026-12-18",
-      "until": "2026-12-25",
-      "buyer": "Jeremy Gaudin",
-      "paypalTx": "6XR41231GG3886620",
-      "short": "https://youtube.com/shorts/fx6jSF5ftaI",
-      "paidPromo": "Marko 18.12: YT Promote EUR 0.85 total (views, 18-21 Dec, ID/PH/IQ/UA) + Google Ads Search campaign 24643907717 EUR 0.85 total, max CPC 0.05, to /games/vela-mundi/; both on Ads account Escape Room Novi Sad",
-      "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves"
-    }
-  ],
-  "promo": {
-    "label": "Christmas offer",
-    "price": "$4.50",
-    "until": "2027-01-06"
+  {
+   "slug": "vela-mundi",
+   "from": "2026-12-18",
+   "until": "2026-12-25",
+   "buyer": "Jeremy Gaudin",
+   "paypalTx": "6XR41231GG3886620",
+   "short": "https://youtube.com/shorts/fx6jSF5ftaI",
+   "paidPromo": "Marko 18.12: YT Promote EUR 0.85 total (views, 18-21 Dec, ID/PH/IQ/UA) + Google Ads Search campaign 24643907717 EUR 0.85 total, max CPC 0.05, to /games/vela-mundi/; both on Ads account Escape Room Novi Sad",
+   "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves"
+  }
+ ],
+ "promo": {
+  "label": "Christmas offer",
+  "price": "$4.50",
+  "until": "2027-01-06"
+ },
+ "paypal": {
+  "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
+  "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
+  "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
+ },
+ "packages": [
+  {
+   "id": "featured",
+   "name": "Featured",
+   "price": "$9",
+   "promoPrice": "$4.50",
+   "days": 7,
+   "items": [
+    "7 days in the Sponsored row on our homepage",
+    "A YouTube Short of your game on our channel",
+    "A 2×2 tile (the size of 4 games) on page one of All games and your categories"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2",
+   "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA"
   },
-  "paypal": {
-    "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
-    "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
-    "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
+  {
+   "id": "boost",
+   "name": "Boost",
+   "price": "$15",
+   "promoPrice": "$9",
+   "days": 7,
+   "tag": "Most reach",
+   "items": [
+    "Everything in Featured",
+    "We promote your Short on YouTube",
+    "A search ad that sends players to your game page",
+    "A report with the numbers when it ends"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/NQAA452ULYYAQ",
+   "promoLink": "https://www.paypal.com/ncp/payment/B4JTCTN75S9L6"
   },
-  "packages": [
-    {
-      "id": "featured",
-      "name": "Featured",
-      "price": "$9",
-      "promoPrice": "$4.50",
-      "days": 7,
-      "items": [
-        "7 days in the Sponsored row on our homepage",
-        "A YouTube Short of your game on our channel",
-        "A 2×2 tile (the size of 4 games) on page one of All games and your categories"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2",
-      "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA"
-    },
-    {
-      "id": "boost",
-      "name": "Boost",
-      "price": "$15",
-      "promoPrice": "$9",
-      "days": 7,
-      "tag": "Most reach",
-      "items": [
-        "Everything in Featured",
-        "We promote your Short on YouTube",
-        "A search ad that sends players to your game page",
-        "A report with the numbers when it ends"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/NQAA452ULYYAQ",
-      "promoLink": "https://www.paypal.com/ncp/payment/B4JTCTN75S9L6"
-    },
-    {
-      "id": "month",
-      "name": "Month",
-      "price": "$29",
-      "promoPrice": "$19",
-      "days": 30,
-      "items": [
-        "30 days in the Sponsored row",
-        "30 days as a 2×2 tile (the size of 4 games) in All games and your categories",
-        "2 YouTube Shorts of your game, both promoted",
-        "Reports after 15 and 30 days"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/Y9NQAJVK7VJYU",
-      "promoLink": "https://www.paypal.com/ncp/payment/CSP6J3V2MRQXW"
-    }
-  ]
+  {
+   "id": "month",
+   "name": "Month",
+   "price": "$29",
+   "promoPrice": "$19",
+   "days": 30,
+   "items": [
+    "30 days in the Sponsored row",
+    "30 days as a 2×2 tile (the size of 4 games) in All games and your categories",
+    "2 YouTube Shorts of your game, both promoted",
+    "Reports after 15 and 30 days"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/Y9NQAJVK7VJYU",
+   "promoLink": "https://www.paypal.com/ncp/payment/CSP6J3V2MRQXW"
+  }
+ ]
 }
