@@ -1982,6 +1982,10 @@ ${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
   .sort((a, b) => String(a.studio).localeCompare(String(b.studio)))
   .map(g => `- [${g.studio}](${abs('/studio/' + slugify(g.studio) + '/')})`).join('\n')}
 
+## Collections
+Hand-picked pages for a kind of game, each with where to start and an FAQ.
+${topics.map(t => `- [${t.h1}](${abs('/' + t.slug + '/')})`).join('\n')}
+
 ## About
 - [About](${abs('/about/')})
 - [FAQ](${abs('/faq/')}): free to play, no account, no download, works on phones
