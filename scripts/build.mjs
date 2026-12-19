@@ -594,7 +594,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Indie games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/developers/')}">For developers</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a></nav>
+<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Indie games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a></nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
@@ -610,6 +610,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <hr>
     <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
     <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
+    <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
     <a href="${ur('/about/')}"><i aria-hidden="true">&#8505;&#65039;</i>${esc(tr('About'))}</a>
@@ -624,7 +625,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
+  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   ${Object.keys(ARTICLES).length ? `<p class="foot-guides"><a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a></p>` : ''}
   <p class="foot-topics">${topics.filter(t => LANG === 'en' || (CATTR[LANG] || {})['topic:' + t.slug]).slice(0, 14).map(t => `<a href="${tHref(t.slug)}">${esc((catTr('topic:' + t.slug) || {}).h1 || t.h1)}</a>`).join(' · ')}</p>
