@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   screens:
@@ -22,7 +23,7 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           URLS: ${{ inputs.urls }}
-      - name: Commit the screenshots (this push rebuilds the site)
+      - name: Commit the screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -30,3 +31,7 @@ jobs:
           git commit -m "Screenshots for ${{ inputs.slug }}" || exit 0
           git pull --rebase -X theirs origin main || true
           git push origin HEAD:main
+      - name: Rebuild the site (a push made with GITHUB_TOKEN does not start deploy.yml by itself)
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
