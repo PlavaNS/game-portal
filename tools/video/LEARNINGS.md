@@ -46,3 +46,13 @@ a hard visual change by second 3-6, no calm b-roll, end card on our site.
 Viral IQ 58 (first Vela Short: 56), retention 68 (62). Weakest: thumbnail CTR (first frame had 2 focal points).
 Simulation with all 6 presets: +14 Viral IQ, +23% retention; biggest single gain = a pattern interrupt at ~6 s.
 Apply on the next clip Short: frame 0 = one object + max 4 words; hook leaves a question open; a hard visual change / zoom punch at ~6 s.
+
+## 2026-12-19 · ENVARA (FEATURED, Month package, Short 1 of 2) · https://youtube.com/shorts/kOb9Xj9fhfY (scheduled 21:00)
+Capture lesson (Marko: "deluje da secka"): Playwright recordVideo on Marko's PC (Intel HD 530) gives ~5 real fps for WebGL games,
+and check.py does NOT catch it because captions and cut punches make every output frame unique. Check the SOURCE instead:
+`ffmpeg -ss 30 -t 10 -i src -vf mpdecimate -f null -` (unique frames / 10 s). Working method: headless Chrome with
+--enable-gpu --use-angle=d3d11, record the game canvas in-page (canvas.captureStream(30) + MediaRecorder webm/h264, saved as a
+download), ~16 fps real, then `fps=15,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`. Canvas capture has
+no HTML UI (clean world shots); take menu shots (class picker) from a normal recording. Never record the desktop with gdigrab:
+it captures whatever Marko has open. End card = the game's own page on our site, never a row with other sponsors.
+YouTube: sponsored Shorts get "Yes, my video includes paid promotion" ticked.
