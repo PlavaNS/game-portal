@@ -117,7 +117,19 @@
       if (!p.dataset.scroll) f.setAttribute('scrolling', 'no');
       return f;
     };
+    // "really played": the game stayed open 60 s while the tab was visible (Marko 19.12.2026; a click alone is only intent)
+    let engagedSent = false, seen = 0, tick = null;
+    const watchEngaged = () => {
+      if (engagedSent || tick) return;
+      tick = setInterval(() => {
+        if (document.visibilityState !== 'visible' || !document.querySelector('[data-player] iframe, .overlay iframe')) return;
+        if ((seen += 5) < 60) return;
+        clearInterval(tick); engagedSent = true; count('engaged', info.id);
+        try { window.gtag && gtag('event', 'game_engaged_60s', { game_id: info.id, game_title: info.title }); } catch {}
+      }, 5000);
+    };
     const play = () => {
+      watchEngaged();
       afterPaint(() => {
         remember();
         try { window.gtag && gtag('event', 'play_game', { game_id: info.id, game_title: info.title }); } catch {}
