@@ -258,20 +258,20 @@
   }
 
   // "play a random game": pick one out of the whole catalogue
-  const rnd = $('[data-random]');
-  if (rnd) rnd.addEventListener('click', async () => {
-    const old = rnd.textContent;
-    rnd.disabled = true; rnd.textContent = '\u2026';
+  const goRandom = async el => {
+    const old = el.textContent;
+    el.setAttribute('aria-busy', 'true'); el.textContent = '\u2026';
     try {
-      const base = location.pathname.startsWith('/') && document.documentElement.lang !== 'en' ? '/' : '/';
-      const r = await fetch(base + 'search.json', { cache: 'force-cache' });
+      const r = await fetch('/search.json', { cache: 'force-cache' });
       const list = await r.json();
       const g = list[Math.floor(Math.random() * list.length)];
-      location.href = '/games/' + g[0] + '/';
+      location.href = B + '/games/' + g[0] + '/';
     } catch {
-      rnd.disabled = false; rnd.textContent = old;
+      el.removeAttribute('aria-busy'); el.textContent = old;
     }
-  });
+  };
+  $$('[data-random]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); goRandom(el); }));
+  if (location.hash === '#rnd' && $('[data-random]')) { history.replaceState(null, '', location.pathname); goRandom($('[data-random]')); }
 
   // header search: live list of matching games (title or studio) while typing (19.12.2026)
   const hs = $('.top .search input');
