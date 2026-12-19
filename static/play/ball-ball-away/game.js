@@ -925,17 +925,27 @@ function drawHazards(s) {
     drawGlow(z.x, 6, state ? 26 : 14, HAZ, state ? 1 : .5);
     ctx.beginPath(); ctx.arc(z.x, y1, 9, Math.PI, 0); ctx.fill(); ctx.stroke();
   }
-  for (const c of s.cannons) {
+  for (const c of s.cannons) { // turret: glossy dome on a plinth, rounded barrel, glowing core that charges before a shot
     if (c.x < camX - 60 || c.x > camX + viewW + 60) continue;
-    const charge = c.tgt ? Math.max(0, 1 - c.cd / .9) : 0;
-    if (charge > 0) { ctx.strokeStyle = HAZ; ctx.globalAlpha = .2 + charge * .5; ctx.lineWidth = 2; ctx.setLineDash([5, 10]); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.tgt[0], c.tgt[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // telegraph: where the next shot goes
-    drawGlow(c.x, c.y, 30 + charge * 22 + c.flash * 20, HAZ, .35 + charge * .5);
-    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a);
-    ctx.strokeStyle = HAZ; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(28 - c.flash * 8, 0); ctx.stroke();
-    ctx.strokeStyle = '#0b0b24'; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(26 - c.flash * 8, -5); ctx.lineTo(26 - c.flash * 8, 5); ctx.stroke();
+    const charge = c.tgt ? Math.max(0, 1 - c.cd / .9) : 0, recoil = c.flash * 6, by = c.y + 8;
+    ctx.save(); ctx.translate(c.x, c.y); ctx.scale(1.35, 1.35); ctx.translate(-c.x, -c.y); // drawn 35% larger than its footprint so it reads at a glance
+    if (charge > 0) { ctx.strokeStyle = HAZ; ctx.globalAlpha = charge * .45; ctx.lineWidth = 1.5; ctx.setLineDash([3, 9]); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.tgt[0], c.tgt[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // aim line, only while charging
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a); // barrel
+    const bg = ctx.createLinearGradient(0, -7, 0, 7); bg.addColorStop(0, '#e6ebff'); bg.addColorStop(.4, '#8e97d0'); bg.addColorStop(1, '#3a3f70');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(4 - recoil, -6.5, 26, 13, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.roundRect(7 - recoil, -5, 20, 2.5, 1.2); ctx.fill();
+    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.roundRect(27 - recoil, -8.5, 7, 17, 3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(28 - recoil, -7, 5, 2); // muzzle collar
+    drawGlow(34 - recoil, 0, 8 + charge * 14, HAZ, .3 + charge * .7);
     ctx.restore();
-    ctx.fillStyle = '#0b0b24'; ctx.strokeStyle = HAZ; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(c.x, c.y + 10, 20, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(c.x, c.y, 5 + charge * 2, 0, 7); ctx.fill();
+    const pg = ctx.createLinearGradient(0, by - 4, 0, by + 10); pg.addColorStop(0, '#b8c0f0'); pg.addColorStop(1, '#4a5088'); // plinth
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(c.x - 22, by - 2, 44, 12, 5); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+    const dg = ctx.createRadialGradient(c.x - 6, c.y - 6, 2, c.x, c.y, 17); dg.addColorStop(0, '#ffffff'); dg.addColorStop(.45, '#a6aee6'); dg.addColorStop(1, '#4a5088'); // dome
+    ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(c.x, by, 16, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = HAZ; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(c.x, by, 16, Math.PI, 0); ctx.stroke(); // red hazard rim
+    drawGlow(c.x, by - 5, 12 + charge * 14 + c.flash * 10, HAZ, .35 + charge * .55); // core light
+    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(c.x, by - 5, 4 + charge * 1.5, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c.x, by - 5, 1.8 + charge, 0, 7); ctx.fill();
+    ctx.restore();
   }
 }
 function drawShells() {
@@ -1104,7 +1114,7 @@ function drawTrail() { // tapering plasma ribbon behind the ball; additive on ni
 }
 function drawPlayer() {
   const sk = BALLS.find(b => b.id === S.ball) || BALLS[0];
-  drawGlow(ball.x, ball.y, R * 3.4, sk.trail, .55);
+  if (darkNow) ctx.globalCompositeOperation = 'lighter'; drawGlow(ball.x, ball.y, R * 2.3, hex(mix(sk.trail, '#ffffff', .45)), .28); ctx.globalCompositeOperation = 'source-over'; // small light halo, never a dark smudge
   if (power.magnet > 0) { ctx.strokeStyle = POWERUPS.magnet.color; ctx.lineWidth = 2; ctx.globalAlpha = .5 + .3 * Math.sin(time * 8); ctx.beginPath(); ctx.arc(ball.x, ball.y, R + 7, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
   if (power.x2 > 0) drawGlow(ball.x, ball.y, R * 4.5, '#ffd21f', .35);
   if (combo >= 2 && mode === 'play') { ctx.strokeStyle = '#ffd21f'; ctx.lineWidth = 2.5; ctx.globalAlpha = .35 + .25 * Math.sin(time * 10); ctx.beginPath(); ctx.arc(ball.x, ball.y, R + 5 + Math.min(combo, 10), time * 4, time * 4 + 4.4); ctx.stroke(); ctx.globalAlpha = 1; }
