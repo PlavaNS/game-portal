@@ -2,7 +2,8 @@
 (() => {
 // ================= constants (world units, y grows downward) =================
 const GROUND = 540, WORLD_H = 600;
-const R = 14, GRAV = 600, MAX_SPEED = 820;
+let R = 14; // ball radius; bigger on phones (set in resize)
+const GRAV = 600, MAX_SPEED = 820;
 const LINE_E = .9, LINE_MIN_BOUNCE = 400, LINE_LEN = 300, LINE_LEN_LONG = 480, MAX_LINES = 3, LINE_W = 8, LINE_FORWARD = 240;
 const TERRAIN_E = .55;
 const SLOWMO = .35, LAUNCH = { x: 300, y: -560 };
@@ -56,7 +57,19 @@ const LINES = [
   { id: 'gold', name: 'Gold Rail', price: 450, c: '#ffd21f' },
   { id: 'rainbow', name: 'Rainbow', price: 800, c: 'rainbow' },
 ];
-const lineColor = (id, t) => { const L = LINES.find(l => l.id === id) || LINES[0]; return L.c === 'rainbow' ? `hsl(${(t * 120) % 360},100%,65%)` : L.c; };
+// the free default line adapts to the world: the hue opposite the mountains, so it never blends into their edges
+function contrastHue(c) {
+  const r = parseInt(c.slice(1, 3), 16) / 255, g = parseInt(c.slice(3, 5), 16) / 255, b = parseInt(c.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
+  if (!d) return 50;
+  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 180) % 360;
+}
+const lineColor = (id, t) => {
+  const L = LINES.find(l => l.id === id) || LINES[0];
+  if (L.c === 'rainbow') return `hsl(${(t * 120) % 360},100%,65%)`;
+  if (L.id === 'neon') return `hsl(${Math.round(contrastHue(THEMES[themeIdx].hillL))},100%,62%)`;
+  return L.c;
+};
 const PAL = { blue: ['#c9ceff', '#4f5bff', '#1c2280'], basket: ['#ffc28a', '#f26b1d', '#8a3208'], tennis: ['#f8ffb0', '#cde62a', '#6f800a'], fire: ['#fff6a8', '#ff8a1f', '#b81a0a'],
   ice: ['#ffffff', '#9fe9ff', '#2a86c0'], melon: ['#bfffa8', '#2fb84a', '#0e5a20'], gold: ['#fffad0', '#f7c531', '#94600a'], disco: ['#ffffff', '#c9c9e0', '#55557a'], eye: ['#ffffff', '#f4f1f8', '#b9b2cc'] };
 function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
@@ -607,6 +620,7 @@ const camLead = ahead => W < H ? .2 : ahead; // portrait is narrow: keep the bal
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width || innerWidth; H = r.height || innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  R = Math.min(W, H) <= 560 ? 20 : 14;
   const portrait = W < H, topPad = !portrait && H <= 560 ? PHONE_HUD_H : 0; // phone landscape: keep portals below the HUD row
   scale = Math.min(W / (portrait ? 560 : 760), topPad ? (H - topPad) / (WORLD_H - 70) : H / WORLD_H);
   viewW = W / scale; viewH = H / scale;
@@ -657,7 +671,18 @@ function render() {
   if (ball && ball.y < camY + 8 && mode === 'play') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(ball.x, camY + 10); ctx.lineTo(ball.x - 11, camY + 30); ctx.lineTo(ball.x + 11, camY + 30); ctx.fill(); }
   if (flash > 0) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = flash * .5; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 }
+const nightStars = Array.from({ length: 80 }, (_, i) => ({ x: Math.random(), y: Math.random() * .62, r: .6 + Math.random() * 1.5, far: i % 2, ph: Math.random() * 6.3 }));
+function drawNightStars() { // world 1: slow two-layer star parallax
+  ctx.fillStyle = '#ffffff';
+  for (const s of nightStars) {
+    const p = s.far ? .02 : .05, x = (((s.x * W - camX * scale * p) % W) + W) % W;
+    ctx.globalAlpha = (s.far ? .25 : .45) + .3 * Math.abs(Math.sin(time * 1.6 + s.ph));
+    ctx.beginPath(); ctx.arc(x, s.y * H, s.r * (s.far ? .8 : 1.2), 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
 function drawFx(th) {
+  if (th === THEMES[0]) drawNightStars();
   for (const b of fx) {
     let x, y;
     if (th.fx === 'petals') { x = ((b.x + Math.sin(time * 1.5 + b.ph) * 40 - camX * scale * b.p * .3) % (W + 60) + W + 60) % (W + 60) - 30; y = (b.y + time * b.v * 2.5) % (H + 20) - 10; }
@@ -779,7 +804,11 @@ function drawGate(s, th) {
 function drawPortal(s, th, half) {
   const x = s.ringX, y = s.ringY, c0 = s.golden ? '#ffe14a' : th.portal[0], c1 = s.golden ? '#ff9a1f' : th.portal[1];
   if (half === 'back') {
-    if (!s.passed) drawGlow(x, y, RING_RY * (s.golden ? 2.8 : 2.2), hex(c0), .55 + .15 * Math.sin(time * 3));
+    if (!s.passed) {
+      const night = th === THEMES[0]; // world 1: stronger portal glow
+      drawGlow(x, y, RING_RY * (s.golden ? 2.8 : night ? 3 : 2.2), hex(c0), Math.min(1, (night ? .85 : .55) + .15 * Math.sin(time * 3)));
+      if (night) drawGlow(x, y, RING_RY * 1.5, hex(c1), .5 + .2 * Math.sin(time * 3 + 1));
+    }
     ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, 0, 7); ctx.clip();
     const ig = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); ig.addColorStop(0, 'rgba(255,255,255,.85)'); ig.addColorStop(.35, c1 + 'aa'); ig.addColorStop(1, c0 + '44');
     ctx.fillStyle = ig; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2);
@@ -800,6 +829,7 @@ function drawNeonLine(c, pts, id, w, pulse) {
   const col = lineColor(id, time);
   c.lineCap = 'round'; c.lineJoin = 'round';
   const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); };
+  c.globalAlpha = .55; c.strokeStyle = '#07030f'; c.lineWidth = w * 2.4; path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
   c.globalAlpha = .22; c.strokeStyle = col; c.lineWidth = w * 3.2 + pulse * 10; path(); c.stroke();
   c.globalAlpha = .5; c.lineWidth = w * 1.9; path(); c.stroke();
   c.globalAlpha = 1; c.lineWidth = w; path(); c.stroke();
