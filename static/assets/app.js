@@ -113,7 +113,8 @@
       f.title = info.title;
       f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write';
       f.allowFullscreen = true;
-      f.setAttribute('scrolling', 'no');
+      // indie games are often whole web pages taller than a phone screen: let those scroll (iOS hides buttons otherwise)
+      if (!p.dataset.scroll) f.setAttribute('scrolling', 'no');
       return f;
     };
     const play = () => {

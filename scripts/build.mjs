@@ -393,7 +393,7 @@ const community = readJSON(path.join(ROOT, 'data/community-games.json'), []).map
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
-  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external,
+  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external, orient: o.orientation || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 games.unshift(...community);
@@ -1018,7 +1018,7 @@ function emitContent() {
       if (tt && catOK('topic:' + tt.slug) && !tagSeen.has(tt.slug)) { tagSeen.add(tt.slug); return `<a class="chip ghost" href="${tHref(tt.slug)}">${esc(t)}</a>`; }
       return `<span class="chip ghost">${esc(t)}</span>`; }).join('');
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <a href="${cHref(main.slug)}">${esc((catTr(main.slug) || {}).h1 || main.h1)}</a> › <span>${esc(g.title)}</span></nav>
-  <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own ? 'any' : portrait ? 'portrait' : 'landscape'}" data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
+  <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
     <div class="stage">
       <img class="stage-bg" src="${esc(small(g.thumb))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
