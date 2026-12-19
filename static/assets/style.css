@@ -1316,3 +1316,14 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .cc-t{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#0d0e1c;flex:none}
 .cc-t img{width:100%;height:100%;object-fit:cover;display:block}
 .cc-t.me{outline:3px solid var(--accent,#ff3d6e);outline-offset:2px}
+/* retest sample (19.12.2026) */
+.rv-tw{overflow-x:auto;margin:14px 0}
+.rv-table{width:100%;border-collapse:collapse;font-size:15px}
+.rv-table th,.rv-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(127,127,127,.2)}
+.rv-table th{font-family:var(--head);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.rv-table td:first-child{font-weight:700}
+.rv-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.rv-pair .rv-fig{margin:8px 0}
+.rv-pair .rv-fig.rv-narrow{max-width:none}
+.rv-pair .rv-fig.rv-narrow img{max-height:520px;width:auto;max-width:100%;margin:0 auto}
+@media(max-width:680px){.rv-pair{grid-template-columns:1fr}}

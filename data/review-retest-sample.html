@@ -1,0 +1,75 @@
+<p class="rv-note">This is the retest we did after the Ball Ball Away team updated the game based on our <a href="/game-review/sample/">first report</a>. Same game, same checks, same test player. Everything below comes from playing both versions on 19 December 2026.</p>
+
+<h2>1. New score</h2>
+<div class="gc-sample">
+<p class="gc-s-h"><b>88/100</b> <span>Was 74. The first portal is no longer a wall, and the game now has a reason to keep going.</span></p>
+<p class="gc-s-m">Gameplay 9 (was 8) &middot; Controls 8 (was 6) &middot; Visuals 9 (was 9) &middot; First minute 8 (was 5) &middot; Phone 8 (was 6)</p>
+<p>All five fixes from the first report went in, and most of them work as hoped. On top of that the game got 8 new worlds, six new obstacles that arrive one world at a time, more skins and more music. In our test runs the same player passed 70% more portals in 90 seconds and reached the first portal in half the time. Three things are still between this and a 10. They are listed below with a fix for each.</p>
+</div>
+<h3>What would make each score a 10</h3>
+<ul>
+<li><b>Gameplay 9:</b> it may now be too forgiving. In six 90-second runs our test player lost one life in total (before: four). The portal now pulls the ball in and kicks it on, which feels great, but past world 4 the clock should get tighter so the late worlds still feel like a challenge.</li>
+<li><b>Controls 8:</b> only three lines stay on screen, and when you draw a fourth the oldest one vanishes without warning. Fade or dim the oldest line so players know which one goes next.</li>
+<li><b>Visuals 9:</b> on Ice Peak the default blue ball is close to the light blue sky and is easy to lose. Give the ball a thin dark rim on the bright worlds. In portrait, see bug 1 below.</li>
+<li><b>First minute 8:</b> the new hint "Lines can go anywhere. Draw higher." only appears after the first life is lost, which is about 36 seconds in. Show it after 10 seconds without reaching the portal height.</li>
+<li><b>Phone 8:</b> landscape is fixed. Portrait still has the floor problem in bug 1.</li>
+</ul>
+
+<h2>2. The five fixes, checked</h2>
+<div class="rv-tw"><table class="rv-table">
+<thead><tr><th>Fix from the first report</th><th>Status</th><th>What we saw</th></tr></thead>
+<tbody>
+<tr><td>1. First portal teaches the wrong lesson</td><td>&#9989; Better</td><td>The team chose a hint instead of a lower portal. With a test player who already draws high, the first portal now comes at 5 to 6 seconds. The hint itself comes late (see above).</td></tr>
+<tr><td>2. Invisible wall under the portal</td><td>&#9989; Fixed</td><td>The wall glows, and the first time the ball hits it the game says "THROUGH THE RING!". We understood it at once.</td></tr>
+<tr><td>3. Ball trapped between lines</td><td>&#9989; Fixed</td><td>When the ball rattles, the oldest line is removed and the ball drops free. In the old version our player lost about 20 seconds trapped like this. In the new version we did not see it happen again.</td></tr>
+<tr><td>4. Phone: timer over the portal, portrait, menu</td><td>&#9989; Mostly fixed</td><td>The timer and distance moved to the bottom in landscape, the menu no longer overlaps, the ball is bigger and portrait is zoomed out so the portal is on screen. Portrait still has the floor problem in bug 1.</td></tr>
+<tr><td>5. No continue, missions hidden</td><td>&#9989; Fixed</td><td>The game-over card now has "Continue &middot; +1 life" (one rewarded ad per game) and lists finished missions with their rewards (confirmed in the code; our short test runs did not finish a mission before the end).</td></tr>
+</tbody>
+</table></div>
+<div class="rv-pair">
+<figure class="rv-fig"><img src="/assets/review/bba/retest/before-stuck.jpg" alt="Before: the ball trapped between two lines at the bottom while the clock runs" width="1280" height="720" loading="lazy"><figcaption>Before: trapped between lines for about 20 seconds.</figcaption></figure>
+<figure class="rv-fig"><img src="/assets/review/bba/retest/after-ring.jpg" alt="After: the glowing wall and the THROUGH THE RING message" width="1280" height="720" loading="lazy"><figcaption>After: the wall glows and the game tells you to aim for the ring.</figcaption></figure>
+</div>
+
+<h2>3. Before and after, in numbers</h2>
+<p>We played each version six times for 90 seconds with the same test player and the same rules: it reacts like a person (about a third of a second late), draws imperfect lines and sometimes draws a bad one. These are our test runs, not statistics from real players.</p>
+<div class="rv-tw"><table class="rv-table">
+<thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>Time to the first portal (median)</td><td>10.8 s</td><td><b>5.5 s</b></td></tr>
+<tr><td>Portals passed in 90 seconds (average)</td><td>4.8</td><td><b>8.2</b></td></tr>
+<tr><td>Lives lost in six runs</td><td>4</td><td><b>1</b></td></tr>
+<tr><td>Best score</td><td>1,900</td><td><b>4,470</b></td></tr>
+</tbody>
+</table></div>
+
+<h2>4. What's new, and how it plays</h2>
+<ul>
+<li><b>Lines now stay after a portal.</b> That's the change that matters most. The run feels continuous instead of resetting at every portal.</li>
+<li><b>Six obstacles, one per world:</b> trampoline (world 2), drone that shoots lines (3), electric gate (4), laser (5), meteor shower with a red warning circle (6) and a black hole (7). Each one gets a short explanation the first time. None of them can hurt the ball, as promised. The black hole appears in roughly half the portals from world 7 (the developer had not seen it on screen; we caught it in our world 7 test, it is in the video).</li>
+<li><b>20 worlds</b> that alternate dark and bright, each with its own mountains. Ice Peak, the white world, comes second and is the biggest visual surprise of the update.</li>
+<li><b>20 ball skins and 15 line skins.</b> On bright worlds we played with the dark 8-ball so you can see it in the video.</li>
+<li><b>12 music tracks</b> picked at random. We did not judge the sound in this test.</li>
+</ul>
+<figure class="rv-fig"><img src="/assets/review/bba/retest/after-ice-peak.jpg" alt="Ice Peak world with the dark 8-ball, purple lines and a trampoline" width="1280" height="720" loading="lazy"><figcaption>World 2, Ice Peak, played with the dark 8-ball for contrast.</figcaption></figure>
+
+<h2>5. New bugs found in the retest</h2>
+<ol>
+<li><b>Portrait: the floor splits at the world change.</b> In portrait the floor under the mountains fills about a fifth of the screen. When the next world comes into view, that area shows two flat blocks side by side (purple from the old world, white from the new one) and on Ice Peak the sky behind the top HUD shows a visible seam. Steps: phone in portrait, pass 3 portals, watch the bottom of the screen as Ice Peak arrives. Fix: draw the floor with the world's own texture and blend it across the world boundary, the way the sky already crossfades.</li>
+<li><b>"AMAZING! NEW BEST!" after a run with 0 portals.</b> The first game is always a new best, so a player who passed nothing is told it was amazing. Fix: save the big praise for runs with at least one portal, and show a one-line tip instead ("Draw your line near the top of the ball's arc").</li>
+</ol>
+<div class="rv-pair">
+<figure class="rv-fig rv-narrow"><img src="/assets/review/bba/retest/after-portrait-floor.jpg" alt="Portrait phone: floor split into a purple block and a white block at the world change" width="520" height="1125" loading="lazy"><figcaption>Bug 1: the floor in portrait at the world change.</figcaption></figure>
+<figure class="rv-fig"><img src="/assets/review/bba/retest/after-gameover.jpg" alt="Game over card with AMAZING and NEW BEST after a run with 0 portals" width="1280" height="720" loading="lazy"><figcaption>Bug 2: big praise for a run with 0 portals.</figcaption></figure>
+</div>
+
+<h2 id="rv-video">6. Video: before and after</h2>
+<p>The first 45 seconds of a run in both versions, side by side, then each new obstacle and the phone versions. No sound.</p>
+<video class="rv-video" src="/assets/review/bba/retest/before-after.mp4" poster="/assets/review/bba/retest/poster.jpg" controls preload="metadata" playsinline width="1280" height="720"></video>
+
+<h2>7. Next three fixes</h2>
+<ol>
+<li>Portrait floor: blend it across the world change (bug 1).</li>
+<li>Show the "Draw higher" hint after 10 seconds, not after the first lost life.</li>
+<li>Tighten the clock from world 5 on, so the late worlds keep their bite.</li>
+</ol>
