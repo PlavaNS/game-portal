@@ -1533,7 +1533,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
       ? `<a class="btn big" href="${esc(payLink)}" target="_blank" rel="noopener">Order a review \u2014 ${esc(price)}</a>`
       : `<a class="btn big" href="mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('Game review order')}&body=${encodeURIComponent('Game link:\n')}">Order a review \u2014 ${esc(price)}</a>`;
     textPage('game-review', 'HTML5 game review by our team', `
-<div class="sg-proof"><div><b>30+ min</b><span>of play, computer and phone</span></div><div><b>${RV.days || 2} days</b><span>report by email</span></div><div><b>10</b><span>sections in every report</span></div><div><b>${esc(price)}</b><span>${promo ? 'Christmas price' : 'one-time'}</span></div></div>
+<div class="sg-proof"><div><b>30+ min</b><span>of play, computer and phone</span></div><div><b>${RV.days || 2} days</b><span>report by email</span></div><div><b>11</b><span>sections in every report</span></div><div><b>${esc(price)}</b><span>${promo ? 'Christmas price' : 'one-time'}</span></div></div>
 <section class="gc-review" id="order">
 <span class="eyebrow">Played by our team</span>
 <h2>What is in the report</h2>
@@ -1549,6 +1549,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
 <div><b>Portal readiness</b><span>The full technical check explained, and which portals suit your game and what each will ask for.</span></div>
 <div><b>Top 5 fixes</b><span>The five changes that will make the biggest difference, most important first.</span></div>
 <div><b>Video of our playthrough</b><span>A private link to the recording of our first session, so you can watch a real player meet your game.</span></div>
+<div><b>Ideas to make it stand out</b><span>Creative ideas from people who design games and escape rooms: a new look, power-ups, a story behind the game, a cover concept. Clearly marked as ideas, apart from the fixes.</span></div>
 </div>
 <p class="gc-price">${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong> \u00b7 report by email within ${RV.days || 2} days${promo ? ` \u00b7 Christmas price until ${esc(new Date(RV.promoUntil + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : ''}</p>
 ${buyBtn}
@@ -1567,7 +1568,7 @@ ${buyBtn}
 <ol class="dev-steps"><li><strong>Order and paste your game link</strong> at checkout.</li><li><strong>We play it</strong> twice: once as a new player, once on a phone, and record the first session.</li><li><strong>You get the report</strong> by email within ${RV.days || 2} days, with the video link.</li></ol>
 <h2>FAQ</h2>
 <div class="faq-list">
-<details class="faq-item"><summary>What do I get in a review?</summary><p>Our team plays your game for at least 30 minutes on a computer and a phone. You get an email report with a score, a first-play diary with timestamps, notes on the first 10 seconds, a new title and description, bugs with steps, the top 5 fixes and a private video of our first session. It takes up to ${RV.days || 2} days.</p></details>\n<details class="faq-item"><summary>Can my game still be early or unfinished?</summary><p>Yes. A playable build is enough. The earlier you hear how a new player reacts, the cheaper it is to fix.</p></details>
+<details class="faq-item"><summary>What do I get in a review?</summary><p>Our team plays your game for at least 30 minutes on a computer and a phone. You get an email report with a score, a first-play diary with timestamps, notes on the first 10 seconds, a new title and description, bugs with steps, the top 5 fixes, creative ideas (look, power-ups, story, cover concept) and a private video of our first session. It takes up to ${RV.days || 2} days.</p></details>\n<details class="faq-item"><summary>Can my game still be early or unfinished?</summary><p>Yes. A playable build is enough. The earlier you hear how a new player reacts, the cheaper it is to fix.</p></details>
 <details class="faq-item"><summary>Does a review help my game get published here?</summary><p>No. Publishing is free and every submitted game is judged the same way. A review is only for you.</p></details>
 <details class="faq-item"><summary>What if my game does not load?</summary><p>We tell you what went wrong and refund you in full, or review it once you send a working link.</p></details>
 </div>
