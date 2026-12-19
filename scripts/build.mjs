@@ -403,6 +403,8 @@ const community = COMMUNITY_RAW.map(o => ({
   w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external || EMBED_STATUS[o.slug]?.status === 'blocked', orient: o.orientation || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
+// a partner feed sometimes carries the same game a developer sent us (Block Bloom, 19.12.2026): the developer's own copy wins
+{ const ck = new Set(community.map(c => c.title.toLowerCase().replace(/[^a-z0-9]/g, ''))); games = games.filter(g => !ck.has(g.title.toLowerCase().replace(/[^a-z0-9]/g, ''))); }
 games.unshift(...community);
 
 // first day each game appeared on our site (data/first-seen.json, kept by CI) -> drives "New games"
@@ -542,7 +544,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(trunc(String(desc || ''), 158))}">
 <link rel="canonical" href="${esc(canonical)}">
 ${alt}
 <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
@@ -917,7 +919,7 @@ function emitContent() {
   </section>` : ''}`;
       write(path.join(pagePath, 'index.html'), layout({
         title: p === 1 ? title : `${h1} — ${tr('Page')} ${p} | ${cfg.name}`,
-        desc, canonical: abs(pagePath), body,
+        desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body,
         ...(p === 1 && altPath ? { altPath, altLangs } : {}),
         jsonld: [crumbs([[tr('Home'), abs('/')], [h1, abs(basePath)]]),
           { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: abs(pagePath),
@@ -927,10 +929,12 @@ function emitContent() {
       if (p === 1) addUrl(pagePath, 0.8);
     }
   }
+  const topicH1s = new Set(topics.map(t => String(t.h1).toLowerCase()));
   for (const c of activeCats) {
     if (!catOK(c.slug)) continue;
     listPages(`/c/${c.slug}/`, byCat[c.slug], {
-      title: `${(catTr(c.slug) || {}).h1 || c.h1} — ${tr('Play Free Online')} | ${cfg.name}`,
+      // a collection page (/kids-games/) can carry the same h1 as the category (/c/kids/): the game count keeps the two titles apart
+      title: `${(catTr(c.slug) || {}).h1 || c.h1}${topicH1s.has(String(c.h1).toLowerCase()) ? ` (${byCat[c.slug].length}+)` : ''} — ${tr('Play Free Online')} | ${cfg.name}`,
       h1: (catTr(c.slug) || {}).h1 || c.h1, intro: catIntro(c.slug),
       desc: trunc(`${tr('Play')} ${byCat[c.slug].length}+ ${tr('free')} ${((catTr(c.slug) || {}).h1 || c.h1).toLowerCase()} ${tr('online.')} ${catIntro(c.slug)}`, 158),
       altPath: `/c/${c.slug}/`, altLangs: LANGS.filter(l => (CATTR[l.code] || {})[c.slug]).map(l => l.code),
