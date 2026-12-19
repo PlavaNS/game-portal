@@ -28,6 +28,8 @@ jobs:
         run: node scripts/fetch-feeds.mjs
         env:
           GD_FEED_URL: ${{ secrets.GD_FEED_URL }}
+      - name: Check indie game embeds (sites that refuse to be framed open in a new tab)
+        run: node scripts/check-embeds.mjs
       - name: Rotate Indie Game of the Week/Day/Month/Year badges
         run: node scripts/rotate-indie-badges.mjs
       - name: Build site
@@ -44,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/published.txt data/first-seen.json data/game-of-week.json data/game-of-week-history.json data/game-of-month.json data/game-of-month-history.json data/game-of-day-badge.json data/game-of-day-history.json data/game-of-year.json data/indie-badge-notifications.json; do
+          for f in data/published.txt data/first-seen.json data/game-of-week.json data/game-of-week-history.json data/game-of-month.json data/game-of-month-history.json data/game-of-day-badge.json data/game-of-day-history.json data/game-of-year.json data/indie-badge-notifications.json data/embed-status.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
