@@ -280,6 +280,8 @@
       const sdk = be.init().then(() => { ready = true; }, e => console.warn('Platform SDK unavailable, running without ads', e));
       await Promise.race([sdk, new Promise(r => setTimeout(r, 5000))]);
     },
+    // The portal offers rewarded ads in principle (even if none can be served right now)
+    get supportsRewarded() { return !!be.rewarded && !!(be.hasRewarded && be.hasRewarded()); },
     get hasRewarded() { return ready && !!be.rewarded && !!(be.hasRewarded && be.hasRewarded()); },
     loadingDone: () => call(be.loadingDone),
     gameplayStart: () => { if (!playing) { playing = true; call(be.gameplayStart); } },

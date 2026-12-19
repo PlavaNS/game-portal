@@ -83,15 +83,6 @@
   </div>
 </div>
 
-<div id="continue" class="screen dim" hidden>
-  <div class="panel over-card">
-    <h2>KEEP GOING?</h2>
-    <p class="note">Watch a short ad to get <b>+1 life</b> and keep your combo.</p>
-    <div class="btn-row"><button class="btn ad-btn" id="btnContinue"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#ff5a1f"/></svg>+1 LIFE</button><button class="btn alt" id="btnNoThanks">NO THANKS</button></div>
-    <div class="cont-timer"><i id="contBar"></i></div>
-  </div>
-</div>
-
 <div id="over" class="screen dim" hidden>
   <div class="panel over-card">
     <h2 id="oTitle">TIME'S UP!</h2>
@@ -102,8 +93,10 @@
       <div class="chip"><span class="lbl">DISTANCE</span><span id="oDist">0 m</span></div>
       <div class="chip"><span class="lbl">COINS</span><span id="oCoins">+0</span></div>
     </div>
+    <div id="overMissions" class="over-missions" hidden></div>
     <div id="nameEntry" class="name-row" hidden><input id="nameInput" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Your name for the ranks"><button id="btnName" class="small-btn">SAVE</button></div>
     <div id="overRank" class="rank-line" hidden></div>
+    <button id="btnContinue" class="ad-pill" hidden><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#ff5a1f"/></svg>CONTINUE · +1 LIFE</button>
     <button id="btnDouble" class="ad-pill" hidden><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#ff5a1f"/></svg>×2 COINS</button>
     <div class="btn-row"><button class="btn" id="btnAgain">PLAY AGAIN</button><button class="btn alt" id="btnHome">HOME</button></div>
     <div id="adOver" class="ad-slot" hidden></div>

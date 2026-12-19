@@ -6,7 +6,10 @@ const R = 14, GRAV = 600, MAX_SPEED = 820;
 const LINE_E = .9, LINE_MIN_BOUNCE = 400, LINE_LEN = 300, LINE_LEN_LONG = 480, MAX_LINES = 3, LINE_W = 8, LINE_FORWARD = 240;
 const TERRAIN_E = .55;
 const SLOWMO = .35, LAUNCH = { x: 300, y: -560 };
-const RING_RY = 62, RING_RX = 24, RIM_R = 8, CEIL = -150;
+const PHONE_HUD_H = 46;
+const RING_RY = 62, RING_RX = 24, RIM_R = 8, CEIL = -150, RING_Y_MIN = 105;
+const LINE_HITS_MAX = 6; // more line impacts than this in one second = the ball is trapped
+const HINT_HIGHER = 'Lines can go anywhere.<br>Draw higher.';
 const LIVES = 3, GIFT_COINS = 50, DAILY_GOAL = 8, DAILY_REWARD = 100, GOLDEN_EVERY = 5;
 const POWERUPS = {
   magnet: { label: 'MAGNET', color: '#ff5f8a', dur: 8, glyph: 'U' },
@@ -25,7 +28,7 @@ const cfg = window.BBA_CONFIG || {};
 // ================= save data (per browser) =================
 const today = () => new Date().toISOString().slice(0, 10);
 const DEF = { coins: 0, best: 0, longest: 0, games: 0, portals: 0, stars: 0, perfects: 0, goldens: 0, powerups: 0, bestCombo: 0,
-  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false,
+  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false, ringTip: false,
   missions: null, runs: [], playerName: '', pid: '', secret: '', daily: { date: '', best: 0, rewarded: false } };
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('bba_save') || '{}')); } catch (e) { S = Object.assign({}, DEF); }
@@ -100,6 +103,7 @@ let W = 0, H = 0, dpr = 1, scale = 1, viewW = 0, viewH = 0, camX = 0, camY = 0, 
 let mode = 'menu', paused = false;
 let stages = [], cur = 0, ball = null, lines = [], drag = null, particles = [], floaters = [], trail = [], fx = [];
 let lives = LIVES, portals = 0, starsRun = 0, coinsRun = 0, perfectsRun = 0, maxX = 0, score = 0, timeLeft = 0, deadT = 0, themeIdx = 0, tickT = 0;
+let lineHitT = [], drawHigher = false, rewardReady = false, lastRun = null;
 let adActive = false, combo = 0, bestComboRun = 0, power = { magnet: 0, x2: 0, long: 0 }, continued = false, daily = false, runDaily = 0;
 let rng = Math.random;
 const rand = (a, b) => a + (b - a) * rng();
@@ -108,7 +112,7 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 // ================= stages =================
 function genStage(k, start, wall) {
   const L = 1000 + Math.min(k, 10) * 100;
-  const ringX = start + L, ringY = rand(105, 205);
+  const ringX = start + L, ringY = rand(RING_Y_MIN, 205);
   const hMax = Math.min(300, 150 + Math.min(k, 10) * 15);
   const mountains = []; let x = start + 230;
   while (x < ringX - 170) {
@@ -163,7 +167,7 @@ function startGame(isDaily) {
   power = { magnet: 0, x2: 0, long: 0 };
   particles = []; floaters = []; fx = []; fxInit();
   S.games++; mission('games', 1); save();
-  spawn(); camX = ball.x - viewW * .25;
+  spawn(); camX = ball.x - viewW * camLead(.25);
   setMode('ready');
   banner(daily ? 'DAILY CHALLENGE' : THEMES[0].name, daily ? `PASS ${DAILY_GOAL} PORTALS` : 'WORLD 1', THEMES[0].glow);
   hud(); hudPowers();
@@ -178,41 +182,41 @@ function setMode(m) {
 function spawn() {
   const st = stages[cur];
   ball = { x: st.start + 80, y: 400, vx: 0, vy: 0, rot: 0 };
-  trail = []; lines = []; drag = null; timeLeft = st.time; mode = 'ready';
-  setHint(S.tut ? '' : 'TAP TO LAUNCH');
+  trail = []; lines = []; lineHitT = []; drag = null; timeLeft = st.time; mode = 'ready';
+  setHint(drawHigher ? HINT_HIGHER : S.tut ? '' : 'TAP TO LAUNCH');
 }
 function launch() {
   ball.vx = LAUNCH.x; ball.vy = LAUNCH.y; mode = 'play'; sfx.launch();
   burst(ball.x, ball.y, '#ffffff', 14, 220);
-  setHint(S.tut ? '' : 'DRAG TO DRAW A RAMP<small>Draw a straight line under the ball — it bounces off it</small>');
+  setHint(drawHigher ? HINT_HIGHER : S.tut ? '' : 'DRAG TO DRAW A RAMP<small>Draw a straight line under the ball — it bounces off it</small>');
 }
 function loseLife(reason) {
   if (mode !== 'play') return;
   mode = 'dead'; deadT = 1.2; shake = 10; sfx.fail(); vibrate(80);
   lives--; combo = 0; hud(); banner(reason, '', THEMES[themeIdx].glow);
+  if (S.portals === 0) drawHigher = true; // never passed a portal: the lesson is that lines can go high
   burst(ball.x, ball.y, '#ffffff', 30, 300);
 }
 function afterLife() {
-  if (lives > 0) { spawn(); return; }
-  if (!continued && Platform.hasRewarded) { Platform.prepareRewarded().then(ok => { if (ok) openContinue(); else gameOver(); }); }
-  else gameOver();
+  if (lives > 0) spawn(); else gameOver();
 }
-// ---- continue (rewarded ad) ----
-let contTimer = null;
-function openContinue() {
-  show('continue', true); mode = 'continue';
-  let left = 5; $('contBar').style.width = '100%';
-  contTimer = setInterval(() => { left--; $('contBar').style.width = (left / 5 * 100) + '%'; if (left <= 0) { closeContinue(); gameOver(); } }, 1000);
-}
-function closeContinue() { clearInterval(contTimer); show('continue', false); }
+// ---- continue (rewarded ad, offered on the game-over card) ----
 $('btnContinue').onclick = () => {
-  closeContinue();
+  if (!rewardReady) { sfx.no(); toast('<small>NO AD AVAILABLE</small>Try again in a moment'); prepareReward(false); return; }
+  rewardReady = false;
   Platform.rewarded().then(ok => {
-    if (ok) { continued = true; lives = 1; hud(); spawn(); setMode('ready'); banner('BACK IN!', '+1 LIFE', '#3df5a7'); sfx.heart(); }
-    else gameOver();
+    if (!ok) { sfx.no(); toast('<small>NO AD AVAILABLE</small>Try again in a moment'); prepareReward(false); return; }
+    continued = true; lives = 1; S.runs = S.runs.filter(r => r !== lastRun); // the run goes on, so this result is not final
+    hud(); spawn(); setMode('ready'); banner('BACK IN!', '+1 LIFE', '#3df5a7'); sfx.heart();
   });
 };
-$('btnNoThanks').onclick = () => { closeContinue(); gameOver(); };
+function prepareReward(offerDouble) {
+  rewardReady = false;
+  Platform.prepareRewarded().then(ok => {
+    rewardReady = ok;
+    if (ok && offerDouble && mode === 'over' && coinsRun > 0) $('btnDouble').hidden = false;
+  });
+}
 
 function gameOver() {
   setMode('over');
@@ -220,17 +224,18 @@ function gameOver() {
   if (!daily) S.longest = Math.max(S.longest, Math.floor(maxX / 10));
   S.bestCombo = Math.max(S.bestCombo, bestComboRun);
   if (daily) { const d = S.daily.date === today() ? S.daily : { date: today(), best: 0, rewarded: false }; d.best = Math.max(d.best, runDaily); if (d.best >= DAILY_GOAL && !d.rewarded) { d.rewarded = true; S.coins += DAILY_REWARD; toast(`<small>DAILY CHALLENGE DONE</small>Come back tomorrow for a new one<b><i class="coin"></i>+${DAILY_REWARD}</b>`); sfx.mission(); } S.daily = d; }
-  addRun(score); save();
+  lastRun = addRun(score); save();
   $('oTitle').textContent = isBest ? 'AMAZING!' : daily ? 'CHALLENGE OVER' : "TIME'S UP!";
   $('oNew').hidden = !isBest; $('oScore').textContent = score;
   $('oPortals').textContent = portals; $('oDist').textContent = Math.floor(maxX / 10) + ' m'; $('oCoins').textContent = '+' + coinsRun;
-  const dbl = $('btnDouble'); dbl.hidden = true;
-  if (coinsRun > 0) Platform.prepareRewarded().then(ok => { if (ok && mode === 'over') dbl.hidden = false; });
-  showOverRank(); refreshMenu();
+  $('btnDouble').hidden = true;
+  $('btnContinue').hidden = !(lives <= 0 && !continued && Platform.supportsRewarded);
+  if (!$('btnContinue').hidden || coinsRun > 0) prepareReward(true);
+  showOverMissions(); showOverRank(); refreshMenu();
 }
 $('btnDouble').onclick = () => {
   $('btnDouble').hidden = true;
-  Platform.rewarded().then(ok => { if (ok) { S.coins += coinsRun; coinsRun *= 2; $('oCoins').textContent = '+' + coinsRun; save(); refreshMenu(); sfx.buy(); toast(`<small>DOUBLED</small><b><i class="coin"></i>+${coinsRun}</b>`); } });
+  Platform.rewarded().then(ok => { if (ok) { S.coins += coinsRun; coinsRun *= 2; $('oCoins').textContent = '+' + coinsRun; save(); refreshMenu(); sfx.buy(); toast(`<small>DOUBLED</small><b><i class="coin"></i>+${coinsRun}</b>`); prepareReward(false); } });
 };
 function passPortal(st) {
   st.passed = true; portals++; S.portals++; combo++; bestComboRun = Math.max(bestComboRun, combo);
@@ -253,7 +258,7 @@ function passPortal(st) {
   if (!stages[cur + 1]) stages.push(nextStage(stages[cur]));
   stages = stages.filter((s, i) => i >= cur - 1);
   cur = stages.findIndex(s => !s.passed);
-  lines = []; timeLeft = stages[cur].time;
+  lines = []; lineHitT = []; timeLeft = stages[cur].time;
   const k = stages[cur].k;
   if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(themeIdx % audio.music.tracks); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
   else if (combo !== 3 && combo !== 6 && combo !== 10) banner(st.golden ? 'GOLDEN!' : perfect ? 'PERFECT!' : ['NICE!', 'SWISH!', 'BALL AWAY!', 'GREAT!', 'SMOOTH!'][portals % 5], '', THEMES[themeIdx].glow);
@@ -324,7 +329,9 @@ function step(dt) {
     if (d < hd) { hd = d; hit = [qx, qy, l]; }
   }
   if (hit) { const v = bounce(hit[0], hit[1], R + LINE_W / 2, LINE_E, LINE_MIN_BOUNCE); if (ball.vx < LINE_FORWARD) ball.vx = LINE_FORWARD; // lines always carry the ball onward
-    if (v > 40) { sfx.bounce(v); hit[2].pulse = 1; sparks(hit[0], hit[1], lineColor(S.line, time), 8); vibrate(10); } }
+    if (v > 40) { sfx.bounce(v); hit[2].pulse = 1; sparks(hit[0], hit[1], lineColor(S.line, time), 8); vibrate(10);
+      lineHitT.push(time); lineHitT = lineHitT.filter(t => t > time - 1);
+      if (lineHitT.length > LINE_HITS_MAX) { const old = lines.shift(); lineHitT = []; sparks((old.ax + old.bx) / 2, (old.ay + old.by) / 2, '#ffffff', 14); } } }
 
   // terrain: soft, nothing here hurts the ball
   if (ball.y + R > GROUND) { const v = bounce(ball.x, GROUND, R, TERRAIN_E, 0, .985); if (v > 90) sfx.thud(v); }
@@ -368,6 +375,7 @@ function step(dt) {
   }
   if (ball.x + R > st.ringX && px + R <= st.ringX + 1 && !(ball.y > st.ringY - RING_RY && ball.y < st.ringY + RING_RY)) {
     ball.x = st.ringX - R; ball.vx = -Math.abs(ball.vx) * .6; st.gateHit = 1; sfx.gate();
+    if (!S.ringTip) { S.ringTip = true; save(); banner('THROUGH THE RING!', 'THE WALL IS NOT THE GOAL', THEMES[themeIdx].glow); }
   }
   if (ball.x < st.wall + R) { ball.x = st.wall + R; ball.vx = Math.abs(ball.vx) * .7; }
   if (ball.y < CEIL + R) { ball.y = CEIL + R; ball.vy = Math.abs(ball.vy) * .5; }
@@ -486,7 +494,15 @@ const LB = (() => {
 })();
 const cleanName = raw => (raw || '').replace(/[^A-Za-z0-9 _.\-ÀÁÂÃÄÅÆÇČĆĐŠŽàáâãäåæçčćđšžèéêëìíîïñòóôõöùúûüýÿ]/g, '').trim().slice(0, 16);
 const escHtml = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function addRun(sc) { if (sc <= 0) return; S.runs.push({ score: sc, date: today(), world: themeIdx, daily }); S.runs.sort((a, b) => b.score - a.score); S.runs = S.runs.slice(0, 10); }
+function addRun(sc) { if (sc <= 0) return null; const run = { score: sc, date: today(), world: themeIdx, daily }; S.runs.push(run); S.runs.sort((a, b) => b.score - a.score); S.runs = S.runs.slice(0, 10); return run; }
+function showOverMissions() {
+  const done = S.missions.filter(m => m.p >= m.n), box = $('overMissions');
+  box.hidden = !done.length;
+  if (!done.length) return;
+  const total = done.reduce((a, m) => a + m.reward, 0);
+  box.innerHTML = '<small>MISSIONS DONE</small>' + done.map(m => `<div><span>${MTPL.find(t => t.t === m.t).txt(m.n)}</span><b><i class="coin"></i>+${m.reward}</b></div>`).join('')
+    + `<small class="claim-note">Claim <b>+${total}</b> coins in MISSIONS</small>`;
+}
 function showOverRank() {
   const rank = $('overRank'), entry = $('nameEntry'); rank.hidden = true; entry.hidden = true;
   if (!LB.enabled || score <= 0 || daily) return;
@@ -579,18 +595,23 @@ function endDrag(e) {
     if (lines.length >= MAX_LINES) lines.shift();
     lines.push({ ax: drag.ax, ay: drag.ay, bx: drag.bx, by: drag.by, pulse: 1 });
     mission('lines', 1); sfx.place();
-    if (!S.tut) { S.tut = true; save(); setHint(''); }
+    if (!S.tut) { S.tut = true; save(); }
+    setHint('');
   }
   drag = null;
 }
 cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
 
 // ================= render =================
+const camLead = ahead => W < H ? .2 : ahead; // portrait is narrow: keep the ball near the left edge so the portal comes into view sooner
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width || innerWidth; H = r.height || innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  scale = Math.min(W / (W > H ? 760 : 400), H / WORLD_H);
-  viewW = W / scale; viewH = H / scale; camY = WORLD_H - viewH;
+  const portrait = W < H, topPad = !portrait && H <= 560 ? PHONE_HUD_H : 0; // phone landscape: keep portals below the HUD row
+  scale = Math.min(W / (portrait ? 560 : 760), topPad ? (H - topPad) / (WORLD_H - 70) : H / WORLD_H);
+  viewW = W / scale; viewH = H / scale;
+  camY = portrait ? GROUND - viewH * .78 : WORLD_H - viewH;
+  if (topPad) camY = Math.min(camY, RING_Y_MIN - RING_RY - RIM_R - topPad / scale);
   fxInit();
 }
 addEventListener('resize', resize);
@@ -622,15 +643,14 @@ function render() {
   for (let x = Math.floor((camX - 40) / 60) * 60; x < camX + viewW + 60; x += 60) { ctx.beginPath(); ctx.moveTo(x, GROUND); ctx.lineTo(x + (x - camX - viewW / 2) * .5, GROUND + 120); ctx.stroke(); }
   for (let i = 0; i < 5; i++) { const y = GROUND + 6 + i * i * 6; ctx.beginPath(); ctx.moveTo(camX - 40, y); ctx.lineTo(camX + viewW + 40, y); ctx.stroke(); }
   ctx.globalAlpha = .6; ctx.strokeStyle = th.rim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(camX - 40, GROUND); ctx.lineTo(camX + viewW + 40, GROUND); ctx.stroke(); ctx.globalAlpha = 1;
-  if (camY < CEIL + 10) { const cg = ctx.createLinearGradient(0, CEIL - 200, 0, CEIL); cg.addColorStop(0, th.bot); cg.addColorStop(1, th.hillD); ctx.fillStyle = cg; ctx.fillRect(camX - 40, CEIL - 400, viewW + 80, 400 - 20);
-    ctx.strokeStyle = th.rim; ctx.globalAlpha = .5; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(camX - 40, CEIL - 20); ctx.lineTo(camX + viewW + 40, CEIL - 20); ctx.stroke(); ctx.globalAlpha = 1; }
+  if (camY < CEIL + 10) { const cg = ctx.createLinearGradient(0, CEIL - 200, 0, CEIL); cg.addColorStop(0, th.bot); cg.addColorStop(1, th.hillD); ctx.fillStyle = cg; ctx.fillRect(camX - 40, CEIL - 400, viewW + 80, 400 - 20); }
   for (const s of stages) drawGate(s, th);
   for (const s of stages) drawMountains(s, th);
   for (const s of stages) drawProps(s, th);
   for (const s of stages) drawPortal(s, th, 'back');
   drawLines();
   drawTrail();
-  if (ball && mode !== 'dead' && mode !== 'over' && mode !== 'continue') drawPlayer();
+  if (ball && mode !== 'dead' && mode !== 'over') drawPlayer();
   if (mode === 'ready' && ball) drawArrow(th);
   for (const s of stages) drawPortal(s, th, 'front');
   drawParticles();
@@ -747,11 +767,12 @@ function drawStar(x, y, r) {
 function drawGate(s, th) {
   if (s.passed) return;
   const x = s.ringX; s.gateHit = Math.max(0, (s.gateHit || 0) - .03);
-  const a = .18 + s.gateHit * .6, col = s.golden ? '#ffd21f' : th.portal[1];
-  ctx.strokeStyle = col; ctx.lineCap = 'round';
+  const a = Math.min(1, .6 + s.gateHit * .4), col = s.golden ? '#ffd21f' : th.portal[1];
+  ctx.lineCap = 'round';
   for (const [y0, y1] of [[-200, s.ringY - RING_RY], [s.ringY + RING_RY, GROUND]]) {
-    ctx.globalAlpha = a * .5; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
-    ctx.globalAlpha = a + .15; ctx.lineWidth = 3; ctx.setLineDash([10, 14]); ctx.lineDashOffset = -time * 40; ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = col; ctx.globalAlpha = a * .3; ctx.lineWidth = 30 + s.gateHit * 14; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    ctx.globalAlpha = a; ctx.lineWidth = 9; ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = a * .9; ctx.lineWidth = 3; ctx.setLineDash([10, 16]); ctx.lineDashOffset = -time * 60; ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.globalAlpha = 1;
 }
@@ -874,7 +895,7 @@ function update(rdt) {
   particles = particles.filter(p => p.life > 0); if (particles.length > 500) particles.splice(0, particles.length - 500);
   for (const f of floaters) { f.y -= 50 * rdt; f.life -= rdt; } floaters = floaters.filter(f => f.life > 0);
   shake = Math.max(0, shake - rdt * 30);
-  if (ball && (mode === 'play' || mode === 'ready')) { const st = stages[cur]; const target = Math.max(ball.x - viewW * .33, st.wall - 40); camX += (target - camX) * Math.min(1, rdt * 3.5); }
+  if (ball && (mode === 'play' || mode === 'ready')) { const st = stages[cur]; const target = Math.max(ball.x - viewW * camLead(.33), st.wall - 40); camX += (target - camX) * Math.min(1, rdt * 3.5); }
 }
 
 // ================= boot =================
@@ -884,7 +905,7 @@ Platform.hooks.adStart = () => { adActive = true; drag = null; applyAudio(); };
 Platform.hooks.adEnd = () => { adActive = false; lastT = performance.now(); applyAudio(); };
 Platform.hooks.audio = v => { platformMuted = !v; applyAudio(); };
 if (cfg.debug) window.__setTheme = i => { themeIdx = i; fxInit(); };
-if (cfg.debug) window.__g = () => ({ ball, st: stages[cur], portals, mode, camX, camY, scale, lives, timeLeft, score, combo, power, themeIdx, coins: S.coins });
+if (cfg.debug) window.__g = () => ({ nLines: lines.length, ball, st: stages[cur], portals, mode, camX, camY, scale, lives, timeLeft, score, combo, power, themeIdx, coins: S.coins });
 resize(); setupAttract(); refreshMenu();
 requestAnimationFrame(frame);
 Platform.init().then(() => {

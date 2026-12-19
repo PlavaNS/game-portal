@@ -112,7 +112,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 .ad-overlay-box b{font-family:var(--display);font-size:36px;font-weight:400}
 .ad-overlay-box span{font-size:16px;color:#c9c2e8}
 .ad-overlay-box i{display:block;height:8px;width:0;background:var(--orange);border-radius:8px;align-self:flex-start}
-.ad-btn svg,.ad-pill svg{width:1.1em;height:1.1em;fill:#fff}
+.ad-pill svg{width:1.1em;height:1.1em;fill:#fff}
 .ad-pill{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:22px;padding:7px 20px 7px 14px;border-radius:30px;color:#fff;background:linear-gradient(180deg,#34d27a,#12924b);box-shadow:0 3px 0 #0b6a35,0 6px 16px rgba(20,200,110,.4);animation:breathe 1.4s ease-in-out infinite;margin-bottom:14px}
 
 /* Dialogs */
@@ -176,7 +176,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 .rank-line b{font-family:var(--display);font-weight:400;color:#fff;font-size:20px}
 
 /* Game over */
-.over-card{align-items:center;text-align:center;padding:22px 20px}
+.over-card{align-items:center;text-align:center;padding:22px 20px;overflow-y:auto}
 .over-card h2{margin:0;font-family:var(--display);font-weight:400;font-size:42px;text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .over-card .note{margin:8px 0 18px;color:var(--muted);font-size:16px}
 .over-card .note b{color:#fff}
@@ -187,8 +187,28 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 .btn{font-family:var(--display);font-size:22px;padding:10px 26px;border-radius:22px;color:#fff;background:linear-gradient(180deg,#ffb52e,var(--orange) 70%);box-shadow:0 4px 0 #b02c08,0 8px 20px rgba(255,90,31,.45);display:flex;align-items:center;gap:8px}
 .btn.alt{background:linear-gradient(180deg,#8e6bff,#5a33d6);box-shadow:0 4px 0 #34178f,0 8px 20px rgba(110,70,255,.35)}
 .btn:active{transform:translateY(3px)}
-.cont-timer{width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:18px;overflow:hidden}
-.cont-timer i{display:block;height:100%;width:100%;background:var(--orange-2);transition:width 1s linear}
+@media (max-height:560px){.menu-top{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto}}
+.over-missions{width:100%;margin:0 0 12px;padding:8px 12px;border-radius:16px;background:var(--cell);border:1px solid var(--glass-line);text-align:left}
+.over-missions small{display:block;font-family:var(--display);color:var(--yellow);letter-spacing:.14em;font-size:13px;margin-bottom:4px}
+.over-missions div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;padding:2px 0}
+.over-missions div b{display:flex;align-items:center;gap:4px;font-family:var(--display);font-weight:400;font-size:17px;color:var(--yellow)}
+.over-missions .coin{width:16px;height:16px}
+.over-missions .claim-note{margin:6px 0 0;font-family:var(--body);letter-spacing:0;color:var(--muted);font-size:13px;text-align:center}
+.over-missions .claim-note b{color:#fff;font-family:var(--display);font-weight:400}
 @media (prefers-reduced-motion:reduce){.logo,.play-btn,.gift-btn,#hint,.ad-pill,.newbest{animation:none}}
 @media (max-width:480px){.dock{gap:9px}.dock-ico{width:50px;height:50px;border-radius:16px}.dock-btn>span:last-child{font-size:12px}.hud-side{min-width:0;gap:6px}#hLives i{width:16px;height:16px}.coin-chip{font-size:17px;padding:4px 10px 4px 5px}.coin{width:20px;height:20px}.hud-sub{font-size:12px}#combo{font-size:18px}}
-@media (max-height:560px){.logo{width:min(55vw,340px)}.dock-ico{width:48px;height:48px;border-radius:15px}.play-btn{font-size:34px}.menu-mid{gap:8px}.records{display:none}}
+@media (max-height:560px){.logo{width:min(42vw,260px)}.dock-ico{width:48px;height:48px;border-radius:15px}.play-btn{font-size:34px}.menu-mid{gap:8px}.records{display:none}}
+/* Phone in landscape: the timer and the portal label move to the bottom strip so nothing sits on top of the portals */
+@media (max-height:560px) and (orientation:landscape){
+  .hud-row{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+  #hScore{font-size:30px}
+  .timer,.hud-sub{position:fixed;left:50%;transform:translateX(-50%)}
+  .timer{bottom:calc(24px + env(safe-area-inset-bottom,0px));height:8px}
+  .hud-sub{bottom:calc(4px + env(safe-area-inset-bottom,0px));font-size:12px}
+  .hud-sub b{font-size:15px}
+  #powers{top:calc(54px + env(safe-area-inset-top,0px));justify-content:flex-start}
+  .over-card{padding:12px 18px}
+  .over-card h2{font-size:30px}
+  .bigscore{font-size:48px;margin:2px 0}
+  .over-stats{margin:6px 0 10px}
+}
