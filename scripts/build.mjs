@@ -1514,9 +1514,78 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
   const sgLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sgFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const sgIndie = all.filter(g => g.community).sort((a, b) => String(b.added).localeCompare(String(a.added)));
   const sgStudios = new Set(sgIndie.map(g => g.studio).filter(Boolean)).size;
+  // /game-check/: free portal-readiness check (Cloudflare Worker, tools/game-check/worker.js) + paid review by a person (19.12.2026)
+  {
+    const RV = readJSON(path.join(ROOT, 'data/review.json'), {});
+    const promo = RV.promoUntil && TODAY <= RV.promoUntil && RV.promoPrice;
+    const price = promo ? RV.promoPrice : RV.price;
+    const payLink = (promo ? RV.promoLink : RV.regularLink) || '';
+    const buyBtn = payLink
+      ? `<a class="btn big" href="${esc(payLink)}" target="_blank" rel="noopener">Order a review \u2014 ${esc(price)}</a>`
+      : `<a class="btn big" href="mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('Game review order')}&body=${encodeURIComponent('Game link:\n')}">Order a review \u2014 ${esc(price)}</a>`;
+    textPage('game-check', 'Is your HTML5 game portal-ready?', `
+<form class="gc-form" id="gc-form" autocomplete="off">
+<label for="gc-url">Your game's link</label>
+<div class="gc-row"><input id="gc-url" name="url" type="url" inputmode="url" placeholder="https://yourgame.com/" required><button class="btn" type="submit">Check my game</button></div>
+<small>The same link you would give a portal to embed. We load it once, the way a portal does; nothing is stored.</small>
+</form>
+<div class="gc-out" id="gc-out" hidden></div>
+<h2>What the check looks at</h2>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F5BC}"><b>Can portals embed it?</b><span>X-Frame-Options and frame-ancestors rules that make portals show "refused to connect". The most common reason good games get turned down.</span></div>
+<div class="dev-tile" data-ico="\u{1F512}"><b>HTTPS and mixed content</b><span>Portals run on HTTPS, so a game on http:// or one that loads http:// files is blocked by the browser.</span></div>
+<div class="dev-tile" data-ico="\u23F1"><b>Phones, speed and weight</b><span>Viewport tag, first response time and how heavy the first page is, because most players arrive on a phone.</span></div>
+<div class="dev-tile" data-ico="\u{1F517}"><b>No walls</b><span>Sign-up forms before play and pages full of outgoing links, two things most portals refuse.</span></div>
+</div>
+<section class="gc-review" id="review">
+<span class="eyebrow">Played by a person</span>
+<h2>Want a real review of your game?</h2>
+<p>The check above reads your page. A review is different: I play your game myself, on a computer and on a phone, and write down what works, what doesn't and what to change before you send it to Poki, CrazyGames, Playgama or any other portal.</p>
+<ul class="gc-list">
+<li>A score and an honest verdict on gameplay, controls, visuals and the first 60 seconds</li>
+<li>A short list of fixes, most important first</li>
+<li>Phone and tablet check, with what breaks and how to fix it</li>
+<li>The full technical portal check, explained</li>
+<li>Which portals fit your game and what each of them will ask for</li>
+</ul>
+<p class="gc-price">${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong> \u00b7 report by email within ${RV.days || 2} days${promo ? ` \u00b7 Christmas price until ${esc(new Date(RV.promoUntil + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : ''}</p>
+${buyBtn}
+<p class="gc-note">A review is a separate service. Buying one has no effect on whether we publish your game on ${esc(cfg.name)}: <a href="${ur('/submit-game/')}">submitting a game</a> stays free and every game is judged the same way.</p>
+</section>
+<h2>FAQ</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Is the check really free?</summary><p>Yes. Use it as often as you like. It runs a few automatic checks on the first page of your game; it does not play the game.</p></details>
+<details class="faq-item"><summary>My game passed. Will it be accepted on ${esc(cfg.name)}?</summary><p>Passing means a portal can technically embed it. We still play every submitted game and only publish complete, polished games with real depth, about one in eight. Submitting is free.</p></details>
+<details class="faq-item"><summary>What do I get in a review?</summary><p>An email report written after playing your game: a verdict, the fixes that matter most, a phone check, the technical check explained and which portals suit the game. It takes up to ${RV.days || 2} days.</p></details>
+<details class="faq-item"><summary>Do you store my game link?</summary><p>The free check does not store anything. For a review we keep your link and email only to send the report.</p></details>
+</div>
+<div class="dev-end"><p>Ready? Send your game to ${esc(cfg.name)}. It's free and non-exclusive.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
+<script>
+(function(){
+  var API=${JSON.stringify(RV.checkerUrl || '')}, f=document.getElementById('gc-form'), out=document.getElementById('gc-out');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var url=f.url.value.trim(); if(!/^https?:\\/\\//i.test(url)) url='https://'+url;
+    var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Checking\u2026';
+    out.hidden=false; out.innerHTML='<p class="gc-wait">Loading your game the way a portal does\u2026</p>';
+    fetch(API+'?url='+encodeURIComponent(url)).then(function(r){return r.json();}).then(function(d){
+      if(d.error){ out.innerHTML='<p class="gc-err">'+esc(d.error)+'</p>'; return; }
+      var cls=d.score>=85?'ok':d.score>=60?'mid':'bad';
+      var verdict=d.score>=85?'Portal-ready':d.score>=60?'Almost there':'Needs fixes before portals';
+      var rows=d.checks.map(function(c){var ic=c.status==='pass'?'\u2705':c.status==='warn'?'\u26A0\uFE0F':'\u274C';return '<li class="gc-'+c.status+'"><span class="gc-ic">'+ic+'</span><div><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div></li>';}).join('');
+      out.innerHTML='<div class="gc-score gc-'+cls+'"><b>'+d.score+'</b><div><strong>'+verdict+'</strong><span>'+esc(d.title||d.finalUrl)+'</span></div></div><ul class="gc-checks">'+rows+'</ul><p class="gc-next">'+(d.score>=85?'Looks good. <a href="${ur('/submit-game/')}">Submit it to us</a>, free.':'Want to know exactly what to fix? <a href="#review">Get a review</a>.')+'</p>';
+      try{ window.gtag && gtag('event','game_check',{score:d.score}); }catch(e){}
+    }).catch(function(){ out.innerHTML='<p class="gc-err">The checker could not be reached. Try again in a minute.</p>'; })
+    .then(function(){ btn.disabled=false; btn.textContent='Check my game'; });
+  });
+})();
+</script>`, 'Free check: can portals embed your HTML5 game? X-Frame-Options, HTTPS, mobile, speed. Plus a paid review where a person plays your game and tells you what to fix.', [], 0.6, { eyebrow: 'Free tool for game developers', seoTitle: 'HTML5 Game Portal Checker: Is Your Game Ready to Embed?', lead: 'Paste your game link and see in seconds whether Poki, CrazyGames, Playgama and other portals can embed it, and what to fix if they can\u2019t.', cta: '<a class="btn" href="#gc-url">Check my game</a><a class="ghost-cta" href="#review">Get a review</a>' });
+  }
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
 <div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${sgStudios}</b><span>independent developers</span></div>`}<div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
 <aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
+<p class="sg-check">Not sure portals can embed your build? <a href="${ur('/game-check/')}">Run the free portal check</a> first, it takes a few seconds.</p>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
 <p><a href="${ur('/indie-games/')}">See all ${sgIndie.length} indie games</a></p>
@@ -1567,6 +1636,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
   const n = all.filter(g => g.community).length;
   textPage('developers', 'For Game Developers', `<div class="dev-hub">
 <a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. A real person plays it, usually within two days. ${n} indie games published so far.</span></a>
+<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/game-check/')}"><b>Free portal check</b><span>Paste your game link and see in seconds whether portals can embed it: iframe rules, HTTPS, mobile, speed.</span></a>
 <a class="dev-tile" data-ico="\u{2705}" href="${ur('/html5-game-iframe-checklist/')}"><b>Iframe checklist</b><span>Ten things to check so your build loads and plays correctly inside any portal, not only ours.</span></a>
 <a class="dev-tile" data-ico="\u{1F310}" href="${ur('/publish-html5-game/')}"><b>Where to publish an HTML5 game</b><span>Poki, CrazyGames, Playgama, GamePix, itch.io and more, compared: revenue share, exclusivity, review, payouts.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/indie-games/')}"><b>Indie games on the site</b><span>Every developer-submitted game we have published, by month, with credit and a link to each developer.</span></a>
@@ -1988,6 +2058,9 @@ Each developer whose game is here has their own page: what they made, our notes 
 ${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
   .sort((a, b) => String(a.studio).localeCompare(String(b.studio)))
   .map(g => `- [${g.studio}](${abs('/studio/' + slugify(g.studio) + '/')})`).join('\n')}
+
+## Tools for developers
+- [Free HTML5 game portal checker](${abs('/game-check/')}): can portals embed your game? Iframe rules, HTTPS, mobile, speed
 
 ## Collections
 Hand-picked pages for a kind of game, each with where to start and an FAQ.
