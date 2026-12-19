@@ -178,7 +178,8 @@ let mode = 'menu', paused = false;
 let stages = [], cur = 0, ball = null, lines = [], drag = null, particles = [], floaters = [], trail = [], fx = [];
 let lives = LIVES, portals = 0, starsRun = 0, coinsRun = 0, perfectsRun = 0, maxX = 0, score = 0, timeLeft = 0, deadT = 0, themeIdx = 0, tickT = 0;
 let lineHitT = [], drawHigher = false, rewardReady = false, lastRun = null;
-let sky = null, planets = [], darkNow = true; // pre-rendered background of the current world
+let sky = null, oldSky = null, skyFade = 0, planets = [], darkNow = true;
+const themeOf = st => THEMES[Math.floor(st.k / 3) % THEMES.length]; // every stage is drawn in its own world's colours, so the next world is visible before you reach it // pre-rendered background of the current world
 let meteors = [], meteorT = 0;
 let rings = [], shells = [], hitstop = 0, bounceN = 0, starChain = 0, starT = 0;
 let adActive = false, combo = 0, bestComboRun = 0, power = { magnet: 0, x2: 0, long: 0 }, continued = false, daily = false, runDaily = 0;
@@ -361,7 +362,7 @@ function passPortal(st) {
   if (stages[cur].lasers.length && !S.tipLaser) { S.tipLaser = true; toast('<small>NEW: LASERS</small>A red beam burns any line it crosses. The ball is always safe'); }
   else if (stages[cur].gates.length && !S.tipGate) { S.tipGate = true; toast('<small>NEW: ELECTRIC GATES</small>When live they zap lines and bounce the ball away'); }
   else if (stages[cur].cannons.length && !S.tipCannon) { S.tipCannon = true; toast('<small>NEW: DRONES</small>They shoot your lines down. The ball is always safe'); }
-  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(randomTrack()); sfx.zone(); } // no text on a portal pass: the burst, sound and score say it
+  if (k % 3 === 0) { audio.music.track(randomTrack()); sfx.zone(); } // no text on a portal pass: the burst, sound and score say it
   save();
 }
 function addCoins(n) { coinsRun += n; S.coins += n; hud(); }
@@ -816,19 +817,23 @@ function render() {
   for (let x = Math.floor((camX - 40) / 60) * 60; x < camX + viewW + 60; x += 60) { ctx.beginPath(); ctx.moveTo(x, GROUND); ctx.lineTo(x + (x - camX - viewW / 2) * .5, GROUND + 120); ctx.stroke(); }
   for (let i = 0; i < 5; i++) { const y = GROUND + 6 + i * i * 6; ctx.beginPath(); ctx.moveTo(camX - 40, y); ctx.lineTo(camX + viewW + 40, y); ctx.stroke(); }
   ctx.globalAlpha = .6; ctx.strokeStyle = th.rim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(camX - 40, GROUND); ctx.lineTo(camX + viewW + 40, GROUND); ctx.stroke(); ctx.globalAlpha = 1;
+  for (const s of stages) { const t2 = themeOf(s); if (t2 === th) continue; // a stage of another world paints its own ground strip
+    const x0 = Math.max(camX - 40, s.start - 90), x1 = Math.min(camX + viewW + 40, s.ringX + 90); if (x1 <= x0) continue;
+    const g2 = ctx.createLinearGradient(0, GROUND, 0, GROUND + 80); g2.addColorStop(0, t2.hillR); g2.addColorStop(1, t2.bot); ctx.fillStyle = g2; ctx.fillRect(x0, GROUND, x1 - x0, viewH);
+    ctx.globalAlpha = .6; ctx.strokeStyle = t2.rim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, GROUND); ctx.lineTo(x1, GROUND); ctx.stroke(); ctx.globalAlpha = 1; }
   if (camY < CEIL + 10) { const cg = ctx.createLinearGradient(0, CEIL - 200, 0, CEIL); cg.addColorStop(0, th.bot); cg.addColorStop(1, th.hillD); ctx.fillStyle = cg; ctx.fillRect(camX - 40, CEIL - 400, viewW + 80, 400 - 20); }
-  for (const s of stages) drawGate(s, th);
-  for (const s of stages) drawMountains(s, th);
-  for (const s of stages) drawProps(s, th);
+  for (const s of stages) drawGate(s, themeOf(s));
+  for (const s of stages) drawMountains(s, themeOf(s));
+  for (const s of stages) drawProps(s, themeOf(s));
   for (const s of stages) drawHazards(s);
-  for (const s of stages) drawPortal(s, th, 'back');
+  for (const s of stages) drawPortal(s, themeOf(s), 'back');
   drawLines();
   drawShells();
   drawMeteors();
   drawTrail();
   if (ball && mode !== 'dead' && mode !== 'over') drawPlayer();
   if (mode === 'ready' && ball) drawArrow(th);
-  for (const s of stages) drawPortal(s, th, 'front');
+  for (const s of stages) drawPortal(s, themeOf(s), 'front');
   drawParticles();
   if (ball && ball.y < camY + 8 && mode === 'play') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(ball.x, camY + 10); ctx.lineTo(ball.x - 11, camY + 30); ctx.lineTo(ball.x + 11, camY + 30); ctx.fill(); }
   if (flash > 0) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = flash * .5; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
@@ -837,6 +842,7 @@ function render() {
 // Nebula, static stars, constellations and planets are painted ONCE per resize / world change onto an offscreen canvas;
 // each frame only blits it and adds a few twinkling stars and the planets' slow parallax.
 function buildSky() {
+  if (sky && mode !== 'menu') { oldSky = sky; skyFade = 1; } // keep the old sky to fade out
   const th = THEMES[themeIdx], r = mulberry(themeIdx * 97 + 5), big = Math.max(W, H); darkNow = isDark(th);
   sky = document.createElement('canvas'); sky.width = cv.width; sky.height = cv.height; // same pixel size as the screen canvas: the per-frame blit is a plain copy, no scaling
   const c = sky.getContext('2d'); c.scale(cv.width / W, cv.height / H);
@@ -878,6 +884,7 @@ function buildSky() {
 const nightStars = Array.from({ length: 46 }, (_, i) => ({ x: Math.random(), y: Math.random() * .62, r: .7 + Math.random() * 1.5, far: i % 2, ph: Math.random() * 6.3 }));
 function drawSky() {
   ctx.drawImage(sky, 0, 0, W, H);
+  if (skyFade > 0 && oldSky) { ctx.globalAlpha = skyFade; ctx.drawImage(oldSky, 0, 0, W, H); ctx.globalAlpha = 1; }
   ctx.globalAlpha = darkNow ? .6 : .35;
   for (const pl of planets) { const span = W + pl.sz, x = (((pl.x * span - camX * scale * pl.p) % span) + span) % span - pl.sz / 2; ctx.drawImage(pl.sp, x - pl.sz / 2, pl.y * H - pl.sz / 2); }
   ctx.globalAlpha = 1;
@@ -1003,15 +1010,37 @@ function drawHazards(s) {
       ctx.fillStyle = lc; ctx.beginPath(); ctx.arc(px, g.y - 7, 3.2, 0, 7); ctx.fill();
     }
   }
-  for (const z of s.lasers) {
-    if (z.x < camX - 40 || z.x > camX + viewW + 40) continue;
-    const state = laserState(z), y0 = 4, y1 = surfaceY(s, z.x);
-    if (state === 2) { ctx.strokeStyle = HAZ; ctx.globalAlpha = .28; ctx.lineWidth = 22 + 4 * Math.sin(time * 40); ctx.beginPath(); ctx.moveTo(z.x, y0); ctx.lineTo(z.x, y1); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineWidth = 8; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); drawGlow(z.x, y1, 46, HAZ, .8); }
-    else { ctx.strokeStyle = HAZ; ctx.globalAlpha = state ? .35 + .35 * Math.sin(time * 22) : .14; ctx.lineWidth = state ? 3 : 2; ctx.setLineDash([6, 12]); ctx.beginPath(); ctx.moveTo(z.x, y0); ctx.lineTo(z.x, y1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
-    ctx.fillStyle = '#0b0b24'; ctx.strokeStyle = HAZ; ctx.lineWidth = 3; // emitter hangs from the ceiling, like the crystals
-    ctx.fillRect(z.x - 5, CEIL - 20, 10, CEIL * -1 + 4); ctx.beginPath(); ctx.moveTo(z.x - 20, -16); ctx.lineTo(z.x + 20, -16); ctx.lineTo(z.x + 11, 6); ctx.lineTo(z.x - 11, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
-    drawGlow(z.x, 6, state ? 26 : 14, HAZ, state ? 1 : .5);
-    ctx.beginPath(); ctx.arc(z.x, y1, 9, Math.PI, 0); ctx.fill(); ctx.stroke();
+  for (const z of s.lasers) { // laser: a ceiling turret with a lens, a ground receiver, and a clean beam between them
+    if (z.x < camX - 50 || z.x > camX + viewW + 50) continue;
+    const state = laserState(z), t = (time + z.ph) % LASER_CYCLE, y0 = 26, y1 = surfaceY(s, z.x) - 7;
+    const warmup = state === 1 ? (t - LASER_WARN) / (LASER_ON - LASER_WARN) : 0;
+    if (state === 2) {
+      ctx.globalCompositeOperation = 'lighter';
+      const bg = ctx.createLinearGradient(z.x - 14, 0, z.x + 14, 0); bg.addColorStop(0, rgba(HAZ, 0)); bg.addColorStop(.5, rgba(HAZ, .35)); bg.addColorStop(1, rgba(HAZ, 0));
+      ctx.fillStyle = bg; ctx.fillRect(z.x - 14, y0, 28, y1 - y0); // soft halo
+      ctx.fillStyle = HAZ; ctx.fillRect(z.x - 3, y0, 6, y1 - y0);
+      ctx.fillStyle = '#ffe6ea'; ctx.fillRect(z.x - 1.2, y0, 2.4, y1 - y0); // white-hot core
+      for (let k = 0; k < 7; k++) { const yy = y0 + ((time * 520 + k * (y1 - y0) / 7) % (y1 - y0)); ctx.fillStyle = '#ffffff'; ctx.globalAlpha = .7; ctx.fillRect(z.x - 1.5, yy, 3, 10); } // energy running down
+      ctx.globalAlpha = 1; drawGlow(z.x, y1, 30, HAZ, .9); drawGlow(z.x, y0, 22, HAZ, .9);
+      ctx.globalCompositeOperation = 'source-over';
+      if (Math.random() < .5) sparks(z.x, y1, '#ffb0bc', 1);
+    } else if (state === 1) { // warm-up: a thin flickering sight line that gets brighter
+      ctx.fillStyle = HAZ; ctx.globalAlpha = (.15 + warmup * .55) * (Math.floor(time * 20) % 2 ? 1 : .55); ctx.fillRect(z.x - .75, y0, 1.5, y1 - y0); ctx.globalAlpha = 1;
+    }
+    // ceiling mount and turret
+    ctx.fillStyle = '#2a2d4a'; ctx.fillRect(z.x - 3, CEIL - 20, 6, y0 - 18 - (CEIL - 20));
+    const hg = ctx.createLinearGradient(z.x - 15, 0, z.x + 15, 0); hg.addColorStop(0, '#3a3f66'); hg.addColorStop(.35, '#b8c0f0'); hg.addColorStop(1, '#2a2d4a');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.roundRect(z.x - 15, y0 - 22, 30, 18, 6); ctx.fill(); // housing
+    ctx.fillStyle = '#1a1c30'; ctx.beginPath(); ctx.roundRect(z.x - 9, y0 - 6, 18, 6, 2); ctx.fill(); // lens collar
+    ctx.fillStyle = HAZ; ctx.fillRect(z.x - 11, y0 - 15, 22, 2.5); // red status stripe
+    const lens = state === 2 ? 1 : warmup;
+    drawGlow(z.x, y0, 8 + lens * 16, HAZ, .3 + lens * .7);
+    ctx.fillStyle = state ? '#ff6a80' : '#5a1a28'; ctx.beginPath(); ctx.arc(z.x, y0, 5, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(z.x - 1.5, y0 - 1.5, 1.6, 0, 7); ctx.fill();
+    // ground receiver
+    const rg = ctx.createLinearGradient(z.x - 13, 0, z.x + 13, 0); rg.addColorStop(0, '#3a3f66'); rg.addColorStop(.35, '#b8c0f0'); rg.addColorStop(1, '#2a2d4a');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.moveTo(z.x - 13, y1 + 8); ctx.lineTo(z.x - 8, y1); ctx.lineTo(z.x + 8, y1); ctx.lineTo(z.x + 13, y1 + 8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = state === 2 ? '#ffe6ea' : '#5a1a28'; ctx.fillRect(z.x - 5, y1 - 1.5, 10, 3);
   }
   for (const c of s.cannons) { // drone (from Forever Dunk): hovers, turns its red eye to your nearest line and fires
     if (c.x < camX - 60 || c.x > camX + viewW + 60) continue;
@@ -1171,21 +1200,22 @@ function drawPortal(s, th, half) {
   if (!front) {
     if (live) {
       drawGlow(x, y, RING_RY * 2.4, st.prism ? '#c08cff' : st.a, .5 + .12 * Math.sin(time * 3));
-      for (let i = 0; i < 6; i++) { // speed streaks flowing through the ring
-        const yy = y + (i - 2.5) * RING_RY * .3, off = ((time * 260 + i * 97) % 340) - 170;
-        ctx.strokeStyle = st.prism ? prismCol(i) : i % 2 ? st.a : st.c; ctx.globalAlpha = .35 * (1 - Math.abs(off) / 170); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + off - 60, yy); ctx.lineTo(x + off, yy); ctx.stroke();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 12; i++) { // speed streaks rushing through the ring
+        const yy = y + (i / 11 - .5) * RING_RY * 1.7, sp = 300 + (i * 53) % 160, off = ((time * sp + i * 97) % 420) - 210, len = 50 + (i * 37) % 70;
+        ctx.strokeStyle = st.prism ? prismCol(i) : i % 3 ? st.a : st.c; ctx.globalAlpha = .55 * (1 - Math.abs(off) / 210); ctx.lineWidth = 1.2 + (i % 3) * .7; ctx.beginPath(); ctx.moveTo(x + off - len, yy); ctx.lineTo(x + off, yy); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       // vortex: dark centre, three spiral arms turning
       ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX * .86, RING_RY * .88, 0, 0, 7); ctx.clip();
-      const vg = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); vg.addColorStop(0, st.c); vg.addColorStop(.18, rgba(st.b, .9)); vg.addColorStop(.6, rgba('#0b0d26', .85)); vg.addColorStop(1, rgba(st.a, .6));
+      const vg = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); vg.addColorStop(0, '#ffffff'); vg.addColorStop(.15, st.c); vg.addColorStop(.4, rgba(st.b, .95)); vg.addColorStop(.75, rgba('#0b0d26', .7)); vg.addColorStop(1, rgba(st.a, .8));
       ctx.fillStyle = vg; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2);
       ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'butt';
-      for (let arm = 0; arm < 3; arm++) {
+      for (let arm = 0; arm < 5; arm++) {
         ctx.strokeStyle = st.prism ? prismCol(arm * 2) : arm % 2 ? st.a : st.c;
         for (let k = 0; k < 30; k++) {
-          const r0 = k / 30, r1 = (k + 1) / 30, ang = q => -time * 2.6 + arm * 2.094 + q * 4.2;
-          ctx.globalAlpha = .65 * r0; ctx.lineWidth = 1 + r0 * 4; ctx.beginPath();
+          const r0 = k / 30, r1 = (k + 1) / 30, ang = q => -time * 2.6 + arm * 1.2566 + q * 4.2;
+          ctx.globalAlpha = .85 * r0; ctx.lineWidth = 1 + r0 * 5; ctx.beginPath();
           ctx.moveTo(x + Math.cos(ang(r0)) * RING_RX * .86 * r0, y + Math.sin(ang(r0)) * RING_RY * .88 * r0); ctx.lineTo(x + Math.cos(ang(r1)) * RING_RX * .86 * r1, y + Math.sin(ang(r1)) * RING_RY * .88 * r1); ctx.stroke();
         }
       }
@@ -1197,16 +1227,18 @@ function drawPortal(s, th, half) {
   // frame: dark metal band, neon inner and outer edges
   const fg = ctx.createLinearGradient(x - RING_RX, y - RING_RY, x + RING_RX, y + RING_RY); fg.addColorStop(0, '#6a7099'); fg.addColorStop(.5, '#262a48'); fg.addColorStop(1, '#4a5080');
   ctx.globalAlpha = live ? 1 : .45; ctx.lineCap = 'butt';
-  ctx.strokeStyle = fg; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke();
-  ctx.strokeStyle = A; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, RING_RX - 3.5, RING_RY - 3.5, 0, a0, a1); ctx.stroke();
-  ctx.strokeStyle = B; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 8, RING_RY + 8, 0, a0, a1); ctx.stroke();
-  if (live) { ctx.strokeStyle = A; ctx.globalAlpha = .25; ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke(); }
+  if (live) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = A; ctx.globalAlpha = .3; ctx.lineWidth = 30; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; } // halo
+  ctx.strokeStyle = fg; ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke();
+  ctx.strokeStyle = A; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(x, y, RING_RX - 5, RING_RY - 5, 0, a0, a1); ctx.stroke();
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(x, y, RING_RX - 5, RING_RY - 5, 0, a0, a1); ctx.stroke();
+  ctx.strokeStyle = A; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 10, RING_RY + 10, 0, a0, a1); ctx.stroke();
   ctx.globalAlpha = live ? 1 : .45;
   for (const t of [.55, 1.05, 2.1, 2.6, 3.7, 4.2, 5.25, 5.75]) { // metal plates riveted on the band
     const m = ((t - a0) % 6.2832 + 6.2832) % 6.2832; if (m > Math.PI) continue;
     const px = x + Math.cos(t) * (RING_RX + 2), py = y + Math.sin(t) * (RING_RY + 2);
     ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(Math.cos(t) * RING_RY, -Math.sin(t) * RING_RX));
-    ctx.fillStyle = '#8a90c0'; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = A; ctx.fillRect(-4, -1.5, 8, 3); ctx.restore();
+    const pg = ctx.createLinearGradient(0, -12, 0, 12); pg.addColorStop(0, '#c8cff5'); pg.addColorStop(1, '#5a6090');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(-8, -12, 16, 24, 3); ctx.fill(); ctx.strokeStyle = A; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = A; ctx.fillRect(-5, -1.5, 10, 3); ctx.restore();
   }
   ctx.globalAlpha = 1;
   if (!front) return;
@@ -1214,22 +1246,30 @@ function drawPortal(s, th, half) {
   if (!live) return;
   if (st.bolts) { // electric crackle around the frame
     ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = st.c; ctx.lineWidth = 1.4;
-    for (let n = 0; n < 3; n++) {
-      if (Math.random() < .35) continue;
+    for (let n = 0; n < 5; n++) {
+      if (Math.random() < .3) continue;
       const t = Math.random() * 6.2832, sx = x + Math.cos(t) * (RING_RX + 6), sy = y + Math.sin(t) * (RING_RY + 6);
-      ctx.beginPath(); ctx.moveTo(sx, sy); let cx = sx, cy = sy; for (let k = 0; k < 4; k++) { cx += Math.cos(t) * 9 + (Math.random() - .5) * 12; cy += Math.sin(t) * 9 + (Math.random() - .5) * 12; ctx.lineTo(cx, cy); } ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx, sy); let cx = sx, cy = sy; for (let k = 0; k < 6; k++) { cx += Math.cos(t) * 11 + (Math.random() - .5) * 14; cy += Math.sin(t) * 9 + (Math.random() - .5) * 14; ctx.lineTo(cx, cy); } ctx.stroke();
     }
     ctx.globalCompositeOperation = 'source-over';
   }
-  // chevrons: march out of the ring, the last one biggest
-  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // chevrons: three solid neon arrows, growing, with a pulse of light running through them
+  ctx.lineJoin = 'miter'; ctx.miterLimit = 10;
+  let cx = x + RING_RX + 26;
   for (let i = 0; i < 3; i++) {
-    const ph = ((time * 1.2 + i / 3) % 1), cx = x + RING_RX + 22 + ph * 90, h = 14 + ph * 14, al = Math.sin(ph * Math.PI);
-    const col = st.prism ? prismCol(i * 2) : st.a;
-    if (!darkNow) { ctx.globalAlpha = al * .5; ctx.strokeStyle = '#1a1440'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(cx - h * .55, y - h); ctx.lineTo(cx + h * .45, y); ctx.lineTo(cx - h * .55, y + h); ctx.stroke(); } // outline so chevrons read on bright skies
-    ctx.globalAlpha = al * .35; ctx.strokeStyle = col; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(cx - h * .55, y - h); ctx.lineTo(cx + h * .45, y); ctx.lineTo(cx - h * .55, y + h); ctx.stroke();
-    ctx.globalAlpha = al; ctx.lineWidth = 4.5; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+    const h = RING_RY * (.42 + i * .07), w = h * .62, th2 = h * .42, pulse = Math.max(0, Math.sin(time * 5 - i * 1.1)), col = st.prism ? prismCol(i * 2) : st.a;
+    const shape = () => { ctx.beginPath(); ctx.moveTo(cx, y - h); ctx.lineTo(cx + th2, y - h); ctx.lineTo(cx + th2 + w, y); ctx.lineTo(cx + th2, y + h); ctx.lineTo(cx, y + h); ctx.lineTo(cx + w, y); ctx.closePath(); };
+    if (!darkNow) { ctx.strokeStyle = 'rgba(20,16,60,.55)'; ctx.lineWidth = 6; shape(); ctx.stroke(); }
+    ctx.globalCompositeOperation = darkNow ? 'lighter' : 'source-over';
+    ctx.strokeStyle = col; ctx.globalAlpha = .25 + pulse * .25; ctx.lineWidth = 12; shape(); ctx.stroke(); // glow
+    const fg2 = ctx.createLinearGradient(cx, 0, cx + th2 + w, 0); fg2.addColorStop(0, rgba(st.prism ? '#ffffff' : st.b, .15)); fg2.addColorStop(1, rgba(st.prism ? '#ffffff' : st.a, .5 + pulse * .3));
+    ctx.globalAlpha = 1; ctx.fillStyle = fg2; shape(); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = col; ctx.lineWidth = 3; shape(); ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = .6 + pulse * .4; ctx.lineWidth = 1.2; shape(); ctx.stroke();
+    cx += th2 + w * .78;
   }
+  ctx.lineJoin = 'round';
   ctx.globalAlpha = 1;
   if (s.golden) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 26); }
   if (st.prism) drawVortex(s, th, true);
@@ -1356,6 +1396,11 @@ function update(rdt) {
   for (const f of floaters) { f.y -= 50 * rdt; f.life -= rdt; } floaters = floaters.filter(f => f.life > 0);
   for (const r of rings) { r.r += r.vr * rdt; r.vr *= 1 - Math.min(1, rdt * 3); r.life -= rdt * 2.2; } rings = rings.filter(r => r.life > 0);
   shake = Math.max(0, shake - rdt * 30);
+  skyFade = Math.max(0, skyFade - rdt * 1.2);
+  if (stages.length && mode !== 'menu') { // the world under the middle of the screen sets the sky
+    const cx = camX + viewW * .5, st = stages.find(s => cx < s.ringX + 90) || stages[stages.length - 1], wi = Math.floor(st.k / 3) % THEMES.length;
+    if (wi !== themeIdx) { themeIdx = wi; fxInit(); }
+  }
   if (ball && (mode === 'play' || mode === 'ready')) { const st = stages[cur]; const target = Math.max(ball.x - viewW * camLead(.33), st.wall - 40); camX += (target - camX) * Math.min(1, rdt * 3.5); }
 }
 
