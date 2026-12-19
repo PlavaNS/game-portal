@@ -1125,7 +1125,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 /* Big menu row under the header, Fox in a Box style (Marko 18.12.2026); desktop only, phones keep the burger */
 .top-nav{display:none}
 @media(min-width:900px){
-.top-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 30px;padding:13px 16px;background:#05060b;border-bottom:1px solid var(--line)}
+.top-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;padding:13px 16px;background:#05060b;border-bottom:1px solid var(--line)}
 .top-nav a{font-family:var(--head);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:15px;color:#fff;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 .top-nav a:hover{color:var(--accent2);border-bottom-color:var(--accent2)}
 .top-nav a.tn-hot{color:var(--accent2)}
@@ -1259,3 +1259,4 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .gc-s-h b{font-family:var(--head);font-size:20px;margin-right:8px}.gc-s-h span{color:var(--muted)}
 .gc-s-m{color:var(--muted);font-size:14px}
 :root[data-theme=light] .gc-review .eyebrow{color:#d81b4f}
+@media (max-width:1300px){.top-nav{gap:6px 18px}.top-nav a{font-size:14px}}
