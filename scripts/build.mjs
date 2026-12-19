@@ -1056,6 +1056,7 @@ function emitContent() {
       <h2>${esc(tr('About'))} ${esc(g.title)}</h2>
       ${(LANG === 'en' && REWRITES[g.slug] ? REWRITES[g.slug] : LANG === 'en' && g.paras && g.paras.length > 1 ? g.paras : [gdesc]).map(p => `<p>${esc(p)}</p>`).join('\n    ')}
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
+      ${(g.screens || []).length ? `<h2>${esc(tr('Screenshots'))}</h2><div class="g-shots">${g.screens.slice(0, 6).map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(g.title)} screenshot ${i + 1}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
       ${PLAY_NOTES[g.slug] ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
       ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
       ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}

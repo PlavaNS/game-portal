@@ -1,0 +1,32 @@
+name: Import submitted screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: 'Game slug in data/community-games.json', required: true }
+      urls: { description: 'Screenshot URLs from game_submissions.screenshots, space-separated', required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save sharp@0.33.5
+      - run: node scripts/import-screens.mjs
+        env:
+          SLUG: ${{ inputs.slug }}
+          URLS: ${{ inputs.urls }}
+      - name: Commit the screenshots (this push rebuilds the site)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add static/assets/community/screens data/community-games.json
+          git commit -m "Screenshots for ${{ inputs.slug }}" || exit 0
+          git pull --rebase -X theirs origin main || true
+          git push origin HEAD:main
