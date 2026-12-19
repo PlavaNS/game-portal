@@ -1253,3 +1253,9 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .gc-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .gc-grid b{display:block;font-family:var(--head);margin-bottom:4px}
 .gc-grid span{color:var(--muted);font-size:14px}
+.gc-teaser{margin:26px 0}
+.gc-sample{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 22px}
+.gc-sample p{margin:6px 0}.gc-sample ul{margin:8px 0;padding-left:20px}
+.gc-s-h b{font-family:var(--head);font-size:20px;margin-right:8px}.gc-s-h span{color:var(--muted)}
+.gc-s-m{color:var(--muted);font-size:14px}
+:root[data-theme=light] .gc-review .eyebrow{color:#d81b4f}
