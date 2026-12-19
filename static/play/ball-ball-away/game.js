@@ -13,7 +13,7 @@ const RING_RY = 78, RING_RX = 32, RIM_R = 8, CEIL = -150, RING_Y_MIN = 105;
 const LINE_HITS_MAX = 6; // more line impacts than this in one second = the ball is trapped
 const HINT_HIGHER = 'Lines can go anywhere.<br>Draw higher.';
 const HAZ = '#ff3d5a'; // colour of everything that breaks lines (cannons, lasers)
-const CANNON_FROM = 6, LASER_FROM = 12, CANNON_EVERY = 2.8, CANNON_RANGE = 620, SHELL_SPEED = 380, LASER_CYCLE = 3.6, LASER_WARN = 1.8, LASER_ON = 2.6;
+const CANNON_FROM = 6, GATE_FROM = 9, LASER_FROM = 12, METEOR_FROM = 15, HOLE_FROM = 18, TRAMP_FROM = 3, GATE_CYCLE = 4, GATE_WARN = 1.4, GATE_ON = 2.2, METEOR_FALL = 1.3, METEOR_R = 72, CANNON_EVERY = 2.8, CANNON_RANGE = 620, SHELL_SPEED = 380, LASER_CYCLE = 3.6, LASER_WARN = 1.8, LASER_ON = 2.6;
 const LIVES = 3, GIFT_COINS = 50, DAILY_GOAL = 8, DAILY_REWARD = 100, GOLDEN_EVERY = 5;
 const POWERUPS = {
   magnet: { label: 'MAGNET', color: '#ff5f8a', dur: 8, glyph: 'U' },
@@ -32,7 +32,7 @@ const cfg = window.BBA_CONFIG || {};
 // ================= save data (per browser) =================
 const today = () => new Date().toISOString().slice(0, 10);
 const DEF = { coins: 0, best: 0, longest: 0, games: 0, portals: 0, stars: 0, perfects: 0, goldens: 0, powerups: 0, bestCombo: 0,
-  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false, ringTip: false, tipCannon: false, tipLaser: false,
+  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false, ringTip: false, tipCannon: false, tipLaser: false, tipGate: false, tipMeteor: false,
   missions: null, runs: [], playerName: '', pid: '', secret: '', daily: { date: '', best: 0, rewarded: false } };
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('bba_save') || '{}')); } catch (e) { S = Object.assign({}, DEF); }
@@ -57,6 +57,11 @@ const BALLS = [
   { id: 'eight', name: 'Lucky 8', price: 650, trail: '#9a9ab8' },
   { id: 'lava', name: 'Magma', price: 1000, trail: '#ff7a1f' },
   { id: 'plasma', name: 'Plasma', price: 1500, trail: '#d36bff' },
+  { id: 'pumpkin', name: 'Pumpkin', price: 450, trail: '#ff9a3d', img: 'pumpkin' },
+  { id: 'planet', name: 'Planet', price: 550, trail: '#8fd0ff', img: 'planet' },
+  { id: 'smiley', name: 'Smiley', price: 350, trail: '#ffe14a', img: 'smiley' },
+  { id: 'cactus', name: 'Cactus', price: 700, trail: '#7dff5a', img: 'cactus' },
+  { id: 'steel', name: 'Steel', price: 850, trail: '#cfe0ff', img: 'steel' },
 ].sort((a, b) => a.price - b.price);
 const LINES = [
   { id: 'neon', name: 'Neon Shift', price: 0, c: '#d36bff' },
@@ -70,6 +75,10 @@ const LINES = [
   { id: 'ice', name: 'Ice White', price: 350, c: '#e8fbff' },
   { id: 'solar', name: 'Solar Flare', price: 600, c: 'solar' },
   { id: 'plasma', name: 'Plasma', price: 1000, c: 'plasma' },
+  { id: 'candy', name: 'Candy Cane', price: 400, c: '#ff5fb4', stripe: '#ffffff' },
+  { id: 'galaxy', name: 'Galaxy', price: 500, c: '#9b5cff', core: '#efe4ff' },
+  { id: 'toxic', name: 'Toxic', price: 300, c: '#00ffa3', core: '#f0ffd8' },
+  { id: 'fire', name: 'Inferno', price: 550, c: '#ff6a00', core: '#ffe08a' },
 ].sort((a, b) => a.price - b.price);
 // ---- line colours: always readable against the mountain edges of the current world ----
 function hsl(c) { // '#rrggbb' or 'hsl(h,s%,l%)' -> [hue 0-360, sat 0-1, light 0-1]
@@ -95,7 +104,11 @@ const PAL = { blue: ['#f2fcff', '#1cc5ff', '#0a3c9e'], basket: ['#ffc28a', '#f26
   ice: ['#ffffff', '#9fe9ff', '#2a86c0'], melon: ['#bfffa8', '#2fb84a', '#0e5a20'], gold: ['#fffad0', '#f7c531', '#94600a'], disco: ['#ffffff', '#c9c9e0', '#55557a'], eye: ['#ffffff', '#f4f1f8', '#b9b2cc'],
   soccer: ['#ffffff', '#ecebf5', '#9c9ab4'], beach: ['#ffffff', '#f6f6ff', '#b9b9d0'], moon: ['#f4f4ff', '#b4b4cc', '#55557a'], eight: ['#77778c', '#1c1c28', '#000000'],
   lava: ['#7a2a10', '#3a0f08', '#140403'], plasma: ['#f4d0ff', '#a03cff', '#350a7a'] };
+const ballImg = {}; // sprite skins shared with Forever Dunk, loaded once
+for (const b of BALLS) if (b.img) { const im = new Image(); im.src = b.img + '.png'; ballImg[b.id] = im; }
 function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
+  const im = ballImg[id];
+  if (im) { if (im.complete && im.naturalWidth) { c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(im, -r * 1.06, -r * 1.06, r * 2.12, r * 2.12); c.restore(); } return; }
   const pal = PAL[id] || PAL.blue;
   const g = c.createRadialGradient(x - r * .4, y - r * .45, r * .1, x, y, r * 1.05);
   g.addColorStop(0, pal[0]); g.addColorStop(.5, pal[1]); g.addColorStop(1, pal[2]);
@@ -166,6 +179,7 @@ let stages = [], cur = 0, ball = null, lines = [], drag = null, particles = [], 
 let lives = LIVES, portals = 0, starsRun = 0, coinsRun = 0, perfectsRun = 0, maxX = 0, score = 0, timeLeft = 0, deadT = 0, themeIdx = 0, tickT = 0;
 let lineHitT = [], drawHigher = false, rewardReady = false, lastRun = null;
 let sky = null, planets = [], darkNow = true; // pre-rendered background of the current world
+let meteors = [], meteorT = 0;
 let rings = [], shells = [], hitstop = 0, bounceN = 0, starChain = 0, starT = 0;
 let adActive = false, combo = 0, bestComboRun = 0, power = { magnet: 0, x2: 0, long: 0 }, continued = false, daily = false, runDaily = 0;
 let rng = Math.random;
@@ -184,7 +198,7 @@ function genStage(k, start, wall) {
     mountains.push(mountain(th.shape, x, x1, h));
     x += w * rand(.6, .95);
   }
-  const st = { k, start, wall, ringX, ringY, mountains, bumpers: [], bars: [], stars: [], pickups: [], crystals: [], ceilBars: [], cannons: [], lasers: [], passed: false,
+  const st = { k, start, wall, ringX, ringY, mountains, bumpers: [], bars: [], stars: [], pickups: [], crystals: [], ceilBars: [], cannons: [], lasers: [], gates: [], tramps: [], holes: [], meteors: false, passed: false,
     golden: k > 0 && (k + 1) % GOLDEN_EVERY === 0, time: Math.max(24, 36 - Math.min(k, 12)) };
   for (let i = 0; i < Math.min(k, 3); i++) {
     const bx = rand(start + 320, ringX - 200);
@@ -199,7 +213,11 @@ function genStage(k, start, wall) {
   }
   if (k >= 5 && rng() < .6) st.ceilBars.push({ x: rand(start + 420, ringX - 320), y: rand(50, 120), len: 150, amp: rand(80, 160), spd: rand(.5, 1), ph: rand(0, 6.28) });
   // line breakers, introduced world by world: cannons from world 3, lasers from world 5 (the ball itself is never harmed)
-  if (k >= CANNON_FROM) for (let i = 0; i < (k >= 15 ? 2 : 1); i++) { const cx = rand(start + 360, ringX - 260); st.cannons.push({ x: cx, y: surfaceY(st, cx) - 10, a: -1.57, cd: CANNON_EVERY, flash: 0, tgt: null }); }
+  if (k >= CANNON_FROM) for (let i = 0; i < (k >= 15 ? 2 : 1); i++) { const cx = rand(start + 360, ringX - 260); st.cannons.push({ x: cx, y: Math.min(300, surfaceY(st, cx) - 150), a: 2.2, cd: CANNON_EVERY, flash: 0, tgt: null }); }
+  if (k >= TRAMP_FROM && rng() < .55) { const tx = rand(start + 260, ringX - 380); st.tramps.push({ x: tx, y: Math.min(surfaceY(st, tx) - 40, rand(330, 420)), half: 46, a: -rand(.2, .45), boing: 0 }); }
+  if (k >= GATE_FROM) { const gx = rand(start + 400, ringX - 340); st.gates.push({ x: gx, y: rand(170, 300), half: rand(60, 85), ph: rand(0, GATE_CYCLE) }); }
+  if (k >= HOLE_FROM && rng() < .45) st.holes.push({ x: rand(start + 420, ringX - 360), y: rand(170, 290), R: 150 });
+  st.meteors = k >= METEOR_FROM && rng() < .6;
   if (k >= LASER_FROM) for (let i = 0; i < (k >= 24 ? 2 : 1); i++) st.lasers.push({ x: rand(start + 420, ringX - 300), ph: rand(0, LASER_CYCLE), on: false });
   for (let i = 0; i < 6; i++) {
     const sx = start + 200 + (L - 320) * (i + rng() * .6) / 6;
@@ -260,7 +278,7 @@ function setMode(m) {
 function spawn() {
   const st = stages[cur];
   ball = { x: st.start + 80, y: 400, vx: 0, vy: 0, rot: 0 };
-  trail = []; lines = []; shells = []; lineHitT = []; bounceN = 0; drag = null; timeLeft = st.time; mode = 'ready';
+  trail = []; lines = []; shells = []; meteors = []; meteorT = 1.5; lineHitT = []; bounceN = 0; drag = null; timeLeft = st.time; mode = 'ready';
   setHint(drawHigher ? HINT_HIGHER : S.tut ? '' : 'TAP TO LAUNCH');
 }
 function launch() {
@@ -326,15 +344,13 @@ function passPortal(st) {
   if (st.golden) { S.goldens++; mission('golden', 1); }
   mission('portals', portals, true); mission('combo', combo, true);
   if (st.golden) sfx.golden(); else sfx.portal(perfect, combo);
-  if (combo === 3 || combo === 6 || combo === 10) { sfx.combo(3); banner('COMBO x' + mult, 'KEEP IT UP', '#ffd21f'); }
+  if (combo === 3 || combo === 6 || combo === 10) sfx.combo(3);
   vibrate(perfect ? [30, 40, 30] : 30);
   const th = THEMES[themeIdx];
   burst(st.ringX, st.ringY, st.golden ? '#ffd21f' : th.portal[0], 40, 360); burst(st.ringX, st.ringY, th.portal[1], 30, 260); burst(st.ringX, st.ringY, '#ffffff', 16, 180);
   const c0 = st.golden ? '#ffd21f' : th.portal[0];
   ring(st.ringX, st.ringY, c0, RING_RY * .6, 520, 10); ring(st.ringX, st.ringY, th.portal[1], RING_RY * .3, 380, 6); ring(st.ringX, st.ringY, '#ffffff', 8, 260, 4);
   for (let i = 0; i < 18; i++) { const a = (Math.random() - .5) * 1.2, v = 300 + Math.random() * 420; particles.push({ x: st.ringX, y: st.ringY + (Math.random() - .5) * RING_RY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .8 + Math.random() * .4, col: i % 2 ? c0 : '#ffffff', r: 2 + Math.random() * 3, g: 120 }); } // forward spray out of the ring
-  floater(st.ringX, st.ringY - 90, (perfect ? 'PERFECT! ' : '') + '+' + pts, perfect || st.golden ? '#ffd21f' : '#ffffff');
-  if (combo >= 2) floater(st.ringX, st.ringY - 128, 'COMBO ' + combo, '#ffd21f');
   shake = Math.min(14, 6 + combo); flash = st.golden ? .8 : .45; hitstop = perfect || st.golden ? .09 : .05; bumpScore();
   cur++;
   if (!stages[cur + 1]) stages.push(nextStage(stages[cur]));
@@ -343,10 +359,9 @@ function passPortal(st) {
   lineHitT = []; bounceN = 0; timeLeft = stages[cur].time; // drawn lines stay: only a newer line (over the limit) replaces the oldest
   const k = stages[cur].k;
   if (stages[cur].lasers.length && !S.tipLaser) { S.tipLaser = true; toast('<small>NEW: LASERS</small>A red beam burns any line it crosses. The ball is always safe'); }
-  else if (stages[cur].cannons.length && !S.tipCannon) { S.tipCannon = true; toast('<small>NEW: CANNONS</small>They shoot your lines down. The ball is always safe'); }
-  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(randomTrack()); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
-  else if (combo !== 3 && combo !== 6 && combo !== 10) banner(st.golden ? 'GOLDEN!' : perfect ? 'PERFECT!' : ['NICE!', 'SWISH!', 'BALL AWAY!', 'GREAT!', 'SMOOTH!'][portals % 5], '', THEMES[themeIdx].glow);
-  if (stages[cur].golden) toast('<small>NEXT UP</small>A golden portal — 3× points, +20 coins');
+  else if (stages[cur].gates.length && !S.tipGate) { S.tipGate = true; toast('<small>NEW: ELECTRIC GATES</small>When live they zap lines and bounce the ball away'); }
+  else if (stages[cur].cannons.length && !S.tipCannon) { S.tipCannon = true; toast('<small>NEW: DRONES</small>They shoot your lines down. The ball is always safe'); }
+  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(randomTrack()); sfx.zone(); } // no text on a portal pass: the burst, sound and score say it
   save();
 }
 function addCoins(n) { coinsRun += n; S.coins += n; hud(); }
@@ -444,6 +459,15 @@ function step(dt) {
     const [ax, ay, bx, by] = barSeg(b), [qx, qy] = closest(ball.x, ball.y, ax, ay, bx, by);
     if (Math.hypot(ball.x - qx, ball.y - qy) < R + 6) { const v = bounce(qx, qy, R + 6, .85, 220); if (v > 40) sfx.rim(); }
   }
+  for (const t of st.tramps) { // trampoline: fires the ball up and forward
+    const dx = Math.cos(t.a) * t.half, dy = Math.sin(t.a) * t.half, [qx, qy] = closest(ball.x, ball.y, t.x - dx, t.y - dy, t.x + dx, t.y + dy);
+    if (Math.hypot(ball.x - qx, ball.y - qy) < R + 5 && ball.y < qy) { const nx = Math.sin(t.a), ny = -Math.cos(t.a); ball.x = qx + nx * (R + 6); ball.y = qy + ny * (R + 6); ball.vx = Math.max(ball.vx, 0) * .4 + nx * 720 + 220; ball.vy = ny * 720; t.boing = 1; ball.sq = 1; sfx.boing(); ring(qx, qy, '#ffd94a', 8, 220, 5); sparks(qx, qy, '#ffd94a', 12); shake = Math.max(shake, 4); vibrate(15); }
+  }
+  for (const g of st.gates) if (gateState(g) === 2) { // live electric gate: the ball bounces off, it is never hurt
+    const [qx, qy] = closest(ball.x, ball.y, g.x - g.half, g.y, g.x + g.half, g.y);
+    if (Math.hypot(ball.x - qx, ball.y - qy) < R + 6) { const v = bounce(qx, qy, R + 6, .85, 260); if (v > 40) { sfx.zap(); sparks(qx, qy, '#5cf2ff', 10); } }
+  }
+  for (const h of st.holes) { const dx = h.x - ball.x, dy = h.y - ball.y, d = Math.hypot(dx, dy); if (d < h.R && d > 1) { const f = 520 * (1 - d / h.R) * dt / d; ball.vx += dx * f + dy * f * .55; ball.vy += dy * f - dx * f * .55; } } // pull plus a swirl, so the ball slingshots around
   for (const s of st.stars) {
     if (!s.got && Math.hypot(ball.x - s.x, ball.y - s.y) < R + 18) {
       s.got = true; starsRun++; S.stars++; mission('stars', 1); const g = power.x2 > 0 ? 2 : 1; starChain = time - starT < 1.6 ? starChain + 1 : 0; starT = time;
@@ -490,8 +514,36 @@ function breakLine(l, x, y) { // a cannon shell or a laser destroys one drawn li
   ring(x, y, HAZ, 8, 300, 5); shake = Math.max(shake, 4); sfx.lineBreak(); vibrate(25);
 }
 const laserState = z => { const t = (time + z.ph) % LASER_CYCLE; return t >= LASER_ON ? 2 : t >= LASER_WARN ? 1 : 0; }; // 0 off, 1 warning, 2 firing
+const gateState = g => { const t = (time + g.ph) % GATE_CYCLE; return t >= GATE_ON ? 2 : t >= GATE_WARN ? 1 : 0; }; // 0 off, 1 warning, 2 live
+const segHit = (a, b, c, d) => { const r = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]); if (!r) return false; const t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / r, u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / r; return t >= 0 && t <= 1 && u >= 0 && u <= 1; };
 function hazards(dt) {
   const st = stages[cur];
+  for (const t of st.tramps) t.boing = Math.max(0, t.boing - dt * 3);
+  for (const g of st.gates) if (gateState(g) === 2) { const l = lines.find(l => segHit([l.ax, l.ay], [l.bx, l.by], [g.x - g.half, g.y], [g.x + g.half, g.y])); if (l) breakLine(l, Math.max(g.x - g.half, Math.min(g.x + g.half, (l.ax + l.bx) / 2)), g.y); }
+  // meteor shower (from Bonkers Arena): rocks aimed at your lines and the ball's path, with a warning ring first
+  if (st.meteors) {
+    meteorT -= dt;
+    if (meteorT <= 0) {
+      meteorT = rand(2.4, 3.6);
+      for (let i = 0; i < 2 + (rng() < .4 ? 1 : 0); i++) {
+        const l = lines.length && rng() < .65 ? lines[(rng() * lines.length) | 0] : null, x = l ? (l.ax + l.bx) / 2 + rand(-30, 30) : ball.x + rand(120, 420), y = l ? (l.ay + l.by) / 2 + rand(-20, 20) : Math.min(surfaceY(st, x) - 20, rand(220, 460));
+        if (x < st.ringX - 60) meteors.push({ x, y, t: -i * .25 });
+      }
+      if (!S.tipMeteor) { S.tipMeteor = true; toast('<small>NEW: METEOR SHOWER</small>Rocks smash lines where the red rings show. The ball only gets a push'); }
+    }
+  }
+  for (const m of meteors) {
+    m.t += dt;
+    if (m.t >= METEOR_FALL) {
+      m.done = true;
+      for (const l of lines.slice()) { const [qx, qy] = closest(m.x, m.y, l.ax, l.ay, l.bx, l.by); if (Math.hypot(qx - m.x, qy - m.y) < METEOR_R) breakLine(l, qx, qy); }
+      const dx = ball.x - m.x, dy = ball.y - m.y, d = Math.hypot(dx, dy);
+      if (d < METEOR_R + 20) { ball.vx += dx / (d || 1) * 420; ball.vy += dy / (d || 1) * 420 - 120; ball.sq = 1; }
+      ring(m.x, m.y, '#ff6a2a', 12, 360, 8); burst(m.x, m.y, '#ffcc3d', 16, 380); burst(m.x, m.y, '#ff6a2a', 10, 260); flash = Math.max(flash, .15);
+      if (m.x > camX && m.x < camX + viewW) { sfx.meteor(); shake = Math.max(shake, 8); }
+    }
+  }
+  meteors = meteors.filter(m => !m.done);
   for (const c of st.cannons) {
     c.flash = Math.max(0, c.flash - dt * 3); c.tgt = null; let td = CANNON_RANGE;
     for (const l of lines) { const mx = (l.ax + l.bx) / 2, my = (l.ay + l.by) / 2, d = Math.hypot(mx - c.x, my - c.y); if (d < td) { td = d; c.tgt = [mx, my]; } }
@@ -772,6 +824,7 @@ function render() {
   for (const s of stages) drawPortal(s, th, 'back');
   drawLines();
   drawShells();
+  drawMeteors();
   drawTrail();
   if (ball && mode !== 'dead' && mode !== 'over') drawPlayer();
   if (mode === 'ready' && ball) drawArrow(th);
@@ -915,6 +968,41 @@ function drawMountains(s, th) {
 }
 function drawHazards(s) {
   ctx.lineCap = 'round';
+  for (const h of s.holes) { // black hole (from Forever Dunk)
+    if (h.x < camX - h.R || h.x > camX + viewW + h.R) continue;
+    const th = THEMES[themeIdx], rg = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.R);
+    rg.addColorStop(0, 'rgba(0,0,0,.95)'); rg.addColorStop(.18, 'rgba(10,0,30,.9)'); rg.addColorStop(.45, rgba(th.glow, .22)); rg.addColorStop(1, rgba(th.glow, 0));
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(h.x, h.y, h.R, 0, 7); ctx.fill();
+    for (let i = 0; i < 5; i++) { const rr = h.R * (.3 + i * .13), a = -time * (2.5 - i * .35) + i * 1.3; ctx.strokeStyle = i % 2 ? th.rim : '#ffffff'; ctx.globalAlpha = .55 - i * .08; ctx.lineWidth = 3.5 - i * .4; ctx.beginPath(); ctx.ellipse(h.x, h.y, rr, rr * .55, .4, a, a + 2.4); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(h.x, h.y, 13, 0, 7); ctx.fill(); ctx.strokeStyle = th.rim; ctx.lineWidth = 2; ctx.stroke();
+  }
+  for (const t of s.tramps) { // trampoline (from Forever Dunk)
+    if (t.x < camX - 80 || t.x > camX + viewW + 80) continue;
+    const w = t.half * 2, sag = t.boing * 10;
+    ctx.save(); ctx.translate(t.x, t.y); ctx.rotate(t.a);
+    ctx.strokeStyle = '#3a3a4c'; ctx.lineWidth = 5; for (const sgn of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sgn * w * .42, 0); ctx.lineTo(sgn * w * .32, 22); ctx.stroke(); }
+    ctx.strokeStyle = '#c9ced8'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * w / 8, 2); ctx.lineTo(i * w / 8 + 2, 8); ctx.stroke(); }
+    drawGlow(0, 0, w * .7, '#ffd94a', .25 + t.boing * .5);
+    ctx.strokeStyle = '#ffd94a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.quadraticCurveTo(0, sag * 2, w / 2, 0); ctx.stroke();
+    ctx.strokeStyle = '#fff3b0'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-w / 2, -2); ctx.quadraticCurveTo(0, sag * 2 - 2, w / 2, -2); ctx.stroke();
+    ctx.fillStyle = '#fff'; for (const sgn of [-1, 1]) { ctx.beginPath(); ctx.arc(sgn * w / 2, 0, 5, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  for (const g of s.gates) { // electric gate (from Forever Dunk)
+    if (g.x + g.half < camX - 20 || g.x - g.half > camX + viewW + 20) continue;
+    const st = gateState(g), x0 = g.x - g.half, x1 = g.x + g.half;
+    if (st === 2) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = 'rgba(92,242,255,.3)'; ctx.lineWidth = 17; ctx.beginPath(); ctx.moveTo(x0, g.y); ctx.lineTo(x1, g.y); ctx.stroke();
+      for (const [w, col] of [[3, '#d8fbff'], [1.5, '#ffffff']]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); for (let i = 0; i <= 12; i++) ctx.lineTo(x0 + (x1 - x0) * i / 12, g.y + (i % 12 ? (Math.random() - .5) * 11 : 0)); ctx.stroke(); }
+      ctx.globalCompositeOperation = 'source-over';
+    } else if (st === 1 && Math.floor(time * 14) % 2) { ctx.strokeStyle = 'rgba(92,242,255,.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(x0, g.y); ctx.lineTo(x1, g.y); ctx.stroke(); ctx.setLineDash([]); }
+    for (const px of [x0, x1]) {
+      const pg = ctx.createLinearGradient(px - 6, 0, px + 6, 0); pg.addColorStop(0, '#5a5f8a'); pg.addColorStop(1, '#22243c');
+      ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(px - 6, g.y - 16, 12, 32, 4); ctx.fill();
+      const lc = st === 2 ? '#5cf2ff' : st === 1 ? '#ffd166' : '#40405a'; if (st) drawGlow(px, g.y - 7, 14, hex(lc), .8);
+      ctx.fillStyle = lc; ctx.beginPath(); ctx.arc(px, g.y - 7, 3.2, 0, 7); ctx.fill();
+    }
+  }
   for (const z of s.lasers) {
     if (z.x < camX - 40 || z.x > camX + viewW + 40) continue;
     const state = laserState(z), y0 = 4, y1 = surfaceY(s, z.x);
@@ -925,27 +1013,38 @@ function drawHazards(s) {
     drawGlow(z.x, 6, state ? 26 : 14, HAZ, state ? 1 : .5);
     ctx.beginPath(); ctx.arc(z.x, y1, 9, Math.PI, 0); ctx.fill(); ctx.stroke();
   }
-  for (const c of s.cannons) { // turret: glossy dome on a plinth, rounded barrel, glowing core that charges before a shot
+  for (const c of s.cannons) { // drone (from Forever Dunk): hovers, turns its red eye to your nearest line and fires
     if (c.x < camX - 60 || c.x > camX + viewW + 60) continue;
-    const charge = c.tgt ? Math.max(0, 1 - c.cd / .9) : 0, recoil = c.flash * 6, by = c.y + 8;
-    ctx.save(); ctx.translate(c.x, c.y); ctx.scale(1.35, 1.35); ctx.translate(-c.x, -c.y); // drawn 35% larger than its footprint so it reads at a glance
-    if (charge > 0) { ctx.strokeStyle = HAZ; ctx.globalAlpha = charge * .45; ctx.lineWidth = 1.5; ctx.setLineDash([3, 9]); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.tgt[0], c.tgt[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // aim line, only while charging
-    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a); // barrel
-    const bg = ctx.createLinearGradient(0, -7, 0, 7); bg.addColorStop(0, '#e6ebff'); bg.addColorStop(.4, '#8e97d0'); bg.addColorStop(1, '#3a3f70');
-    ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(4 - recoil, -6.5, 26, 13, 6); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.roundRect(7 - recoil, -5, 20, 2.5, 1.2); ctx.fill();
-    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.roundRect(27 - recoil, -8.5, 7, 17, 3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(28 - recoil, -7, 5, 2); // muzzle collar
-    drawGlow(34 - recoil, 0, 8 + charge * 14, HAZ, .3 + charge * .7);
+    const charge = c.tgt ? Math.max(0, 1 - c.cd / .9) : 0, y = c.y + Math.sin(time * 2.2 + c.x) * 6;
+    if (charge > 0) { ctx.strokeStyle = HAZ; ctx.globalAlpha = charge * .45; ctx.lineWidth = 1.5; ctx.setLineDash([3, 9]); ctx.beginPath(); ctx.moveTo(c.x, y); ctx.lineTo(c.tgt[0], c.tgt[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+    ctx.save(); ctx.translate(c.x, y);
+    ctx.fillStyle = 'rgba(255,255,255,.3)'; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sg * 23, -19, 14 + Math.abs(Math.sin(time * 40)) * 4, 3, 0, 0, 7); ctx.fill(); } // spinning rotors
+    ctx.strokeStyle = '#2a2a3a'; ctx.lineWidth = 3.5; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sg * 11, -6); ctx.lineTo(sg * 23, -17); ctx.stroke(); }
+    const lg = ctx.createLinearGradient(0, -18, 0, 18); lg.addColorStop(0, '#6a6f90'); lg.addColorStop(1, '#16161f');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(0, 0, 23, 16, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = THEMES[themeIdx].rim; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(0, 1.5, 23, 16, 0, .2, Math.PI - .2); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-8, -9, 7, 3, -.3, 0, 7); ctx.fill();
+    const ex = Math.cos(c.a) * 7, ey = Math.sin(c.a) * 5;
+    drawGlow(ex, ey, 22 + charge * 22 + c.flash * 14, HAZ, .7 + charge * .3);
+    ctx.fillStyle = '#ff3355'; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex - 1.8, ey - 1.8, 1.8, 0, 7); ctx.fill();
     ctx.restore();
-    const pg = ctx.createLinearGradient(0, by - 4, 0, by + 10); pg.addColorStop(0, '#b8c0f0'); pg.addColorStop(1, '#4a5088'); // plinth
-    ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect(c.x - 22, by - 2, 44, 12, 5); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
-    const dg = ctx.createRadialGradient(c.x - 6, c.y - 6, 2, c.x, c.y, 17); dg.addColorStop(0, '#ffffff'); dg.addColorStop(.45, '#a6aee6'); dg.addColorStop(1, '#4a5088'); // dome
-    ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(c.x, by, 16, Math.PI, 0); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = HAZ; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(c.x, by, 16, Math.PI, 0); ctx.stroke(); // red hazard rim
-    drawGlow(c.x, by - 5, 12 + charge * 14 + c.flash * 10, HAZ, .35 + charge * .55); // core light
-    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(c.x, by - 5, 4 + charge * 1.5, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c.x, by - 5, 1.8 + charge, 0, 7); ctx.fill();
-    ctx.restore();
+  }
+
+}
+function drawMeteors() { // from Bonkers Arena: warning ring + crosshair, then the rock streaks in from the top left
+  for (const m of meteors) {
+    if (m.t < 0) continue;
+    const k = Math.min(1, m.t / METEOR_FALL);
+    ctx.strokeStyle = `rgba(255,120,60,${.4 + .5 * Math.abs(Math.sin(time * 12))})`; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(m.x, m.y, METEOR_R * (1 - k * .3), 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(m.x - 12, m.y); ctx.lineTo(m.x + 12, m.y); ctx.moveTo(m.x, m.y - 12); ctx.lineTo(m.x, m.y + 12); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,90,40,.12)'; ctx.beginPath(); ctx.arc(m.x, m.y, METEOR_R * k, 0, 7); ctx.fill();
+    const hx = m.x - 300 * (1 - k), hy = m.y - 440 * (1 - k);
+    ctx.globalCompositeOperation = 'lighter';
+    const tg = ctx.createLinearGradient(hx, hy, hx - 90, hy - 135); tg.addColorStop(0, 'rgba(255,200,90,.9)'); tg.addColorStop(1, 'rgba(255,60,20,0)');
+    ctx.strokeStyle = tg; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - 90, hy - 135); ctx.stroke();
+    drawGlow(hx, hy, 26, '#ff8a3b', 1); ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#ffe2b0'; ctx.beginPath(); ctx.arc(hx, hy, 10, 0, 7); ctx.fill();
   }
 }
 function drawShells() {
@@ -1075,18 +1174,21 @@ function drawPortal(s, th, half) { // a ring woven from strands of light; the co
 }
 // ================= VISUAL MODULE: drawn lines (energy beam) =================
 // Only a handful of lines exist at once, so a real shadowBlur bloom is affordable here (and nowhere else).
+function lighten(col, t) { const m = /^hsl\((\d+),(\d+)%,(\d+)%\)$/.exec(col); return m ? `hsl(${m[1]},${m[2]}%,${Math.min(94, +m[3] + 30 * t)}%)` : mix(col, '#ffffff', t); }
 function drawNeonLine(c, pts, id, w, pulse) {
-  const col = lineColor(id, time), th = THEMES[themeIdx], lost = blendsIn(col, th.rim) || blendsIn(col, th.hillL); // same colour family as the mountains: stronger outline + contrasting core
-  c.lineCap = 'round'; c.lineJoin = 'round';
-  const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); };
-  c.globalAlpha = lost ? .95 : .5; c.strokeStyle = '#07030f'; c.lineWidth = w * (lost ? 2.8 : 2.2); path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
-  c.globalAlpha = .2; c.strokeStyle = col; c.lineWidth = w * 3.2 + pulse * 10; path(); c.stroke();
-  c.globalAlpha = 1; c.shadowColor = col; c.shadowBlur = w * 2.4 + pulse * 14; c.lineWidth = w; path(); c.stroke(); c.shadowBlur = 0;
-  c.strokeStyle = lost ? `hsl(${contrastHue(th.hillL)},100%,72%)` : '#ffffff'; c.lineWidth = w * (lost ? .5 : .42); path(); c.stroke(); // white-hot core
-  for (const p of pts) { // anchor rings
-    c.strokeStyle = col; c.lineWidth = w * .32; c.globalAlpha = .9; c.beginPath(); c.arc(p[0], p[1], w * 1.3, 0, 7); c.stroke(); c.globalAlpha = 1;
-    c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], w * .78, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], w * .4, 0, 7); c.fill();
-  }
+  const L = LINES.find(l => l.id === id) || LINES[0], col = lineColor(id, time), core = L.core || lighten(col, .6);
+  const [ax, ay] = pts[0], [bx, by] = pts[1], path = () => { c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); };
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col;
+  c.globalAlpha = .16; c.lineWidth = w * 4.4 + pulse * 12; path(); c.stroke(); // wide soft glow
+  c.globalAlpha = .32; c.lineWidth = w * 2.3 + pulse * 5; path(); c.stroke();
+  c.globalAlpha = 1; c.lineWidth = w * 1.05; path(); c.stroke(); // body
+  if (L.stripe) { // candy stripes
+    const len = Math.hypot(bx - ax, by - ay), n = Math.max(2, Math.round(len / 18));
+    c.strokeStyle = L.stripe; c.lineWidth = w * .8; c.lineCap = 'butt';
+    for (let i = 0; i < n; i += 2) { const t0 = i / n, t1 = Math.min(1, (i + 1) / n); c.beginPath(); c.moveTo(ax + (bx - ax) * t0, ay + (by - ay) * t0); c.lineTo(ax + (bx - ax) * t1, ay + (by - ay) * t1); c.stroke(); }
+    c.lineCap = 'round';
+  } else { c.strokeStyle = core; c.lineWidth = w * .5; path(); c.stroke(); } // light core
+  c.globalAlpha = 1;
 }
 function drawLines() {
   for (const l of lines) { l.pulse = Math.max(0, l.pulse - .04); drawNeonLine(ctx, [[l.ax, l.ay], [l.bx, l.by]], S.line, LINE_W, l.pulse); }
@@ -1145,7 +1247,7 @@ function drawParticles() {
 function setupAttract() {
   rng = mulberry(11); themeIdx = 0; fxInit();
   stages = [genStage(0, 0, 0)]; stages.push(nextStage(stages[0])); cur = 0;
-  stages[0].bumpers = []; stages[0].crystals = []; stages[1].crystals = []; lines = []; particles = []; floaters = []; rings = []; shells = [];
+  stages[0].bumpers = []; stages[0].crystals = []; stages[1].crystals = []; lines = []; particles = []; floaters = []; rings = []; shells = []; meteors = [];
   ball = { x: 120, y: 330, vx: 150, vy: -300, rot: 0 }; trail = []; camX = -60;
 }
 function updateAttract(dt) {
