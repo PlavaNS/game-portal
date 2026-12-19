@@ -853,8 +853,11 @@ function emitContent() {
   </div>`;
     const heroTitle = esc(tr('The Top 10,000 Web Games, Ever.')).replace(/10[.,\s\u00a0\u202f]?000|1万/, m => `<span class="hero-num">${m === '1万' ? TOPN.replace(/,/g, '') : TOPN}</span>`);
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
+    const PI = d => `<svg class="pf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const newWeek = all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - 7 * 864e5).toISOString().slice(0, 10)).length;
     const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd">\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
-  <div class="sg-proof home-proof"><a href="${u('/new/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>${esc(tr('categories'))}</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></a><a href="${ur('/submit-game/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
+  <div class="sg-proof home-proof"><a href="${u('/all/')}">${PI('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/>')}<b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}">${PI('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>')}<b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${ur('/indie-games/')}">${PI('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>')}<b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}">${PI('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>')}<b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
+
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}</section>
   ${bnOwn}
@@ -1144,7 +1147,7 @@ function emitContent() {
   }
 
   // SEARCH
-  if (LANG === 'en') write('search.json', JSON.stringify(all.map(g => [g.slug, g.title, g.thumb, g.cats.main, g.tags.slice(0, 6).join(' ')])));
+  if (LANG === 'en') write('search.json', JSON.stringify(all.map(g => [g.slug, g.title, g.thumb, g.cats.main, g.tags.slice(0, 6).join(' '), g.studio || ''])));
   write('search/index.html', layout({
     title: `${tr('Search Games')} | ${cfg.name}`, desc: `${tr('Search')} ${all.length} ${tr('free online games.')}`, canonical: abs('/search/'), noindex: true,
     body: `<header class="page-h"><h1>${esc(tr('Search games'))}</h1></header><form class="search big" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="Type a game name or genre…" aria-label="Search" data-search-input autofocus></form><p class="muted" data-search-count></p><div class="grid" data-search-results></div>`,
@@ -1357,7 +1360,7 @@ ${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)
   }
 }
 
-textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
+textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
 <h2>Who runs this site</h2>
 <div class="ab-who"><div class="ab-badge" aria-hidden="true">MP</div><div class="ab-who-t">
 <p class="ab-name">Marko Plav\u0161i\u0107 <span>Founder, ${esc(cfg.studio)} \u00b7 Novi Sad, Serbia</span></p>

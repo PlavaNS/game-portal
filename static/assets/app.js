@@ -273,6 +273,41 @@
     }
   });
 
+  // header search: live list of matching games (title or studio) while typing (19.12.2026)
+  const hs = $('.top .search input');
+  if (hs) {
+    const form = hs.closest('form');
+    const box = document.createElement('ul'); box.className = 'hs-list'; box.hidden = true; box.setAttribute('role', 'listbox');
+    form.appendChild(box); hs.setAttribute('role', 'combobox'); hs.setAttribute('aria-expanded', 'false');
+    let rows = null, loading = null, act = -1, t;
+    const load = () => loading || (loading = fetch('/search.json', { cache: 'force-cache' }).then(r => r.json()).then(d => {
+      rows = d.map(([id, title, thumb, cat, tags, studio]) => ({ id, title, thumb, studio: studio || '', t: title.toLowerCase(), hay: `${title} ${studio || ''}`.toLowerCase() }));
+    }).catch(() => { loading = null; }));
+    const close = () => { box.hidden = true; hs.setAttribute('aria-expanded', 'false'); act = -1; };
+    const show = () => {
+      const q = hs.value.trim().toLowerCase();
+      if (q.length < 2 || !rows) return close();
+      const words = q.split(/\s+/);
+      const hits = rows.filter(g => words.every(w => g.hay.includes(w)))
+        .sort((a, b) => (b.t.startsWith(q) - a.t.startsWith(q)) || a.t.length - b.t.length).slice(0, 6);
+      box.innerHTML = hits.map(g => `<li role="option"><a href="${B}/games/${g.id}/"><img src="${esc(g.thumb)}" alt="" width="48" height="36" loading="lazy"><span><b>${esc(g.title)}</b>${g.studio && g.studio.toLowerCase() !== g.t ? `<small>${esc(g.studio)}</small>` : ''}</span></a></li>`).join('')
+        + `<li class="hs-all"><a href="${form.getAttribute('action')}?q=${encodeURIComponent(hs.value.trim())}">${hits.length ? 'See all results' : 'No exact match. Search all games'} \u203A</a></li>`;
+      act = -1; box.hidden = false; hs.setAttribute('aria-expanded', 'true');
+    };
+    hs.addEventListener('focus', load);
+    hs.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { if (rows) show(); else load().then(show); }, 90); });
+    hs.addEventListener('keydown', e => {
+      const items = [...box.querySelectorAll('li')];
+      if (box.hidden || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (act >= 0) items[act].classList.remove('on');
+        act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items[act].classList.add('on');
+      } else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); location.href = items[act].querySelector('a').href; }
+      else if (e.key === 'Escape') close();
+    });
+    document.addEventListener('click', e => { if (!form.contains(e.target)) close(); });
+  }
+
   // search page
   const si = $('[data-search-input]');
   if (si) { // remember the term (not who typed it) so the site can show what people look for

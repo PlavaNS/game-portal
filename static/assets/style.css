@@ -1293,3 +1293,18 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .ft-list small{opacity:.7;font-size:13px}
 .ft-list .ft-none{padding:10px;font-size:14px}
 .ft-list [hidden]{display:none!important}
+/* homepage proof tiles: outline icons (19.12.2026) */
+.home-proof .pf-ico{display:block;width:26px;height:26px;margin:0 auto 6px;color:var(--accent,#ff4d7d);opacity:.9}
+.home-proof>a:hover .pf-ico{opacity:1}
+/* header search live list (19.12.2026) */
+.top .search{position:relative}
+.hs-list{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.hs-list[hidden]{display:none}
+.hs-list a{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;text-decoration:none;color:var(--text)}
+.hs-list li:hover a,.hs-list li.on a{background:rgba(255,122,162,.14)}
+.hs-list img{width:48px;height:36px;object-fit:cover;border-radius:6px;flex:none;background:#0d0e1c}
+.hs-list span{display:flex;flex-direction:column;min-width:0}
+.hs-list b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-list small{font-size:12.5px;color:var(--muted)}
+.hs-list .hs-all a{justify-content:center;font-size:13.5px;font-weight:700;color:var(--accent,#ff4d7d)}
+@media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:62px}}
