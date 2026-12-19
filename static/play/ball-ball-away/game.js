@@ -1145,32 +1145,94 @@ function drawVortex(s, th, front) { // three arcs of light orbiting the ring on 
   }
   ctx.restore(); ctx.globalAlpha = 1;
 }
-function drawPortal(s, th, half) { // a ring woven from strands of light; the collision ring (RING_RX x RING_RY) is its middle strand
-  const front = half === 'front', x = s.ringX, y = s.ringY, c0 = s.golden ? '#ffe14a' : th.portal[0], c1 = s.golden ? '#ff9a1f' : th.portal[1];
-  const cols = s.golden ? ['#fff3a0', '#ffffff', '#ffd94a', '#ff9a1f'] : [c1, '#ffffff', '#ffd94a', c0], a0 = front ? -Math.PI / 2 : Math.PI / 2, a1 = a0 + Math.PI;
+// ================= VISUAL MODULE: portal =================
+// Four looks (blue, purple, prism, gold): metal-framed ring with crystal gems top and bottom, a spinning vortex inside,
+// and chevrons pointing the way. The gems sit exactly on the collision rims; the ring is the collision ellipse.
+const PORTAL_STYLE = {
+  blue:   { a: '#38f3ff', b: '#1c6bff', c: '#e6fbff', bolts: true },
+  purple: { a: '#e05bff', b: '#7a2cff', c: '#fbe6ff', bolts: false },
+  prism:  { a: '#9fe8ff', b: '#ff8af0', c: '#ffffff', bolts: false, prism: true },
+  gold:   { a: '#ffd23a', b: '#ff8a1f', c: '#fff6cf', bolts: true },
+};
+const portalStyle = s => PORTAL_STYLE[s.golden ? 'gold' : ['blue', 'purple', 'prism'][Math.floor(s.k / 3) % 3]];
+const prismCol = (i, l = 70) => `hsl(${Math.round(time * 90 + i * 55) % 360},100%,${l}%)`;
+function drawGem(x, y, r, st, i) {
+  ctx.save(); ctx.translate(x, y);
+  const col = st.prism ? prismCol(i) : st.a;
+  ctx.fillStyle = '#2a2f55'; ctx.beginPath(); ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 1.05, 0); ctx.lineTo(0, r * 1.5); ctx.lineTo(-r * 1.05, 0); ctx.closePath(); ctx.fill(); // setting
+  const g = ctx.createLinearGradient(-r, -r, r, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.45, col); g.addColorStop(1, st.prism ? prismCol(i + 3, 45) : st.b);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, -r * 1.2); ctx.lineTo(r * .8, 0); ctx.lineTo(0, r * 1.2); ctx.lineTo(-r * .8, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(0, -r * 1.2); ctx.lineTo(-r * .8, 0); ctx.lineTo(0, -r * .1); ctx.closePath(); ctx.fill(); // facet highlight
+  ctx.restore();
+}
+function drawPortal(s, th, half) {
+  const st = portalStyle(s), front = half === 'front', x = s.ringX, y = s.ringY, live = !s.passed, A = st.prism ? prismCol(0) : st.a, B = st.prism ? prismCol(2, 60) : st.b;
+  const a0 = front ? -Math.PI / 2 : Math.PI / 2, a1 = a0 + Math.PI;
   if (!front) {
-    drawVortex(s, th, false);
-    if (!s.passed) {
-      drawGlow(x, y, RING_RY * (s.golden ? 2.8 : 2.5), hex(c0), Math.min(1, .7 + .15 * Math.sin(time * 3))); drawGlow(x, y, RING_RY * 1.4, hex(c1), .45 + .2 * Math.sin(time * 3 + 1));
-      ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, 0, 7); ctx.clip(); // soft light inside the ring, sky still shows through
-      const ig = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); ig.addColorStop(0, 'rgba(255,255,255,.6)'); ig.addColorStop(.4, rgba(c1, .3)); ig.addColorStop(1, rgba(c0, .08));
-      ctx.fillStyle = ig; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2); ctx.restore();
+    if (live) {
+      drawGlow(x, y, RING_RY * 2.4, st.prism ? '#c08cff' : st.a, .5 + .12 * Math.sin(time * 3));
+      for (let i = 0; i < 6; i++) { // speed streaks flowing through the ring
+        const yy = y + (i - 2.5) * RING_RY * .3, off = ((time * 260 + i * 97) % 340) - 170;
+        ctx.strokeStyle = st.prism ? prismCol(i) : i % 2 ? st.a : st.c; ctx.globalAlpha = .35 * (1 - Math.abs(off) / 170); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + off - 60, yy); ctx.lineTo(x + off, yy); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      // vortex: dark centre, three spiral arms turning
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX * .86, RING_RY * .88, 0, 0, 7); ctx.clip();
+      const vg = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); vg.addColorStop(0, st.c); vg.addColorStop(.18, rgba(st.b, .9)); vg.addColorStop(.6, rgba('#0b0d26', .85)); vg.addColorStop(1, rgba(st.a, .6));
+      ctx.fillStyle = vg; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2);
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'butt';
+      for (let arm = 0; arm < 3; arm++) {
+        ctx.strokeStyle = st.prism ? prismCol(arm * 2) : arm % 2 ? st.a : st.c;
+        for (let k = 0; k < 30; k++) {
+          const r0 = k / 30, r1 = (k + 1) / 30, ang = q => -time * 2.6 + arm * 2.094 + q * 4.2;
+          ctx.globalAlpha = .65 * r0; ctx.lineWidth = 1 + r0 * 4; ctx.beginPath();
+          ctx.moveTo(x + Math.cos(ang(r0)) * RING_RX * .86 * r0, y + Math.sin(ang(r0)) * RING_RY * .88 * r0); ctx.lineTo(x + Math.cos(ang(r1)) * RING_RX * .86 * r1, y + Math.sin(ang(r1)) * RING_RY * .88 * r1); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.restore();
+      drawGlow(x, y, 16, '#ffffff', .9);
     }
+    if (st.prism && live) drawVortex(s, th, false);
   }
-  ctx.lineCap = 'round'; ctx.strokeStyle = c0; ctx.globalAlpha = s.passed ? .15 : .35; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, a0, a1); ctx.stroke(); // body under the strands
-  if (darkNow) ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 7; i++) {
-    const ph = time * (.8 + i * .17) + i * 1.3;
-    ctx.strokeStyle = cols[i % 4]; ctx.lineWidth = 1.8 + (i % 3) * 1.1; ctx.globalAlpha = s.passed ? .2 : .42 + .22 * Math.sin(ph * 1.7);
-    ctx.beginPath(); ctx.ellipse(x, y, RING_RX * (1 + .2 * Math.sin(ph)), RING_RY * (1 + .06 * Math.sin(ph * 1.3 + i)), .08 * Math.sin(ph * .7 + i * 2), a0, a1); ctx.stroke();
+  // frame: dark metal band, neon inner and outer edges
+  const fg = ctx.createLinearGradient(x - RING_RX, y - RING_RY, x + RING_RX, y + RING_RY); fg.addColorStop(0, '#6a7099'); fg.addColorStop(.5, '#262a48'); fg.addColorStop(1, '#4a5080');
+  ctx.globalAlpha = live ? 1 : .45; ctx.lineCap = 'butt';
+  ctx.strokeStyle = fg; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke();
+  ctx.strokeStyle = A; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, RING_RX - 3.5, RING_RY - 3.5, 0, a0, a1); ctx.stroke();
+  ctx.strokeStyle = B; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 8, RING_RY + 8, 0, a0, a1); ctx.stroke();
+  if (live) { ctx.strokeStyle = A; ctx.globalAlpha = .25; ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(x, y, RING_RX + 2, RING_RY + 2, 0, a0, a1); ctx.stroke(); }
+  ctx.globalAlpha = live ? 1 : .45;
+  for (const t of [.55, 1.05, 2.1, 2.6, 3.7, 4.2, 5.25, 5.75]) { // metal plates riveted on the band
+    const m = ((t - a0) % 6.2832 + 6.2832) % 6.2832; if (m > Math.PI) continue;
+    const px = x + Math.cos(t) * (RING_RX + 2), py = y + Math.sin(t) * (RING_RY + 2);
+    ctx.save(); ctx.translate(px, py); ctx.rotate(Math.atan2(Math.cos(t) * RING_RY, -Math.sin(t) * RING_RX));
+    ctx.fillStyle = '#8a90c0'; ctx.fillRect(-6, -8, 12, 16); ctx.fillStyle = A; ctx.fillRect(-4, -1.5, 8, 3); ctx.restore();
   }
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = s.passed ? .3 : .8; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, a0, a1); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.globalAlpha = 1;
   if (!front) return;
-  for (const ry of [y - RING_RY, y + RING_RY]) { drawGlow(x, ry, RIM_R * 3, hex(c0), .8); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, ry, RIM_R, 0, 7); ctx.fill(); ctx.fillStyle = c0; ctx.beginPath(); ctx.arc(x, ry, RIM_R * .55, 0, 7); ctx.fill(); }
-  if (!s.passed) { for (let i = 0; i < 8; i++) { const a = time * 2 + i * .785, tw = .5 + .5 * Math.sin(time * 6 + i * 2); drawGlow(x + Math.cos(a) * (RING_RX + 16), y + Math.sin(a) * (RING_RY + 16), 5 + tw * 4, '#ffffff', .6 + tw * .4); } }
-  if (s.golden && !s.passed) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 18); }
-  drawVortex(s, th, true);
+  for (const [i, ry] of [[0, y - RING_RY], [1, y + RING_RY]]) { if (live) drawGlow(x, ry, RIM_R * 3.4, st.prism ? '#ffffff' : st.a, .8); drawGem(x, ry, RIM_R * 1.25, st, i); }
+  if (!live) return;
+  if (st.bolts) { // electric crackle around the frame
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = st.c; ctx.lineWidth = 1.4;
+    for (let n = 0; n < 3; n++) {
+      if (Math.random() < .35) continue;
+      const t = Math.random() * 6.2832, sx = x + Math.cos(t) * (RING_RX + 6), sy = y + Math.sin(t) * (RING_RY + 6);
+      ctx.beginPath(); ctx.moveTo(sx, sy); let cx = sx, cy = sy; for (let k = 0; k < 4; k++) { cx += Math.cos(t) * 9 + (Math.random() - .5) * 12; cy += Math.sin(t) * 9 + (Math.random() - .5) * 12; ctx.lineTo(cx, cy); } ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  // chevrons: march out of the ring, the last one biggest
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    const ph = ((time * 1.2 + i / 3) % 1), cx = x + RING_RX + 22 + ph * 90, h = 14 + ph * 14, al = Math.sin(ph * Math.PI);
+    const col = st.prism ? prismCol(i * 2) : st.a;
+    if (!darkNow) { ctx.globalAlpha = al * .5; ctx.strokeStyle = '#1a1440'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(cx - h * .55, y - h); ctx.lineTo(cx + h * .45, y); ctx.lineTo(cx - h * .55, y + h); ctx.stroke(); } // outline so chevrons read on bright skies
+    ctx.globalAlpha = al * .35; ctx.strokeStyle = col; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(cx - h * .55, y - h); ctx.lineTo(cx + h * .45, y); ctx.lineTo(cx - h * .55, y + h); ctx.stroke();
+    ctx.globalAlpha = al; ctx.lineWidth = 4.5; ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  if (s.golden) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 26); }
+  if (st.prism) drawVortex(s, th, true);
 }
 // ================= VISUAL MODULE: drawn lines (energy beam) =================
 // Only a handful of lines exist at once, so a real shadowBlur bloom is affordable here (and nowhere else).
