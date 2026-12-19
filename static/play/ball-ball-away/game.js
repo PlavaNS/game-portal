@@ -8,7 +8,8 @@ const LINE_E = .9, LINE_MIN_BOUNCE = 400, LINE_LEN = 300, LINE_LEN_LONG = 480, M
 const TERRAIN_E = .55;
 const SLOWMO = .35, LAUNCH = { x: 300, y: -560 };
 const PHONE_HUD_H = 46;
-const RING_RY = 62, RING_RX = 24, RIM_R = 8, CEIL = -150, RING_Y_MIN = 105;
+const PULL_R = 190, PULL = 420; // a portal gently draws in a ball that comes close
+const RING_RY = 78, RING_RX = 32, RIM_R = 8, CEIL = -150, RING_Y_MIN = 105;
 const LINE_HITS_MAX = 6; // more line impacts than this in one second = the ball is trapped
 const HINT_HIGHER = 'Lines can go anywhere.<br>Draw higher.';
 const HAZ = '#ff3d5a'; // colour of everything that breaks lines (cannons, lasers)
@@ -136,26 +137,26 @@ const isDark = th => { const v = rgb(th.top); return v[0] * .3 + v[1] * .59 + v[
 // ================= themes =================
 // order: a dark world, then a bright one, for as long as the bright ones last
 const THEMES = [
-  { name: 'NEON NIGHT', top: '#0b0d26', bot: '#1d1446', glow: '#ff4bd8', hillL: '#7b3bb8', hillR: '#4a2386', hillD: '#2a1745', hi: '#b24be0', rim: '#38f3ff', far: ['#2a1c66', '#1e144e'], bokeh: '#cfe6ff', portal: ['#ff4bd8', '#38f3ff'], fx: 'stars', grid: '#8f6bff', line: '#2cf5d0', shape: 'peak', mh: 1, mg: 1.6, song: 0 },
-  { name: 'SUNSET BAY', top: '#ff7a59', bot: '#4a1661', glow: '#ffb35a', hillL: '#ff5f8a', hillR: '#a12a6c', hillD: '#4a1046', rim: '#ffd3a8', far: ['#c4466e', '#82295f'], bokeh: '#ffd08a', portal: ['#ffe14a', '#ff4fa0'], fx: 'embers', grid: '#ff8a7a', shape: 'dune', mh: 0.8, mg: 1, song: 1 },
-  { name: 'DEEP SPACE', top: '#0c1a52', bot: '#03040f', glow: '#3ee6ff', hillL: '#2f6bff', hillR: '#14308f', hillD: '#081446', rim: '#8fe3ff', far: ['#14286e', '#0b1a4a'], bokeh: '#6fb7ff', portal: ['#3ee6ff', '#a96bff'], fx: 'stars', grid: '#4f8cff', shape: 'crystal', mh: 1.05, mg: 1.3, song: 2 },
-  { name: 'ICE PEAK', top: '#9fd8ff', bot: '#24508f', glow: '#ffffff', hillL: '#dff6ff', hillR: '#7fb8e8', hillD: '#3d6fb0', rim: '#ffffff', far: ['#6ea6d8', '#4f84bd'], bokeh: '#ffffff', portal: ['#ffffff', '#7fe7ff'], fx: 'snow', grid: '#ffffff', shape: 'spire', mh: 1.15, mg: 1.2, song: 5 },
-  { name: 'LAVA CORE', top: '#4a0a08', bot: '#140308', glow: '#ff6a1f', hillL: '#ff5a2b', hillR: '#8a1d0e', hillD: '#3a0a06', rim: '#ffb347', far: ['#6b1a0e', '#40100a'], bokeh: '#ff9a4a', portal: ['#ffd21f', '#ff3d00'], fx: 'embers', grid: '#ff7a3a', shape: 'volcano', mh: 1.1, mg: 1.8, song: 4 },
-  { name: 'CANDY LAND', top: '#ff9ad5', bot: '#5a1e6e', glow: '#ff5fb4', hillL: '#ff7ac8', hillR: '#c23d9a', hillD: '#6a1d63', rim: '#fff0fa', far: ['#d65ab0', '#9a3a8a'], bokeh: '#ffd1ec', portal: ['#ffe14a', '#ff5fb4'], fx: 'bokeh', grid: '#ff8ad0', shape: 'dune', mh: 0.9, mg: 1.2, song: 3 },
-  { name: 'AURORA', top: '#06474a', bot: '#0a0f2e', glow: '#3df5a7', hillL: '#1fd18e', hillR: '#0b7a6a', hillD: '#06334a', rim: '#b2ffe0', far: ['#0b5d5c', '#073c4a'], bokeh: '#7dffd0', portal: ['#3df5a7', '#3ee6ff'], fx: 'aurora', grid: '#3df5a7', shape: 'twin', mh: 1, mg: 1.5, song: 8 },
-  { name: 'DESERT DUSK', top: '#ffb16b', bot: '#5a2140', glow: '#ffd27a', hillL: '#ff8a5a', hillR: '#b8503a', hillD: '#5c2630', rim: '#ffe3b0', far: ['#c86a4a', '#8a4040'], bokeh: '#ffd9a0', portal: ['#ffd27a', '#ff7a4a'], fx: 'sand', grid: '#ffb070', shape: 'mesa', mh: 0.75, mg: 0.8, song: 7 },
-  { name: 'TOXIC LAB', top: '#0b3b2a', bot: '#040d16', glow: '#7dff5a', hillL: '#2fd36a', hillR: '#0f7a3e', hillD: '#063a22', rim: '#c8ffb0', far: ['#0d5a3a', '#083d2c'], bokeh: '#7dff5a', portal: ['#7dff5a', '#3ee6ff'], fx: 'bubbles', grid: '#7dff5a', shape: 'crystal', mh: 0.95, mg: 1.6, song: 11 },
-  { name: 'SAKURA', top: '#ffd6e8', bot: '#4a1f5e', glow: '#ff7ab8', hillL: '#f08ac0', hillR: '#a95494', hillD: '#5c2a66', rim: '#ffffff', far: ['#c87aa8', '#8d4f84'], bokeh: '#ffb3d6', portal: ['#ff7ab8', '#ffffff'], fx: 'petals', grid: '#ff9ad0', shape: 'twin', mh: 0.9, mg: 1, song: 9 },
-  { name: 'CYBER CITY', top: '#120a3a', bot: '#05030f', glow: '#ff2bd6', hillL: '#3b2aa8', hillR: '#1d1466', hillD: '#0c0836', rim: '#ff2bd6', far: ['#2a1a7a', '#1a1050'], bokeh: '#3ee6ff', portal: ['#ff2bd6', '#3ee6ff'], fx: 'rain', grid: '#ff2bd6', shape: 'mesa', mh: 1.05, mg: 2, song: 6 },
-  { name: 'CORAL REEF', top: '#4fd0cf', bot: '#0b4f6e', glow: '#ff8a6a', hillL: '#ff7a6a', hillR: '#b8405a', hillD: '#4a1a3a', rim: '#ffd0c0', far: ['#229ea6', '#167c8e'], bokeh: '#bff4ff', portal: ['#ff8a6a', '#3ee6ff'], fx: 'bubbles', grid: '#ff9a8a', shape: 'dune', mh: 0.85, mg: 1.3, song: 8 },
-  { name: 'OCEAN DEEP', top: '#0a4f7a', bot: '#021124', glow: '#3ee6ff', hillL: '#1f8fc9', hillR: '#0f5a8a', hillD: '#072e4c', rim: '#aef0ff', far: ['#0e5f8e', '#0a4468'], bokeh: '#9fe9ff', portal: ['#3ee6ff', '#3df5a7'], fx: 'bubbles', grid: '#3ee6ff', shape: 'dune', mh: 0.85, mg: 1.3, song: 8 },
-  { name: 'GOLD RUSH', top: '#ffd76a', bot: '#8a4f12', glow: '#ffd21f', hillL: '#d98a1a', hillR: '#9a5a10', hillD: '#4a2a08', rim: '#fff0a8', far: ['#dfa032', '#b0741c'], bokeh: '#ffe27a', portal: ['#7fe7ff', '#ffffff'], fx: 'sand', grid: '#ffd21f', shape: 'mesa', mh: 0.9, mg: 1.5, song: 3 },
-  { name: 'VAPOR DRIVE', top: '#3a1a7a', bot: '#12062e', glow: '#01cdfe', hillL: '#ff71ce', hillR: '#b9379a', hillD: '#3d1260', rim: '#01cdfe', far: ['#5a2aa0', '#3a1a78'], bokeh: '#fffb96', portal: ['#01cdfe', '#ff71ce'], fx: 'stars', grid: '#ff71ce', shape: 'peak', mh: 1, mg: 2, song: 10 },
-  { name: 'STORM FRONT', top: '#a9bcd6', bot: '#3c4d6c', glow: '#9fc8ff', hillL: '#4a6a9a', hillR: '#2a4068', hillD: '#101c34', rim: '#cfe4ff', far: ['#8397b6', '#627896'], bokeh: '#bcd8ff', portal: ['#9fc8ff', '#a96bff'], fx: 'rain', grid: '#7fa8e8', shape: 'twin', mh: 1.05, mg: 1.2, song: 2 },
-  { name: 'BLOOD MOON', top: '#3a0612', bot: '#0a0208', glow: '#ff3355', hillL: '#c2183a', hillR: '#6a0c22', hillD: '#2a0510', rim: '#ff8a9a', far: ['#4a0a1c', '#2e0612'], bokeh: '#ff6a7a', portal: ['#ffb347', '#ff3355'], fx: 'embers', grid: '#ff3355', shape: 'spire', mh: 1.1, mg: 1.6, song: 11 },
-  { name: 'EMERALD CAVE', top: '#04382c', bot: '#020d10', glow: '#2bffb0', hillL: '#19c98a', hillR: '#0a6a52', hillD: '#042a26', rim: '#9affdc', far: ['#07483c', '#052e2a'], bokeh: '#5affc8', portal: ['#2bffb0', '#3ee6ff'], fx: 'bokeh', grid: '#2bffb0', shape: 'crystal', mh: 1, mg: 2, song: 5 },
-  { name: 'GALAXY CORE', top: '#2a0a5a', bot: '#05020f', glow: '#ff8af0', hillL: '#a24bff', hillR: '#5a1ec8', hillD: '#1e0a5a', rim: '#ffc2f8', far: ['#3a1488', '#220a5a'], bokeh: '#ffffff', portal: ['#ff8af0', '#8a6bff'], fx: 'stars', grid: '#c06bff', shape: 'volcano', mh: 1, mg: 2, song: 0 },
-  { name: 'FROZEN NEON', top: '#0a2a5a', bot: '#050a1e', glow: '#7fe7ff', hillL: '#5ad0ff', hillR: '#2a78c8', hillD: '#0e2a66', rim: '#e0f8ff', far: ['#12408a', '#0c2c66'], bokeh: '#ffffff', portal: ['#7fe7ff', '#ff6ad5'], fx: 'snow', grid: '#7fe7ff', shape: 'spire', mh: 1.1, mg: 1.8, song: 9 },
+  { name: 'NEON NIGHT', top: '#0b0d26', bot: '#1d1446', glow: '#ff4bd8', hillL: '#7b3bb8', hillR: '#4a2386', hillD: '#2a1745', hi: '#b24be0', rim: '#38f3ff', far: ['#2a1c66', '#1e144e'], bokeh: '#cfe6ff', portal: ['#ff4bd8', '#38f3ff'], fx: 'stars', grid: '#8f6bff', line: '#2cf5d0', shape: 'peak', mh: 1, mg: 1.6 },
+  { name: 'ICE PEAK', top: '#f4faff', bot: '#b7d4f2', glow: '#ff7ad0', hillL: '#ffffff', hillR: '#cfe6fb', hillD: '#8fb4de', hi: '#ffffff', rim: '#38c8ff', far: ['#d5e8fa', '#c0daf5'], bokeh: '#8fc8ff', portal: ['#ff7ad0', '#38c8ff'], fx: 'snow', grid: '#8fc4ff', line: '#7a3cff', shape: 'spire', mh: 1.15, mg: 1.2 },
+  { name: 'DEEP SPACE', top: '#0c1a52', bot: '#03040f', glow: '#3ee6ff', hillL: '#2f6bff', hillR: '#14308f', hillD: '#081446', rim: '#8fe3ff', far: ['#14286e', '#0b1a4a'], bokeh: '#6fb7ff', portal: ['#3ee6ff', '#a96bff'], fx: 'stars', grid: '#4f8cff', shape: 'crystal', mh: 1.05, mg: 1.3 },
+  { name: 'SUNSET BAY', top: '#ff7a59', bot: '#4a1661', glow: '#ffb35a', hillL: '#ff5f8a', hillR: '#a12a6c', hillD: '#4a1046', rim: '#ffd3a8', far: ['#c4466e', '#82295f'], bokeh: '#ffd08a', portal: ['#ffe14a', '#ff4fa0'], fx: 'embers', grid: '#ff8a7a', shape: 'dune', mh: 0.8, mg: 1 },
+  { name: 'LAVA CORE', top: '#4a0a08', bot: '#140308', glow: '#ff6a1f', hillL: '#ff5a2b', hillR: '#8a1d0e', hillD: '#3a0a06', rim: '#ffb347', far: ['#6b1a0e', '#40100a'], bokeh: '#ff9a4a', portal: ['#ffd21f', '#ff3d00'], fx: 'embers', grid: '#ff7a3a', shape: 'volcano', mh: 1.1, mg: 1.8 },
+  { name: 'CANDY LAND', top: '#ff9ad5', bot: '#5a1e6e', glow: '#ff5fb4', hillL: '#ff7ac8', hillR: '#c23d9a', hillD: '#6a1d63', rim: '#fff0fa', far: ['#d65ab0', '#9a3a8a'], bokeh: '#ffd1ec', portal: ['#ffe14a', '#ff5fb4'], fx: 'bokeh', grid: '#ff8ad0', shape: 'dune', mh: 0.9, mg: 1.2 },
+  { name: 'AURORA', top: '#06474a', bot: '#0a0f2e', glow: '#3df5a7', hillL: '#1fd18e', hillR: '#0b7a6a', hillD: '#06334a', rim: '#b2ffe0', far: ['#0b5d5c', '#073c4a'], bokeh: '#7dffd0', portal: ['#3df5a7', '#3ee6ff'], fx: 'aurora', grid: '#3df5a7', shape: 'twin', mh: 1, mg: 1.5 },
+  { name: 'DESERT DUSK', top: '#ffb16b', bot: '#5a2140', glow: '#ffd27a', hillL: '#ff8a5a', hillR: '#b8503a', hillD: '#5c2630', rim: '#ffe3b0', far: ['#c86a4a', '#8a4040'], bokeh: '#ffd9a0', portal: ['#ffd27a', '#ff7a4a'], fx: 'sand', grid: '#ffb070', shape: 'mesa', mh: 0.75, mg: 0.8 },
+  { name: 'TOXIC LAB', top: '#0b3b2a', bot: '#040d16', glow: '#7dff5a', hillL: '#2fd36a', hillR: '#0f7a3e', hillD: '#063a22', rim: '#c8ffb0', far: ['#0d5a3a', '#083d2c'], bokeh: '#7dff5a', portal: ['#7dff5a', '#3ee6ff'], fx: 'bubbles', grid: '#7dff5a', shape: 'crystal', mh: 0.95, mg: 1.6 },
+  { name: 'SAKURA', top: '#ffd6e8', bot: '#4a1f5e', glow: '#ff7ab8', hillL: '#f08ac0', hillR: '#a95494', hillD: '#5c2a66', rim: '#ffffff', far: ['#c87aa8', '#8d4f84'], bokeh: '#ffb3d6', portal: ['#ff7ab8', '#ffffff'], fx: 'petals', grid: '#ff9ad0', shape: 'twin', mh: 0.9, mg: 1 },
+  { name: 'CYBER CITY', top: '#120a3a', bot: '#05030f', glow: '#ff2bd6', hillL: '#3b2aa8', hillR: '#1d1466', hillD: '#0c0836', rim: '#ff2bd6', far: ['#2a1a7a', '#1a1050'], bokeh: '#3ee6ff', portal: ['#ff2bd6', '#3ee6ff'], fx: 'rain', grid: '#ff2bd6', shape: 'mesa', mh: 1.05, mg: 2 },
+  { name: 'CORAL REEF', top: '#4fd0cf', bot: '#0b4f6e', glow: '#ff8a6a', hillL: '#ff7a6a', hillR: '#b8405a', hillD: '#4a1a3a', rim: '#ffd0c0', far: ['#229ea6', '#167c8e'], bokeh: '#bff4ff', portal: ['#ff8a6a', '#3ee6ff'], fx: 'bubbles', grid: '#ff9a8a', shape: 'dune', mh: 0.85, mg: 1.3 },
+  { name: 'OCEAN DEEP', top: '#0a4f7a', bot: '#021124', glow: '#3ee6ff', hillL: '#1f8fc9', hillR: '#0f5a8a', hillD: '#072e4c', rim: '#aef0ff', far: ['#0e5f8e', '#0a4468'], bokeh: '#9fe9ff', portal: ['#3ee6ff', '#3df5a7'], fx: 'bubbles', grid: '#3ee6ff', shape: 'dune', mh: 0.85, mg: 1.3 },
+  { name: 'GOLD RUSH', top: '#ffd76a', bot: '#8a4f12', glow: '#ffd21f', hillL: '#d98a1a', hillR: '#9a5a10', hillD: '#4a2a08', rim: '#fff0a8', far: ['#dfa032', '#b0741c'], bokeh: '#ffe27a', portal: ['#7fe7ff', '#ffffff'], fx: 'sand', grid: '#ffd21f', shape: 'mesa', mh: 0.9, mg: 1.5 },
+  { name: 'VAPOR DRIVE', top: '#3a1a7a', bot: '#12062e', glow: '#01cdfe', hillL: '#ff71ce', hillR: '#b9379a', hillD: '#3d1260', rim: '#01cdfe', far: ['#5a2aa0', '#3a1a78'], bokeh: '#fffb96', portal: ['#01cdfe', '#ff71ce'], fx: 'stars', grid: '#ff71ce', shape: 'peak', mh: 1, mg: 2 },
+  { name: 'STORM FRONT', top: '#a9bcd6', bot: '#3c4d6c', glow: '#9fc8ff', hillL: '#4a6a9a', hillR: '#2a4068', hillD: '#101c34', rim: '#cfe4ff', far: ['#8397b6', '#627896'], bokeh: '#bcd8ff', portal: ['#9fc8ff', '#a96bff'], fx: 'rain', grid: '#7fa8e8', shape: 'twin', mh: 1.05, mg: 1.2 },
+  { name: 'BLOOD MOON', top: '#3a0612', bot: '#0a0208', glow: '#ff3355', hillL: '#c2183a', hillR: '#6a0c22', hillD: '#2a0510', rim: '#ff8a9a', far: ['#4a0a1c', '#2e0612'], bokeh: '#ff6a7a', portal: ['#ffb347', '#ff3355'], fx: 'embers', grid: '#ff3355', shape: 'spire', mh: 1.1, mg: 1.6 },
+  { name: 'EMERALD CAVE', top: '#04382c', bot: '#020d10', glow: '#2bffb0', hillL: '#19c98a', hillR: '#0a6a52', hillD: '#042a26', rim: '#9affdc', far: ['#07483c', '#052e2a'], bokeh: '#5affc8', portal: ['#2bffb0', '#3ee6ff'], fx: 'bokeh', grid: '#2bffb0', shape: 'crystal', mh: 1, mg: 2 },
+  { name: 'GALAXY CORE', top: '#2a0a5a', bot: '#05020f', glow: '#ff8af0', hillL: '#a24bff', hillR: '#5a1ec8', hillD: '#1e0a5a', rim: '#ffc2f8', far: ['#3a1488', '#220a5a'], bokeh: '#ffffff', portal: ['#ff8af0', '#8a6bff'], fx: 'stars', grid: '#c06bff', shape: 'volcano', mh: 1, mg: 2 },
+  { name: 'FROZEN NEON', top: '#0a2a5a', bot: '#050a1e', glow: '#7fe7ff', hillL: '#5ad0ff', hillR: '#2a78c8', hillD: '#0e2a66', rim: '#e0f8ff', far: ['#12408a', '#0c2c66'], bokeh: '#ffffff', portal: ['#7fe7ff', '#ff6ad5'], fx: 'snow', grid: '#7fe7ff', shape: 'spire', mh: 1.1, mg: 1.8 },
 ];
 
 // ================= world state =================
@@ -193,7 +194,7 @@ function genStage(k, start, wall) {
     st.bars.push({ x: rand(start + 380, ringX - 220), y: rand(170, 300), len: 120, a: rand(-.5, .5), spin: rng() < .5 ? rand(.5, 1.1) * (rng() < .5 ? -1 : 1) : 0 });
   }
   if (k >= 2) for (let i = 0; i < Math.min(1 + Math.floor(k / 4), 3); i++) {
-    const cx = rand(start + 300, ringX - 260), w = rand(50, 90), h = rand(90, 170);
+    const cx = rand(start + 300, ringX - 260), w = rand(40, 68), h = rand(60, 115);
     st.crystals.push({ x: cx, w, y0: -10, y1: -10 + h });
   }
   if (k >= 5 && rng() < .6) st.ceilBars.push({ x: rand(start + 420, ringX - 320), y: rand(50, 120), len: 150, amp: rand(80, 160), spd: rand(.5, 1), ph: rand(0, 6.28) });
@@ -234,11 +235,13 @@ function ceilSeg(b) { const x = b.x + Math.sin(time * b.spd + b.ph) * b.amp; ret
 function barSeg(b) { const a = b.a + time * b.spin, dx = Math.cos(a) * b.len / 2, dy = Math.sin(a) * b.len / 2; return [b.x - dx, b.y - dy, b.x + dx, b.y + dy]; }
 
 // ================= flow =================
+let lastTrack = 0;
+function randomTrack() { let i; do i = Math.random() * audio.music.tracks | 0; while (i === lastTrack); return lastTrack = i; }
 function startGame(isDaily) {
   daily = !!isDaily;
   rng = daily ? mulberry(+today().replace(/-/g, '')) : mulberry((Math.random() * 1e9) | 0);
   stages = [genStage(0, 0, 0)]; stages.push(nextStage(stages[0])); cur = 0;
-  themeIdx = 0; audio.music.track(0); lives = LIVES; portals = 0; starsRun = 0; coinsRun = 0; perfectsRun = 0; maxX = 0; score = 0; combo = 0; bestComboRun = 0; continued = false;
+  themeIdx = 0; audio.music.track(randomTrack()); lives = LIVES; portals = 0; starsRun = 0; coinsRun = 0; perfectsRun = 0; maxX = 0; score = 0; combo = 0; bestComboRun = 0; continued = false;
   power = { magnet: 0, x2: 0, long: 0 };
   particles = []; floaters = []; rings = []; fx = []; fxInit();
   S.games++; mission('games', 1); save();
@@ -341,7 +344,7 @@ function passPortal(st) {
   const k = stages[cur].k;
   if (stages[cur].lasers.length && !S.tipLaser) { S.tipLaser = true; toast('<small>NEW: LASERS</small>A red beam burns any line it crosses. The ball is always safe'); }
   else if (stages[cur].cannons.length && !S.tipCannon) { S.tipCannon = true; toast('<small>NEW: CANNONS</small>They shoot your lines down. The ball is always safe'); }
-  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(THEMES[themeIdx].song); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
+  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(randomTrack()); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
   else if (combo !== 3 && combo !== 6 && combo !== 10) banner(st.golden ? 'GOLDEN!' : perfect ? 'PERFECT!' : ['NICE!', 'SWISH!', 'BALL AWAY!', 'GREAT!', 'SMOOTH!'][portals % 5], '', THEMES[themeIdx].glow);
   if (stages[cur].golden) toast('<small>NEXT UP</small>A golden portal — 3× points, +20 coins');
   save();
@@ -399,6 +402,7 @@ function step(dt) {
   const st = stages[cur];
   ball.vy += GRAV * dt;
   if (power.magnet > 0) { const dx = st.ringX - ball.x, dy = st.ringY - ball.y, d = Math.hypot(dx, dy) || 1; ball.vx += dx / d * 520 * dt; ball.vy += dy / d * 520 * dt; }
+  { const dx = st.ringX - ball.x, dy = st.ringY - ball.y, d = Math.hypot(dx, dy); if (dx > 0 && d < PULL_R) { const f = PULL * (1 - d / PULL_R) * dt / d; ball.vx += dx * f; ball.vy += dy * f; } }
   const sp = Math.hypot(ball.vx, ball.vy); if (sp > MAX_SPEED) { ball.vx *= MAX_SPEED / sp; ball.vy *= MAX_SPEED / sp; }
   const px = ball.x;
   ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.rot += ball.vx * dt / R;
@@ -678,7 +682,7 @@ $('btnPlay').onclick = () => { audio.unlock(); audio.apply(); sfx.click(); start
 $('btnDaily').onclick = () => { audio.unlock(); audio.apply(); sfx.click(); startGame(true); };
 $('btnAgain').onclick = () => { sfx.click(); Platform.interstitial().then(() => startGame(daily)); };
 $('btnHome').onclick = goHome; $('btnQuit').onclick = () => { show('pause', false); paused = false; gameOver(); };
-function goHome() { sfx.click(); audio.music.track(0); setMode('menu'); setupAttract(); refreshMenu(); }
+function goHome() { sfx.click(); audio.music.track(randomTrack()); setMode('menu'); setupAttract(); refreshMenu(); }
 function togglePause() { if (mode !== 'play' && mode !== 'ready') return; paused = !paused; show('pause', paused); drag = null; }
 $('btnPause').onclick = togglePause; $('btnResume').onclick = togglePause;
 document.addEventListener('visibilitychange', () => { if (document.hidden && !paused && (mode === 'play' || mode === 'ready')) togglePause(); });
@@ -724,7 +728,7 @@ const camLead = ahead => W < H ? .2 : ahead; // portrait is narrow: keep the bal
 function resize() {
   dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width || innerWidth; H = r.height || innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  R = Math.min(W, H) <= 560 ? 20 : 14;
+  R = Math.min(W, H) <= 560 ? 22 : 18;
   const portrait = W < H, topPad = !portrait && H <= 560 ? PHONE_HUD_H : 0; // phone landscape: keep portals below the HUD row
   scale = Math.min(W / (portrait ? 560 : 760), topPad ? (H - topPad) / (WORLD_H - 70) : H / WORLD_H);
   viewW = W / scale; viewH = H / scale;
@@ -995,7 +999,7 @@ function drawPickup(p) {
   ctx.textBaseline = 'alphabetic';
 }
 function drawStar(x, y, r) { // glossy golden star: warm rim, lighter bevel, soft bloom
-  ctx.globalCompositeOperation = 'lighter'; drawGlow(x, y, r * 2.6, '#ffb52e', .5); ctx.globalCompositeOperation = 'source-over'; // added light: stays golden on dark skies instead of turning olive
+  ctx.globalCompositeOperation = darkNow ? 'lighter' : 'source-over'; drawGlow(x, y, r * 2.6, '#ffb52e', .5); ctx.globalCompositeOperation = 'source-over'; // added light: stays golden on dark skies instead of turning olive
   ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(time * 2 + x) * .25);
   const pts = k => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = (i % 2 ? r * .5 : r) * k; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); };
   const g = ctx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#fff3a0'); g.addColorStop(.5, '#ffd94a'); g.addColorStop(1, '#ff9a1f');
@@ -1032,31 +1036,32 @@ function drawVortex(s, th, front) { // three arcs of light orbiting the ring on 
   }
   ctx.restore(); ctx.globalAlpha = 1;
 }
-function drawPortal(s, th, half) {
-  if (half === 'back') drawVortex(s, th, false);
-  const x = s.ringX, y = s.ringY, c0 = s.golden ? '#ffe14a' : th.portal[0], c1 = s.golden ? '#ff9a1f' : th.portal[1];
-  if (half === 'back') {
+function drawPortal(s, th, half) { // a ring woven from strands of light; the collision ring (RING_RX x RING_RY) is its middle strand
+  const front = half === 'front', x = s.ringX, y = s.ringY, c0 = s.golden ? '#ffe14a' : th.portal[0], c1 = s.golden ? '#ff9a1f' : th.portal[1];
+  const cols = s.golden ? ['#fff3a0', '#ffffff', '#ffd94a', '#ff9a1f'] : [c1, '#ffffff', '#ffd94a', c0], a0 = front ? -Math.PI / 2 : Math.PI / 2, a1 = a0 + Math.PI;
+  if (!front) {
+    drawVortex(s, th, false);
     if (!s.passed) {
-      const night = th === THEMES[0]; // world 1: stronger portal glow
-      drawGlow(x, y, RING_RY * (s.golden ? 2.8 : night ? 3 : 2.2), hex(c0), Math.min(1, (night ? .85 : .55) + .15 * Math.sin(time * 3)));
-      if (night) drawGlow(x, y, RING_RY * 1.5, hex(c1), .5 + .2 * Math.sin(time * 3 + 1));
+      drawGlow(x, y, RING_RY * (s.golden ? 2.8 : 2.5), hex(c0), Math.min(1, .7 + .15 * Math.sin(time * 3))); drawGlow(x, y, RING_RY * 1.4, hex(c1), .45 + .2 * Math.sin(time * 3 + 1));
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, 0, 7); ctx.clip(); // soft light inside the ring, sky still shows through
+      const ig = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); ig.addColorStop(0, 'rgba(255,255,255,.6)'); ig.addColorStop(.4, rgba(c1, .3)); ig.addColorStop(1, rgba(c0, .08));
+      ctx.fillStyle = ig; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2); ctx.restore();
     }
-    ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, 0, 7); ctx.clip();
-    const ig = ctx.createRadialGradient(x, y, 2, x, y, RING_RY); ig.addColorStop(0, 'rgba(255,255,255,.85)'); ig.addColorStop(.35, c1 + 'aa'); ig.addColorStop(1, c0 + '44');
-    ctx.fillStyle = ig; ctx.fillRect(x - RING_RX, y - RING_RY, RING_RX * 2, RING_RY * 2);
-    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2;
-    for (let i = 0; i < 4; i++) { ctx.beginPath(); const ph = time * 3 + i * 1.57; ctx.ellipse(x, y, RING_RX * .6, RING_RY * .75, 0, ph, ph + 1.6); ctx.stroke(); }
-    ctx.restore();
-    ctx.lineWidth = 12; ctx.strokeStyle = c1; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
-  } else {
-    const gr = ctx.createLinearGradient(x, y - RING_RY, x, y + RING_RY); gr.addColorStop(0, c0); gr.addColorStop(1, c1);
-    ctx.lineWidth = 14; ctx.strokeStyle = gr; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
-    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(x + 2, y, RING_RX, RING_RY, 0, -Math.PI / 2.6, Math.PI / 6); ctx.stroke();
-    for (const ry of [y - RING_RY, y + RING_RY]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, ry, RIM_R, 0, 7); ctx.fill(); ctx.fillStyle = c0; ctx.beginPath(); ctx.arc(x, ry, RIM_R * .55, 0, 7); ctx.fill(); }
-    if (!s.passed) { for (let i = 0; i < 6; i++) { const a = time * 2 + i * 1.047; drawGlow(x + Math.cos(a) * (RING_RX + 14), y + Math.sin(a) * (RING_RY + 14), 7, '#ffffff', .9); } }
-    if (s.golden && !s.passed) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 18); }
-    drawVortex(s, th, true);
   }
+  ctx.lineCap = 'round'; ctx.strokeStyle = c0; ctx.globalAlpha = s.passed ? .15 : .35; ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, a0, a1); ctx.stroke(); // body under the strands
+  if (darkNow) ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 7; i++) {
+    const ph = time * (.8 + i * .17) + i * 1.3;
+    ctx.strokeStyle = cols[i % 4]; ctx.lineWidth = 1.8 + (i % 3) * 1.1; ctx.globalAlpha = s.passed ? .2 : .42 + .22 * Math.sin(ph * 1.7);
+    ctx.beginPath(); ctx.ellipse(x, y, RING_RX * (1 + .2 * Math.sin(ph)), RING_RY * (1 + .06 * Math.sin(ph * 1.3 + i)), .08 * Math.sin(ph * .7 + i * 2), a0, a1); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.strokeStyle = '#ffffff'; ctx.globalAlpha = s.passed ? .3 : .8; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.ellipse(x, y, RING_RX, RING_RY, 0, a0, a1); ctx.stroke(); ctx.globalAlpha = 1;
+  if (!front) return;
+  for (const ry of [y - RING_RY, y + RING_RY]) { drawGlow(x, ry, RIM_R * 3, hex(c0), .8); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, ry, RIM_R, 0, 7); ctx.fill(); ctx.fillStyle = c0; ctx.beginPath(); ctx.arc(x, ry, RIM_R * .55, 0, 7); ctx.fill(); }
+  if (!s.passed) { for (let i = 0; i < 8; i++) { const a = time * 2 + i * .785, tw = .5 + .5 * Math.sin(time * 6 + i * 2); drawGlow(x + Math.cos(a) * (RING_RX + 16), y + Math.sin(a) * (RING_RY + 16), 5 + tw * 4, '#ffffff', .6 + tw * .4); } }
+  if (s.golden && !s.passed) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 18); }
+  drawVortex(s, th, true);
 }
 // ================= VISUAL MODULE: drawn lines (energy beam) =================
 // Only a handful of lines exist at once, so a real shadowBlur bloom is affordable here (and nowhere else).

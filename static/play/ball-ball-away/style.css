@@ -37,11 +37,10 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 #hScore{font-family:var(--display);font-size:clamp(40px,7vw,58px);line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#38f3ff,#a9b4ff 50%,#ff4bd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(8,6,30,.55)) drop-shadow(0 0 12px rgba(110,190,255,.55))}
 #hScore.bump{animation:bump .3s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
-/* time bar and portal label live at the bottom centre on every screen, so nothing sits on the portals */
-.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom,0px));width:min(360px,62vw);height:14px;padding:2px;border-radius:14px;background:var(--glass);overflow:hidden;border:1.5px solid var(--glass-line);box-shadow:0 0 16px rgba(56,243,255,.22);backdrop-filter:blur(6px)}
+.timer{width:min(260px,48vw);height:14px;padding:2px;border-radius:14px;background:var(--glass);overflow:hidden;border:1.5px solid var(--glass-line);box-shadow:0 0 16px rgba(56,243,255,.22);backdrop-filter:blur(6px)}
 #hTime{height:100%;width:100%;border-radius:10px;background:linear-gradient(90deg,#38f3ff,#2cf5d0);box-shadow:0 0 10px rgba(44,245,208,.8)}
 #hTime.low{background:linear-gradient(90deg,#ff3d6e,var(--orange-2))}
-.hud-sub{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5px + env(safe-area-inset-bottom,0px));text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;font-size:13px;color:var(--muted);letter-spacing:.12em;font-weight:500}
+.hud-sub{text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;font-size:13px;color:var(--muted);letter-spacing:.12em;font-weight:500}
 .hud-sub b{font-family:var(--display);font-weight:400;color:#fff;font-size:18px;letter-spacing:.02em}
 .hud-side{display:flex;align-items:center;gap:10px;min-width:118px}
 .hud-side.r{justify-content:flex-end}
@@ -63,7 +62,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 #banner small{display:block;font-size:.4em;letter-spacing:.3em;color:var(--bc,#fff);margin-bottom:6px}
 #banner.show{animation:zone 1.6s ease-out forwards}
 @keyframes zone{0%{opacity:0;transform:scale(1.6)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-#toast{position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:2px solid var(--glass-line);border-radius:18px;padding:10px 18px;font-size:16px;text-align:center;z-index:30;max-width:calc(100% - 32px);backdrop-filter:blur(6px)}
+#toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:2px solid var(--glass-line);border-radius:18px;padding:10px 18px;font-size:16px;text-align:center;z-index:30;max-width:calc(100% - 32px);backdrop-filter:blur(6px)}
 #toast small{display:block;font-family:var(--display);color:var(--yellow);letter-spacing:.14em;font-size:13px}
 #toast b{display:flex;align-items:center;gap:6px;justify-content:center;font-family:var(--display);font-weight:400;font-size:22px;margin-top:4px}
 #toast .coin{width:18px;height:18px}
@@ -203,8 +202,10 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 @media (max-height:560px) and (orientation:landscape){
   .hud-row{padding-top:calc(6px + env(safe-area-inset-top,0px))}
   #hScore{font-size:30px}
+  .timer,.hud-sub{position:fixed;left:50%;transform:translateX(-50%)}
   .timer{bottom:calc(22px + env(safe-area-inset-bottom,0px));height:12px}
   .hud-sub{bottom:calc(3px + env(safe-area-inset-bottom,0px));font-size:12px}
+  #toast{bottom:calc(54px + env(safe-area-inset-bottom,0px))}
   .hud-sub b{font-size:15px}
   #powers{top:calc(54px + env(safe-area-inset-top,0px));justify-content:flex-start}
   .over-card{padding:12px 18px}
