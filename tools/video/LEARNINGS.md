@@ -20,6 +20,15 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-19 · Bubble Wrap (play, compose.py quick clip, 11 s) · https://youtube.com/shorts/6BpfEsG__eI
+- Viral IQ 56 (niche avg 60), retention 61, hook & curiosity 70 (best pillar, stronger than 74% of similar), grade C, confidence 75%.
+- Weakest: thumbnail CTR potential 18/100, no dominant focal subject on the cover frame (the planet sits small under the hook text).
+- Simulation with all 6 presets: retention +23%, Viral IQ +14, reach +25%; the 6 s pattern interrupt again ~24% of the gain.
+Apply next time: the compose.py layout puts the gameplay band small in the middle, so frame 0 never has one big subject. For play
+Shorts use the clip style (engine_clip.py) with a zoom-in on one object at 0 s and a hard cut/zoom punch at ~6 s; keep the hook <= 8 words.
+Note 19.12: voice-over could not be made in the container (edge-tts host speech.platform.bing.com is blocked by the proxy), so
+tonight's three Shorts are compose.py clips without voice.
+
 ## 2026-12-18 · Vela Mundi (FEATURED) · https://youtube.com/shorts/fx6jSF5ftaI
 Version published: the first 22 s cut (one gameplay shot, hook text, no voice), on Marko's call.
 - Viral IQ 56 (niche avg 64, top 10% 84). CTR potential 23/100 (modeled). Retention 62 (best pillar). Confidence 81%.
