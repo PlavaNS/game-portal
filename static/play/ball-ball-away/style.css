@@ -7,8 +7,8 @@
    One deliberate look (night-neon arcade), the same studio style as Forever Dunk. */
 :root{
   --page:#0d0920;
-  --glass:rgba(24,18,52,.78);
-  --glass-line:rgba(255,255,255,.14);
+  --glass:rgba(15,18,45,.65);
+  --glass-line:rgba(130,180,255,.35);
   --cell:rgba(255,255,255,.07);
   --ink:#ffffff;
   --muted:#b9b2d9;
@@ -34,23 +34,24 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 .hud-row{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
   padding-top:calc(12px + env(safe-area-inset-top,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .hud-mid{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
-#hScore{font-family:var(--display);font-size:clamp(40px,7vw,58px);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 18px rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
+#hScore{font-family:var(--display);font-size:clamp(40px,7vw,58px);line-height:1.05;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#38f3ff,#a9b4ff 50%,#ff4bd8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(8,6,30,.55)) drop-shadow(0 0 12px rgba(110,190,255,.55))}
 #hScore.bump{animation:bump .3s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
-.timer{width:min(240px,46vw);height:10px;border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.15)}
-#hTime{height:100%;width:100%;border-radius:10px;background:linear-gradient(90deg,var(--cyan),var(--green))}
+/* time bar and portal label live at the bottom centre on every screen, so nothing sits on the portals */
+.timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom,0px));width:min(360px,62vw);height:14px;padding:2px;border-radius:14px;background:var(--glass);overflow:hidden;border:1.5px solid var(--glass-line);box-shadow:0 0 16px rgba(56,243,255,.22);backdrop-filter:blur(6px)}
+#hTime{height:100%;width:100%;border-radius:10px;background:linear-gradient(90deg,#38f3ff,#2cf5d0);box-shadow:0 0 10px rgba(44,245,208,.8)}
 #hTime.low{background:linear-gradient(90deg,#ff3d6e,var(--orange-2))}
-.hud-sub{white-space:nowrap;font-size:14px;color:var(--muted);letter-spacing:.12em;font-weight:500}
+.hud-sub{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(5px + env(safe-area-inset-bottom,0px));text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;font-size:13px;color:var(--muted);letter-spacing:.12em;font-weight:500}
 .hud-sub b{font-family:var(--display);font-weight:400;color:#fff;font-size:18px;letter-spacing:.02em}
 .hud-side{display:flex;align-items:center;gap:10px;min-width:118px}
 .hud-side.r{justify-content:flex-end}
-#combo{font-family:var(--display);font-size:22px;color:var(--yellow);text-shadow:0 0 12px var(--orange),0 2px 0 rgba(0,0,0,.4);animation:pulse .5s ease-in-out infinite alternate}
-.coin-chip{display:flex;align-items:center;gap:8px;background:var(--glass);border:2px solid var(--glass-line);border-radius:30px;padding:5px 14px 5px 6px;font-family:var(--display);font-size:20px;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+#combo{font-family:var(--display);font-size:20px;color:var(--yellow);padding:1px 10px;border-radius:14px;background:var(--glass);border:1.5px solid rgba(255,210,31,.6);box-shadow:0 0 14px rgba(255,170,40,.55);text-shadow:0 0 10px var(--orange);animation:pulse .5s ease-in-out infinite alternate}
+.coin-chip{display:flex;align-items:center;gap:8px;background:var(--glass);border:1.5px solid var(--glass-line);border-radius:30px;padding:5px 14px 5px 6px;box-shadow:0 0 14px rgba(90,150,255,.18);font-family:var(--display);font-size:20px;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
 .coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd21f 45%,#e89a00);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 10px rgba(255,200,40,.5);flex:0 0 auto}
 #hLives{display:flex;gap:4px}
-#hLives i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3e9,#e04bff 50%,#7a1fb0);box-shadow:0 0 10px rgba(224,75,255,.6);transition:opacity .3s,transform .3s}
+#hLives i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 0 8%,#f0b8ff 18%,#c04bff 52%,#5a1a9e);box-shadow:0 0 12px rgba(200,90,255,.75),inset 0 -2px 3px rgba(40,0,80,.5);transition:opacity .3s,transform .3s}
 #hLives i.lost{opacity:.18;transform:scale(.7);box-shadow:none}
-.icon-btn{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto}
+.icon-btn{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1.5px solid var(--glass-line);backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(90,150,255,.18);display:grid;place-items:center;flex:0 0 auto}
 .icon-btn svg{width:48%;fill:#fff}
 #powers{position:absolute;left:0;right:0;top:calc(110px + env(safe-area-inset-top,0px));display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
 .pw{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:15px;padding:4px 12px;border-radius:14px;background:var(--glass);border:2px solid var(--pc,#fff);color:var(--pc,#fff);box-shadow:0 0 14px var(--pc,#fff);position:relative;overflow:hidden}
@@ -62,7 +63,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 #banner small{display:block;font-size:.4em;letter-spacing:.3em;color:var(--bc,#fff);margin-bottom:6px}
 #banner.show{animation:zone 1.6s ease-out forwards}
 @keyframes zone{0%{opacity:0;transform:scale(1.6)}15%{opacity:1;transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-#toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:2px solid var(--glass-line);border-radius:18px;padding:10px 18px;font-size:16px;text-align:center;z-index:30;max-width:calc(100% - 32px);backdrop-filter:blur(6px)}
+#toast{position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--glass);border:2px solid var(--glass-line);border-radius:18px;padding:10px 18px;font-size:16px;text-align:center;z-index:30;max-width:calc(100% - 32px);backdrop-filter:blur(6px)}
 #toast small{display:block;font-family:var(--display);color:var(--yellow);letter-spacing:.14em;font-size:13px}
 #toast b{display:flex;align-items:center;gap:6px;justify-content:center;font-family:var(--display);font-weight:400;font-size:22px;margin-top:4px}
 #toast .coin{width:18px;height:18px}
@@ -202,9 +203,8 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:c
 @media (max-height:560px) and (orientation:landscape){
   .hud-row{padding-top:calc(6px + env(safe-area-inset-top,0px))}
   #hScore{font-size:30px}
-  .timer,.hud-sub{position:fixed;left:50%;transform:translateX(-50%)}
-  .timer{bottom:calc(24px + env(safe-area-inset-bottom,0px));height:8px}
-  .hud-sub{bottom:calc(4px + env(safe-area-inset-bottom,0px));font-size:12px}
+  .timer{bottom:calc(22px + env(safe-area-inset-bottom,0px));height:12px}
+  .hud-sub{bottom:calc(3px + env(safe-area-inset-bottom,0px));font-size:12px}
   .hud-sub b{font-size:15px}
   #powers{top:calc(54px + env(safe-area-inset-top,0px));justify-content:flex-start}
   .over-card{padding:12px 18px}

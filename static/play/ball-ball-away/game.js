@@ -41,7 +41,7 @@ function vibrate(ms) { if (S.vibrate && navigator.vibrate) { try { navigator.vib
 
 // ================= skins =================
 const BALLS = [
-  { id: 'blue', name: 'Blue Bolt', price: 0, trail: '#7f8cff' },
+  { id: 'blue', name: 'Blue Bolt', price: 0, trail: '#1cc5ff' },
   { id: 'basket', name: 'Hoopster', price: 150, trail: '#ff9a4a' },
   { id: 'tennis', name: 'Ace', price: 200, trail: '#e6ff5a' },
   { id: 'fire', name: 'Fireball', price: 350, trail: '#ff6a1f' },
@@ -87,10 +87,10 @@ const lineColor = (id, t) => {
   if (L.c === 'rainbow') return `hsl(${Math.round(t * 120) % 360},100%,65%)`;
   if (L.c === 'solar') return `hsl(${Math.round(36 + 16 * Math.sin(t * 4))},100%,60%)`;
   if (L.c === 'plasma') return `hsl(${Math.round(290 + 48 * Math.sin(t * 3))},100%,66%)`;
-  if (L.id === 'neon') return `hsl(${contrastHue(THEMES[themeIdx].hillL)},100%,62%)`; // the free line adapts to the world
+  if (L.id === 'neon') return THEMES[themeIdx].line || `hsl(${contrastHue(THEMES[themeIdx].hillL)},100%,62%)`; // the free line adapts to the world
   return L.c;
 };
-const PAL = { blue: ['#c9ceff', '#4f5bff', '#1c2280'], basket: ['#ffc28a', '#f26b1d', '#8a3208'], tennis: ['#f8ffb0', '#cde62a', '#6f800a'], fire: ['#fff6a8', '#ff8a1f', '#b81a0a'],
+const PAL = { blue: ['#f2fcff', '#1cc5ff', '#0a3c9e'], basket: ['#ffc28a', '#f26b1d', '#8a3208'], tennis: ['#f8ffb0', '#cde62a', '#6f800a'], fire: ['#fff6a8', '#ff8a1f', '#b81a0a'],
   ice: ['#ffffff', '#9fe9ff', '#2a86c0'], melon: ['#bfffa8', '#2fb84a', '#0e5a20'], gold: ['#fffad0', '#f7c531', '#94600a'], disco: ['#ffffff', '#c9c9e0', '#55557a'], eye: ['#ffffff', '#f4f1f8', '#b9b2cc'],
   soccer: ['#ffffff', '#ecebf5', '#9c9ab4'], beach: ['#ffffff', '#f6f6ff', '#b9b9d0'], moon: ['#f4f4ff', '#b4b4cc', '#55557a'], eight: ['#77778c', '#1c1c28', '#000000'],
   lava: ['#7a2a10', '#3a0f08', '#140403'], plasma: ['#f4d0ff', '#a03cff', '#350a7a'] };
@@ -101,7 +101,10 @@ function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.translate(x, y); c.rotate(rot);
   c.lineWidth = r * .11; c.lineCap = 'round';
-  if (id === 'blue') { c.strokeStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(0, 0, r * .62, -.6, .9); c.stroke(); }
+  if (id === 'blue') { // electric plasma: bright core, lightning crackling over the shell
+    const core = c.createRadialGradient(0, 0, 0, 0, 0, r * .6); core.addColorStop(0, 'rgba(174,235,255,.95)'); core.addColorStop(1, 'rgba(174,235,255,0)'); c.fillStyle = core; c.fillRect(-r, -r, r * 2, r * 2);
+    c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = r * .06; c.lineJoin = 'round';
+    for (let i = 0; i < 5; i++) { c.rotate(1.2566); const w = Math.sin(time * 11 + i * 2.3) * r * .16; c.beginPath(); c.moveTo(r * .2, 0); c.lineTo(r * .45, w); c.lineTo(r * .7, -w * .8); c.lineTo(r, w * .4); c.stroke(); } }
   if (id === 'basket') { c.strokeStyle = '#3a1606'; c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); c.stroke();
     c.beginPath(); c.arc(-r * 1.15, 0, r * .85, -1.1, 1.1); c.stroke(); c.beginPath(); c.arc(r * 1.15, 0, r * .85, Math.PI - 1.1, Math.PI + 1.1); c.stroke(); }
   if (id === 'tennis') { c.strokeStyle = '#fff'; c.lineWidth = r * .14; c.beginPath(); c.arc(-r * 1.05, 0, r * .8, -1.2, 1.2); c.stroke(); c.beginPath(); c.arc(r * 1.05, 0, r * .8, Math.PI - 1.2, Math.PI + 1.2); c.stroke(); }
@@ -124,10 +127,16 @@ function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
   c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(x - r * .38, y - r * .42, r * .28, r * .16, -.6, 0, 7); c.fill();
 }
 
+// ================= VISUAL MODULE: colour helpers =================
+const rgb = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const rgba = (c, a) => { const v = rgb(c); return `rgba(${v[0]},${v[1]},${v[2]},${a})`; };
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }; // returns '#rrggbb', so results can be mixed again
+const isDark = th => { const v = rgb(th.top); return v[0] * .3 + v[1] * .59 + v[2] * .11 < 115; }; // night worlds get stars and additive light
+
 // ================= themes =================
 // order: a dark world, then a bright one, for as long as the bright ones last
 const THEMES = [
-  { name: 'NEON NIGHT', top: '#2b1060', bot: '#0e0a26', glow: '#e04bff', hillL: '#7a45ff', hillR: '#3b1a9e', hillD: '#1c0b55', rim: '#c9a6ff', far: ['#3a1c84', '#25125e'], bokeh: '#b98cff', portal: ['#ff6ad5', '#3ee6ff'], fx: 'bokeh', grid: '#b36bff', shape: 'peak', mh: 1, mg: 1.6, song: 0 },
+  { name: 'NEON NIGHT', top: '#0b0d26', bot: '#1d1446', glow: '#ff4bd8', hillL: '#7b3bb8', hillR: '#4a2386', hillD: '#2a1745', hi: '#b24be0', rim: '#38f3ff', far: ['#2a1c66', '#1e144e'], bokeh: '#cfe6ff', portal: ['#ff4bd8', '#38f3ff'], fx: 'stars', grid: '#8f6bff', line: '#2cf5d0', shape: 'peak', mh: 1, mg: 1.6, song: 0 },
   { name: 'SUNSET BAY', top: '#ff7a59', bot: '#4a1661', glow: '#ffb35a', hillL: '#ff5f8a', hillR: '#a12a6c', hillD: '#4a1046', rim: '#ffd3a8', far: ['#c4466e', '#82295f'], bokeh: '#ffd08a', portal: ['#ffe14a', '#ff4fa0'], fx: 'embers', grid: '#ff8a7a', shape: 'dune', mh: 0.8, mg: 1, song: 1 },
   { name: 'DEEP SPACE', top: '#0c1a52', bot: '#03040f', glow: '#3ee6ff', hillL: '#2f6bff', hillR: '#14308f', hillD: '#081446', rim: '#8fe3ff', far: ['#14286e', '#0b1a4a'], bokeh: '#6fb7ff', portal: ['#3ee6ff', '#a96bff'], fx: 'stars', grid: '#4f8cff', shape: 'crystal', mh: 1.05, mg: 1.3, song: 2 },
   { name: 'ICE PEAK', top: '#9fd8ff', bot: '#24508f', glow: '#ffffff', hillL: '#dff6ff', hillR: '#7fb8e8', hillD: '#3d6fb0', rim: '#ffffff', far: ['#6ea6d8', '#4f84bd'], bokeh: '#ffffff', portal: ['#ffffff', '#7fe7ff'], fx: 'snow', grid: '#ffffff', shape: 'spire', mh: 1.15, mg: 1.2, song: 5 },
@@ -155,6 +164,7 @@ let mode = 'menu', paused = false;
 let stages = [], cur = 0, ball = null, lines = [], drag = null, particles = [], floaters = [], trail = [], fx = [];
 let lives = LIVES, portals = 0, starsRun = 0, coinsRun = 0, perfectsRun = 0, maxX = 0, score = 0, timeLeft = 0, deadT = 0, themeIdx = 0, tickT = 0;
 let lineHitT = [], drawHigher = false, rewardReady = false, lastRun = null;
+let sky = null, planets = [], darkNow = true; // pre-rendered background of the current world
 let rings = [], shells = [], hitstop = 0, bounceN = 0, starChain = 0, starT = 0;
 let adActive = false, combo = 0, bestComboRun = 0, power = { magnet: 0, x2: 0, long: 0 }, continued = false, daily = false, runDaily = 0;
 let rng = Math.random;
@@ -509,6 +519,7 @@ function setHint(h) { const el = $('hint'); el.innerHTML = h; el.hidden = !h; }
 function bumpScore() { const el = $('hScore'); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 // theme ambient particles (screen space)
 function fxInit() {
+  buildSky();
   const th = THEMES[themeIdx], n = Math.round(24 + W * H / 45000); fx = [];
   for (let i = 0; i < n; i++) fx.push({ x: Math.random() * W, y: Math.random() * H, r: th.fx === 'bokeh' ? 4 + Math.random() * 26 : th.fx === 'stars' ? .6 + Math.random() * 1.6 : th.fx === 'petals' ? 3 + Math.random() * 3 : 1.5 + Math.random() * 3, a: .05 + Math.random() * .16, p: .1 + Math.random() * .5, v: 4 + Math.random() * 12, ph: Math.random() * 6.3 });
 }
@@ -735,8 +746,7 @@ const hex = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff';
 function render() {
   const th = THEMES[themeIdx];
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.top); g.addColorStop(1, th.bot);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  drawSky();
   drawFx(th);
   const sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake;
   farRange(.25, th.far[0], 170, .004, sx, sy);
@@ -766,18 +776,64 @@ function render() {
   if (ball && ball.y < camY + 8 && mode === 'play') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(ball.x, camY + 10); ctx.lineTo(ball.x - 11, camY + 30); ctx.lineTo(ball.x + 11, camY + 30); ctx.fill(); }
   if (flash > 0) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = flash * .5; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
 }
-const nightStars = Array.from({ length: 80 }, (_, i) => ({ x: Math.random(), y: Math.random() * .62, r: .6 + Math.random() * 1.5, far: i % 2, ph: Math.random() * 6.3 }));
-function drawNightStars() { // world 1: slow two-layer star parallax
-  ctx.fillStyle = '#ffffff';
+// ================= VISUAL MODULE: sky =================
+// Nebula, static stars, constellations and planets are painted ONCE per resize / world change onto an offscreen canvas;
+// each frame only blits it and adds a few twinkling stars and the planets' slow parallax.
+function buildSky() {
+  const th = THEMES[themeIdx], r = mulberry(themeIdx * 97 + 5), big = Math.max(W, H); darkNow = isDark(th);
+  sky = document.createElement('canvas'); sky.width = cv.width; sky.height = cv.height; // same pixel size as the screen canvas: the per-frame blit is a plain copy, no scaling
+  const c = sky.getContext('2d'); c.scale(cv.width / W, cv.height / H);
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, th.top); g.addColorStop(1, th.bot); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // nebula clouds: flattened soft blobs in the world's accent colours
+  const cols = darkNow ? [th.glow, th.portal[1], th.hillL, th.portal[0], th.hillR] : ['#ffffff', th.rim, '#ffffff'];
+  c.globalCompositeOperation = darkNow ? 'lighter' : 'source-over';
+  for (let i = 0; i < 11; i++) {
+    const x = r() * W, y = r() * H * .75, rad = (.16 + r() * .3) * big, col = cols[i % cols.length];
+    c.save(); c.translate(x, y); c.rotate((r() - .5) * 1.2); c.scale(1, .45 + r() * .25);
+    const ng = c.createRadialGradient(0, 0, 0, 0, 0, rad); ng.addColorStop(0, rgba(col, darkNow ? .17 : .16)); ng.addColorStop(.5, rgba(col, darkNow ? .07 : .07)); ng.addColorStop(1, rgba(col, 0));
+    c.fillStyle = ng; c.fillRect(-rad, -rad, rad * 2, rad * 2); c.restore();
+  }
+  c.globalCompositeOperation = 'source-over';
+  if (darkNow) {
+    c.fillStyle = '#fff'; for (let i = 0; i < 170; i++) { c.globalAlpha = .2 + r() * .6; c.beginPath(); c.arc(r() * W, r() * H * .8, .4 + r() * 1.1, 0, 7); c.fill(); }
+    // constellations: thin lines between a few star points, upper sky only
+    c.strokeStyle = '#9fc8ff'; c.lineWidth = 1;
+    for (let n = 0; n < 4; n++) {
+      let x = (.08 + r() * .84) * W, y = (.08 + r() * .34) * H; const pts = [[x, y]];
+      for (let i = 0; i < 3 + (r() * 3 | 0); i++) { x += (r() - .4) * big * .1; y += (r() - .5) * big * .08; pts.push([x, y]); }
+      c.globalAlpha = .28; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();
+      c.globalAlpha = .85; for (const q of pts) { c.beginPath(); c.arc(q[0], q[1], 1.8, 0, 7); c.fill(); }
+    }
+    c.globalAlpha = 1;
+  }
+  // distant ringed planets: small sprites, moved a little against the camera every frame
+  planets = [[.17, .27, .038], [.9, .2, .024]].slice(0, W > 700 ? 2 : 1).map(([fx, fy, fs], i) => {
+    const pr = Math.max(16, big * fs), sz = Math.ceil(pr * 5), sp = document.createElement('canvas'); sp.width = sp.height = sz;
+    const x = sp.getContext('2d'), o = sz / 2, ringArc = (a0, a1) => { x.strokeStyle = rgba(th.rim, .55); x.lineWidth = pr * .09; x.beginPath(); x.ellipse(o, o, pr * 2, pr * .5, -.35, a0, a1); x.stroke(); x.strokeStyle = rgba(th.glow, .35); x.lineWidth = pr * .05; x.beginPath(); x.ellipse(o, o, pr * 1.65, pr * .4, -.35, a0, a1); x.stroke(); };
+    ringArc(Math.PI, Math.PI * 2);
+    const pg = x.createRadialGradient(o - pr * .35, o - pr * .4, pr * .1, o, o, pr); pg.addColorStop(0, mix(th.far[0], '#ffffff', .45)); pg.addColorStop(.6, th.far[0]); pg.addColorStop(1, mix(th.far[1], '#000000', .35));
+    x.fillStyle = pg; x.beginPath(); x.arc(o, o, pr, 0, 7); x.fill();
+    x.save(); x.beginPath(); x.arc(o, o, pr, 0, 7); x.clip(); x.strokeStyle = rgba(th.rim, .08); x.lineWidth = pr * .12; for (let b = -2; b <= 2; b++) { x.beginPath(); x.ellipse(o, o + b * pr * .36, pr * 1.2, pr * .22, -.35, 0, 7); x.stroke(); } x.restore();
+    ringArc(0, Math.PI);
+    return { sp, sz, x: fx, y: fy, p: .012 + i * .008 };
+  });
+}
+const nightStars = Array.from({ length: 46 }, (_, i) => ({ x: Math.random(), y: Math.random() * .62, r: .7 + Math.random() * 1.5, far: i % 2, ph: Math.random() * 6.3 }));
+function drawSky() {
+  ctx.drawImage(sky, 0, 0, W, H);
+  ctx.globalAlpha = darkNow ? .6 : .35;
+  for (const pl of planets) { const span = W + pl.sz, x = (((pl.x * span - camX * scale * pl.p) % span) + span) % span - pl.sz / 2; ctx.drawImage(pl.sp, x - pl.sz / 2, pl.y * H - pl.sz / 2); }
+  ctx.globalAlpha = 1;
+  if (!darkNow) return;
+  ctx.fillStyle = '#ffffff'; // twinkling stars with a slow two-layer parallax
   for (const s of nightStars) {
-    const p = s.far ? .02 : .05, x = (((s.x * W - camX * scale * p) % W) + W) % W;
-    ctx.globalAlpha = (s.far ? .25 : .45) + .3 * Math.abs(Math.sin(time * 1.6 + s.ph));
-    ctx.beginPath(); ctx.arc(x, s.y * H, s.r * (s.far ? .8 : 1.2), 0, 7); ctx.fill();
+    const p = s.far ? .02 : .05, x = (((s.x * W - camX * scale * p) % W) + W) % W, tw = Math.abs(Math.sin(time * 1.6 + s.ph)), rr = s.r * (s.far ? .8 : 1.2);
+    ctx.globalAlpha = (s.far ? .25 : .45) + .45 * tw; ctx.beginPath(); ctx.arc(x, s.y * H, rr, 0, 7); ctx.fill();
+    if (!s.far && tw > .8) { ctx.globalAlpha = (tw - .8) * 3; ctx.fillRect(x - rr * 4, s.y * H - .5, rr * 8, 1); ctx.fillRect(x - .5, s.y * H - rr * 4, 1, rr * 8); } // cross sparkle at the peak of a twinkle
   }
   ctx.globalAlpha = 1;
 }
 function drawFx(th) {
-  if (th === THEMES[0]) drawNightStars();
   for (const b of fx) {
     let x, y;
     if (th.fx === 'petals') { x = ((b.x + Math.sin(time * 1.5 + b.ph) * 40 - camX * scale * b.p * .3) % (W + 60) + W + 60) % (W + 60) - 30; y = (b.y + time * b.v * 2.5) % (H + 20) - 10; }
@@ -811,21 +867,46 @@ function farRange(p, col, h, f, sx, sy) {
   for (let x = Math.floor(x0 / 30) * 30; x <= x1 + 30; x += 30) { const y = GROUND - h * .55 - Math.sin(x * f) * h * .35 - Math.sin(x * f * 2.7 + 1) * h * .15 - Math.abs(Math.sin(x * f * 6.1)) * h * .12; ctx.lineTo(x, y); }
   ctx.lineTo(x1 + 30, GROUND + 2); ctx.fill();
 }
+// ================= VISUAL MODULE: faceted crystal mountains =================
+// The collision outline (m.pts) is untouched. Inside it, a fan of triangles around one inner point gives the low-poly look.
+function facets(m) {
+  if (m.f) return m.f;
+  const r = mulberry((m.x0 * 13 + m.px * 7) | 0), w = m.x1 - m.x0, h = GROUND - m.py;
+  const loop = [];
+  m.pts.forEach((q, i) => { loop.push(q); const n = m.pts[i + 1]; if (n && Math.hypot(n[0] - q[0], n[1] - q[1]) > 90) { const t = .4 + r() * .2; loop.push([q[0] + (n[0] - q[0]) * t, q[1] + (n[1] - q[1]) * t]); } }); // extra points ON the outline: more facets, same silhouette
+  loop.push([m.x0 + w * (.6 + r() * .12), GROUND], [m.x0 + w * (.28 + r() * .12), GROUND]);
+  const c = [m.px + (r() - .5) * w * .1, m.py + h * (.66 + r() * .08)];
+  m.shards = [m.x0 + w * .04, m.x1 - w * .05].filter(() => r() < .6).map(x => [x, 16 + r() * 26, r()]); // little crystal clusters at the foot
+  return m.f = loop.map((a, i) => { const b = loop[(i + 1) % loop.length], mx = (a[0] + b[0]) / 2 - c[0], my = (a[1] + b[1]) / 2 - c[1], l = Math.hypot(mx, my) || 1;
+    return { a, b, c, lit: Math.max(0, Math.min(1, .5 + (-mx * .62 - my * .78) / l * .5 + (r() - .5) * .22)) }; }); // lit from the upper left
+}
+function drawShards(x, h, seed, th) {
+  for (const [dx, k, tilt] of [[-9, .6, -.28], [0, 1, .04], [9, .72, .3]]) {
+    const hh = h * k * (.8 + seed * .4), w = hh * .3, tx = x + dx + tilt * hh, g = ctx.createLinearGradient(0, GROUND - hh, 0, GROUND); g.addColorStop(0, rgba(th.rim, .9)); g.addColorStop(1, rgba(th.glow, .45));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x + dx - w, GROUND); ctx.lineTo(tx - w * .3, GROUND - hh * .75); ctx.lineTo(tx, GROUND - hh); ctx.lineTo(tx + w * .5, GROUND - hh * .7); ctx.lineTo(x + dx + w, GROUND); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.moveTo(x + dx - w, GROUND); ctx.lineTo(tx - w * .3, GROUND - hh * .75); ctx.lineTo(tx, GROUND - hh); ctx.lineTo(x + dx - w * .2, GROUND); ctx.closePath(); ctx.fill();
+  }
+  drawGlow(x, GROUND - h * .5, h * 1.1, hex(th.rim), .25);
+}
 function drawMountains(s, th) {
+  const hi = th.hi || mix(th.hillL, '#ffffff', .35);
   for (const m of s.mountains) {
-    if (m.x1 < camX - 20 || m.x0 > camX + viewW + 20) continue;
-    const p = m.pts, bx = m.px + (m.x1 - m.px) * .12, outline = () => { ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); };
-    let gl = ctx.createLinearGradient(0, m.py, 0, GROUND); gl.addColorStop(0, th.hillL); gl.addColorStop(1, th.hillD);
-    ctx.fillStyle = gl; ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= m.pi; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.lineTo(bx, GROUND); ctx.closePath(); ctx.fill();
-    let gr = ctx.createLinearGradient(0, m.py, 0, GROUND); gr.addColorStop(0, th.hillR); gr.addColorStop(1, th.hillD);
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(p[m.pi][0], p[m.pi][1]); for (let i = m.pi + 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.lineTo(bx, GROUND); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(m.px, m.py); ctx.lineTo(m.x0 + (m.px - m.x0) * .55, GROUND); ctx.lineTo(m.x0 + (m.px - m.x0) * .3, GROUND); ctx.closePath(); ctx.fill();
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; // rim glow: its strength is part of each world's look
-    ctx.strokeStyle = th.rim; ctx.globalAlpha = Math.min(.5, .25 * th.mg); ctx.lineWidth = 9 * th.mg; outline(); ctx.stroke();
-    ctx.globalAlpha = .9; ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1;
+    if (m.x1 < camX - 30 || m.x0 > camX + viewW + 30) continue;
+    const p = m.pts, f = facets(m);
+    if (m.fth !== th) { m.fth = th; m.fc = f.map(q => q.lit > .78 ? mix(th.hillL, hi, (q.lit - .78) / .22) : q.lit > .4 ? mix(th.hillR, th.hillL, (q.lit - .4) / .38) : mix(th.hillD, th.hillR, q.lit / .4)); } // facet colours, cached per world
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    f.forEach((q, i) => { ctx.fillStyle = ctx.strokeStyle = m.fc[i]; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(q.a[0], q.a[1]); ctx.lineTo(q.b[0], q.b[1]); ctx.lineTo(q.c[0], q.c[1]); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+    ctx.strokeStyle = rgba(th.rim, .22); ctx.lineWidth = 1; ctx.beginPath(); for (const q of f) { ctx.moveTo(q.c[0], q.c[1]); ctx.lineTo(q.a[0], q.a[1]); } ctx.stroke(); // inner crystal edges
+    const sh = ctx.createLinearGradient(0, m.py, 0, GROUND); sh.addColorStop(.35, rgba(th.hillD, 0)); sh.addColorStop(1, rgba(th.hillD, .7));
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.closePath(); ctx.fill(); // sinks the foot into the ground
+    // neon ridge: one colour up to the peak, the world's accent colour down the other side; glow strength is part of each world's look
+    for (const [i0, i1, col] of [[0, m.pi, th.rim], [m.pi, p.length - 1, th.glow]]) {
+      ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(p[i0][0], p[i0][1]); for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.globalAlpha = Math.min(.5, .25 * th.mg); ctx.lineWidth = 9 * th.mg; ctx.stroke(); ctx.globalAlpha = .95; ctx.lineWidth = 2.5; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
     if (th.mg >= 1.5) drawGlow(m.px, m.py, 30 * th.mg, hex(th.rim), .3 + .12 * Math.sin(time * 2 + m.px));
-    if (m.sharp && GROUND - m.py > 200) { ctx.fillStyle = 'rgba(255,255,255,.85)'; const t = .14, hh = GROUND - m.py;
-      ctx.beginPath(); ctx.moveTo(m.px, m.py); ctx.lineTo(m.px - (m.px - m.x0) * t, m.py + hh * t); ctx.lineTo(m.px - (m.px - m.x0) * t * .4, m.py + hh * t * .7); ctx.lineTo(m.px + (m.x1 - m.px) * t * .2, m.py + hh * t * .9); ctx.lineTo(m.px + (m.x1 - m.px) * t, m.py + hh * t); ctx.closePath(); ctx.fill(); }
+    for (const [x, h, seed] of m.shards) drawShards(x, h, seed, th);
   }
 }
 function drawHazards(s) {
@@ -857,26 +938,33 @@ function drawShells() {
   for (const sh of shells) { drawGlow(sh.x, sh.y, 26, HAZ, .9); ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(sh.x, sh.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sh.x, sh.y, 3.5, 0, 7); ctx.fill(); }
 }
 function drawProps(s, th) {
+  // bumpers: concentric pink-and-white neon rings with an idle pulse (the shockwave on a hit comes from ring())
   for (const b of s.bumpers) {
-    b.hit = Math.max(0, b.hit - .05); const r = b.r * (1 + b.hit * .25);
-    drawGlow(b.x, b.y, r * 2.6, '#ff6ad5', .5 + b.hit * .5);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 7); ctx.fill();
-    ctx.fillStyle = '#e0379d'; ctx.beginPath(); ctx.arc(b.x, b.y, r * .78, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, r * .42, 0, 7); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, r * .16, 0, 7); ctx.fill();
+    b.hit = Math.max(0, b.hit - .05); const r = b.r * (1 + b.hit * .25), pulse = .5 + .5 * Math.sin(time * 4 + b.x);
+    drawGlow(b.x, b.y, r * (2.5 + pulse * .5), '#ff3b9a', .45 + pulse * .15 + b.hit * .4);
+    ctx.fillStyle = '#1a0b2e'; ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 7); ctx.fill();
+    for (const [k, col, w] of [[.92, '#ff3b9a', 4.5], [.66, '#ffffff', 3], [.42, '#ff3b9a', 3.5]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(b.x, b.y, r * k, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x, b.y, r * .17, 0, 7); ctx.fill();
   }
+  // spinning bars: metallic neon tubes, cyan to purple, with a dark pivot
   for (const b of s.bars) {
-    const [ax, ay, bx, by] = barSeg(b);
-    ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(62,230,255,.25)'; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
-    ctx.strokeStyle = '#3ee6ff'; ctx.lineWidth = 11; ctx.stroke();
-    ctx.fillStyle = '#0b0b24'; ctx.beginPath(); ctx.arc(b.x, b.y, 7, 0, 7); ctx.fill(); ctx.strokeStyle = '#3ee6ff'; ctx.lineWidth = 3; ctx.stroke();
+    const [ax, ay, bx, by] = barSeg(b), g = ctx.createLinearGradient(ax, ay, bx, by); g.addColorStop(0, '#38f3ff'); g.addColorStop(.5, '#7fb0ff'); g.addColorStop(1, '#b06bff');
+    const nx = -(by - ay) / b.len, ny = (bx - ax) / b.len, tube = () => { ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); };
+    ctx.lineCap = 'round'; ctx.strokeStyle = g; ctx.globalAlpha = .25; ctx.lineWidth = 24; tube(); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = '#10143a'; ctx.lineWidth = 13; tube(); ctx.stroke(); ctx.strokeStyle = g; ctx.lineWidth = 10; tube(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ax + nx * 2.5 + (bx - ax) * .06, ay + ny * 2.5 + (by - ay) * .06); ctx.lineTo(bx + nx * 2.5 - (bx - ax) * .06, by + ny * 2.5 - (by - ay) * .06); ctx.stroke();
+    ctx.fillStyle = '#0b0b24'; ctx.beginPath(); ctx.arc(b.x, b.y, 7.5, 0, 7); ctx.fill(); ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(b.x - 2, b.y - 2, 2, 0, 7); ctx.fill();
   }
+  // ceiling spikes: translucent faceted crystals, rim colour at the root, accent colour at the glowing tip
   for (const c of s.crystals) {
-    const g = ctx.createLinearGradient(0, c.y0, 0, c.y1); g.addColorStop(0, th.hillL); g.addColorStop(1, th.rim);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(c.x - c.w / 2, CEIL - 20); ctx.lineTo(c.x + c.w / 2, CEIL - 20); ctx.lineTo(c.x + c.w / 2, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(c.x - c.w / 2, c.y0); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(c.x - c.w / 2, c.y0); ctx.lineTo(c.x - c.w * .1, c.y0); ctx.lineTo(c.x, c.y1); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = th.rim; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.globalAlpha = .9; ctx.beginPath(); ctx.moveTo(c.x - c.w / 2, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(c.x + c.w / 2, c.y0); ctx.stroke(); ctx.globalAlpha = 1;
-    drawGlow(c.x, c.y1, 26, hex(th.rim), .35);
+    const l = c.x - c.w / 2, r = c.x + c.w / 2, top = CEIL - 20, g = ctx.createLinearGradient(0, c.y0 - 40, 0, c.y1); g.addColorStop(0, rgba(th.rim, .85)); g.addColorStop(1, rgba(th.glow, .9));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(r, top); ctx.lineTo(r, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(l, c.y0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(c.x - c.w * .12, top); ctx.lineTo(c.x - c.w * .12, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(l, c.y0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(10,6,40,.28)'; ctx.beginPath(); ctx.moveTo(c.x + c.w * .2, top); ctx.lineTo(r, top); ctx.lineTo(r, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(c.x + c.w * .2, c.y0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(l, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(r, c.y0); ctx.lineTo(r, top); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(c.x - c.w * .12, c.y0); ctx.lineTo(c.x, c.y1); ctx.lineTo(c.x + c.w * .2, c.y0); ctx.stroke();
+    drawGlow(c.x, c.y1, 34, hex(th.glow), .6 + .2 * Math.sin(time * 3 + c.x)); drawGlow(c.x, c.y1, 12, '#ffffff', .8);
   }
   for (const b of s.ceilBars) {
     const [ax, ay, bx, by] = ceilSeg(b), mx = (ax + bx) / 2;
@@ -892,7 +980,8 @@ function drawPickup(p) {
   const y = p.y + Math.sin(time * 2.5 + p.x) * 5, col = p.kind === 'heart' ? '#ff6ad5' : POWERUPS[p.kind].color;
   drawGlow(p.x, y, 50, col, .6 + .2 * Math.sin(time * 4));
   if (p.kind === 'heart') {
-    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(p.x, y + 14); ctx.bezierCurveTo(p.x - 22, y - 4, p.x - 10, y - 18, p.x, y - 8); ctx.bezierCurveTo(p.x + 10, y - 18, p.x + 22, y - 4, p.x, y + 14); ctx.fill();
+    const hg = ctx.createRadialGradient(p.x - 5, y - 8, 2, p.x, y, 22); hg.addColorStop(0, '#ffc2dc'); hg.addColorStop(.5, '#ff4d94'); hg.addColorStop(1, '#c2185b'); drawGlow(p.x, y, 34, '#ff4d94', .5);
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.moveTo(p.x, y + 14); ctx.bezierCurveTo(p.x - 22, y - 4, p.x - 10, y - 18, p.x, y - 8); ctx.bezierCurveTo(p.x + 10, y - 18, p.x + 22, y - 4, p.x, y + 14); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(p.x - 7, y - 7, 4, 2.5, -.6, 0, 7); ctx.fill(); return;
   }
   ctx.fillStyle = 'rgba(10,6,30,.85)'; ctx.beginPath(); ctx.arc(p.x, y, 18, 0, 7); ctx.fill();
@@ -905,13 +994,14 @@ function drawPickup(p) {
   else ctx.fillText(gl, p.x, y + 1);
   ctx.textBaseline = 'alphabetic';
 }
-function drawStar(x, y, r) {
+function drawStar(x, y, r) { // glossy golden star: warm rim, lighter bevel, soft bloom
   ctx.globalCompositeOperation = 'lighter'; drawGlow(x, y, r * 2.6, '#ffb52e', .5); ctx.globalCompositeOperation = 'source-over'; // added light: stays golden on dark skies instead of turning olive
   ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(time * 2 + x) * .25);
-  ctx.fillStyle = '#ffe14a'; ctx.strokeStyle = '#ff9a1f'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.beginPath();
-  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .48 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.ellipse(-r * .2, -r * .3, r * .22, r * .12, -.5, 0, 7); ctx.fill();
+  const pts = k => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = (i % 2 ? r * .5 : r) * k; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); };
+  const g = ctx.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#fff3a0'); g.addColorStop(.5, '#ffd94a'); g.addColorStop(1, '#ff9a1f');
+  ctx.lineJoin = 'round'; ctx.strokeStyle = '#ff8800'; ctx.lineWidth = 3.5; pts(1); ctx.stroke(); ctx.fillStyle = g; ctx.fill();
+  ctx.fillStyle = 'rgba(255,250,200,.55)'; pts(.55); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.ellipse(-r * .22, -r * .32, r * .2, r * .1, -.5, 0, 7); ctx.fill();
   ctx.restore();
 }
 function drawGate(s, th) {
@@ -926,7 +1016,24 @@ function drawGate(s, th) {
   }
   ctx.globalAlpha = 1;
 }
+function drawVortex(s, th, front) { // three arcs of light orbiting the ring on a tilted path; the half behind the ring is drawn first
+  if (s.passed) return;
+  const cols = s.golden ? ['#fff3a0', '#ffd94a', '#ff9a1f'] : [th.portal[1], '#ffd94a', th.portal[0]];
+  ctx.save(); ctx.translate(s.ringX, s.ringY); ctx.rotate(-.32); ctx.lineCap = 'round'; if (darkNow) ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 3; i++) {
+    const a0 = time * (1.3 + i * .35) + i * 2.1, rx = RING_RY * (1.22 + i * .16), ry = RING_RY * (.3 + i * .05);
+    ctx.strokeStyle = cols[i];
+    for (let k = 0; k < 10; k++) {
+      const a = a0 + k * .2, m = ((a + .1) % 6.2832 + 6.2832) % 6.2832;
+      if ((m < Math.PI) !== front) continue;
+      ctx.globalAlpha = (k + 1) / 10 * .6; ctx.lineWidth = 1 + k * .22; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, a, a + .22); ctx.stroke();
+    }
+    const ae = a0 + 2.1; if ((((ae % 6.2832) + 6.2832) % 6.2832 < Math.PI) === front) { ctx.globalAlpha = .9; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(Math.cos(ae) * rx, Math.sin(ae) * ry, 2.2, 0, 7); ctx.fill(); }
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
+}
 function drawPortal(s, th, half) {
+  if (half === 'back') drawVortex(s, th, false);
   const x = s.ringX, y = s.ringY, c0 = s.golden ? '#ffe14a' : th.portal[0], c1 = s.golden ? '#ff9a1f' : th.portal[1];
   if (half === 'back') {
     if (!s.passed) {
@@ -948,18 +1055,23 @@ function drawPortal(s, th, half) {
     for (const ry of [y - RING_RY, y + RING_RY]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, ry, RIM_R, 0, 7); ctx.fill(); ctx.fillStyle = c0; ctx.beginPath(); ctx.arc(x, ry, RIM_R * .55, 0, 7); ctx.fill(); }
     if (!s.passed) { for (let i = 0; i < 6; i++) { const a = time * 2 + i * 1.047; drawGlow(x + Math.cos(a) * (RING_RX + 14), y + Math.sin(a) * (RING_RY + 14), 7, '#ffffff', .9); } }
     if (s.golden && !s.passed) { ctx.fillStyle = '#ffe14a'; ctx.font = '18px "Lilita One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('3×', x, y - RING_RY - 18); }
+    drawVortex(s, th, true);
   }
 }
+// ================= VISUAL MODULE: drawn lines (energy beam) =================
+// Only a handful of lines exist at once, so a real shadowBlur bloom is affordable here (and nowhere else).
 function drawNeonLine(c, pts, id, w, pulse) {
   const col = lineColor(id, time), th = THEMES[themeIdx], lost = blendsIn(col, th.rim) || blendsIn(col, th.hillL); // same colour family as the mountains: stronger outline + contrasting core
   c.lineCap = 'round'; c.lineJoin = 'round';
   const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); };
-  c.globalAlpha = lost ? .95 : .55; c.strokeStyle = '#07030f'; c.lineWidth = w * (lost ? 2.8 : 2.4); path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
-  c.globalAlpha = .22; c.strokeStyle = col; c.lineWidth = w * 3.2 + pulse * 10; path(); c.stroke();
-  c.globalAlpha = .5; c.lineWidth = w * 1.9; path(); c.stroke();
-  c.globalAlpha = 1; c.lineWidth = w; path(); c.stroke();
-  c.strokeStyle = lost ? `hsl(${contrastHue(th.hillL)},100%,72%)` : 'rgba(255,255,255,.9)'; c.lineWidth = w * (lost ? .5 : .38); path(); c.stroke();
-  for (const p of pts) { c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], w * .75, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], w * .4, 0, 7); c.fill(); }
+  c.globalAlpha = lost ? .95 : .5; c.strokeStyle = '#07030f'; c.lineWidth = w * (lost ? 2.8 : 2.2); path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
+  c.globalAlpha = .2; c.strokeStyle = col; c.lineWidth = w * 3.2 + pulse * 10; path(); c.stroke();
+  c.globalAlpha = 1; c.shadowColor = col; c.shadowBlur = w * 2.4 + pulse * 14; c.lineWidth = w; path(); c.stroke(); c.shadowBlur = 0;
+  c.strokeStyle = lost ? `hsl(${contrastHue(th.hillL)},100%,72%)` : '#ffffff'; c.lineWidth = w * (lost ? .5 : .42); path(); c.stroke(); // white-hot core
+  for (const p of pts) { // anchor rings
+    c.strokeStyle = col; c.lineWidth = w * .32; c.globalAlpha = .9; c.beginPath(); c.arc(p[0], p[1], w * 1.3, 0, 7); c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], w * .78, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], w * .4, 0, 7); c.fill();
+  }
 }
 function drawLines() {
   for (const l of lines) { l.pulse = Math.max(0, l.pulse - .04); drawNeonLine(ctx, [[l.ax, l.ay], [l.bx, l.by]], S.line, LINE_W, l.pulse); }
@@ -973,10 +1085,17 @@ function drawLines() {
     ctx.strokeStyle = lineColor(S.line, time); ctx.beginPath(); ctx.arc(drag.bx, drag.by, 20, -Math.PI / 2, -Math.PI / 2 + left * 6.283); ctx.stroke();
   }
 }
-function drawTrail() {
-  const sk = BALLS.find(b => b.id === S.ball) || BALLS[0];
-  for (let i = 0; i < trail.length; i++) { const t = trail[i], k = i / trail.length; ctx.globalAlpha = k * .5; ctx.fillStyle = sk.trail; ctx.beginPath(); ctx.arc(t.x, t.y, R * k * .9, 0, 7); ctx.fill(); }
-  ctx.globalAlpha = 1;
+function drawTrail() { // tapering plasma ribbon behind the ball; additive on night worlds
+  const sk = BALLS.find(b => b.id === S.ball) || BALLS[0], n = trail.length; if (n < 3) return;
+  if (darkNow) ctx.globalCompositeOperation = 'lighter';
+  for (const [col, wide, al] of [[sk.trail, .95, .5], ['#ffffff', .4, .4]]) {
+    ctx.fillStyle = col;
+    for (let i = 1; i < n; i++) {
+      const a = trail[i - 1], b = trail[i], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, k = i / n, wa = R * wide * (i - 1) / n, wb = R * wide * k;
+      ctx.globalAlpha = k * k * al; ctx.beginPath(); ctx.moveTo(a.x + nx * wa, a.y + ny * wa); ctx.lineTo(b.x + nx * wb, b.y + ny * wb); ctx.lineTo(b.x - nx * wb, b.y - ny * wb); ctx.lineTo(a.x - nx * wa, a.y - ny * wa); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
 }
 function drawPlayer() {
   const sk = BALLS.find(b => b.id === S.ball) || BALLS[0];
@@ -998,8 +1117,10 @@ function drawArrow(th) {
   ctx.globalAlpha = 1;
 }
 function drawParticles() {
+  if (darkNow) ctx.globalCompositeOperation = 'lighter'; // sparks, bursts and shockwaves add light on night worlds
   for (const r of rings) { ctx.globalAlpha = Math.max(0, r.life) * .8; ctx.strokeStyle = r.col; ctx.lineWidth = r.w * Math.max(.2, r.life); ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.stroke(); }
   for (const p of particles) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4)); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.font = '30px "Lilita One", sans-serif'; ctx.lineJoin = 'round';
   for (const f of floaters) { ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,8,50,.7)'; ctx.strokeText(f.txt, f.x, f.y); ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x, f.y); }
   ctx.globalAlpha = 1;
