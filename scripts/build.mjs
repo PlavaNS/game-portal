@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { emitArticles } from './emit-articles.mjs';
+import { coverCheckBody } from './cover-check-page.mjs';
 
 const ROOT = path.resolve('.');
 const DIST = path.join(ROOT, 'dist');
@@ -618,6 +619,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
     <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
+    <a href="${ur('/cover-check/')}"><i aria-hidden="true">&#127912;</i>Free cover check</a>
     <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
@@ -1576,6 +1578,8 @@ ${buyBtn}
 </div>
 <div class="dev-end"><p>Not sure portals can embed your build? Start with the free check.</p><a class="btn" href="${ur('/game-check/')}">Free game check</a></div>`, 'HTML5 game review by real players: our team plays your browser game for 30+ minutes on desktop and phone and sends a report with a score, bugs, top fixes and a playthrough video.', [], 0.6, { eyebrow: 'For game developers', seoTitle: 'HTML5 Game Review Service: Real Players, Report in 2 Days', lead: 'Find out how a new player really meets your game before you send it to Poki, CrazyGames or Playgama. Score, bugs, top 5 fixes and a video of our playthrough.', cta: `<a class="btn" href="#order">Order a review \u2014 ${esc(price)}</a><a class="ghost-cta" href="${ur('/game-review/sample/')}">See a sample report</a>` });
     textPage('game-review/sample', 'Sample game review: Ball Ball Away', fs.readFileSync(path.join(ROOT, 'data/review-sample.html'), 'utf8') + `<div class="dev-end"><p>Want this report for your game? Our team plays it for 30+ minutes on desktop and phone.</p><a class="btn" href="${ur('/game-review/')}#order">Order a review \u2014 ${esc(price)}</a></div>`, 'A real sample of our HTML5 game review: score, first-play diary, first 10 seconds, new title and description, difficulty, bugs with steps, phone check, portal readiness, top 5 fixes and a playthrough video.', [], 0.5, { eyebrow: 'Sample report', seoTitle: 'Sample HTML5 Game Review Report (Ball Ball Away)', lead: 'This is what a review from our team looks like, done on one of our own games. Every section, every bug and every screenshot is from real play.', cta: `<a class="btn" href="${ur('/game-review/')}#order">Get a review for your game</a><a class="ghost-cta" href="#rv-video">Watch the playthrough</a>` });
+    // /cover-check/: free cover checker, runs in the browser, rules from Poki and CrazyGames docs (Marko 19.12.2026)
+    textPage('cover-check', 'Will your game cover stand out?', coverCheckBody({ esc, ur, price, neighbours: ours.slice(0, 5).map(g => small(g.thumb)) }), 'Free game cover checker: size for Poki and CrazyGames, borders, contrast and clutter at thumbnail size, and a preview next to other games. Runs in your browser, nothing is uploaded.', [], 0.5, { eyebrow: 'Free tool for game developers', seoTitle: 'Free Game Cover Checker for Poki and CrazyGames', lead: 'Drop in your cover and see it the way players will: at real tile size, next to other games, checked against what Poki and CrazyGames ask for.' });
     textPage('game-check', 'Is your HTML5 game portal-ready?', `
 <form class="gc-form" id="gc-form" autocomplete="off">
 <label for="gc-url">Your game's link</label>
@@ -1590,6 +1594,7 @@ ${buyBtn}
 <div class="dev-tile" data-ico="\u23F1"><b>Phones, speed and weight</b><span>Viewport tag, first response time and how heavy the first page is, because most players arrive on a phone.</span></div>
 <div class="dev-tile" data-ico="\u{1F517}"><b>No walls</b><span>Sign-up forms before play and pages full of outgoing links, two things most portals refuse.</span></div>
 </div>
+<p class="sg-check">Checking your listing too? <a href="${ur('/cover-check/')}">Run the free cover check</a>: sizes, borders, contrast and a preview next to other games.</p>
 <aside class="sg-feature gc-teaser"><div><p class="sg-feature-k">Played by our team</p><p class="sg-feature-t">The check reads your page. A <strong>review</strong> is our team playing your game for 30+ minutes on a computer and a phone: score, first-play diary, bugs, top 5 fixes and a video of our playthrough. ${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong>.</p></div><a class="btn big" href="${ur('/game-review/')}">Get a review</a></aside>
 <h2>FAQ</h2>
 <div class="faq-list">
@@ -1675,6 +1680,7 @@ ${buyBtn}
   textPage('developers', 'For Game Developers', `<div class="dev-hub">
 <a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. A real person plays it, usually within two days. ${n} indie games published so far.</span></a>
 <a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/game-check/')}"><b>Free portal check</b><span>Paste your game link and see in seconds whether portals can embed it: iframe rules, HTTPS, mobile, speed.</span></a>
+<a class="dev-tile" data-ico="\u{1F5BC}" href="${ur('/cover-check/')}"><b>Free cover check</b><span>Drop in your cover and see it at real tile size next to other games, checked against what Poki and CrazyGames ask for.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/game-review/')}"><b>Get a review</b><span>Our team plays your game for 30+ minutes on a computer and a phone and sends a report with bugs, top fixes and a playthrough video.</span></a>
 <a class="dev-tile" data-ico="\u{2705}" href="${ur('/html5-game-iframe-checklist/')}"><b>Iframe checklist</b><span>Ten things to check so your build loads and plays correctly inside any portal, not only ours.</span></a>
 <a class="dev-tile" data-ico="\u{1F310}" href="${ur('/publish-html5-game/')}"><b>Where to publish an HTML5 game</b><span>Poki, CrazyGames, Playgama, GamePix, itch.io and more, compared: revenue share, exclusivity, review, payouts.</span></a>
@@ -2107,6 +2113,7 @@ ${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
   .map(g => `- [${g.studio}](${abs('/studio/' + slugify(g.studio) + '/')})`).join('\n')}
 
 ## Tools for developers
+- [Free game cover checker](${abs('/cover-check/')}): sizes for Poki and CrazyGames, borders, contrast and clutter at thumbnail size, preview next to other games; runs in the browser
 - [Free HTML5 game portal checker](${abs('/game-check/')}): can portals embed your game? Iframe rules, HTTPS, mobile, speed
 - [HTML5 game review](${abs('/game-review/')}): our team plays your game 30+ minutes on desktop and phone; report with score, bugs, top fixes and a playthrough video
 - [Sample game review report](${abs('/game-review/sample/')}): a full real example of the review, done on our own game Ball Ball Away

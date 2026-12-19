@@ -1305,3 +1305,14 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .hs-list small{font-size:12.5px;color:var(--muted)}
 .hs-list .hs-all a{justify-content:center;font-size:13.5px;font-weight:700;color:var(--accent,#ff4d7d)}
 @media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:62px}}
+/* /cover-check/ (19.12.2026) */
+.cc-zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:22px;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.cc-zone.on,.cc-zone:hover{border-color:var(--accent,#ff3d6e);background:rgba(255,61,110,.06)}
+.cc-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cc-zt{font-size:16px}.cc-zt u{color:var(--accent,#ff3d6e)}
+.cc-zone small{color:var(--muted);max-width:520px}
+.cc-h{margin:24px 0 4px}
+.cc-grid{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:14px;margin:8px 0 12px;align-items:flex-start}
+.cc-t{margin:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#0d0e1c;flex:none}
+.cc-t img{width:100%;height:100%;object-fit:cover;display:block}
+.cc-t.me{outline:3px solid var(--accent,#ff3d6e);outline-offset:2px}
