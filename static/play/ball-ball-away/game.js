@@ -11,6 +11,8 @@ const PHONE_HUD_H = 46;
 const RING_RY = 62, RING_RX = 24, RIM_R = 8, CEIL = -150, RING_Y_MIN = 105;
 const LINE_HITS_MAX = 6; // more line impacts than this in one second = the ball is trapped
 const HINT_HIGHER = 'Lines can go anywhere.<br>Draw higher.';
+const HAZ = '#ff3d5a'; // colour of everything that breaks lines (cannons, lasers)
+const CANNON_FROM = 6, LASER_FROM = 12, CANNON_EVERY = 2.8, CANNON_RANGE = 620, SHELL_SPEED = 380, LASER_CYCLE = 3.6, LASER_WARN = 1.8, LASER_ON = 2.6;
 const LIVES = 3, GIFT_COINS = 50, DAILY_GOAL = 8, DAILY_REWARD = 100, GOLDEN_EVERY = 5;
 const POWERUPS = {
   magnet: { label: 'MAGNET', color: '#ff5f8a', dur: 8, glyph: 'U' },
@@ -29,7 +31,7 @@ const cfg = window.BBA_CONFIG || {};
 // ================= save data (per browser) =================
 const today = () => new Date().toISOString().slice(0, 10);
 const DEF = { coins: 0, best: 0, longest: 0, games: 0, portals: 0, stars: 0, perfects: 0, goldens: 0, powerups: 0, bestCombo: 0,
-  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false, ringTip: false,
+  ball: 'blue', line: 'neon', ownBalls: ['blue'], ownLines: ['neon'], sound: true, music: true, vibrate: true, gift: '', tut: false, ringTip: false, tipCannon: false, tipLaser: false,
   missions: null, runs: [], playerName: '', pid: '', secret: '', daily: { date: '', best: 0, rewarded: false } };
 let S;
 try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('bba_save') || '{}')); } catch (e) { S = Object.assign({}, DEF); }
@@ -48,30 +50,50 @@ const BALLS = [
   { id: 'gold', name: 'Goldie', price: 750, trail: '#ffd21f' },
   { id: 'disco', name: 'Disco', price: 900, trail: '#ff7ad9' },
   { id: 'eye', name: 'Eyeball', price: 1200, trail: '#ffffff' },
-];
+  { id: 'soccer', name: 'Striker', price: 250, trail: '#e8e8ff' },
+  { id: 'beach', name: 'Beach Ball', price: 300, trail: '#ffd21f' },
+  { id: 'moon', name: 'Moonrock', price: 600, trail: '#c9c9ff' },
+  { id: 'eight', name: 'Lucky 8', price: 650, trail: '#9a9ab8' },
+  { id: 'lava', name: 'Magma', price: 1000, trail: '#ff7a1f' },
+  { id: 'plasma', name: 'Plasma', price: 1500, trail: '#d36bff' },
+].sort((a, b) => a.price - b.price);
 const LINES = [
-  { id: 'neon', name: 'Neon Purple', price: 0, c: '#d36bff' },
+  { id: 'neon', name: 'Neon Shift', price: 0, c: '#d36bff' },
   { id: 'laser', name: 'Laser Cyan', price: 120, c: '#3ee6ff' },
   { id: 'lime', name: 'Lime Light', price: 200, c: '#7dff5a' },
   { id: 'flame', name: 'Flame', price: 300, c: '#ff6a2b' },
   { id: 'gold', name: 'Gold Rail', price: 450, c: '#ffd21f' },
   { id: 'rainbow', name: 'Rainbow', price: 800, c: 'rainbow' },
-];
-// the free default line adapts to the world: the hue opposite the mountains, so it never blends into their edges
-function contrastHue(c) {
-  const r = parseInt(c.slice(1, 3), 16) / 255, g = parseInt(c.slice(3, 5), 16) / 255, b = parseInt(c.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
-  if (!d) return 50;
-  const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return (h * 60 + 180) % 360;
+  { id: 'pink', name: 'Hot Pink', price: 150, c: '#ff4fa0' },
+  { id: 'mint', name: 'Mint', price: 250, c: '#3df5a7' },
+  { id: 'ice', name: 'Ice White', price: 350, c: '#e8fbff' },
+  { id: 'solar', name: 'Solar Flare', price: 600, c: 'solar' },
+  { id: 'plasma', name: 'Plasma', price: 1000, c: 'plasma' },
+].sort((a, b) => a.price - b.price);
+// ---- line colours: always readable against the mountain edges of the current world ----
+function hsl(c) { // '#rrggbb' or 'hsl(h,s%,l%)' -> [hue 0-360, sat 0-1, light 0-1]
+  const m = /^hsl\((\d+),(\d+)%,(\d+)%\)$/.exec(c); if (m) return [+m[1], m[2] / 100, m[3] / 100];
+  const r = parseInt(c.slice(1, 3), 16) / 255, g = parseInt(c.slice(3, 5), 16) / 255, b = parseInt(c.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  const h = !d ? 0 : mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
+}
+const contrastHue = c => Math.round(hsl(c)[0] + 180) % 360; // the hue opposite a mountain colour
+function blendsIn(col, edge) { // would a line of this colour get lost on a mountain edge of that colour?
+  const a = hsl(col), b = hsl(edge), dh = Math.abs(a[0] - b[0]), hd = Math.min(dh, 360 - dh);
+  return b[1] < .25 || b[2] > .88 ? a[2] > .8 : a[1] > .25 && hd < 38;
 }
 const lineColor = (id, t) => {
   const L = LINES.find(l => l.id === id) || LINES[0];
-  if (L.c === 'rainbow') return `hsl(${(t * 120) % 360},100%,65%)`;
-  if (L.id === 'neon') return `hsl(${Math.round(contrastHue(THEMES[themeIdx].hillL))},100%,62%)`;
+  if (L.c === 'rainbow') return `hsl(${Math.round(t * 120) % 360},100%,65%)`;
+  if (L.c === 'solar') return `hsl(${Math.round(36 + 16 * Math.sin(t * 4))},100%,60%)`;
+  if (L.c === 'plasma') return `hsl(${Math.round(290 + 48 * Math.sin(t * 3))},100%,66%)`;
+  if (L.id === 'neon') return `hsl(${contrastHue(THEMES[themeIdx].hillL)},100%,62%)`; // the free line adapts to the world
   return L.c;
 };
 const PAL = { blue: ['#c9ceff', '#4f5bff', '#1c2280'], basket: ['#ffc28a', '#f26b1d', '#8a3208'], tennis: ['#f8ffb0', '#cde62a', '#6f800a'], fire: ['#fff6a8', '#ff8a1f', '#b81a0a'],
-  ice: ['#ffffff', '#9fe9ff', '#2a86c0'], melon: ['#bfffa8', '#2fb84a', '#0e5a20'], gold: ['#fffad0', '#f7c531', '#94600a'], disco: ['#ffffff', '#c9c9e0', '#55557a'], eye: ['#ffffff', '#f4f1f8', '#b9b2cc'] };
+  ice: ['#ffffff', '#9fe9ff', '#2a86c0'], melon: ['#bfffa8', '#2fb84a', '#0e5a20'], gold: ['#fffad0', '#f7c531', '#94600a'], disco: ['#ffffff', '#c9c9e0', '#55557a'], eye: ['#ffffff', '#f4f1f8', '#b9b2cc'],
+  soccer: ['#ffffff', '#ecebf5', '#9c9ab4'], beach: ['#ffffff', '#f6f6ff', '#b9b9d0'], moon: ['#f4f4ff', '#b4b4cc', '#55557a'], eight: ['#77778c', '#1c1c28', '#000000'],
+  lava: ['#7a2a10', '#3a0f08', '#140403'], plasma: ['#f4d0ff', '#a03cff', '#350a7a'] };
 function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
   const pal = PAL[id] || PAL.blue;
   const g = c.createRadialGradient(x - r * .4, y - r * .45, r * .1, x, y, r * 1.05);
@@ -88,6 +110,13 @@ function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
   if (id === 'melon') { c.strokeStyle = '#0b4718'; c.lineWidth = r * .16; for (let i = -2; i <= 2; i++) { c.beginPath(); c.ellipse(0, 0, Math.abs(i) * r * .38 + r * .08, r * 1.1, 0, 0, 7); c.stroke(); } }
   if (id === 'gold') { c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = r * .08; c.beginPath(); c.arc(0, 0, r * .7, 0, 7); c.stroke(); c.fillStyle = '#a8700b'; c.font = `${r * 1.1}px "Lilita One", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('$', 0, r * .05); }
   if (id === 'disco') { const s = r * .38; for (let gx = -r; gx < r; gx += s) for (let gy = -r; gy < r; gy += s) { const h = ((gx * 7 + gy * 13) | 0) % 360; c.fillStyle = `hsla(${h},90%,${60 + ((gx + gy) | 0) % 25}%,.55)`; c.fillRect(gx + 1, gy + 1, s - 2, s - 2); } }
+  if (id === 'soccer') { c.fillStyle = '#1d1c2e'; const pent = (px, py, pr) => { c.beginPath(); for (let i = 0; i < 5; i++) c.lineTo(px + Math.cos(i * 1.2566 - 1.57) * pr, py + Math.sin(i * 1.2566 - 1.57) * pr); c.fill(); };
+    pent(0, 0, r * .34); for (let i = 0; i < 5; i++) pent(Math.cos(i * 1.2566 - 1.57) * r * .92, Math.sin(i * 1.2566 - 1.57) * r * .92, r * .3); }
+  if (id === 'beach') { ['#ff4f6a', '#ffd21f', '#3ee6ff'].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r * 1.1, i * 2.094, i * 2.094 + 1.047); c.fill(); }); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, r * .2, 0, 7); c.fill(); }
+  if (id === 'moon') { c.fillStyle = 'rgba(60,60,100,.35)'; for (const [mx, my, mr] of [[-.35, -.2, .24], [.3, .25, .3], [.35, -.45, .14], [-.3, .5, .17], [0, 0, .1]]) { c.beginPath(); c.arc(mx * r, my * r, mr * r, 0, 7); c.fill(); } }
+  if (id === 'eight') { c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, r * .5, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = `${r * .8}px "Lilita One", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('8', 0, r * .05); }
+  if (id === 'lava') { c.strokeStyle = '#ffb347'; c.lineWidth = r * .13; c.lineJoin = 'round'; for (let i = 0; i < 5; i++) { c.rotate(1.2566); c.beginPath(); c.moveTo(r * .12, 0); c.lineTo(r * .42, r * .16); c.lineTo(r * .62, -r * .1); c.lineTo(r * 1.05, r * .1); c.stroke(); } c.fillStyle = '#ffd21f'; c.beginPath(); c.arc(0, 0, r * .16, 0, 7); c.fill(); }
+  if (id === 'plasma') { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = r * .07; c.lineJoin = 'round'; for (let i = 0; i < 6; i++) { c.rotate(1.047); const w = Math.sin(time * 9 + i * 2) * r * .14; c.beginPath(); c.moveTo(r * .15, 0); c.lineTo(r * .4, w); c.lineTo(r * .66, -w); c.lineTo(r, w * .5); c.stroke(); } c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, r * .2, 0, 7); c.fill(); }
   c.restore();
   if (id === 'eye') { const a = Math.atan2(vy, vx), ix = x + Math.cos(a) * r * .35, iy = y + Math.sin(a) * r * .35;
     c.strokeStyle = 'rgba(220,40,60,.45)'; c.lineWidth = r * .05; for (let i = 0; i < 5; i++) { const b = i * 1.25 + .4; c.beginPath(); c.moveTo(x + Math.cos(b) * r * .95, y + Math.sin(b) * r * .95); c.lineTo(x + Math.cos(b + .2) * r * .6, y + Math.sin(b + .2) * r * .6); c.stroke(); }
@@ -97,18 +126,26 @@ function drawBall(c, x, y, r, rot, id, vx = 1, vy = 0) {
 
 // ================= themes =================
 const THEMES = [
-  { name: 'NEON NIGHT', top: '#2b1060', bot: '#0e0a26', glow: '#e04bff', hillL: '#7a45ff', hillR: '#3b1a9e', hillD: '#1c0b55', rim: '#c9a6ff', far: ['#3a1c84', '#25125e'], bokeh: '#b98cff', portal: ['#ff6ad5', '#3ee6ff'], fx: 'bokeh', grid: '#b36bff' },
-  { name: 'SUNSET BAY', top: '#ff7a59', bot: '#4a1661', glow: '#ffb35a', hillL: '#ff5f8a', hillR: '#a12a6c', hillD: '#4a1046', rim: '#ffd3a8', far: ['#c4466e', '#82295f'], bokeh: '#ffd08a', portal: ['#ffe14a', '#ff4fa0'], fx: 'embers', grid: '#ff8a7a' },
-  { name: 'DEEP SPACE', top: '#0c1a52', bot: '#03040f', glow: '#3ee6ff', hillL: '#2f6bff', hillR: '#14308f', hillD: '#081446', rim: '#8fe3ff', far: ['#14286e', '#0b1a4a'], bokeh: '#6fb7ff', portal: ['#3ee6ff', '#a96bff'], fx: 'stars', grid: '#4f8cff' },
-  { name: 'AURORA', top: '#06474a', bot: '#0a0f2e', glow: '#3df5a7', hillL: '#1fd18e', hillR: '#0b7a6a', hillD: '#06334a', rim: '#b2ffe0', far: ['#0b5d5c', '#073c4a'], bokeh: '#7dffd0', portal: ['#3df5a7', '#3ee6ff'], fx: 'aurora', grid: '#3df5a7' },
-  { name: 'LAVA CORE', top: '#4a0a08', bot: '#140308', glow: '#ff6a1f', hillL: '#ff5a2b', hillR: '#8a1d0e', hillD: '#3a0a06', rim: '#ffb347', far: ['#6b1a0e', '#40100a'], bokeh: '#ff9a4a', portal: ['#ffd21f', '#ff3d00'], fx: 'embers', grid: '#ff7a3a' },
-  { name: 'ICE PEAK', top: '#9fd8ff', bot: '#24508f', glow: '#ffffff', hillL: '#dff6ff', hillR: '#7fb8e8', hillD: '#3d6fb0', rim: '#ffffff', far: ['#6ea6d8', '#4f84bd'], bokeh: '#ffffff', portal: ['#ffffff', '#7fe7ff'], fx: 'snow', grid: '#ffffff' },
-  { name: 'CANDY LAND', top: '#ff9ad5', bot: '#5a1e6e', glow: '#ff5fb4', hillL: '#ff7ac8', hillR: '#c23d9a', hillD: '#6a1d63', rim: '#fff0fa', far: ['#d65ab0', '#9a3a8a'], bokeh: '#ffd1ec', portal: ['#ffe14a', '#ff5fb4'], fx: 'bokeh', grid: '#ff8ad0' },
-  { name: 'TOXIC LAB', top: '#0b3b2a', bot: '#040d16', glow: '#7dff5a', hillL: '#2fd36a', hillR: '#0f7a3e', hillD: '#063a22', rim: '#c8ffb0', far: ['#0d5a3a', '#083d2c'], bokeh: '#7dff5a', portal: ['#7dff5a', '#3ee6ff'], fx: 'bubbles', grid: '#7dff5a' },
-  { name: 'CYBER CITY', top: '#120a3a', bot: '#05030f', glow: '#ff2bd6', hillL: '#3b2aa8', hillR: '#1d1466', hillD: '#0c0836', rim: '#ff2bd6', far: ['#2a1a7a', '#1a1050'], bokeh: '#3ee6ff', portal: ['#ff2bd6', '#3ee6ff'], fx: 'rain', grid: '#ff2bd6' },
-  { name: 'DESERT DUSK', top: '#ffb16b', bot: '#5a2140', glow: '#ffd27a', hillL: '#ff8a5a', hillR: '#b8503a', hillD: '#5c2630', rim: '#ffe3b0', far: ['#c86a4a', '#8a4040'], bokeh: '#ffd9a0', portal: ['#ffd27a', '#ff7a4a'], fx: 'sand', grid: '#ffb070' },
-  { name: 'OCEAN DEEP', top: '#0a4f7a', bot: '#021124', glow: '#3ee6ff', hillL: '#1f8fc9', hillR: '#0f5a8a', hillD: '#072e4c', rim: '#aef0ff', far: ['#0e5f8e', '#0a4468'], bokeh: '#9fe9ff', portal: ['#3ee6ff', '#3df5a7'], fx: 'bubbles', grid: '#3ee6ff' },
-  { name: 'SAKURA', top: '#ffd6e8', bot: '#4a1f5e', glow: '#ff7ab8', hillL: '#f08ac0', hillR: '#a95494', hillD: '#5c2a66', rim: '#ffffff', far: ['#c87aa8', '#8d4f84'], bokeh: '#ffb3d6', portal: ['#ff7ab8', '#ffffff'], fx: 'petals', grid: '#ff9ad0' },
+  { name: 'NEON NIGHT', top: '#2b1060', bot: '#0e0a26', glow: '#e04bff', hillL: '#7a45ff', hillR: '#3b1a9e', hillD: '#1c0b55', rim: '#c9a6ff', far: ['#3a1c84', '#25125e'], bokeh: '#b98cff', portal: ['#ff6ad5', '#3ee6ff'], fx: 'bokeh', grid: '#b36bff', shape: 'peak', mh: 1, mg: 1.6, song: 0 },
+  { name: 'SUNSET BAY', top: '#ff7a59', bot: '#4a1661', glow: '#ffb35a', hillL: '#ff5f8a', hillR: '#a12a6c', hillD: '#4a1046', rim: '#ffd3a8', far: ['#c4466e', '#82295f'], bokeh: '#ffd08a', portal: ['#ffe14a', '#ff4fa0'], fx: 'embers', grid: '#ff8a7a', shape: 'dune', mh: 0.8, mg: 1, song: 1 },
+  { name: 'DEEP SPACE', top: '#0c1a52', bot: '#03040f', glow: '#3ee6ff', hillL: '#2f6bff', hillR: '#14308f', hillD: '#081446', rim: '#8fe3ff', far: ['#14286e', '#0b1a4a'], bokeh: '#6fb7ff', portal: ['#3ee6ff', '#a96bff'], fx: 'stars', grid: '#4f8cff', shape: 'crystal', mh: 1.05, mg: 1.3, song: 2 },
+  { name: 'AURORA', top: '#06474a', bot: '#0a0f2e', glow: '#3df5a7', hillL: '#1fd18e', hillR: '#0b7a6a', hillD: '#06334a', rim: '#b2ffe0', far: ['#0b5d5c', '#073c4a'], bokeh: '#7dffd0', portal: ['#3df5a7', '#3ee6ff'], fx: 'aurora', grid: '#3df5a7', shape: 'twin', mh: 1, mg: 1.5, song: 8 },
+  { name: 'LAVA CORE', top: '#4a0a08', bot: '#140308', glow: '#ff6a1f', hillL: '#ff5a2b', hillR: '#8a1d0e', hillD: '#3a0a06', rim: '#ffb347', far: ['#6b1a0e', '#40100a'], bokeh: '#ff9a4a', portal: ['#ffd21f', '#ff3d00'], fx: 'embers', grid: '#ff7a3a', shape: 'volcano', mh: 1.1, mg: 1.8, song: 4 },
+  { name: 'ICE PEAK', top: '#9fd8ff', bot: '#24508f', glow: '#ffffff', hillL: '#dff6ff', hillR: '#7fb8e8', hillD: '#3d6fb0', rim: '#ffffff', far: ['#6ea6d8', '#4f84bd'], bokeh: '#ffffff', portal: ['#ffffff', '#7fe7ff'], fx: 'snow', grid: '#ffffff', shape: 'spire', mh: 1.15, mg: 1.2, song: 5 },
+  { name: 'CANDY LAND', top: '#ff9ad5', bot: '#5a1e6e', glow: '#ff5fb4', hillL: '#ff7ac8', hillR: '#c23d9a', hillD: '#6a1d63', rim: '#fff0fa', far: ['#d65ab0', '#9a3a8a'], bokeh: '#ffd1ec', portal: ['#ffe14a', '#ff5fb4'], fx: 'bokeh', grid: '#ff8ad0', shape: 'dune', mh: 0.9, mg: 1.2, song: 3 },
+  { name: 'TOXIC LAB', top: '#0b3b2a', bot: '#040d16', glow: '#7dff5a', hillL: '#2fd36a', hillR: '#0f7a3e', hillD: '#063a22', rim: '#c8ffb0', far: ['#0d5a3a', '#083d2c'], bokeh: '#7dff5a', portal: ['#7dff5a', '#3ee6ff'], fx: 'bubbles', grid: '#7dff5a', shape: 'crystal', mh: 0.95, mg: 1.6, song: 11 },
+  { name: 'CYBER CITY', top: '#120a3a', bot: '#05030f', glow: '#ff2bd6', hillL: '#3b2aa8', hillR: '#1d1466', hillD: '#0c0836', rim: '#ff2bd6', far: ['#2a1a7a', '#1a1050'], bokeh: '#3ee6ff', portal: ['#ff2bd6', '#3ee6ff'], fx: 'rain', grid: '#ff2bd6', shape: 'mesa', mh: 1.05, mg: 2, song: 6 },
+  { name: 'DESERT DUSK', top: '#ffb16b', bot: '#5a2140', glow: '#ffd27a', hillL: '#ff8a5a', hillR: '#b8503a', hillD: '#5c2630', rim: '#ffe3b0', far: ['#c86a4a', '#8a4040'], bokeh: '#ffd9a0', portal: ['#ffd27a', '#ff7a4a'], fx: 'sand', grid: '#ffb070', shape: 'mesa', mh: 0.75, mg: 0.8, song: 7 },
+  { name: 'OCEAN DEEP', top: '#0a4f7a', bot: '#021124', glow: '#3ee6ff', hillL: '#1f8fc9', hillR: '#0f5a8a', hillD: '#072e4c', rim: '#aef0ff', far: ['#0e5f8e', '#0a4468'], bokeh: '#9fe9ff', portal: ['#3ee6ff', '#3df5a7'], fx: 'bubbles', grid: '#3ee6ff', shape: 'dune', mh: 0.85, mg: 1.3, song: 8 },
+  { name: 'SAKURA', top: '#ffd6e8', bot: '#4a1f5e', glow: '#ff7ab8', hillL: '#f08ac0', hillR: '#a95494', hillD: '#5c2a66', rim: '#ffffff', far: ['#c87aa8', '#8d4f84'], bokeh: '#ffb3d6', portal: ['#ff7ab8', '#ffffff'], fx: 'petals', grid: '#ff9ad0', shape: 'twin', mh: 0.9, mg: 1, song: 9 },
+  { name: 'VAPOR DRIVE', top: '#3a1a7a', bot: '#12062e', glow: '#01cdfe', hillL: '#ff71ce', hillR: '#b9379a', hillD: '#3d1260', rim: '#01cdfe', far: ['#5a2aa0', '#3a1a78'], bokeh: '#fffb96', portal: ['#01cdfe', '#ff71ce'], fx: 'stars', grid: '#ff71ce', shape: 'peak', mh: 1, mg: 2, song: 10 },
+  { name: 'BLOOD MOON', top: '#3a0612', bot: '#0a0208', glow: '#ff3355', hillL: '#c2183a', hillR: '#6a0c22', hillD: '#2a0510', rim: '#ff8a9a', far: ['#4a0a1c', '#2e0612'], bokeh: '#ff6a7a', portal: ['#ffb347', '#ff3355'], fx: 'embers', grid: '#ff3355', shape: 'spire', mh: 1.1, mg: 1.6, song: 11 },
+  { name: 'EMERALD CAVE', top: '#04382c', bot: '#020d10', glow: '#2bffb0', hillL: '#19c98a', hillR: '#0a6a52', hillD: '#042a26', rim: '#9affdc', far: ['#07483c', '#052e2a'], bokeh: '#5affc8', portal: ['#2bffb0', '#3ee6ff'], fx: 'bokeh', grid: '#2bffb0', shape: 'crystal', mh: 1, mg: 2, song: 5 },
+  { name: 'GOLD RUSH', top: '#5a3a06', bot: '#1a0d04', glow: '#ffd21f', hillL: '#f0b429', hillR: '#a86a10', hillD: '#4a2a08', rim: '#fff0a8', far: ['#7a4e0c', '#4e3008'], bokeh: '#ffe27a', portal: ['#7fe7ff', '#ffffff'], fx: 'sand', grid: '#ffd21f', shape: 'mesa', mh: 0.9, mg: 1.5, song: 3 },
+  { name: 'STORM FRONT', top: '#1c2a44', bot: '#070b16', glow: '#9fc8ff', hillL: '#4a6a9a', hillR: '#2a4068', hillD: '#101c34', rim: '#cfe4ff', far: ['#24385c', '#182640'], bokeh: '#bcd8ff', portal: ['#9fc8ff', '#a96bff'], fx: 'rain', grid: '#7fa8e8', shape: 'twin', mh: 1.05, mg: 1.2, song: 2 },
+  { name: 'GALAXY CORE', top: '#2a0a5a', bot: '#05020f', glow: '#ff8af0', hillL: '#a24bff', hillR: '#5a1ec8', hillD: '#1e0a5a', rim: '#ffc2f8', far: ['#3a1488', '#220a5a'], bokeh: '#ffffff', portal: ['#ff8af0', '#8a6bff'], fx: 'stars', grid: '#c06bff', shape: 'volcano', mh: 1, mg: 2, song: 0 },
+  { name: 'CORAL REEF', top: '#0a6a7a', bot: '#03202e', glow: '#ff8a6a', hillL: '#ff7a6a', hillR: '#b8405a', hillD: '#4a1a3a', rim: '#ffd0c0', far: ['#0e7a80', '#0a5568'], bokeh: '#bff4ff', portal: ['#ff8a6a', '#3ee6ff'], fx: 'bubbles', grid: '#ff9a8a', shape: 'dune', mh: 0.85, mg: 1.3, song: 8 },
+  { name: 'FROZEN NEON', top: '#0a2a5a', bot: '#050a1e', glow: '#7fe7ff', hillL: '#5ad0ff', hillR: '#2a78c8', hillD: '#0e2a66', rim: '#e0f8ff', far: ['#12408a', '#0c2c66'], bokeh: '#ffffff', portal: ['#7fe7ff', '#ff6ad5'], fx: 'snow', grid: '#7fe7ff', shape: 'spire', mh: 1.1, mg: 1.8, song: 9 },
 ];
 
 // ================= world state =================
@@ -117,6 +154,7 @@ let mode = 'menu', paused = false;
 let stages = [], cur = 0, ball = null, lines = [], drag = null, particles = [], floaters = [], trail = [], fx = [];
 let lives = LIVES, portals = 0, starsRun = 0, coinsRun = 0, perfectsRun = 0, maxX = 0, score = 0, timeLeft = 0, deadT = 0, themeIdx = 0, tickT = 0;
 let lineHitT = [], drawHigher = false, rewardReady = false, lastRun = null;
+let rings = [], shells = [], hitstop = 0, bounceN = 0, starChain = 0, starT = 0;
 let adActive = false, combo = 0, bestComboRun = 0, power = { magnet: 0, x2: 0, long: 0 }, continued = false, daily = false, runDaily = 0;
 let rng = Math.random;
 const rand = (a, b) => a + (b - a) * rng();
@@ -127,13 +165,14 @@ function genStage(k, start, wall) {
   const L = 1000 + Math.min(k, 10) * 100;
   const ringX = start + L, ringY = rand(RING_Y_MIN, 205);
   const hMax = Math.min(300, 150 + Math.min(k, 10) * 15);
+  const th = THEMES[Math.floor(k / 3) % THEMES.length], wide = th.shape === 'spire' ? .7 : th.shape === 'dune' || th.shape === 'mesa' ? 1.25 : 1;
   const mountains = []; let x = start + 230;
   while (x < ringX - 170) {
-    const w = rand(170, 300), h = rand(80, hMax), x1 = Math.min(x + w, ringX - 60);
-    mountains.push({ x0: x, px: x + (x1 - x) * rand(.38, .62), x1, py: GROUND - h });
+    const w = rand(170, 300) * wide, h = Math.min(330, rand(80, hMax) * th.mh), x1 = Math.min(x + w, ringX - 60);
+    mountains.push(mountain(th.shape, x, x1, h));
     x += w * rand(.6, .95);
   }
-  const st = { k, start, wall, ringX, ringY, mountains, bumpers: [], bars: [], stars: [], pickups: [], crystals: [], ceilBars: [], passed: false,
+  const st = { k, start, wall, ringX, ringY, mountains, bumpers: [], bars: [], stars: [], pickups: [], crystals: [], ceilBars: [], cannons: [], lasers: [], passed: false,
     golden: k > 0 && (k + 1) % GOLDEN_EVERY === 0, time: Math.max(24, 36 - Math.min(k, 12)) };
   for (let i = 0; i < Math.min(k, 3); i++) {
     const bx = rand(start + 320, ringX - 200);
@@ -147,6 +186,9 @@ function genStage(k, start, wall) {
     st.crystals.push({ x: cx, w, y0: -10, y1: -10 + h });
   }
   if (k >= 5 && rng() < .6) st.ceilBars.push({ x: rand(start + 420, ringX - 320), y: rand(50, 120), len: 150, amp: rand(80, 160), spd: rand(.5, 1), ph: rand(0, 6.28) });
+  // line breakers, introduced world by world: cannons from world 3, lasers from world 5 (the ball itself is never harmed)
+  if (k >= CANNON_FROM) for (let i = 0; i < (k >= 15 ? 2 : 1); i++) { const cx = rand(start + 360, ringX - 260); st.cannons.push({ x: cx, y: surfaceY(st, cx) - 10, a: -1.57, cd: CANNON_EVERY, flash: 0, tgt: null }); }
+  if (k >= LASER_FROM) for (let i = 0; i < (k >= 24 ? 2 : 1); i++) st.lasers.push({ x: rand(start + 420, ringX - 300), ph: rand(0, LASER_CYCLE), on: false });
   for (let i = 0; i < 6; i++) {
     const sx = start + 200 + (L - 320) * (i + rng() * .6) / 6;
     st.stars.push({ x: sx, y: Math.min(rand(120, 330), surfaceY(st, sx) - 60), got: false });
@@ -159,13 +201,22 @@ function genStage(k, start, wall) {
   return st;
 }
 const nextStage = p => genStage(p.k + 1, p.ringX + 90, p.ringX - R - 8);
+// A mountain is a polyline from (x0, ground) over its top back to (x1, ground); x always grows along it.
+function mountain(shape, x0, x1, h) {
+  const w = x1 - x0, y = GROUND - h, c = x0 + w * rand(.38, .62), at = (fx, fy) => [x0 + w * fx, y + h * fy];
+  const pts = shape === 'mesa' ? [at(.26, 0), at(.74, 0)]
+    : shape === 'dune' ? [at(.16, .5), at(.33, .14), at(.5, 0), at(.67, .14), at(.84, .5)]
+    : shape === 'twin' ? [at(.3, 0), at(.5, .42), at(.72, .2)]
+    : shape === 'crystal' ? [at(.18, .5), [c, y], [c + w * .16, y + h * .32]]
+    : shape === 'volcano' ? [[c - w * .1, y], [c, y + h * .16], [c + w * .1, y]]
+    : [[c, y]];
+  const all = [[x0, GROUND], ...pts, [x1, GROUND]], pi = all.findIndex(q => q[1] === y);
+  return { x0, x1, pts: all, pi, px: all[pi][0], py: y, sharp: pts.length === 1 };
+}
+function mountainY(m, x) { const p = m.pts; for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const a = p[i - 1], b = p[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return GROUND; }
 function surfaceY(st, x) {
   let y = GROUND;
-  for (const m of st.mountains) {
-    if (x < m.x0 || x > m.x1) continue;
-    const t = x < m.px ? (x - m.x0) / (m.px - m.x0) : (m.x1 - x) / (m.x1 - m.px);
-    y = Math.min(y, GROUND - (GROUND - m.py) * t);
-  }
+  for (const m of st.mountains) if (x > m.x0 && x < m.x1) y = Math.min(y, mountainY(m, x));
   return y;
 }
 function ceilSeg(b) { const x = b.x + Math.sin(time * b.spd + b.ph) * b.amp; return [x - b.len / 2, b.y, x + b.len / 2, b.y]; }
@@ -178,7 +229,7 @@ function startGame(isDaily) {
   stages = [genStage(0, 0, 0)]; stages.push(nextStage(stages[0])); cur = 0;
   themeIdx = 0; audio.music.track(0); lives = LIVES; portals = 0; starsRun = 0; coinsRun = 0; perfectsRun = 0; maxX = 0; score = 0; combo = 0; bestComboRun = 0; continued = false;
   power = { magnet: 0, x2: 0, long: 0 };
-  particles = []; floaters = []; fx = []; fxInit();
+  particles = []; floaters = []; rings = []; fx = []; fxInit();
   S.games++; mission('games', 1); save();
   spawn(); camX = ball.x - viewW * camLead(.25);
   setMode('ready');
@@ -195,12 +246,12 @@ function setMode(m) {
 function spawn() {
   const st = stages[cur];
   ball = { x: st.start + 80, y: 400, vx: 0, vy: 0, rot: 0 };
-  trail = []; lines = []; lineHitT = []; drag = null; timeLeft = st.time; mode = 'ready';
+  trail = []; lines = []; shells = []; lineHitT = []; bounceN = 0; drag = null; timeLeft = st.time; mode = 'ready';
   setHint(drawHigher ? HINT_HIGHER : S.tut ? '' : 'TAP TO LAUNCH');
 }
 function launch() {
   ball.vx = LAUNCH.x; ball.vy = LAUNCH.y; mode = 'play'; sfx.launch();
-  burst(ball.x, ball.y, '#ffffff', 14, 220);
+  burst(ball.x, ball.y, '#ffffff', 14, 220); ring(ball.x, ball.y, '#ffffff', R, 260, 5);
   setHint(drawHigher ? HINT_HIGHER : S.tut ? '' : 'DRAG TO DRAW A RAMP<small>Draw a straight line under the ball — it bounces off it</small>');
 }
 function loseLife(reason) {
@@ -260,20 +311,26 @@ function passPortal(st) {
   if (perfect) { perfectsRun++; S.perfects++; mission('perfects', 1); }
   if (st.golden) { S.goldens++; mission('golden', 1); }
   mission('portals', portals, true); mission('combo', combo, true);
-  if (st.golden) sfx.golden(); else sfx.portal(perfect);
+  if (st.golden) sfx.golden(); else sfx.portal(perfect, combo);
   if (combo === 3 || combo === 6 || combo === 10) { sfx.combo(3); banner('COMBO x' + mult, 'KEEP IT UP', '#ffd21f'); }
   vibrate(perfect ? [30, 40, 30] : 30);
   const th = THEMES[themeIdx];
   burst(st.ringX, st.ringY, st.golden ? '#ffd21f' : th.portal[0], 40, 360); burst(st.ringX, st.ringY, th.portal[1], 30, 260); burst(st.ringX, st.ringY, '#ffffff', 16, 180);
+  const c0 = st.golden ? '#ffd21f' : th.portal[0];
+  ring(st.ringX, st.ringY, c0, RING_RY * .6, 520, 10); ring(st.ringX, st.ringY, th.portal[1], RING_RY * .3, 380, 6); ring(st.ringX, st.ringY, '#ffffff', 8, 260, 4);
+  for (let i = 0; i < 18; i++) { const a = (Math.random() - .5) * 1.2, v = 300 + Math.random() * 420; particles.push({ x: st.ringX, y: st.ringY + (Math.random() - .5) * RING_RY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .8 + Math.random() * .4, col: i % 2 ? c0 : '#ffffff', r: 2 + Math.random() * 3, g: 120 }); } // forward spray out of the ring
   floater(st.ringX, st.ringY - 90, (perfect ? 'PERFECT! ' : '') + '+' + pts, perfect || st.golden ? '#ffd21f' : '#ffffff');
-  shake = 6; flash = st.golden ? .8 : .45; bumpScore();
+  if (combo >= 2) floater(st.ringX, st.ringY - 128, 'COMBO ' + combo, '#ffd21f');
+  shake = Math.min(14, 6 + combo); flash = st.golden ? .8 : .45; hitstop = perfect || st.golden ? .09 : .05; bumpScore();
   cur++;
   if (!stages[cur + 1]) stages.push(nextStage(stages[cur]));
   stages = stages.filter((s, i) => i >= cur - 1);
   cur = stages.findIndex(s => !s.passed);
-  lines = []; lineHitT = []; timeLeft = stages[cur].time;
+  lineHitT = []; bounceN = 0; timeLeft = stages[cur].time; // drawn lines stay: only a newer line (over the limit) replaces the oldest
   const k = stages[cur].k;
-  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(themeIdx % audio.music.tracks); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
+  if (stages[cur].lasers.length && !S.tipLaser) { S.tipLaser = true; toast('<small>NEW: LASERS</small>A red beam burns any line it crosses. The ball is always safe'); }
+  else if (stages[cur].cannons.length && !S.tipCannon) { S.tipCannon = true; toast('<small>NEW: CANNONS</small>They shoot your lines down. The ball is always safe'); }
+  if (k % 3 === 0) { themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); audio.music.track(THEMES[themeIdx].song); banner(THEMES[themeIdx].name, 'WORLD ' + (Math.floor(k / 3) + 1), THEMES[themeIdx].glow); sfx.zone(); }
   else if (combo !== 3 && combo !== 6 && combo !== 10) banner(st.golden ? 'GOLDEN!' : perfect ? 'PERFECT!' : ['NICE!', 'SWISH!', 'BALL AWAY!', 'GREAT!', 'SMOOTH!'][portals % 5], '', THEMES[themeIdx].glow);
   if (stages[cur].golden) toast('<small>NEXT UP</small>A golden portal — 3× points, +20 coins');
   save();
@@ -342,7 +399,8 @@ function step(dt) {
     if (d < hd) { hd = d; hit = [qx, qy, l]; }
   }
   if (hit) { const v = bounce(hit[0], hit[1], R + LINE_W / 2, LINE_E, LINE_MIN_BOUNCE); if (ball.vx < LINE_FORWARD) ball.vx = LINE_FORWARD; // lines always carry the ball onward
-    if (v > 40) { sfx.bounce(v); hit[2].pulse = 1; sparks(hit[0], hit[1], lineColor(S.line, time), 8); vibrate(10);
+    if (v > 40) { const col = lineColor(S.line, time); sfx.bounce(v, bounceN++); hit[2].pulse = 1; ball.sq = 1; vibrate(10);
+      sparks(hit[0], hit[1], col, Math.min(22, 8 + (v / 60 | 0))); sparks(hit[0], hit[1], '#ffffff', 4); ring(hit[0], hit[1], col, 6, 150 + v * .25, 4); shake = Math.max(shake, Math.min(5, v / 160));
       lineHitT.push(time); lineHitT = lineHitT.filter(t => t > time - 1);
       if (lineHitT.length > LINE_HITS_MAX) { const old = lines.shift(); lineHitT = []; sparks((old.ax + old.bx) / 2, (old.ay + old.by) / 2, '#ffffff', 14); } } }
 
@@ -350,22 +408,22 @@ function step(dt) {
   if (ball.y + R > GROUND) { const v = bounce(ball.x, GROUND, R, TERRAIN_E, 0, .985); if (v > 90) sfx.thud(v); }
   for (const m of st.mountains.concat(stages[cur - 1] ? stages[cur - 1].mountains : [])) {
     if (ball.x + R < m.x0 || ball.x - R > m.x1) continue;
-    const sy = surfaceY({ mountains: [m] }, ball.x);
-    if (ball.y > sy && ball.y < GROUND) { // tunnelled inside: lift onto the surface
-      const sides = [[m.x0, GROUND, m.px, m.py], [m.px, m.py, m.x1, GROUND]];
-      let best = null, bd = 1e9; for (const [ax, ay, bx, by] of sides) { const q = closest(ball.x, ball.y, ax, ay, bx, by), d = Math.hypot(ball.x - q[0], ball.y - q[1]); if (d < bd) { bd = d; best = q; } }
-      const nx = ball.x < m.px ? -(m.py - GROUND) : (m.py - GROUND), ny = ball.x < m.px ? -(m.px - m.x0) : -(m.x1 - m.px), nl = Math.hypot(nx, ny);
+    const p = m.pts;
+    if (ball.x > m.x0 && ball.x < m.x1 && ball.y > mountainY(m, ball.x) && ball.y < GROUND) { // tunnelled inside: lift onto the nearest face
+      let best = null, bd = 1e9, bi = 1;
+      for (let i = 1; i < p.length; i++) { const q = closest(ball.x, ball.y, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]), d = Math.hypot(ball.x - q[0], ball.y - q[1]); if (d < bd) { bd = d; best = q; bi = i; } }
+      const nx = p[bi][1] - p[bi - 1][1], ny = p[bi - 1][0] - p[bi][0], nl = Math.hypot(nx, ny);
       ball.x = best[0] + nx / nl * (R + 1); ball.y = best[1] + ny / nl * (R + 1);
       const vn = ball.vx * nx / nl + ball.vy * ny / nl; if (vn < 0) { ball.vx -= (1 + TERRAIN_E) * vn * nx / nl; ball.vy -= (1 + TERRAIN_E) * vn * ny / nl; }
       continue;
     }
-    for (const [ax, ay, bx, by] of [[m.x0, GROUND, m.px, m.py], [m.px, m.py, m.x1, GROUND]]) {
-      const [qx, qy] = closest(ball.x, ball.y, ax, ay, bx, by);
+    for (let i = 1; i < p.length; i++) {
+      const [qx, qy] = closest(ball.x, ball.y, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1]);
       if (Math.hypot(ball.x - qx, ball.y - qy) < R) { const v = bounce(qx, qy, R, TERRAIN_E, 0, .985); if (v > 90) sfx.thud(v); }
     }
   }
   for (const b of st.bumpers) {
-    if (Math.hypot(ball.x - b.x, ball.y - b.y) < R + b.r) { bounce(b.x, b.y, R + b.r, .9, 560); b.hit = 1; sfx.bumper(); burst(b.x, b.y, '#ff6ad5', 12, 200); vibrate(15); }
+    if (Math.hypot(ball.x - b.x, ball.y - b.y) < R + b.r) { bounce(b.x, b.y, R + b.r, .9, 560); b.hit = 1; ball.sq = 1; sfx.bumper(); burst(b.x, b.y, '#ff6ad5', 16, 240); ring(b.x, b.y, '#ff6ad5', b.r, 240, 5); shake = Math.max(shake, 4); vibrate(15); }
   }
   for (const b of st.bars) {
     const [ax, ay, bx, by] = barSeg(b), [qx, qy] = closest(ball.x, ball.y, ax, ay, bx, by);
@@ -373,8 +431,9 @@ function step(dt) {
   }
   for (const s of st.stars) {
     if (!s.got && Math.hypot(ball.x - s.x, ball.y - s.y) < R + 18) {
-      s.got = true; starsRun++; S.stars++; mission('stars', 1); const g = power.x2 > 0 ? 2 : 1; addCoins(g); score += 10 * g; sfx.coin();
-      burst(s.x, s.y, '#ffd21f', 14, 180); floater(s.x, s.y - 26, '+' + g, '#ffd21f');
+      s.got = true; starsRun++; S.stars++; mission('stars', 1); const g = power.x2 > 0 ? 2 : 1; starChain = time - starT < 1.6 ? starChain + 1 : 0; starT = time;
+      addCoins(g); score += 10 * g; sfx.coin(starChain);
+      burst(s.x, s.y, '#ffd21f', 14, 180); ring(s.x, s.y, '#ffd21f', 10, 160, 3); floater(s.x, s.y - 26, '+' + g, '#ffd21f');
     }
   }
   for (const p of st.pickups) { if (!p.got && Math.hypot(ball.x - p.x, ball.y - p.y) < R + 22) pickup(p); }
@@ -408,6 +467,39 @@ function step(dt) {
 // ================= effects =================
 function burst(x, y, col, n, spd) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = spd * (.3 + Math.random() * .7); particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .7 + Math.random() * .5, col, r: 2 + Math.random() * 3.5, g: 380 }); } }
 function sparks(x, y, col, n) { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 120 + Math.random() * 180; particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: .45 + Math.random() * .3, col, r: 1.5 + Math.random() * 2, g: 500 }); } }
+function ring(x, y, col, r, vr, w) { rings.push({ x, y, col, r, vr, w, life: 1 }); } // expanding shockwave
+function breakLine(l, x, y) { // a cannon shell or a laser destroys one drawn line
+  lines = lines.filter(o => o !== l);
+  const col = lineColor(S.line, time);
+  for (let i = 0; i <= 6; i++) { const t = i / 6; burst(l.ax + (l.bx - l.ax) * t, l.ay + (l.by - l.ay) * t, i % 2 ? col : '#ffffff', 5, 200); }
+  ring(x, y, HAZ, 8, 300, 5); shake = Math.max(shake, 4); sfx.lineBreak(); vibrate(25);
+}
+const laserState = z => { const t = (time + z.ph) % LASER_CYCLE; return t >= LASER_ON ? 2 : t >= LASER_WARN ? 1 : 0; }; // 0 off, 1 warning, 2 firing
+function hazards(dt) {
+  const st = stages[cur];
+  for (const c of st.cannons) {
+    c.flash = Math.max(0, c.flash - dt * 3); c.tgt = null; let td = CANNON_RANGE;
+    for (const l of lines) { const mx = (l.ax + l.bx) / 2, my = (l.ay + l.by) / 2, d = Math.hypot(mx - c.x, my - c.y); if (d < td) { td = d; c.tgt = [mx, my]; } }
+    if (!c.tgt) { c.cd = Math.max(c.cd, 1.2); continue; } // a fresh line always gets a moment before it is shot at
+    let da = Math.atan2(c.tgt[1] - c.y, c.tgt[0] - c.x) - c.a; da = Math.atan2(Math.sin(da), Math.cos(da)); c.a += da * Math.min(1, dt * 6);
+    c.cd -= dt;
+    if (c.cd <= 0) { c.cd = CANNON_EVERY; c.flash = 1; const cx = Math.cos(c.a), cy = Math.sin(c.a);
+      shells.push({ x: c.x + cx * 30, y: c.y + cy * 30, vx: cx * SHELL_SPEED, vy: cy * SHELL_SPEED, life: 2.2 }); sfx.cannon(); burst(c.x + cx * 30, c.y + cy * 30, HAZ, 8, 160); }
+  }
+  for (const sh of shells) {
+    sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.life -= dt;
+    if (Math.random() < .7) particles.push({ x: sh.x, y: sh.y, vx: 0, vy: 0, life: .35, col: HAZ, r: 2 + Math.random() * 2, g: 0 });
+    for (const l of lines) { const [qx, qy] = closest(sh.x, sh.y, l.ax, l.ay, l.bx, l.by); if (Math.hypot(sh.x - qx, sh.y - qy) < 12) { breakLine(l, qx, qy); sh.life = 0; break; } }
+  }
+  shells = shells.filter(sh => sh.life > 0);
+  for (const s of stages) for (const z of s.lasers) {
+    const on = laserState(z) === 2;
+    if (on && !z.on && z.x > camX && z.x < camX + viewW) sfx.laser();
+    z.on = on; if (!on) continue;
+    const l = lines.find(l => Math.min(l.ax, l.bx) <= z.x && Math.max(l.ax, l.bx) >= z.x);
+    if (l) breakLine(l, z.x, l.ay + (l.by - l.ay) * (z.x - l.ax) / ((l.bx - l.ax) || 1));
+  }
+}
 function floater(x, y, txt, col) { floaters.push({ x, y, txt, col, life: 1.1 }); }
 function banner(big, small, col) { const b = $('banner'); b.innerHTML = (small ? `<small>${small}</small>` : '') + big; b.style.setProperty('--bc', col); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
 let toastT = null;
@@ -607,7 +699,7 @@ function endDrag(e) {
   if (Math.hypot(drag.bx - drag.ax, drag.by - drag.ay) >= 22) {
     if (lines.length >= MAX_LINES) lines.shift();
     lines.push({ ax: drag.ax, ay: drag.ay, bx: drag.bx, by: drag.by, pulse: 1 });
-    mission('lines', 1); sfx.place();
+    mission('lines', 1); sfx.place(); { const col = lineColor(S.line, time); sparks(drag.ax, drag.ay, col, 5); sparks(drag.bx, drag.by, col, 5); ring(drag.bx, drag.by, col, 4, 120, 3); }
     if (!S.tut) { S.tut = true; save(); }
     setHint('');
   }
@@ -661,8 +753,10 @@ function render() {
   for (const s of stages) drawGate(s, th);
   for (const s of stages) drawMountains(s, th);
   for (const s of stages) drawProps(s, th);
+  for (const s of stages) drawHazards(s);
   for (const s of stages) drawPortal(s, th, 'back');
   drawLines();
+  drawShells();
   drawTrail();
   if (ball && mode !== 'dead' && mode !== 'over') drawPlayer();
   if (mode === 'ready' && ball) drawArrow(th);
@@ -719,17 +813,47 @@ function farRange(p, col, h, f, sx, sy) {
 function drawMountains(s, th) {
   for (const m of s.mountains) {
     if (m.x1 < camX - 20 || m.x0 > camX + viewW + 20) continue;
+    const p = m.pts, bx = m.px + (m.x1 - m.px) * .12, outline = () => { ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); };
     let gl = ctx.createLinearGradient(0, m.py, 0, GROUND); gl.addColorStop(0, th.hillL); gl.addColorStop(1, th.hillD);
-    ctx.fillStyle = gl; ctx.beginPath(); ctx.moveTo(m.x0, GROUND); ctx.lineTo(m.px, m.py); ctx.lineTo(m.px + (m.x1 - m.px) * .12, GROUND); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (let i = 1; i <= m.pi; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.lineTo(bx, GROUND); ctx.closePath(); ctx.fill();
     let gr = ctx.createLinearGradient(0, m.py, 0, GROUND); gr.addColorStop(0, th.hillR); gr.addColorStop(1, th.hillD);
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(m.px, m.py); ctx.lineTo(m.x1, GROUND); ctx.lineTo(m.px + (m.x1 - m.px) * .12, GROUND); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(p[m.pi][0], p[m.pi][1]); for (let i = m.pi + 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]); ctx.lineTo(bx, GROUND); ctx.closePath(); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(m.px, m.py); ctx.lineTo(m.x0 + (m.px - m.x0) * .55, GROUND); ctx.lineTo(m.x0 + (m.px - m.x0) * .3, GROUND); ctx.closePath(); ctx.fill();
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = th.rim; ctx.globalAlpha = .25; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(m.x0, GROUND); ctx.lineTo(m.px, m.py); ctx.lineTo(m.x1, GROUND); ctx.stroke();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; // rim glow: its strength is part of each world's look
+    ctx.strokeStyle = th.rim; ctx.globalAlpha = Math.min(.5, .25 * th.mg); ctx.lineWidth = 9 * th.mg; outline(); ctx.stroke();
     ctx.globalAlpha = .9; ctx.lineWidth = 2.5; ctx.stroke(); ctx.globalAlpha = 1;
-    if (GROUND - m.py > 200) { ctx.fillStyle = 'rgba(255,255,255,.85)'; const t = .14, hh = GROUND - m.py;
+    if (th.mg >= 1.5) drawGlow(m.px, m.py, 30 * th.mg, hex(th.rim), .3 + .12 * Math.sin(time * 2 + m.px));
+    if (m.sharp && GROUND - m.py > 200) { ctx.fillStyle = 'rgba(255,255,255,.85)'; const t = .14, hh = GROUND - m.py;
       ctx.beginPath(); ctx.moveTo(m.px, m.py); ctx.lineTo(m.px - (m.px - m.x0) * t, m.py + hh * t); ctx.lineTo(m.px - (m.px - m.x0) * t * .4, m.py + hh * t * .7); ctx.lineTo(m.px + (m.x1 - m.px) * t * .2, m.py + hh * t * .9); ctx.lineTo(m.px + (m.x1 - m.px) * t, m.py + hh * t); ctx.closePath(); ctx.fill(); }
   }
+}
+function drawHazards(s) {
+  ctx.lineCap = 'round';
+  for (const z of s.lasers) {
+    if (z.x < camX - 40 || z.x > camX + viewW + 40) continue;
+    const state = laserState(z), y0 = 4, y1 = surfaceY(s, z.x);
+    if (state === 2) { ctx.strokeStyle = HAZ; ctx.globalAlpha = .28; ctx.lineWidth = 22 + 4 * Math.sin(time * 40); ctx.beginPath(); ctx.moveTo(z.x, y0); ctx.lineTo(z.x, y1); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineWidth = 8; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke(); drawGlow(z.x, y1, 46, HAZ, .8); }
+    else { ctx.strokeStyle = HAZ; ctx.globalAlpha = state ? .35 + .35 * Math.sin(time * 22) : .14; ctx.lineWidth = state ? 3 : 2; ctx.setLineDash([6, 12]); ctx.beginPath(); ctx.moveTo(z.x, y0); ctx.lineTo(z.x, y1); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+    ctx.fillStyle = '#0b0b24'; ctx.strokeStyle = HAZ; ctx.lineWidth = 3; // emitter hangs from the ceiling, like the crystals
+    ctx.fillRect(z.x - 5, CEIL - 20, 10, CEIL * -1 + 4); ctx.beginPath(); ctx.moveTo(z.x - 20, -16); ctx.lineTo(z.x + 20, -16); ctx.lineTo(z.x + 11, 6); ctx.lineTo(z.x - 11, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    drawGlow(z.x, 6, state ? 26 : 14, HAZ, state ? 1 : .5);
+    ctx.beginPath(); ctx.arc(z.x, y1, 9, Math.PI, 0); ctx.fill(); ctx.stroke();
+  }
+  for (const c of s.cannons) {
+    if (c.x < camX - 60 || c.x > camX + viewW + 60) continue;
+    const charge = c.tgt ? Math.max(0, 1 - c.cd / .9) : 0;
+    if (charge > 0) { ctx.strokeStyle = HAZ; ctx.globalAlpha = .2 + charge * .5; ctx.lineWidth = 2; ctx.setLineDash([5, 10]); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.tgt[0], c.tgt[1]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1; } // telegraph: where the next shot goes
+    drawGlow(c.x, c.y, 30 + charge * 22 + c.flash * 20, HAZ, .35 + charge * .5);
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a);
+    ctx.strokeStyle = HAZ; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(28 - c.flash * 8, 0); ctx.stroke();
+    ctx.strokeStyle = '#0b0b24'; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(26 - c.flash * 8, -5); ctx.lineTo(26 - c.flash * 8, 5); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = '#0b0b24'; ctx.strokeStyle = HAZ; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(c.x, c.y + 10, 20, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(c.x, c.y, 5 + charge * 2, 0, 7); ctx.fill();
+  }
+}
+function drawShells() {
+  for (const sh of shells) { drawGlow(sh.x, sh.y, 26, HAZ, .9); ctx.fillStyle = HAZ; ctx.beginPath(); ctx.arc(sh.x, sh.y, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sh.x, sh.y, 3.5, 0, 7); ctx.fill(); }
 }
 function drawProps(s, th) {
   for (const b of s.bumpers) {
@@ -826,14 +950,14 @@ function drawPortal(s, th, half) {
   }
 }
 function drawNeonLine(c, pts, id, w, pulse) {
-  const col = lineColor(id, time);
+  const col = lineColor(id, time), th = THEMES[themeIdx], lost = blendsIn(col, th.rim) || blendsIn(col, th.hillL); // same colour family as the mountains: stronger outline + contrasting core
   c.lineCap = 'round'; c.lineJoin = 'round';
   const path = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); };
-  c.globalAlpha = .55; c.strokeStyle = '#07030f'; c.lineWidth = w * 2.4; path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
+  c.globalAlpha = lost ? .95 : .55; c.strokeStyle = '#07030f'; c.lineWidth = w * (lost ? 2.8 : 2.4); path(); c.stroke(); // dark outline: separates the line from mountain edges in every world
   c.globalAlpha = .22; c.strokeStyle = col; c.lineWidth = w * 3.2 + pulse * 10; path(); c.stroke();
   c.globalAlpha = .5; c.lineWidth = w * 1.9; path(); c.stroke();
   c.globalAlpha = 1; c.lineWidth = w; path(); c.stroke();
-  c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = w * .38; path(); c.stroke();
+  c.strokeStyle = lost ? `hsl(${contrastHue(th.hillL)},100%,72%)` : 'rgba(255,255,255,.9)'; c.lineWidth = w * (lost ? .5 : .38); path(); c.stroke();
   for (const p of pts) { c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], w * .75, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.arc(p[0], p[1], w * .4, 0, 7); c.fill(); }
 }
 function drawLines() {
@@ -858,7 +982,8 @@ function drawPlayer() {
   drawGlow(ball.x, ball.y, R * 3.4, sk.trail, .55);
   if (power.magnet > 0) { ctx.strokeStyle = POWERUPS.magnet.color; ctx.lineWidth = 2; ctx.globalAlpha = .5 + .3 * Math.sin(time * 8); ctx.beginPath(); ctx.arc(ball.x, ball.y, R + 7, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
   if (power.x2 > 0) drawGlow(ball.x, ball.y, R * 4.5, '#ffd21f', .35);
-  drawBall(ctx, ball.x, ball.y, R, ball.rot, S.ball, ball.vx, ball.vy);
+  if (combo >= 2 && mode === 'play') { ctx.strokeStyle = '#ffd21f'; ctx.lineWidth = 2.5; ctx.globalAlpha = .35 + .25 * Math.sin(time * 10); ctx.beginPath(); ctx.arc(ball.x, ball.y, R + 5 + Math.min(combo, 10), time * 4, time * 4 + 4.4); ctx.stroke(); ctx.globalAlpha = 1; }
+  drawBall(ctx, ball.x, ball.y, R * (1 + (ball.sq || 0) * .2), ball.rot, S.ball, ball.vx, ball.vy);
   if (mode === 'play' && Math.random() < .6) particles.push({ x: ball.x + (Math.random() - .5) * R, y: ball.y + (Math.random() - .5) * R, vx: -ball.vx * .1, vy: -ball.vy * .1 - 20, life: .5, col: sk.trail, r: 1.5 + Math.random() * 2.5, g: 0 });
 }
 function drawArrow(th) {
@@ -872,6 +997,7 @@ function drawArrow(th) {
   ctx.globalAlpha = 1;
 }
 function drawParticles() {
+  for (const r of rings) { ctx.globalAlpha = Math.max(0, r.life) * .8; ctx.strokeStyle = r.col; ctx.lineWidth = r.w * Math.max(.2, r.life); ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 7); ctx.stroke(); }
   for (const p of particles) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4)); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.font = '30px "Lilita One", sans-serif'; ctx.lineJoin = 'round';
   for (const f of floaters) { ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(20,8,50,.7)'; ctx.strokeText(f.txt, f.x, f.y); ctx.fillStyle = f.col; ctx.fillText(f.txt, f.x, f.y); }
@@ -882,7 +1008,7 @@ function drawParticles() {
 function setupAttract() {
   rng = mulberry(11); themeIdx = 0; fxInit();
   stages = [genStage(0, 0, 0)]; stages.push(nextStage(stages[0])); cur = 0;
-  stages[0].bumpers = []; stages[0].crystals = []; stages[1].crystals = []; lines = []; particles = []; floaters = [];
+  stages[0].bumpers = []; stages[0].crystals = []; stages[1].crystals = []; lines = []; particles = []; floaters = []; rings = []; shells = [];
   ball = { x: 120, y: 330, vx: 150, vy: -300, rot: 0 }; trail = []; camX = -60;
 }
 function updateAttract(dt) {
@@ -907,10 +1033,13 @@ function update(rdt) {
   time += rdt; flash = Math.max(0, flash - rdt * 2);
   if (mode === 'menu') updateAttract(rdt);
   const dt = (drag && mode === 'play') ? rdt * SLOWMO : rdt;
-  if (mode === 'play') {
+  if (hitstop > 0) hitstop -= rdt; // a blink of freeze on a portal pass, so the hit lands
+  else if (mode === 'play') {
     const n = Math.max(1, Math.ceil(Math.hypot(ball.vx, ball.vy) * dt / 4));
     for (let i = 0; i < n && mode === 'play'; i++) { const c = cur; step(dt / n); if (c !== cur) break; }
-    trail.push({ x: ball.x, y: ball.y }); if (trail.length > 18) trail.shift();
+    if (mode === 'play') hazards(dt);
+    ball.sq = Math.max(0, (ball.sq || 0) - rdt * 6);
+    trail.push({ x: ball.x, y: ball.y }); while (trail.length > 18 + Math.min(combo, 8) * 2) trail.shift();
     if (ball.x > maxX) { maxX = ball.x; mission('dist', Math.floor(maxX / 10), true); }
     timeLeft -= rdt;
     let pwChanged = false;
@@ -924,6 +1053,7 @@ function update(rdt) {
   for (const p of particles) { p.x += p.vx * rdt; p.y += p.vy * rdt; p.vy += p.g * rdt; p.life -= rdt * 1.3; }
   particles = particles.filter(p => p.life > 0); if (particles.length > 500) particles.splice(0, particles.length - 500);
   for (const f of floaters) { f.y -= 50 * rdt; f.life -= rdt; } floaters = floaters.filter(f => f.life > 0);
+  for (const r of rings) { r.r += r.vr * rdt; r.vr *= 1 - Math.min(1, rdt * 3); r.life -= rdt * 2.2; } rings = rings.filter(r => r.life > 0);
   shake = Math.max(0, shake - rdt * 30);
   if (ball && (mode === 'play' || mode === 'ready')) { const st = stages[cur]; const target = Math.max(ball.x - viewW * camLead(.33), st.wall - 40); camX += (target - camX) * Math.min(1, rdt * 3.5); }
 }
@@ -935,7 +1065,8 @@ Platform.hooks.adStart = () => { adActive = true; drag = null; applyAudio(); };
 Platform.hooks.adEnd = () => { adActive = false; lastT = performance.now(); applyAudio(); };
 Platform.hooks.audio = v => { platformMuted = !v; applyAudio(); };
 if (cfg.debug) window.__setTheme = i => { themeIdx = i; fxInit(); };
-if (cfg.debug) window.__g = () => ({ nLines: lines.length, ball, st: stages[cur], portals, mode, camX, camY, scale, lives, timeLeft, score, combo, power, themeIdx, coins: S.coins });
+if (cfg.debug) window.__start = k => { rng = mulberry(7); stages = [genStage(k, 0, 0)]; stages.push(nextStage(stages[0])); cur = 0; themeIdx = Math.floor(k / 3) % THEMES.length; fxInit(); spawn(); camX = ball.x - viewW * camLead(.25); };
+if (cfg.debug) window.__g = () => ({ nLines: lines.length, shells: shells.length, ball, st: stages[cur], portals, mode, camX, camY, scale, lives, timeLeft, score, combo, power, themeIdx, coins: S.coins });
 resize(); setupAttract(); refreshMenu();
 requestAnimationFrame(frame);
 Platform.init().then(() => {
