@@ -1833,7 +1833,13 @@ ${table}
 }
 {
   // written by the Claude API (scripts/write-faq.mjs); the list below is the fallback
-  const qs = readJSON(path.join(ROOT, 'data/faq.json'), null) || [
+  const NUMW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  // the FAQ text was written once; live counts are put in at build time so it never shows stale numbers (19.12.2026)
+  const liveFaq = a => String(a).replace(/There are about [\d,]+ games\./, `There are ${roundedCount.toLocaleString('en-US')}+ games.`)
+    .replace(/\b(One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten) were made by Door 404/, `${NUMW[ours.length] || ours.length} were made by Door 404`)
+    .replace(/Another [\d,]+ were sent in directly/, `Another ${all.filter(g => g.community).length} were sent in directly`);
+  const qs = (readJSON(path.join(ROOT, 'data/faq.json'), null) || []).map(([q, a]) => [q, liveFaq(a)]);
+  if (!qs.length) qs.push(...[
     ['Is everything really free?', `Yes. Every game on ${cfg.name} is free to play, with no payment and no trial. The games are paid for by short ads inside them, which is what supports the developers who made them and keeps the site running.`],
     ['Do I need an account?', `No. There is no sign-up, no login and no newsletter. Click a game and it starts. Your recently played games, your favourites and your light or dark theme are remembered in your own browser and never leave your device.`],
     ['Do I have to download or install anything?', `No. Every game runs inside the browser you are reading this in. There is nothing to install, no plugin, no launcher and no app.`],
@@ -1846,7 +1852,7 @@ ${table}
     ['I am the developer and I want my game removed.', `Email us from the address on your game or studio page with the link, and we will take the page down. We do not host anyone's files: the game is loaded from your own server or from your distribution platform.`],
     ['Can I put your games on my own website?', `Our own games, yes: every one of our game pages has an Embed this game box with ready-made code. Games from other developers are not ours to licence, so ask their developer or take them from the same network they are on.`],
     ['How do I report a bug or suggest a game?', `Email ${cfg.contactEmail}. We read everything, and game suggestions from players are one of the main ways new games end up here.`],
-  ];
+  ]);
   const faqHtml = qs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   textPage('faq', 'Frequently Asked Questions', `<p class="lead">Everything players ask us about ${esc(cfg.name)}: what it costs, what you need, and what to do when something does not work.</p>
