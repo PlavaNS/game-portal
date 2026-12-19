@@ -1248,3 +1248,8 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .gc-price{font-size:18px}.gc-price strong{font-family:var(--head);font-size:26px}
 .gc-note{color:var(--muted);font-size:14px;margin-top:12px}
 .sg-check{margin:4px 0 18px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.talk-note.bad{color:#ef4444}
+.gc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0 18px}
+.gc-grid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gc-grid b{display:block;font-family:var(--head);margin-bottom:4px}
+.gc-grid span{color:var(--muted);font-size:14px}

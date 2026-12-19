@@ -206,29 +206,44 @@
     paint();
   }
 
-  // leaving a comment under a game: it is stored, then shown only after it has been read
+  // comments under a game (Marko 19.12.2026: they show right away, like on social networks).
+  // A simple filter stops links and abuse before posting; the nightly moderation can still hide one later.
+  // Keep COMMENT_BLOCK in step with the same regex in scripts/build.mjs.
+  const COMMENT_BLOCK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|xyz|ru|ly|gg|co|me|info|top|site|online|shop|app|biz)\b|fuck|shit|cunt|nigg|fagg|porn|xxx|casino|viagra|escort|bitcoin|crypto|telegram|whatsapp)/i;
   const cf = $('[data-comment]');
-  if (cf) cf.addEventListener('submit', async e => {
-    e.preventDefault();
-    const el = cf.elements;
-    if (el.website.value) return;                       // honeypot: only a bot fills this in
-    const name = el.name.value.trim(), body = el.body.value.trim();
-    if (name.length < 2 || body.length < 3) return;
-    const btn = $('button', cf); btn.disabled = true; btn.textContent = '…';
-    let ok = false;
-    try {
-      const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-      const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/game_comments', {
-        method: 'POST',
-        headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ slug: cf.dataset.slug, name, body }),
-      });
-      ok = r.ok;
-    } catch {}
-    cf.innerHTML = ok
-      ? '<p class="talk-ok">Thanks. Your comment will show up here once it has been read, usually within a day.</p>'
-      : '<p class="talk-ok bad">That did not go through. Please try again in a minute.</p>';
-  });
+  if (cf) {
+    const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k', SB = 'https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/game_comments';
+    const talk = cf.closest('.talk'), hide = new Set((cf.dataset.hide || '').split(',').filter(Boolean));
+    const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const render = rows => {
+      if (!rows.length) return;
+      let list = $('.talk-list', talk);
+      if (!list) { list = document.createElement('ol'); list.className = 'talk-list'; const e = $('.talk-empty', talk); e ? e.replaceWith(list) : talk.appendChild(list); }
+      list.innerHTML = rows.map(c => { const d = String(c.created_at).slice(0, 10); return `<li><div class="talk-h"><b>${escH(c.name)}</b><time datetime="${d}">${d}</time></div><p>${escH(c.body)}</p></li>`; }).join('');
+      const n = $('.talk-n', talk); if (n) n.textContent = `(${rows.length})`;
+    };
+    let shown = [];
+    fetch(`${SB}?select=id,name,body,created_at&slug=eq.${encodeURIComponent(cf.dataset.slug)}&order=created_at.desc&limit=200`, { headers: { apikey: K, Authorization: 'Bearer ' + K } })
+      .then(r => r.ok ? r.json() : []).then(rows => { shown = rows.filter(c => !hide.has(String(c.id)) && !COMMENT_BLOCK.test(c.name + ' ' + c.body)); render(shown); }).catch(() => {});
+    cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const el = cf.elements;
+      if (el.website.value) return;                       // honeypot: only a bot fills this in
+      const name = el.name.value.trim(), body = el.body.value.trim();
+      if (name.length < 2 || body.length < 3) return;
+      const note = $('.talk-note', cf);
+      if (COMMENT_BLOCK.test(name + ' ' + body)) { note.textContent = 'Links and rude words are not allowed. Please change your comment.'; note.classList.add('bad'); return; }
+      const btn = $('button', cf), label = btn.textContent; btn.disabled = true; btn.textContent = '\u2026';
+      let row = null;
+      try {
+        const r = await fetch(SB, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify({ slug: cf.dataset.slug, name, body }) });
+        if (r.ok) { const j = await r.json().catch(() => null); row = (Array.isArray(j) && j[0]) || { name, body, created_at: new Date().toISOString() }; }
+      } catch {}
+      if (row) { shown = [row, ...shown]; render(shown); cf.reset(); note.textContent = 'Posted. Thanks!'; note.classList.remove('bad'); }
+      else { note.textContent = 'That did not go through. Please try again in a minute.'; note.classList.add('bad'); }
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
 
   // "play a random game": pick one out of the whole catalogue
   const rnd = $('[data-random]');

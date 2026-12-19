@@ -465,12 +465,19 @@ try {
   console.log(`votes: ${Object.keys(VOTES).length} games rated`);
 } catch (e) { console.log('votes unavailable:', e.message); }
 // comments visitors left under the games: only the ones scripts/moderate-comments.mjs has cleared
-const COMMENTS = {};
+const COMMENTS = {}, COMMENTS_HIDDEN = {};
+const COMMENT_BLOCK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|xyz|ru|ly|gg|co|me|info|top|site|online|shop|app|biz)\b|fuck|shit|cunt|nigg|fagg|porn|xxx|casino|viagra|escort|bitcoin|crypto|telegram|whatsapp)/i;
 try {
   const okMap = readJSON(path.join(ROOT, 'data/comments-ok.json'), {});
   const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
   const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/game_comments?select=id,slug,name,body,created_at&order=created_at.desc&limit=5000', { headers: { apikey: K, Authorization: 'Bearer ' + K }, signal: AbortSignal.timeout(15000) });
-  if (r.ok) for (const c of await r.json()) { if (okMap[String(c.id)] === true) (COMMENTS[c.slug] = COMMENTS[c.slug] || []).push(c); }
+  // Marko 19.12.2026: comments show right away. Shown = passes the filter and not rejected by the nightly moderation.
+  // Keep COMMENT_BLOCK in step with the same regex in static/assets/app.js.
+  if (r.ok) for (const c of await r.json()) {
+    if (okMap[String(c.id)] === false) { (COMMENTS_HIDDEN[c.slug] = COMMENTS_HIDDEN[c.slug] || []).push(c.id); continue; }
+    if (COMMENT_BLOCK.test(c.name + ' ' + c.body)) continue;
+    (COMMENTS[c.slug] = COMMENTS[c.slug] || []).push(c);
+  }
   console.log(`comments: ${Object.values(COMMENTS).reduce((a, b) => a + b.length, 0)} shown on ${Object.keys(COMMENTS).length} games`);
 } catch (e) { console.log('comments unavailable:', e.message); }
 
@@ -1088,13 +1095,13 @@ function emitContent() {
       <p class="muted">${g.own ? `Made by ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)} — the team behind ${esc(cfg.name)}.${g.promo && LANG === 'en' ? ` ${g.promo}` : ''}` : `${esc(tr('Like this game? Try more'))} <a href="${cHref(main.slug)}">${esc(((catTr(main.slug) || {}).h1 || main.h1).toLowerCase())}</a> or browse the <a href="${u('/popular/')}">most played games</a> on ${esc(cfg.name)}.`}</p>
       ${(() => { const cs = COMMENTS[g.slug] || [];
         return `<section class="talk" id="comments">
-        <h2>\u{1F4AC} ${esc(tr('Comments'))}${cs.length ? ` (${cs.length})` : ''}</h2>
-        <form class="talk-form" data-comment data-slug="${esc(g.slug)}">
+        <h2>\u{1F4AC} ${esc(tr('Comments'))} <span class="talk-n">${cs.length ? `(${cs.length})` : ''}</span></h2>
+        <form class="talk-form" data-comment data-slug="${esc(g.slug)}" data-hide="${(COMMENTS_HIDDEN[g.slug] || []).join(',')}">
           <input type="text" name="name" maxlength="24" placeholder="${esc(tr('Your name'))}" aria-label="${esc(tr('Your name'))}" required>
           <textarea name="body" maxlength="800" rows="3" placeholder="${esc(tr('What did you think of this game?'))}" aria-label="${esc(tr('Your comment'))}" required></textarea>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="talk-send"><button class="btn" type="submit">${esc(tr('Post comment'))}</button>
-          <span class="talk-note">${esc(tr('Every comment is read before it appears. No links, and keep it friendly.'))}</span></div>
+          <span class="talk-note">${esc(tr('Your comment appears right away. No links, and keep it friendly: we remove anything that breaks this.'))}</span></div>
         </form>
         ${cs.length ? `<ol class="talk-list">${cs.map(c => `<li><div class="talk-h"><b>${esc(c.name)}</b><time datetime="${esc(String(c.created_at).slice(0, 10))}">${esc(String(c.created_at).slice(0, 10))}</time></div><p>${esc(c.body)}</p></li>`).join('')}</ol>`
           : `<p class="muted talk-empty">${esc(tr('No comments yet. Be the first to say something about this game.'))}</p>`}
@@ -1539,16 +1546,21 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/n
 <div class="dev-tile" data-ico="\u{1F517}"><b>No walls</b><span>Sign-up forms before play and pages full of outgoing links, two things most portals refuse.</span></div>
 </div>
 <section class="gc-review" id="review">
-<span class="eyebrow">Played by a person</span>
+<span class="eyebrow">Played by our team</span>
 <h2>Want a real review of your game?</h2>
-<p>The check above reads your page. A review is different: I play your game myself, on a computer and on a phone, and write down what works, what doesn't and what to change before you send it to Poki, CrazyGames, Playgama or any other portal.</p>
-<ul class="gc-list">
-<li>A score and an honest verdict on gameplay, controls, visuals and the first 60 seconds</li>
-<li>A short list of fixes, most important first</li>
-<li>Phone and tablet check, with what breaks and how to fix it</li>
-<li>The full technical portal check, explained</li>
-<li>Which portals fit your game and what each of them will ask for</li>
-</ul>
+<p>The check above reads your page. A review is different: our team plays your game for at least 30 minutes, in two sessions, first as a new player who has never seen it and then again on a phone. You get a report that shows your game through a player's eyes, before you send it to Poki, CrazyGames, Playgama or any other portal.</p>
+<div class="gc-grid">
+<div><b>Score and verdict</b><span>A score out of 100 with separate marks for gameplay, controls, visuals and mobile, and a straight answer: ready for portals or not yet.</span></div>
+<div><b>First-play diary</b><span>What we understood, where we got stuck, when it got fun and the exact moment a new player would quit, with timestamps.</span></div>
+<div><b>The first 10 seconds</b><span>Would a portal player stay or close the tab? What the opening shows, and what to change so it holds people.</span></div>
+<div><b>Cover, title and description</b><span>How your listing looks next to other games on a portal, scored, with a new title and description written for you.</span></div>
+<div><b>Difficulty and progression</b><span>Is the tutorial clear, does it get harder at the right pace, is there a reason to keep playing.</span></div>
+<div><b>Bugs, with steps</b><span>Every bug we hit, with how to reproduce it and a screenshot.</span></div>
+<div><b>Phone and tablet</b><span>Touch controls, orientation, loading time and frame drops on a real phone.</span></div>
+<div><b>Portal readiness</b><span>The full technical check explained, and which portals suit your game and what each will ask for.</span></div>
+<div><b>Top 5 fixes</b><span>The five changes that will make the biggest difference, most important first.</span></div>
+<div><b>Video of our playthrough</b><span>A private link to the recording of our first session, so you can watch a real player meet your game.</span></div>
+</div>
 <p class="gc-price">${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong> \u00b7 report by email within ${RV.days || 2} days${promo ? ` \u00b7 Christmas price until ${esc(new Date(RV.promoUntil + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : ''}</p>
 ${buyBtn}
 <p class="gc-note">A review is a separate service. Buying one has no effect on whether we publish your game on ${esc(cfg.name)}: <a href="${ur('/submit-game/')}">submitting a game</a> stays free and every game is judged the same way.</p>
@@ -1557,7 +1569,7 @@ ${buyBtn}
 <div class="faq-list">
 <details class="faq-item"><summary>Is the check really free?</summary><p>Yes. Use it as often as you like. It runs a few automatic checks on the first page of your game; it does not play the game.</p></details>
 <details class="faq-item"><summary>My game passed. Will it be accepted on ${esc(cfg.name)}?</summary><p>Passing means a portal can technically embed it. We still play every submitted game and only publish complete, polished games with real depth, about one in eight. Submitting is free.</p></details>
-<details class="faq-item"><summary>What do I get in a review?</summary><p>An email report written after playing your game: a verdict, the fixes that matter most, a phone check, the technical check explained and which portals suit the game. It takes up to ${RV.days || 2} days.</p></details>
+<details class="faq-item"><summary>What do I get in a review?</summary><p>Our team plays your game for at least 30 minutes on a computer and a phone. You get an email report with a score, a first-play diary with timestamps, notes on the first 10 seconds, a new title and description, bugs with steps, the top 5 fixes and a private video of our first session. It takes up to ${RV.days || 2} days.</p></details>\n<details class="faq-item"><summary>Can my game still be early or unfinished?</summary><p>Yes. A playable build is enough. The earlier you hear how a new player reacts, the cheaper it is to fix.</p></details>
 <details class="faq-item"><summary>Do you store my game link?</summary><p>The free check does not store anything. For a review we keep your link and email only to send the report.</p></details>
 </div>
 <div class="dev-end"><p>Ready? Send your game to ${esc(cfg.name)}. It's free and non-exclusive.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
