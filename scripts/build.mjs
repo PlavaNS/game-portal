@@ -1921,7 +1921,7 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
-<a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"${g.video ? ' hidden' : ''}><video${ids ? ' id="ft-pv-vid"' : ''} ${g.video ? `src="${esc(g.video)}" ` : 'hidden '}poster="${esc(im)}" muted loop playsinline autoplay preload="metadata"></video></a>
 <div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
 </article>`; };
   // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
@@ -1931,12 +1931,14 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
 <p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
 <script>
 (function(){
-  var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g)]]))).replace(/</g, '\\u003c')};
+  var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g), g.video || '']]))).replace(/</g, '\\u003c')};
   var sel=document.getElementById('ft-game');
   sel.addEventListener('change', function(){
     var d=G[sel.value]; if(!d) return;
     var img=document.getElementById('ft-pv-img'), m=document.getElementById('ft-pv-media'), t=document.getElementById('ft-pv-title');
     img.src=d[2]; img.alt=d[0]; m.href=d[4]; m.style.setProperty('--t',"url('"+d[2]+"')");
+    var v=document.getElementById('ft-pv-vid'); v.poster=d[2];
+    if(d[5]){ v.src=d[5]; v.hidden=false; img.hidden=true; v.play().catch(function(){}); } else { v.pause(); v.removeAttribute('src'); v.load(); v.hidden=true; img.hidden=false; }
     t.textContent=d[0]; t.href=d[4];
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
     document.getElementById('ft-pv-desc').textContent=d[3];
@@ -1945,8 +1947,8 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
 })();
 </script>` : '';
   const gameSelect = `<label for="ft-game"><strong>Which game?</strong></label>
-<input id="ft-find" type="search" placeholder="Type to find your game or studio" autocomplete="off" aria-label="Find your game">
-<select id="ft-game"><option value="">Choose your published game</option>${fGames.map(g => `<option value="${esc(g.slug)}">${esc(g.title)}${g.studio ? ` (${esc(g.studio)})` : ''}</option>`).join('')}</select>`;
+<div class="ft-combo"><input id="ft-find" type="search" placeholder="Type your game or studio, or pick from the list" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ft-list" aria-label="Find your game"><input type="hidden" id="ft-game" value="">
+<ul class="ft-list" id="ft-list" role="listbox" hidden>${fGames.map(g => `<li role="option" data-v="${esc(g.slug)}" data-n="${esc(g.title)}" data-s="${esc((g.title + ' ' + (g.studio || '')).toLowerCase())}"><img src="${esc(small(g.thumb || g.cover))}" alt="" width="48" height="36" loading="lazy" decoding="async"><span><b>${esc(g.title)}</b>${g.studio ? `<small>${esc(g.studio)}</small>` : ''}</span></li>`).join('')}<li class="ft-none" hidden>No published game matches. Not listed? <a href="/submit-game/">Submit it for free first</a>.</li></ul></div>`;
   // Packages (Marko 18.12.2026): Featured / Boost / Month, each with its own PayPal link (promo link while the offer runs).
   const PKGS = (FEATURED.packages || []).map(k => ({ ...k, now: PR ? (k.promoPrice || k.price) : k.price, link: (PR ? k.promoLink : k.regularLink) || '' }));
   const pkgCards = PKGS.map((k, i) => `<label class="ft-pkg"><input type="radio" name="ft-pkg" value="${esc(k.id)}"${i === 0 ? ' checked' : ''}><span class="ft-pkg-in">${k.tag ? `<em class="ft-pkg-tag">${esc(k.tag)}</em>` : ''}<b class="ft-pkg-n">${esc(k.name)}</b><span class="ft-pkg-p">${PR && k.promoPrice ? `<s>${esc(k.price)}</s> ` : ''}<strong>${esc(k.now)}</strong> <small>/ ${k.days} days</small></span><ul>${k.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></span></label>`).join('');
@@ -1967,19 +1969,19 @@ ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>'
   function label(){ var k=pk(); pay.textContent = k.l ? 'Pay '+k.p+' with PayPal or card' : 'Request '+k.n+' for '+k.p; }
   [].forEach.call(box.querySelectorAll('input[name=ft-pkg]'), function(r){ r.addEventListener('change', label); });
   label();
-  var allOpts=[].slice.call(sel.options), msg0=msg.textContent, find=document.getElementById('ft-find');
-  find.addEventListener('input', function(){
-    var q=find.value.trim().toLowerCase(), cur=sel.value;
-    sel.innerHTML='';
-    allOpts.forEach(function(o){ if(!o.value || !q || o.textContent.toLowerCase().indexOf(q)>-1) sel.appendChild(o); });
-    var hits=sel.options.length-1;
-    if (q && hits===1) { sel.selectedIndex=1; } else { sel.value=cur; if(sel.selectedIndex<0) sel.selectedIndex=0; }
-    if (sel.value!==cur) sel.dispatchEvent(new Event('change'));
-    msg.textContent = q && !hits ? 'No published game matches. Not listed? Submit it for free first.' : msg0;
-  });
+  var find=document.getElementById('ft-find'), list=document.getElementById('ft-list'), items=[].slice.call(list.querySelectorAll('li[data-v]')), none=list.querySelector('.ft-none'), act=-1, msg0=msg.textContent;
+  function vis(){ return items.filter(function(li){ return !li.hidden; }); }
+  function open(o){ list.hidden=!o; find.setAttribute('aria-expanded', o?'true':'false'); }
+  function filt(){ var q=find.value.trim().toLowerCase(), n=0; items.forEach(function(li){ var h=!q || li.dataset.s.indexOf(q)>-1; li.hidden=!h; li.classList.remove('on'); if(h) n++; }); none.hidden=n>0; act=-1; open(true); }
+  function pick(li){ sel.value=li.dataset.v; sel.dataset.name=li.dataset.n; find.value=li.dataset.n; open(false); msg.textContent=msg0; sel.dispatchEvent(new Event('change')); }
+  find.addEventListener('focus', filt);
+  find.addEventListener('input', function(){ if(sel.value && find.value!==sel.dataset.name){ sel.value=''; } filt(); });
+  find.addEventListener('keydown', function(e){ var v=vis(); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(list.hidden) filt(); v=vis(); if(!v.length) return; if(act>=0&&v[act]) v[act].classList.remove('on'); act=(act+(e.key==='ArrowDown'?1:-1)+v.length)%v.length; v[act].classList.add('on'); v[act].scrollIntoView({block:'nearest'}); } else if(e.key==='Enter'){ if(!list.hidden&&v.length){ e.preventDefault(); pick(v[act>=0?act:0]); } } else if(e.key==='Escape'){ open(false); } });
+  list.addEventListener('mousedown', function(e){ var li=e.target.closest('li[data-v]'); if(li){ e.preventDefault(); pick(li); } });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.ft-combo')) open(false); });
   pay.addEventListener('click', function(){
     if (!sel.value) { msg.textContent='Choose your game first. Not listed? Submit it for free first.'; return; }
-    var name=sel.options[sel.selectedIndex].textContent, k=pk();
+    var name=sel.dataset.name, k=pk();
     // record which game was picked, so a PayPal payment (which carries no game) can be matched by time; the amount tells the package
     try { var K='sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k'; fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/site_events',{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:'featured',slug:sel.value})}).catch(function(){}); } catch(e) {}
     var mailto='mailto:'+mail+'?subject='+encodeURIComponent(k.n+': '+name);
