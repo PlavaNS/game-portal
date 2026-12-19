@@ -1267,3 +1267,15 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .rv-fig.rv-narrow{max-width:300px}
 .rv-video{width:100%;height:auto;border-radius:12px;background:#000;display:block}
 .rv-fixes li{margin:8px 0}
+/* open Sponsored slot (19.12.2026) */
+.trio-open{background:transparent!important;border:2px dashed rgba(255,122,162,.55)!important;box-shadow:none!important}
+.trio-open-link{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px 18px;text-align:center;text-decoration:none;color:inherit;min-height:100%}
+.trio-plus{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;border:2px dashed var(--ec,#ff7aa2);color:var(--ec,#ff7aa2);font-size:46px;line-height:1;font-weight:300;transition:transform .2s,background .2s}
+.trio-open-link b{font-size:20px;line-height:1.2}
+.trio-open-link small{opacity:.8;font-size:14px}
+.trio-open-link .btn{margin-top:6px}
+.trio-open-link:hover .trio-plus{transform:scale(1.08);background:rgba(255,122,162,.12)}
+.trio-open{--ec:#ff7aa2}:root[data-theme=light] .trio-open{--ec:#be185d;border-color:rgba(190,24,93,.5)!important}
+.trio-item.trio-open,:root[data-theme=light] .trio-item.trio-open{background:transparent!important;border:2px dashed rgba(255,122,162,.55)!important}
+:root[data-theme=light] .trio-item.trio-open{border-color:rgba(190,24,93,.5)!important}
+.trio-item.trio-open:hover{border-color:var(--ec)!important}
