@@ -1,6 +1,6 @@
 // Checks every indie game's embed URL before each build (runs in CI, which can reach the developers' sites).
 // A site that forbids being framed (X-Frame-Options or CSP frame-ancestors) shows "refused to connect" inside
-// our player, so those games are played on the developer's site in a new tab instead (build.mjs reads
+// our player, so build.mjs leaves those games off the site until the site allows framing (it reads
 // data/embed-status.json). Sites that do not answer are only reported: one failed request is not proof.
 import fs from 'node:fs';
 import path from 'node:path';

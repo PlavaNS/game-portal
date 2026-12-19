@@ -390,17 +390,19 @@ const ours = readJSON(path.join(ROOT, 'data/our-games.json'), []).map(o => ({
 
 // games submitted by outside developers (data/community-games.json), embedded from their own site.
 // data/embed-status.json (scripts/check-embeds.mjs, run before every CI build) lists sites that refuse to be framed:
-// those open on the developer's site in a new tab instead of showing "refused to connect" in our player.
+// those are left off the site (see COMMUNITY_RAW) instead of showing "refused to connect" in our player.
 const EMBED_STATUS = readJSON(path.join(ROOT, 'data/embed-status.json'), {});
 // A game whose page is gone (404/410) leaves at once; one that does not answer leaves after failing on two different days.
 // Rate limits (429) never count. Hidden games become the usual retired redirect.
 const embedDead = s => { const x = EMBED_STATUS[s]; if (!x || x.status !== 'error' || /429/.test(x.reason)) return false; return /HTTP 40[4]|HTTP 410/.test(x.reason) || x.since < x.checked; };
-const COMMUNITY_RAW = readJSON(path.join(ROOT, 'data/community-games.json'), []).filter(o => !o.hidden && !embedDead(o.slug));
+// 19.12.2026 (Marko): every game must play on our own page. A game whose site refuses to be framed, or that only opens
+// on the developer's site, is not shown at all (retired redirect) until the developer sends an embeddable link.
+const COMMUNITY_RAW = readJSON(path.join(ROOT, 'data/community-games.json'), []).filter(o => !o.hidden && !o.external && !embedDead(o.slug) && EMBED_STATUS[o.slug]?.status !== 'blocked');
 const community = COMMUNITY_RAW.map(o => ({
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
-  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, external: !!o.external || EMBED_STATUS[o.slug]?.status === 'blocked', orient: o.orientation || null,
+  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, orient: o.orientation || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 // a partner feed sometimes carries the same game a developer sent us (Block Bloom, 19.12.2026): the developer's own copy wins
@@ -1036,7 +1038,7 @@ function emitContent() {
         <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="256" height="192">
         <h1>${esc(g.title)}</h1>${g.community ? `
         <p class="indie-badge">🧑‍💻 ${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
-        ${g.external ? `<a class="btn big" href="${esc(g.embed)}" target="_blank" rel="noopener">▶ ${esc(tr('Play now'))} ↗</a>\n        <p class="desk-note">${esc(tr('Opens on the developer\'s site in a new tab'))}</p>` : `<button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>`}${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
+        <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
       </div>
     </div>
     <div class="bar">

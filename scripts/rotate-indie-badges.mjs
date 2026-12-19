@@ -18,7 +18,7 @@ const days = iso => Math.floor(new Date(iso + 'T00:00:00Z').getTime() / 86400000
 
 // hidden games and games whose embed no longer answers (data/embed-status.json, written just before) never get a badge
 const embedStatus = read('data/embed-status.json', {});
-const pool = read('data/community-games.json', []).filter(g => !g.hidden && !(embedStatus[g.slug]?.status === 'error' && !/429/.test(embedStatus[g.slug].reason)));
+const pool = read('data/community-games.json', []).filter(g => !g.hidden && !g.external && embedStatus[g.slug]?.status !== 'blocked' && !(embedStatus[g.slug]?.status === 'error' && !/429/.test(embedStatus[g.slug].reason)));
 const bySlug = Object.fromEntries(pool.map(g => [g.slug, g]));
 const why = g => (g.short || g.description || `A game by ${g.studio}.`).replace(/\s+/g, ' ').trim();
 
