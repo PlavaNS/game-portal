@@ -1293,9 +1293,6 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .ft-list small{opacity:.7;font-size:13px}
 .ft-list .ft-none{padding:10px;font-size:14px}
 .ft-list [hidden]{display:none!important}
-/* homepage proof tiles: outline icons (19.12.2026) */
-.home-proof .pf-ico{display:block;width:26px;height:26px;margin:0 auto 6px;color:var(--accent,#ff4d7d);opacity:.9}
-.home-proof>a:hover .pf-ico{opacity:1}
 /* header search live list (19.12.2026) */
 .top .search{position:relative}
 .hs-list{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
