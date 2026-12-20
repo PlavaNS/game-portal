@@ -12,16 +12,17 @@ const games = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/community-games.j
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 const today = new Date().toISOString().slice(0, 10);
 
+// Browsers ignore X-Frame-Options when the page also sends CSP frame-ancestors, so that one decides first.
 function framingBlock(h) {
-  const xfo = (h.get('x-frame-options') || '').trim().toLowerCase();
-  if (xfo === 'deny' || xfo === 'sameorigin') return `X-Frame-Options: ${xfo}`;
   const csp = h.get('content-security-policy') || '';
   const fa = csp.split(';').map(s => s.trim()).find(s => /^frame-ancestors\b/i.test(s));
   if (fa) {
     const src = fa.split(/\s+/).slice(1);
     const ok = src.some(s => s === '*' || s === 'https:' || s.replace(/^https?:\/\//, '').replace(/^\*\./, '').split('/')[0] === HOST);
-    if (!ok) return `CSP ${fa}`;
+    return ok ? null : `CSP ${fa}`;
   }
+  const xfo = (h.get('x-frame-options') || '').trim().toLowerCase();
+  if (xfo === 'deny' || xfo === 'sameorigin') return `X-Frame-Options: ${xfo}`;
   return null;
 }
 
