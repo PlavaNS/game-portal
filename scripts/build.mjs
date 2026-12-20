@@ -596,7 +596,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
   <form class="search" action="${u('/search/')}" role="search">
-    <input type="search" name="q" placeholder="${esc(tr('Search games'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
+    <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
   <div class="top-r"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch light / dark mode" title="Light / dark mode"><span class="t-dark">&#127769;</span><span class="t-light">&#9728;&#65039;</span></button>
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
@@ -606,17 +606,18 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
+  <form class="drawer-search" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off"></form>
   <nav class="drawer-nav">
     <a href="${u('/')}"><i aria-hidden="true">&#127968;</i>${esc(tr('Home'))}</a>
     <a href="${u('/new/')}"><i aria-hidden="true">&#127381;</i>${esc(tr('New games'))}</a>
     <a href="${u('/popular/')}"><i aria-hidden="true">&#128293;</i>${esc(tr('Most played'))}</a>
     <a href="${ur('/our-games/')}"><i aria-hidden="true">&#11088;</i>${esc(tr('Our games'))}</a>
+    <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
     <a href="${u('/all/')}"><i aria-hidden="true">&#127918;</i>${esc(tr('All games'))}</a>
     <a href="${ur('/tags/')}"><i aria-hidden="true">&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
     <hr>
     ${activeCats.map(c => `<a href="${cHref(c.slug)}"><i aria-hidden="true">${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
     <hr>
-    <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
     <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
     <a href="${ur('/cover-check/')}"><i aria-hidden="true">&#127912;</i>Free cover check</a>
@@ -1416,6 +1417,17 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best.</small></div>
+<div class="cc-mini" id="cc-mini" hidden></div>
+<script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
+function show(html){box.hidden=false;box.innerHTML=html;}
+function check(){var u=f.value.trim();if(!u||u===last)return;last=u;if(!/^https?:/i.test(u)){box.hidden=true;return;}
+var img=new Image();img.onload=function(){var W=img.naturalWidth,H=img.naturalHeight,ar=W/H,items=[];
+items.push(W>=800&&H>=600?['ok','Size '+W+'x'+H+': sharp on every screen.']:W>=512&&H>=384?['warn','Size '+W+'x'+H+': fine, but 800x600 or more looks sharper.']:['bad','Size '+W+'x'+H+': too small, it will look blurry. Use at least 800x600.']);
+items.push(Math.abs(ar-4/3)<.06?['ok','Shape 4:3: fills the tile exactly.']:['warn','Shape is not 4:3, so the tile shows blurred side bars. A 4:3 image fills it.']);
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+show('<div class="cc-mini-t" style="--bg:url(&quot;'+esc(u)+'&quot;)"><img src="'+esc(u)+'" alt=""></div><div><b>Your cover in our grid</b><ul>'+items.map(function(i){return '<li class="cc-'+i[0]+'">'+(i[0]==='ok'?'\u2705 ':i[0]==='warn'?'\u26A0\uFE0F ':'\u274C ')+esc(i[1])+'</li>';}).join('')+'</ul><a href="${ur('/cover-check/')}" target="_blank" rel="noopener">Full cover check (contrast, borders, Poki and CrazyGames sizes) \u203A</a></div>');};
+img.onerror=function(){show('<div><b>We could not open that image.</b><ul><li>\u26A0\uFE0F Check that the link opens the image itself (it should end in .png, .jpg or .webp).</li></ul></div>');};img.src=u;}
+f.addEventListener('change',check);f.addEventListener('blur',check);})();</script>
 <div class="sg-row"><label for="sg-trailer">Trailer link (optional)</label><input id="sg-trailer" name="trailer_url" type="url" maxlength="400" placeholder="https://youtube.com/&hellip;" autocomplete="off"><small>YouTube, itch, a video file, anything. If your game gets a YouTube Short on our channel, we cut it from your trailer in our style.</small></div>
 <div class="sg-row"><label for="sg-shots">Screenshots (optional)</label><input id="sg-shots" name="shots" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Up to 3 images from the game, JPG, PNG or WebP, 2 MB each. We use them on your game page and for the cover.</small></div>
 <div class="sg-row"><label for="sg-studioabout">About your studio (optional)</label><textarea id="sg-studioabout" name="studio_about" rows="3" maxlength="600" placeholder="Who you are, where you are based, what else you have made&hellip;"></textarea><small>A few lines for your studio page on our site.</small></div>
@@ -1596,7 +1608,7 @@ ${buyBtn}
 <div class="dev-tile" data-ico="\u23F1"><b>Phones, speed and weight</b><span>Viewport tag, first response time and how heavy the first page is, because most players arrive on a phone.</span></div>
 <div class="dev-tile" data-ico="\u{1F517}"><b>No walls</b><span>Sign-up forms before play and pages full of outgoing links, two things most portals refuse.</span></div>
 </div>
-<p class="sg-check">Checking your listing too? <a href="${ur('/cover-check/')}">Run the free cover check</a>: sizes, borders, contrast and a preview next to other games.</p>
+<div class="dev-next"><p>Checking your listing too? The free cover check shows your cover at real tile size next to other games.</p><div class="dev-next-b"><a class="btn" href="${ur('/cover-check/')}">Free cover check</a></div></div>
 <aside class="sg-feature gc-teaser"><div><p class="sg-feature-k">Played by our team</p><p class="sg-feature-t">The check reads your page. A <strong>review</strong> is our team playing your game for 30+ minutes on a computer and a phone: score, first-play diary, bugs, top 5 fixes and a video of our playthrough. ${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong>.</p></div><a class="btn big" href="${ur('/game-review/')}">Get a review</a></aside>
 <h2>FAQ</h2>
 <div class="faq-list">
@@ -1630,7 +1642,7 @@ ${buyBtn}
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
 <div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${sgStudios}</b><span>independent developers</span></div>`}<div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
 <aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
-<p class="sg-check">Not sure portals can embed your build? <a href="${ur('/game-check/')}">Run the free portal check</a> first, it takes a few seconds. Want to hear how players see it? <a href="${ur('/game-review/')}">Get a review from our team</a>.</p>
+<div class="dev-next"><p>Not sure portals can embed your build? The free portal check takes a few seconds. Want to hear how players see it? Our team can review it.</p><div class="dev-next-b"><a class="btn" href="${ur('/game-check/')}">Free portal check</a><a class="ghost-cta" href="${ur('/game-review/')}">Get a review</a></div></div>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
 <p><a href="${ur('/indie-games/')}">See all ${sgIndie.length} indie games</a></p>

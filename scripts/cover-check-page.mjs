@@ -101,13 +101,13 @@ export function coverCheckBody({ esc, ur, price, neighbours }) {
     score=Math.max(0,Math.min(100,Math.round(score)));
     var cls=score>=85?'ok':score>=65?'mid':'bad',verdict=score>=85?'Ready for portals':score>=65?'Good, a few things to fix':'Needs work before portals';
     var rows=checks.map(function(c){var ic=c.status==='pass'?'\\u2705':c.status==='warn'?'\\u26A0\\uFE0F':'\\u274C';return '<li class="gc-'+c.status+'"><span class="gc-ic">'+ic+'</span><div><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div></li>';}).join('');
-    function tile(src,mine,w){return '<figure class="cc-t'+(mine?' me':'')+'" style="width:clamp('+Math.round(w*.42)+'px,'+(w>150?30:21)+'%,'+w+'px);aspect-ratio:'+W+'/'+H+'"><img src="'+src+'" alt=""></figure>';}
+    function tile(src,mine,w){return '<figure class="cc-t'+(mine?' me':'')+'" style="width:clamp('+Math.round(w*.42)+'px,'+(w>150?30:21)+'%,'+w+'px)'+(mine?';--bg:url('+src+')':'')+'"><img src="'+src+'" alt=""></figure>';}
     function grid(w,bg){var t=NB.slice(0,5).map(function(s){return tile(s,false,w);});t.splice(2,0,tile(url,true,w));return '<div class="cc-grid" style="background:'+bg+'">'+t.join('')+'</div>';}
     out.hidden=false;
     out.innerHTML='<div class="gc-score gc-'+cls+'"><b>'+score+'</b><div><strong>'+verdict+'</strong><span>'+esc(file.name)+'</span></div></div><ul class="gc-checks">'+rows+'</ul>'
-      +'<h3 class="cc-h">Next to other games</h3><p class="muted small">Yours is the one with the outline. Real tile sizes: portal grid on a computer, then on a phone.</p>'
-      +grid(170,'#11141f')+grid(170,'#f3f4f8')+grid(104,'#11141f')
-      +'<p class="muted small">On Poki the page behind the tiles is mint green:</p>'+grid(130,'#83FFE7')
+      +'<h3 class="cc-h">Next to other games</h3><p class="muted small">Yours has the pink outline. This is how game grids look on most portals (4:3 tiles): first on a computer, then on a phone. If your cover is another shape, it gets blurred side bars, like here.</p>'
+      +grid(170,'#11141f')+grid(104,'#11141f')
+      
       +'<p class="gc-next">'+(score>=85?'Looks good. <a href="${ur('/submit-game/')}">Submit your game to us</a>, free.':'Want a human verdict and a concept for a stronger cover? <a href="${ur('/game-review/')}">Get a review from our team</a>.')+'</p>';
     try{ window.gtag && gtag('event','cover_check',{score:score}); }catch(e){}
     out.scrollIntoView({behavior:'smooth',block:'start'});
