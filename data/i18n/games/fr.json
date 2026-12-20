@@ -1672,8 +1672,36 @@
   }
  },
  "soccerlat-3d-football-online": {
-  "description": "Soccer Online est un jeu de football 3D rapide que vous jouez dans votre navigateur contre d'autres joueurs en temps réel. Choisissez votre poste, entrez sur le terrain et disputez un vrai match : fautes et coups francs, penalties, corners, touches, et un arbitre qui court la diagonale. Toujours à égalité à la fin du temps réglementaire ? Place à la séance de tirs au but. Jouez de 1 contre 1 jusqu'à 11 contre 11. Il manque des joueurs ? Activez les gardiens bots et remplissez les cages. Le ballon est simulé avec soin. Donnez de l'effet à vos tirs en bougeant au moment de frapper, faites des lobs en visant avec la caméra, dribblez les défenseurs et glissez pour récupérer le ballon, mais attention au timing : un tacle tardif est une faute et l'arbitre la sanctionnera. Personnalisez votre joueur : teint de peau, designs et couleurs du maillot, short, crampons, chapeaux, votre nom et votre numéro dans le dos, ainsi que le nom de votre équipe et son sigle de trois lettres. Deux terrains : un grand stade couvert et un terrain de street foot grillagé. Passez à la vue à la première personne quand vous voulez. Jouez au clavier et à la souris, à la manette ou avec les commandes tactiles sur votre téléphone.",
-  "instructions": "Déplacement : WASD. Sprint : Maj (appuyez deux fois et maintenez pour un super sprint). Regarder autour : souris. Tirer ou passer : maintenez le clic gauche pour charger, relâchez pour frapper. Lober le ballon : clic droit. Accélération latérale avec le ballon : Q et E. Roulette avec le ballon : Espace. Passement de jambes au-dessus d'un défenseur : F. Sauter : Espace. Volée : clic gauche pendant que le ballon est en l'air. Retourné : Espace, puis clic gauche. Taper dans le ballon : appuyez sur C ; tacle glissé : maintenez C. Demander le ballon : E. Émotes : maintenez B. Chat : T. Vue à la première personne : 1. Pause : P. Sur mobile, vous disposez d'un joystick et de boutons à l'écran."
+  "description": "Soccer Online est un jeu de football 3D rapide que vous jouez dans votre navigateur contre d'autres joueurs en temps réel. Choisissez votre poste, entrez sur le terrain et disputez un vrai match : fautes et coups francs, penalties, corners, touches, et un arbitre qui suit la diagonale. Toujours à égalité à la fin du temps réglementaire ? Ça passe aux tirs au but. Jouez de 1v1 à 11v11. Il manque des joueurs ? Activez les gardiens robots et remplissez les buts. Le ballon est simulé avec soin. Courbez vos tirs en bougeant au moment de frapper, faites des lobs en visant avec la caméra, dribblez les défenseurs et glissez pour récupérer le ballon, mais attention au timing : un tacle en retard est une faute et l'arbitre la sifflera. Personnalisez votre joueur : teint, designs et couleurs du maillot, short, crampons, chapeaux, votre nom et votre numéro dans le dos, ainsi que le nom et le tag à trois lettres de votre équipe. Deux terrains au choix : un grand stade couvert et un city stade grillagé. Passez en vue à la première personne quand vous voulez. Jouez à la souris et au clavier, à la manette ou avec les commandes tactiles sur votre téléphone.",
+  "instructions": "Déplacement : WASD. Sprint : Maj (appuyez deux fois et maintenez pour un super sprint). Regarder autour : souris. Tir ou passe : maintenez le clic gauche pour charger, relâchez pour frapper. Lober le ballon : clic droit. Accélération latérale avec le ballon : Q et E. Roulette avec le ballon : Espace. Passement de jambes au-dessus d'un défenseur : F. Saut : Espace. Volée : clic gauche pendant que le ballon est en l'air. Retourné acrobatique : Espace, puis clic gauche. Contrer le ballon : appuyez sur C ; tacle glissé : maintenez C. Demander le ballon : E. Émotes : maintenez B. Chat : T. Vue à la première personne : 1. Pause : P. Sur mobile, un joystick et des boutons s'affichent à l'écran.",
+  "guide": {
+   "intro": "SoccerLat commence par un tutoriel de 20 étapes sur un terrain vide, et il vaut dix minutes de votre temps : le jeu propose bien plus de mouvements que la plupart des jeux de football en navigateur. Le bouton gauche de la souris sert à la fois à tirer et à passer. Maintenez-le pour charger, visez avec la caméra et relâchez. Le bouton droit lobe le ballon, et presque chaque geste a sa propre touche.",
+   "tips": [
+    "Maintenez Maj pour sprinter, et appuyez deux fois pour un super sprint, plus rapide, mais qui vide beaucoup plus vite la barre jaune en bas. Restez immobile un instant et votre souffle revient.",
+    "Avancez vers le ballon pour le prendre ; il colle à vos pieds. Une fois le ballon maîtrisé, Q et E font des accélérations latérales, Espace une roulette, et F passe le ballon par-dessus un défenseur.",
+    "C a deux usages : une petite pression sur la touche dégage le ballon, la maintenir lance un tacle glissé. Le contre est le choix le plus sûr près de votre propre surface, car un tacle glissé en retard est une faute.",
+    "Quand le ballon est en l'air, le bouton gauche devient une volée. Appuyez sur Espace puis sur le bouton gauche pour un retourné acrobatique.",
+    "Sans ballon, E lève la main pour demander une passe, et 1 passe en vue à la première personne."
+   ],
+   "faq": [
+    [
+     "Peut-on passer le tutoriel dans SoccerLat ?",
+     "Oui. Appuyez sur N pour passer une étape, ou sur P puis sur Leave tutorial pour revenir au menu principal."
+    ],
+    [
+     "Quelle touche sert à tirer ?",
+     "Le bouton gauche de la souris. Maintenez-le pour charger le tir et relâchez pour frapper ; une charge courte fonctionne comme une passe."
+    ],
+    [
+     "Y a-t-il une récompense si je reviens jouer ?",
+     "Oui, il y a une récompense quotidienne : 20 pièces le premier jour, qui montent à 50 au sixième jour, et une clé au septième jour."
+    ],
+    [
+     "Que se passe-t-il en cas d'égalité ?",
+     "Si le score est nul à la fin du temps réglementaire, le match se termine par une séance de tirs au but."
+    ]
+   ]
+  }
  },
  "cut-cut-game": {
   "description": "La lapine Dorote, propriétaire d'un verger, se préparait pour un événement dans son village. En inspectant ses oranges, elle remarqua que certaines d'entre elles cachaient des surprises explosives, laissées par quelqu'un. Mais elle était pressée et ne pouvait pas s'en occuper tout de suite, car elle devait préparer le jus pour l'événement. Aide-la à couper les oranges avec soin, et évite de couper les mauvais objets !",
@@ -23885,8 +23913,8 @@
   }
  },
  "block-zero": {
-  "description": "Block Zero est un jeu d'action à la troisième personne dans une ville ouverte en low-poly. Tu es un mutant cubique né de l'épidémie : chaque mur est une route vers le toit, chaque toit est une rampe de lancement. Lance-toi contre un bâtiment pour grimper directement le long de son mur, maintiens saut pour planer au-dessus des rues, enchaîne un dash en plein vol et pose-toi où tu veux. Ton tout premier mouvement est un saut depuis un toit au milieu d'une foule d'infectés. La ville compte trois zones : les quartiers résidentiels calmes, la quarantaine remplie d'infectés et la base de la société au nord. Les terminaux de la Résistance lancent de courtes missions : éliminer des infectés, traquer un témoin, détruire un nid qui riposte en trois vagues. Affaiblis un ennemi et absorbe-le pour te soigner, gagner de la biomasse et même prendre son apparence : la sécurité ne tire pas sur l'un des siens. Entre les missions, des piliers jaunes lancent des défis de médailles : des courses sur les toits à travers une série de portails et des arènes Smash de 60 secondes remplies de voitures, de drones et de tourelles. Vise le bronze, l'argent ou l'or : un recommencement n'est qu'à une pression de touche. Le défi quotidien est le même pour tout le monde, avec un twist (gravité réduite ou voitures explosives), et il conserve une série qui fait grandir ta traînée de griffes. Fonctionnalités : • Une ville ouverte en low-poly de 64 blocs, sans écrans de chargement ni murs invisibles entre les toits. • Course sur les murs, sauts en hauteur, vol plané et dashs aériens. • Combos de griffes avec visée automatique, projections en l'air et multiplicateur de score : chaque coup s'accompagne d'un arrêt de l'action, d'un secousse de caméra et d'un son qui lui est propre. • Absorbe les ennemis affaiblis pour te soigner, faire grandir ta biomasse et te déguiser. • Mauls, harpon et lancer de voitures ; une alerte de la société qui envoie escouades, drones et hélicoptère. • Un tutoriel qui commence par un saut dans la foule, puis 12 missions avec boss de nids, une poursuite de coursier, un convoi et la Source finale. • 6 parcours sur les toits et 3 arènes Smash pour le bronze, l'argent et l'or, ainsi qu'un défi quotidien avec twist et série. • 12 mutations, 18 formes, 20 capsules de données cachées, 10 succès et une récompense quotidienne. • Un menu vivant : ton mutant attend sur un toit à l'heure dorée, portant la forme que tu as choisie ; les résultats de mission s'affichent en comptant avec une fanfare, et un meilleur run décroche un \"Nouveau record\". • Jouable en paysage ou en portrait, à la souris et au clavier ou sur écran tactile ; secousse de caméra et",
-  "instructions": "1. Appuie sur \"Jouer\". Tu commences sur un toit au-dessus d'une foule d'infectés : saute au milieu d'eux. La première mission t'apprend chaque mouvement au fil de l'action : combattre avec des mauls empruntés, absorber, lancer une voiture, courir le long d'un mur et planer. 2. Déplace-toi avec ZQSD ou les flèches du clavier (sur écran tactile : le joystick dans la moitié gauche de l'écran). Maintiens Maj ou pousse le joystick au bout pour sprinter. 3. Fonce contre un mur pour le grimper. Appuie brièvement sur Espace pour un petit saut, maintiens-la pour un saut haut ; maintiens-la en l'air pour planer. Ctrl (ou le bouton Dash en l'air) lance un dash vers l'avant. 4. Le clic gauche (le bouton Attaque) frappe avec les griffes : tapote trois fois pour un combo. La caméra suit la souris après un clic sur le jeu ; sans capture de la souris, fais glisser avec le bouton droit (sur écran tactile : glisse dans la moitié droite de l'écran). 5. Un ennemi affaibli reçoit un marqueur : appuie sur E (le bouton contextuel) pour l'absorber. 6. Q (le bouton Echo) met en surbrillance les cibles de mission à travers les murs. Échap ou le bouton pause en haut à gauche met le jeu en pause. 7. Term"
+  "description": "Block Zero est un jeu d'action à la troisième personne dans une ville low-poly ouverte. Vous incarnez un mutant en forme de cube né de l'épidémie : chaque mur est une route vers le toit, chaque toit est une rampe de lancement. Foncez contre un bâtiment pour grimper directement le long de sa façade, maintenez saut pour planer au-dessus des rues, effectuez un dash en plein vol et atterrissez où vous voulez. Votre tout premier mouvement est un bond depuis un toit au milieu d'une foule d'infectés. La ville compte trois zones : les quartiers résidentiels calmes, la quarantaine pleine d'infectés et la base de la société au nord. Les terminaux de la Résistance proposent de courtes missions : éliminer les infectés, traquer un témoin, détruire un nid qui riposte en trois vagues. Affaiblissez un ennemi puis absorbez-le pour vous soigner, gagner de la biomasse et même prendre son apparence : la sécurité ne tire pas sur les siens. Entre les missions, des piliers jaunes lancent des défis de médailles : des courses sur les toits à travers une série de portails et des arènes Smash de 60 secondes remplies de voitures, de drones et de tourelles. Visez le bronze, l'argent ou l'or : un redémarrage n'est qu'à une pression de touche. Le défi quotidien est le même pour tout le monde, avec une particularité (gravité réduite ou voitures explosives) et une série qui fait grandir votre traînée de griffes. Fonctionnalités : • Une ville low-poly ouverte de 64 blocs, sans écrans de chargement ni murs invisibles entre les toits. • Course sur les murs, sauts élevés, vol plané et dashs aériens. • Combos de griffes avec visée automatique, projections et multiplicateur de score ; chaque coup déclenche un arrêt de l'action, un secousse de caméra et un son propre. • Absorbez les ennemis affaiblis pour vous soigner, gagner de la biomasse et vous déguiser. • Mauls, harpon et lancer de voitures ; une alerte de la société qui envoie des escouades, des drones et un hélicoptère. • Un tutoriel qui commence par un saut dans une foule, puis 12 missions avec boss de nids, une poursuite de coursier, un convoi et la Source finale. • 6 courses sur les toits et 3 arènes Smash pour le bronze, l'argent et l'or, plus un défi quotidien avec une particularité et une série. • 12 mutations, 18 formes, 20 capsules de données cachées, 10 succès et une récompense quotidienne. • Un menu vivant : votre mutant attend sur un toit à l'heure dorée, dans la forme choisie ; les résultats des missions s'affichent avec une fanfare, et une meilleure partie vous vaut un « Nouveau record ». • Jouez en paysage ou en portrait, à la souris et au clavier ou sur écran tactile ; tremblement de caméra et",
+  "instructions": "1. Cliquez sur « Jouer ». Vous commencez sur un toit au-dessus d'une foule d'infectés : sautez au milieu d'eux. La première mission vous apprend chaque mouvement en cours de route : combattre avec des mauls empruntés, absorber, lancer une voiture, grimper un mur et planer. 2. Déplacez-vous avec ZQSD ou les flèches directionnelles (sur écran tactile, le joystick dans la moitié gauche de l'écran). Maintenez Maj ou poussez le joystick jusqu'au bord pour sprinter. 3. Foncez contre un mur pour le grimper. Appuyez brièvement sur Espace pour un petit saut, maintenez-le pour un saut haut ; maintenez-le en l'air pour planer. Ctrl (ou le bouton Dash en l'air) lance un dash vers l'avant. 4. Le clic gauche (le bouton Attack) frappe avec les griffes ; appuyez trois fois pour un combo. La caméra suit la souris après un clic dans le jeu ; sans capture de la souris, faites glisser avec le bouton droit (sur écran tactile, faites glisser dans la moitié droite). 5. Un ennemi affaibli reçoit un marqueur : appuyez sur E (le bouton contextuel) pour l'absorber. 6. Q (le bouton Echo) met en évidence les cibles de mission à travers les murs. Échap ou le bouton pause en haut à gauche met le jeu en pause. 7. Term"
  },
  "sunny-farm-match-3": {
   "description": "Sunny Farm est un puzzle match-3 cosy avec 500 niveaux répartis sur cinq grands mondes : votre ferme familiale, un voyage dans les fermes de 10 pays, la Forêt magique, les Îles du ciel et la toute nouvelle Vallée du Soleil doré. Échangez des fruits voisins, alignez-en trois ou plus et déclenchez des combos explosifs. Chaque niveau a son propre objectif : récolter des cultures, dégager du foin, des caisses, des mauvaises herbes, de la glace et des chaînes, déterrer du gazon, faire tomber des paniers, attraper des lucioles, souffler un moulin à vent jusqu'à la girouette, et dans la vallée, dénouer des rubans de fête et cuire des gâteaux en couches. Au programme : • 500 niveaux et 50 chapitres sur une carte vivante : la ferme au fil des saisons, 10 pays de la Hollande à la Laponie, la Forêt magique, les Îles du ciel et la Vallée du Soleil doré • Nouveauté dans la vallée : des rubans de fête avec des nœuds et des gâteaux qui cuisent directement sur le plateau — génoise, crème, baies, bougies et une explosion de feux d'artifice • 14 amis serviables : hibou, renard, hérisson, l'agneau des nuages et les nouveaux hamster, paon, castor et faon • Pièces spéciales : râteau, ruche, tonneau et l'arrosoir magique. Échangez deux pièces spéciales et elles explosent toutes les deux ! • Le Manoir : gagnez des planches grâce à vos victoires et reconstruisez des parcelles, de la Clairière des fées au Château dans les nuages en passant par le Jardin de thé et le Palais du triomphe • Albums de cartes postales pour les cinq mondes, avec un cadeau pour chaque carte • Festival de la citrouille : attrapez des lanternes de citrouille sur le plateau et ouvrez des coffres de fête • Votre propre jardin avec des récoltes dorées, une chasse aux trésors, une traversée de grenouilles, une tirelire, une foire hebdomadaire, des commandes quotidiennes et une roue de la fortune • 10 bonus : marteau, pelle, dynamite, fourche, panier, essaim d'abeilles, tuyau d'arrosage, lanterne, tempête et feux d'artifice • Chaque terre a sa propre musique. Gratuit, sans inscription. Fonctionne sur téléphone, tablette et ordinateur.",
@@ -102249,8 +102277,8 @@
   }
  },
  "offshore-jeep-race-3d": {
-  "description": "Offshore Stunt Racing Game 4x4 Jeep Racing simulator est un immense jeu de conduite de véhicules 4x4 (Jeep) en monde ouvert. Partez en Offshore et conduisez de solides Jeep 4x4 pour réaliser d'incroyables cascades folles. Rejoignez le meilleur jeu de conduite de Jeep 4X4 au monde sur les routes de montagne, d'une station de colline à une autre Extreme Hill. Profitez du rallye de conduite Jeep 4X4 en forêt et en montagne, ainsi que de la conduite de Jeep dans l'eau et la boue, avec la meilleure physique de moteur de Jeep dans ce simulateur et ces épreuves de piste en terre 4x4 en forêt. Ce jeu de course Jeep 4X4 Xtreme hors route en 3D propose une variété étonnante de véhicules 4x4 à moteur Nitro haute puissance, comme Ultra Mountain Hammer deluxe, le luxueux SUV 4X4 Prado, Safari Forest 4X4 jeep, Car Monster 4x4 climber, SUV Range XV Rover, etc. Une expérience de conduite palpitante Offshore 4X4 Xtreme Jeep Racing 3D vous offre un plaisir de conduite intense. Vous avez l'impression de rouler dans un mélange de jungle russe, de piste cahoteuse du métro londonien et de jungle offshore brésilienne. Offshore 4X4 Xtreme Jeep Racing 3D est vraiment amusant pour les joueurs du monde entier. Le Jeep cargo 4X4 Pak Asia est très intéressant pour les Offshore Crazy Rides. Pendant la conduite, vous devez franchir les différents obstacles de la jungle et le cimetière des voitures 4X4. Le Hummer 4X4 Offshore roule sur des routes très dangereuses, pleines de montées et de descentes délicates dans les zones de jungle montagneuse. Les zones de transport et de Jeep sont introuvables, donc vous ne pouvez pas vous arrêter, et vous arrivez aussi sur la piste de conduite Jeep 4X4 Offshore. Conduisez prudemment le camion 4X4 sur l'Offshore. Pilotez ces meilleurs modèles de Jeep 4x4 et profitez de l'environnement sensationnel, mais il est presque impossible de conduire votre Jeep 4X4 sur la route de montagne. Offshore 4X4 Xtreme Jeep Racing 3D propose les fonctionnalités suivantes : - Sélection de différentes Jeep - Niveaux uniques et difficiles - Contrôle facile et fluide - Explorez l'environnement aventureux d'Offshore - Effets sonores cool - Gameplay palpitant - ATH complet incluant régime moteur, rapport et vitesse. - Simulation ABS, TC et ESP. Vous pouvez aussi les désactiver ! - Explorez un environnement en monde ouvert détaillé. - Dégâts réalistes sur les voitures. Percutez votre voiture ! - Physique de conduite précise. - Contrôlez votre voiture avec les flèches. - Plusieurs caméras différentes.",
-  "instructions": "Contrôles au clavier"
+  "description": "Offshore Stunt Racing Game 4x4 Jeep Racing simulator est un jeu de conduite de jeep 4x4 dans un immense monde ouvert. Partez Offshore et conduisez des jeeps 4x4 robustes pour réaliser des cascades folles et spectaculaires. Rejoignez le meilleur jeu de conduite de jeep 4X4 au monde sur les routes de montagne, d'une station de colline à l'autre, sur Extreme Hill. Profitez du rallye en jeep 4x4 dans la forêt et les montagnes, ainsi que de la conduite en jeep dans l'eau et la boue, avec la meilleure physique de moteur de jeep dans ce simulateur de conduite forestière et de piste de terre 4x4. Ce jeu de course de jeep Off road 4X4 Xtreme 3D vous propose une variété incroyable de véhicules 4x4 à moteur nitro puissant, comme Ultra Mountain Hammer deluxe, le SUV de luxe 4X4 Prado, Safari Forest 4X4 jeep, Car Monster 4x4 climber, SUV Range XV Rover, etc. Une expérience de conduite palpitante : Offshore 4X4 Xtreme Jeep Racing 3D vous offre des sensations de conduite intenses. Vous avez l'impression de rouler à travers un mélange de jungle russe, de piste cahoteuse de métro londonien et de jungle offshore brésilienne. Offshore 4X4 Xtreme Jeep Racing 3D est un vrai plaisir pour les joueurs du monde entier. Le camion de transport 4X4 Pak Asia est très intéressant pour les Offshore Crazy Rides. Pendant la conduite, vous devez franchir les différents obstacles de la jungle et le cimetière de voitures 4X4. Le Hummer 4X4 Offshore roule sur des routes de montagne très dangereuses, pleines de montées et descentes délicates dans les zones de jungle. Les aires de transport et de jeep sont introuvables, vous ne pouvez donc pas vous arrêter, et vous arrivez aussi sur la piste de conduite 4X4 Offshore. Conduisez prudemment le camion 4X4 sur l'Offshore. Pilotez ces meilleurs modèles de jeep 4x4 et profitez de l'environnement sensationnel, mais il est presque impossible de conduire votre jeep 4X4 sur cette route de montagne. Offshore 4X4 Xtreme Jeep Racing 3D propose les fonctionnalités suivantes : - Choix de différentes jeeps - Niveaux uniques et stimulants - Contrôles faciles et fluides - Explorez l'aventure dans l'environnement Offshore - Effets sonores cool - Gameplay palpitant - HUD complet et réaliste, avec régime moteur, rapport de vitesse et vitesse. - Simulation ABS, TC et ESP. Vous pouvez aussi les désactiver ! - Explorez un environnement de monde ouvert détaillé. - Dégâts réalistes sur la voiture. Percutez votre véhicule ! - Physique de conduite précise. - Contrôlez votre voiture avec les flèches. - Plusieurs caméras différentes.",
+  "instructions": "Conduisez avec les touches fléchées : Haut pour accélérer, Bas pour freiner et reculer, Gauche et Droite pour diriger."
  },
  "pixel-dino-run": {
   "description": "Pixel Dino Run est un jeu amusant de course et de saut, plus vous marquez de points, plus le dinosaure court vite. [Comment jouer] Touchez l'écran pour faire sauter le dinosaure et, lorsque le dinosaure est en hauteur, vous pouvez toucher l'écran pour le faire redescendre rapidement au sol.",
@@ -294115,8 +294143,37 @@
   }
  },
  "ornament-cascade": {
-  "description": "Ornament Cascade transforme un sapin de Noël en tableau à chevilles. Vous visez depuis l'Étoile en haut et lancez des ornements à travers les branches, en allumant les Crimson Star Baubles pour des multiplicateurs de tir, en enchaînant les Emerald Pine Bulbs, en faisant sonner les Golden Bells, en rebondissant sur les Candy Cane Bumpers, en brisant les Ice Crystals et en ouvrant les Mystery Gift Boxes pour des multi-billes ou des tirs gratuits. Chacun des huit niveaux a un objectif de score. Atteignez-le et vous accédez à l'Atelier, où vous choisissez une relique gratuite, comme Echo Chime ou Last-Shot Miracle, et dépensez vos Tinsel Coins pour de nouveaux types de tirs comme le Split-Star ou le Tinsel Bomb. Le mode Classique, un Sapin du jour et un mode sans fin suivent.",
-  "instructions": "Déplacez la souris, faites glisser ou utilisez les touches fléchées pour viser, puis cliquez, appuyez sur Espace ou Entrée pour tirer. Appuyez sur S pour passer à l'ornement suivant. Touchez l'écran ou appuyez sur Espace en plein vol pour déclencher un tir spécial. F double la vitesse."
+  "description": "Ornament Cascade transforme un sapin de Noël en tableau à pions. Vous visez depuis l'Étoile au sommet et lâchez des ornements à travers les branches, en allumant les Crimson Star Baubles pour des multiplicateurs de tir, en enchaînant les Emerald Pine Bulbs, en faisant sonner les Golden Bells, en rebondissant sur les Candy Cane Bumpers, en brisant les Ice Crystals et en ouvrant les Mystery Gift Boxes pour des multi-balles ou des tirs gratuits. Chacun des huit niveaux a un objectif de score. Atteignez-le et vous passez à l'Atelier, où vous choisissez une relique gratuite, comme Echo Chime ou Last-Shot Miracle, et dépensez vos Tinsel Coins pour de nouveaux types de tirs comme le Split-Star ou le Tinsel Bomb. Le Classic Run, un Daily Tree et un mode infini suivent.",
+  "instructions": "Déplacez la souris, faites glisser ou utilisez les flèches du clavier pour viser, puis cliquez, appuyez sur Espace ou Entrée pour tirer. Appuyez sur S pour passer à l'ornement suivant. Touchez l'écran ou appuyez sur Espace en plein vol pour déclencher un tir spécial. F double la vitesse du jeu.",
+  "guide": {
+   "intro": "Ornament Cascade est un jeu de tableau à pions de Noël avec une touche roguelite. Vous lancez des ornements depuis l'Étoile au sommet d'un sapin couvert de pions lumineux, et chaque niveau a un objectif de score (le premier, le Cozy Living Room, demande 1 800 points avec 8 tirs). Atteignez-le et vous allez à l'Atelier pour choisir une relique et acheter de nouveaux types d'ornements avant le prochain des huit niveaux.",
+   "tips": [
+    "Votre premier tir peut suffire à franchir le niveau un s'il descend au milieu du sapin ; le nôtre a obtenu 2 550 points contre l'objectif de 1 800, donc inutile de paniquer si vous ne visez pas parfaitement au début.",
+    "Les Crimson Star Baubles ajoutent +0,25x à votre multiplicateur de tir et les Golden Bells +0,5x. Visez les groupes de ces objets tôt dans un niveau pour que les tirs suivants rapportent davantage.",
+    "Les Ice Crystals se brisent et allument les pions autour d'eux, et les Mystery Gift Boxes donnent une Multi-Ball, un Giant Ornament ou un Free Shot. Elles méritent un visée dédiée.",
+    "Les tirs restants à la fin d'un niveau rapportent des Tinsel Coins (8 tirs restants ont donné +20). Des reliques comme Stocking Stuffer rendent les tirs restants encore plus rentables.",
+    "À l'Atelier, vous obtenez une relique gratuite (par exemple Echo Chime, Last-Shot Miracle ou Stocking Stuffer) et pouvez acheter un Split-Star ou un Tinsel Bomb pour votre carquois avec vos pièces.",
+    "Appuyez sur S pour passer à l'ornement suivant de votre carquois et sur F pour doubler la vitesse du jeu une fois que vous connaissez un niveau."
+   ],
+   "faq": [
+    [
+     "Combien y a-t-il de niveaux ?",
+     "Huit dans un Classic Run, avec un mode infini une fois terminé, ainsi qu'un Daily Tree."
+    ],
+    [
+     "Ça ressemble à Peggle ?",
+     "Il repose sur la même idée de tableau à pions où l'on vise et lâche, mais ajoute des reliques, une boutique et une structure de partie entre les niveaux."
+    ],
+    [
+     "Que sont les reliques ?",
+     "Des améliorations gratuites que vous choisissez après chaque niveau et qui se cumulent, comme des Golden Bells qui sonnent deux fois ou votre dernier tir qui rapporte trois fois plus."
+    ],
+    [
+     "Est-ce gratuit ?",
+     "Oui, il est gratuit dans le navigateur."
+    ]
+   ]
+  }
  },
  "timeloop-temporal-fracture": {
   "description": "TIMELOOP: Temporal Fracture est un jeu de réflexion en vue de dessus construit autour d'une boucle de 60 secondes. Dans le premier secteur, Laboratory Zero, vous guidez un petit robot jusqu'au terminal T1 pour débloquer la sortie avant la fin du temps. Les salles suivantes demandent plusieurs actions en même temps : vous enregistrez une partie, laissez la boucle se réinitialiser, et votre tentative précédente rejoue sous forme d'écho temporel qui maintient un interrupteur ou ouvre une porte pendant que vous allez ailleurs. Une esquive et une capacité de vision temporelle vous aident à planifier vos trajets. La campagne comprend six mondes et 60 secteurs, avec des modes contre-la-montre, sans fin et bac à sable, ainsi que des déblocages cosmétiques et des améliorations.",
@@ -295600,6 +295657,261 @@
     [
      "Que se passe-t-il si je gagne un combat ?",
      "Si vous remportez le combat bop d'une minute, vous prenez sa bannière pour vous."
+    ]
+   ]
+  }
+ },
+ "why-me": {
+  "description": "Why Me?! est un jeu d'arcade de bureau à une main dans un style cartoon coloré. Les collègues sont assis à leur bureau et certains arrêtent discrètement de travailler : tapez sur les tire-au-flanc pour que le bureau continue de tourner, mais laissez tranquilles ceux qui bossent vraiment, sinon votre réputation baisse. Une jauge de stress monte en permanence, le directeur patrouille dans la pièce et vous lâche des piles de paperasse, et les combos font grimper votre score. Il y a un court shift d'entraînement, une longue série de niveaux qui vous font gravir les échelons, et un mode Heures sup infinies avec classement. Vous choisissez un pseudo et un personnage avant le premier shift.",
+  "instructions": "Tapez sur les collègues qui flemmardent et laissez ceux qui travaillent seuls. Surveillez vos barres de stress et de réputation, esquivez le patron et ses paperasses, et enchaînez les bons clics pour faire des combos. Terminez les niveaux pour être promu, ou essayez les Heures sup infinies.",
+  "guide": {
+   "intro": "Why Me?! est un jeu d'arcade de bureau à une main où vous tapez sur les collègues qui flemmardent et laissez tranquilles ceux qui bossent. Gardez vos barres de réputation et de stress sous contrôle pendant que vous grimpez les échelons.",
+   "tips": [
+    "Regardez chaque collègue avant de taper et ne frappez que ceux qui ont arrêté de travailler. Un mauvais clic coûte de la réputation, alors ralentissez quand le bureau se remplit.",
+    "Comme le stress monte en permanence, n'attendez pas que la jauge soit haute pour agir. Éliminez les tire-au-flanc régulièrement pour garder le bureau sous contrôle.",
+    "Gardez un œil sur le trajet du directeur à travers la pièce pour anticiper où la paperasse risque de tomber avant qu'elle ne vous tombe dessus. Rester attentif à ses déplacements vous évite de vous faire surprendre.",
+    "Construisez des combos en enchaînant les bons clics d'affilée, car ils font grimper votre score rapidement. Une seule erreur casse le rythme, donc concentrez-vous d'abord sur la précision.",
+    "Profitez du court shift d'entraînement pour apprendre à repérer les tire-au-flanc avant d'atteindre les niveaux plus longs. Une fois que vous connaissez les indices, la série de promotions devient beaucoup plus facile à gérer."
+   ],
+   "faq": [
+    [
+     "Que se passe-t-il si je tape sur un collègue qui travaille encore ?",
+     "Vous perdez de la réputation si vous tapez sur quelqu'un qui est occupé, donc ne tapez que sur les personnes qui ont arrêté de travailler. Surveillez bien votre barre de réputation après chaque clic."
+    ],
+    [
+     "Comment gérer le directeur et sa paperasse ?",
+     "Le directeur patrouille dans la pièce et vous lâche des piles de paperasse, donc gardez toujours un œil sur sa position. L'esquiver tout en continuant à taper sur les tire-au-flanc fait partie du fait de tenir le coup pendant le shift."
+    ]
+   ]
+  }
+ },
+ "blob-arena": {
+  "description": "Blob Arena est un jeu d'arène solo où il faut grandir. Votre blob suit la souris ou votre doigt sur un grand terrain rempli d'orbes lumineuses et de blobs rivaux, chacun avec un nom et une taille affichés dans le classement en direct. Tout ce qui est plus petit que vous peut être mangé, tout ce qui est plus gros vous mangera, et une barre en haut indique exactement où se situe cette limite. Les orbes dorées et super orbes valent plus, les bonus donnent de la vitesse, un bouclier ou un aimant, le boost consomme de la masse pour un sprint et l'éjection lâche de la nourriture. Vous disposez de trois coups par partie, les pièces sont conservées pour une boutique, et 100 niveaux vous attendent.",
+  "instructions": "Déplacez-vous avec la souris ou faites glisser le doigt sur les écrans tactiles. Mangez des orbes et des blobs plus petits pour grandir, et fuyez les plus gros. Maintenez Shift ou touchez BOOST pour foncer, appuyez sur E ou EJECT pour lâcher de la masse. Récupérez les bonus et dépensez vos pièces dans la boutique.",
+  "guide": {
+   "intro": "Blob Arena est un jeu de croissance solo où vous déplacez un blob sur un grand terrain, en mangeant des orbes et des blobs plus petits tout en évitant les rivaux plus gros. La barre de taille en haut indique précisément quels blobs vous pouvez manger en toute sécurité.",
+   "tips": [
+    "Jetez un œil à la barre de taille en haut avant chaque mouvement, car elle indique précisément quels rivaux vous pouvez manger et lesquels vous mangeront.",
+    "Mangez d'abord les petites orbes et les blobs plus petits à proximité pour grandir régulièrement, et ne visez les cibles plus grosses que lorsque vous êtes clairement au-dessus de la limite.",
+    "Utilisez BOOST pour vous échapper rapidement ou atteindre une cible, et non pour les longues poursuites, car il consomme la masse dont vous avez besoin pour rester gros.",
+    "Vous n'avez que trois coups par partie, donc contournez les gros blobs par un chemin plus large au lieu de passer tout près d'eux. Si vous aimez les jeux où vous affrontez d'autres joueurs, essayez [[multiplayer-games|plus de jeux avec d'autres joueurs]] pour un autre défi.",
+    "Dépensez les pièces collectées dans la boutique entre les parties afin que chaque nouvelle tentative commence avec un équipement plus solide."
+   ],
+   "faq": [
+    [
+     "Comment savoir si un blob peut être mangé en toute sécurité ?",
+     "Comparez sa taille à la vôtre grâce au classement en direct et à la barre en haut de l'écran. Tout ce qui est plus petit que vous peut être mangé, et tout ce qui est plus gros vous mangera."
+    ],
+    [
+     "Quand faut-il utiliser EJECT ?",
+     "Utilisez EJECT pour lâcher de la masse lorsque vous devez gérer votre taille, par exemple pour nourrir votre propre trajectoire ou vous alléger. Rappelez-vous que la masse lâchée réduit votre taille."
+    ]
+   ]
+  }
+ },
+ "drift-lot": {
+  "description": "DRIFT LOT est un jeu d'arcade de drift en 3D au look néon et aux formes massives. Vous lancez une glissade, la maintenez pour accumuler un multiplicateur de combo, puis redressez la voiture pour encaisser les points avant de toucher un mur et de perdre la chaîne. Il existe six modes, du Free Run de 90 secondes au Time Attack, en passant par Checkpoint Rush, Elimination contre un rival, un Knockout à huit voitures et Rush dans un trafic dense. Douze circuits se débloquent au fil de la progression, à commencer par les rues nocturnes de Neon District, et quatorze voitures attendent dans le garage. Une carrière, un écran de statistiques, trois niveaux de difficulté et le boost NOS complètent le tout.",
+  "instructions": "W ou Haut pour accélérer, S ou Bas pour freiner, A/D ou les flèches pour diriger, Espace pour le drift au frein à main, Maj pour le NOS. Sur téléphone, utilisez les boutons à l'écran pour les gaz, le frein, la direction et le NOS. Encaissez votre combo de drift avant de heurter un mur.",
+  "guide": {
+   "intro": "DRIFT LOT est un jeu d'arcade de drift en 3D au look néon. Glissez dans les rues nocturnes, accumulez un multiplicateur de combo et encaissez vos points avant qu'un mur ne mette fin à la chaîne.",
+   "tips": [
+    "Faites de petites corrections de direction pendant la glissade, car le combo ne grandit que tant que le drift reste stable.",
+    "Redressez la voiture et encaissez vos points dès qu'un virage est sans danger, car un seul contact avec un mur fait perdre toute la chaîne.",
+    "Commencez par Free Run : ses 90 secondes sont idéales pour apprendre le ressenti du frein à main et de la direction avant de vous attaquer à Time Attack ou Knockout. Si vous voulez ensuite plus de glisse, découvrez [[drift-games|d'autres jeux de drift]].",
+    "Gardez le NOS pour les passages où vous avez déjà le contrôle, afin qu'il ne vous pousse pas dans un mur au milieu d'un combo."
+   ],
+   "faq": [
+    [
+     "Comment lancer un drift et le maintenir ?",
+     "Maintenez Espace pour le drift au frein à main et utilisez A/D ou les flèches directionnelles pour diriger. Gardez la glissade stable plutôt que de trop tourner le volant, afin de rester en piste assez longtemps pour accumuler le combo."
+    ],
+    [
+     "Que se passe-t-il si je heurte un mur ?",
+     "Vous perdez la chaîne de combo que vous étiez en train de construire. Encaissez vos points avant de toucher un mur pour conserver votre progression."
+    ]
+   ]
+  }
+ },
+ "honey-bear-house": {
+  "description": "Honey Bear House est un jeu de puzzle match-3 à l'ambiance chaleureuse de livre d'histoires. Échangez des fraises, des myrtilles, des étoiles et des feuilles pour former des rangées de trois éléments ou plus, et atteignez l'objectif de chaque niveau, comme collecter 17 myrtilles, avant de manquer de coups. Les combinaisons plus grandes laissent derrière elles des pièces spéciales comme des fusées et de la dynamite, les boosters se débloquent à partir du niveau 5, et chaque victoire rapporte des pièces. Toby l'ours et son ami Squeaky la souris dépensent ces pièces en meubles, si bien que le petit chalet se remplit au fil des étapes.",
+  "instructions": "Maintenez et faites glisser une pièce sur une case voisine pour les échanger. Alignez trois éléments identiques ou plus pour les éliminer et atteignez l'objectif affiché en haut avant que vos coups ne soient épuisés. Utilisez les récompenses pour décorer la maison.",
+  "guide": {
+   "intro": "Honey Bear House est un puzzle match-3 à l'ambiance douillette de livre d'histoires. Échangez des pièces voisines pour aligner des combinaisons, atteignez l'objectif de chaque niveau et utilisez vos pièces pour meubler le chalet de Toby et Squeaky.",
+   "tips": [
+    "Avant chaque échange, vérifiez l'objectif en haut et le nombre de coups restants. Choisissez d'abord les combinaisons qui vous rapprochent de l'objectif.",
+    "Essayez de réaliser de plus grandes combinaisons quand vous le pouvez. Elles laissent derrière elles des pièces spéciales comme des fusées et de la dynamite, qui peuvent vous aider à libérer davantage le plateau.",
+    "Les boosters se débloquent à partir du niveau 5, alors surveillez bien le plateau dans les premiers niveaux et familiarisez-vous avec les combinaisons de base avant leur arrivée.",
+    "Si vous aimez les puzzles d'échange et d'alignement, vous pouvez en trouver d'autres dans notre collection de [[match-3-games|jeux de puzzle à associer]].",
+    "Dépensez vos pièces en meubles dès que vous en avez les moyens, car chaque victoire enrichit le chalet et vous donne une raison de continuer à progresser."
+   ],
+   "faq": [
+    [
+     "Comment gagner un niveau ?",
+     "Atteignez l'objectif affiché en haut de l'écran, comme collecter 17 myrtilles, avant de manquer de coups."
+    ],
+    [
+     "Comment échanger les pièces ?",
+     "Maintenez et faites glisser une pièce sur une case voisine. Alignez trois éléments identiques ou plus pour les retirer du plateau."
+    ]
+   ]
+  }
+ },
+ "realmz-io": {
+  "description": "Realmz.io est un jeu de plateforme multijoueur en ligne où tout le monde partage le même monde. Vous choisissez un nom et apparaissez dans le Main Realm sous la forme d'un petit héros rond, puis vous courez, sautez et vous élancez sur des falaises enneigées et d'autres biomes, en combattant monstres, boss et autres joueurs pour gagner de l'expérience. En montant de niveau, vous pouvez choisir une voie de classe comme Swordsman, Archer ou Magician, et chacune évolue à travers plus de vingt armes. Un serveur Arena séparé accueille les combats 1v1 et les mini-jeux en groupe, et il existe des missions, des pièces, des cosmétiques, des clans et un classement mondial. Les invités peuvent jouer sans compte.",
+  "instructions": "A/D pour se déplacer, W pour sauter, Espace pour foncer, clic gauche ou O pour attaquer, E pour l'attaque automatique, clic droit ou I pour la furtivité, Entrée pour discuter. Vainquez monstres et joueurs pour monter de niveau et choisir les évolutions d'armes.",
+  "guide": {
+   "intro": "Realmz.io est un jeu de plateforme multijoueur en ligne où vous courez, sautez et combattez monstres, boss et autres joueurs dans un monde partagé. Les invités peuvent commencer à jouer sans compte.",
+   "tips": [
+    "Utilisez Espace pour franchir les trous sur les falaises enneigées, et combinez-le avec des sauts pour atteindre des rebords plus hauts ou fuir un combat.",
+    "Choisissez votre voie de classe avec soin lorsque vous montez de niveau, car chacune évolue à travers plus de vingt armes. Restez sur une seule voie pour que vos améliorations se complètent.",
+    "Variez vos cibles. Les monstres et les boss vous rapportent de l'expérience tout comme les autres joueurs, vous pouvez donc continuer à monter de niveau en attendant un bon combat 1v1.",
+    "Essayez la furtivité (clic droit ou I) pendant les combats difficiles pour voir quand elle vous aide à vous éclipser, et gardez vos attaques pour les moments où vous avez l'avantage.",
+    "Si vous aimez les duels, entraînez-vous sur le serveur Arena avec [[multiplayer-games|plus de jeux multijoueurs contre des joueurs]] avant d'affronter d'autres joueurs dans le Main Realm."
+   ],
+   "faq": [
+    [
+     "Quel est l'objectif principal de Realmz.io ?",
+     "Vainquez monstres et joueurs pour gagner de l'expérience, monter de niveau et choisir les évolutions d'armes de votre classe."
+    ],
+    [
+     "Quelles touches utiliser pour attaquer ?",
+     "Le clic gauche ou O attaque, et E active l'attaque automatique. Choisissez la configuration qui vous semble la plus confortable."
+    ]
+   ]
+  }
+ },
+ "warehouse": {
+  "description": "Warehouse est un jeu de survie à la première personne dans un entrepôt sans fin rempli d'étagères et de caisses fragiles. Chaque jour en jeu, vous disposez de quelques minutes pour construire : caisses, murs, plateformes, tables, étagères, tonneaux et lampes s'assemblent pour barricader un endroit sûr. À la tombée de la nuit, quelque chose se met à traquer dans les allées, et vous tenez bon avec un pistolet jusqu'au matin. Le monde est partagé en ligne, donc le compteur de jours continue entre les sessions, et les meilleurs survivants sont classés selon leurs points et le nombre de jours tenus. Vous pouvez jouer en invité avec un simple pseudo, sur PC ou sur téléphone.",
+  "instructions": "Sur PC, cliquez sur l'écran pour regarder autour avec la souris, déplacez-vous avec WASD, cliquez pour tirer et appuyez sur R pour recharger. Passez de Pistol à Build et Move avec les touches 1, 2 et 3. Construisez un abri pendant la journée et survivez à la nuit.",
+  "guide": {
+   "intro": "Warehouse est un jeu de survie à la première personne où vous construisez un abri le jour et repoussez un chasseur la nuit. Votre compteur de jours partagé continue entre les sessions, donc chaque partie compte.",
+   "tips": [
+    "Préparez votre endroit sûr avant que le minuteur de la journée ne soit presque écoulé, car vous n'avez que quelques minutes pour placer caisses, murs et autres pièces. Choisir une zone petite et facile à défendre permet de finir plus vite avant la nuit. Si vous aimez planifier sous pression du temps, vous pourriez aussi apprécier d'autres [[building-games|jeux de construction et de crafting]].",
+    "Utilisez des murs et d'autres pièces plus solides pour les côtés de votre abri qui font face aux allées, et gardez les caisses fragiles à l'écart des endroits les plus exposés.",
+    "Passez de Pistol à Build et Move avec les touches 1, 2 et 3 pour changer d'outil rapidement dès que quelque chose apparaît.",
+    "Rechargez avec R pendant les moments calmes plutôt qu'au milieu d'une poursuite, pour être prêt à tirer quand le chasseur s'approche.",
+    "Vérifiez votre abri au début de chaque journée et comblez les trous, car le compteur de jours avance entre les sessions et la nuit n'attendra pas."
+   ],
+   "faq": [
+    [
+     "Comment regarder autour de moi et me déplacer sur PC ?",
+     "Cliquez sur l'écran pour regarder autour avec la souris et déplacez-vous avec les touches WASD."
+    ],
+    [
+     "Quelles touches permettent de passer du tir à la construction ?",
+     "Appuyez sur 1 pour Pistol, 2 pour Build et 3 pour Move. Utilisez Build pendant la journée et Pistol quand la nuit tombe."
+    ]
+   ]
+  }
+ },
+ "mountain-trail-tiles": {
+  "description": "Mountain Trail Tiles est un puzzle d'association détendu aux teintes vertes douces et aux tons de bois. Chaque sentier est une pile de tuiles en bois superposées, représentant des cerfs, des pins, des nuages, des vagues, des feuilles et des cloches, et seules les tuiles du dessus peuvent être choisies. Chaque tuile que vous touchez tombe dans un plateau à sept emplacements ; trois tuiles identiques s'éliminent automatiquement, mais si le plateau se remplit, le sentier est terminé. Les tuiles recouvertes restent plus sombres tant qu'elles ne sont pas dégagées, donc l'astuce consiste à planifier la prochaine paire à libérer. Annuler et Mélanger vous sortent des situations difficiles, et un court tutoriel vous guide à travers le premier sentier.",
+  "instructions": "Touchez une tuile libre au sommet de la pile pour la déplacer dans le plateau. Trois tuiles identiques dans le plateau s'éliminent. Ne laissez pas les sept emplacements se remplir. Utilisez Annuler ou Mélanger lorsque vous êtes bloqué.",
+  "guide": {
+   "intro": "Mountain Trail Tiles est un puzzle d'association paisible avec des tuiles en bois empilées en couches. Vous ne pouvez choisir que les tuiles du dessus, et le plateau compte sept emplacements, donc chaque choix compte.",
+   "tips": [
+    "Avant de toucher une tuile, vérifiez quelles tuiles recouvertes seraient libérées en retirant une tuile du dessus, car ouvrir la bonne paire vous donne souvent le plus de nouvelles options.",
+    "Essayez d'ajouter des tuiles qui correspondent à celles déjà présentes dans le plateau, pour que trois identiques s'éliminent plus vite et libèrent des emplacements.",
+    "Évitez de placer dans le plateau des tuiles isolées de nombreux types différents, car cela remplit rapidement les emplacements sans moyen de les vider. Si vous aimez les puzzles de tuiles superposées comme celui-ci, la collection de [[mahjong|jeux de tuiles mahjong]] propose d'autres jeux dans le même style.",
+    "Gardez Annuler pour quand le plateau est presque plein et qu'aucune tuile libre ne vous aide, et utilisez Mélanger lorsque les tuiles du dessus n'offrent aucun choix utile.",
+    "Suivez le court tutoriel du premier sentier pour apprendre comment les couches et le plateau fonctionnent avant de continuer."
+   ],
+   "faq": [
+    [
+     "Comment savoir quelle tuile choisir ?",
+     "Seules les tuiles au sommet de la pile peuvent être choisies. Choisissez celle qui correspond à une tuile déjà présente dans le plateau ou celle qui libère une tuile recouverte utile."
+    ],
+    [
+     "Qu'est-ce qui termine un sentier ?",
+     "Le sentier se termine lorsque les sept emplacements du plateau sont pleins. Trois tuiles identiques dans le plateau s'éliminent automatiquement, ce qui libère de la place."
+    ]
+   ]
+  }
+ },
+ "tugboat-post": {
+  "description": "Tugboat Post est un puzzle coulissant en pixel art dans lequel un bateau postal ne peut pas s'arrêter de lui-même. Choisissez une direction et le remorqueur continue jusqu'à heurter un rocher ou le bord de la baie, si bien que chaque trajet consiste à trouver les bons cailloux contre lesquels s'arrêter. Ramassez toutes les lettres du plateau, puis remettez le cap sur le bureau de poste au toit rouge. Le premier parcours, Saltwater Bay, explique le principe en deux coups ; les suivants ajoutent des courants qui vous font contourner les angles. Il y a 36 parcours faits main, chacun avec un nombre de coups cible pour obtenir trois étoiles, ainsi que les boutons Annuler, Recommencer et Indice lorsqu'une baie vous bloque.",
+  "instructions": "Glissez, cliquez sur une flèche ou utilisez les touches fléchées pour mettre le remorqueur en mouvement. Il ne s'arrête qu'contre un rocher ou au bord. Ramassez chaque lettre, puis retournez au toit rouge. Atteignez le nombre de coups cible pour obtenir trois étoiles. Utilisez Annuler, Recommencer ou Indice si vous êtes bloqué."
+ },
+ "hitofude-hanabi-2": {
+  "description": "Hitofude Hanabi 2 est un jeu de réflexion en un seul trait avec des parties roguelike, qui se déroule lors d'un festival d'été japonais au bord d'une rivière. Chaque nuit, le ciel se remplit de bombes d'artifice : appuyez, faites glisser un trait à travers le plus de bombes possible, puis relâchez, et la mèche brûle le long de votre tracé pendant que la foule regarde les bombes éclater. La flamme suit votre trait depuis son point de départ ; la laisser s'approcher rapporte des points bonus HOT, mais si elle vous rattrape, le trait se termine. Les bombes dorées ajoutent un multiplicateur, ouvrir toutes les bombes d'un seul trait est un Full Bloom, et vous n'avez que quelques traits pour atteindre l'objectif de chaque nuit. Entre les nuits, achetez des amulettes et choisissez votre chemin à travers trois mondes et 24 nuits, avec des boss yokai.",
+  "instructions": "Appuyez et faites glisser à travers les bombes pour tracer une mèche, puis relâchez pour l'allumer. La flamme poursuit votre trait depuis le début ; laissez-la s'approcher pour obtenir des points bonus, mais ne vous faites pas rattraper. Ouvrez toutes les bombes d'un seul trait pour un Full Bloom. Atteignez le score cible avant de manquer de traits. P met en pause."
+ },
+ "mahjongs-io": {
+  "description": "mahjongs.io est un mahjong à quatre joueurs sur table, le jeu de pioche et de défausse, et non le solitaire à association de tuiles. La table est entièrement en 3D, avec les murs, les défausses et votre main disposés comme dans une vraie partie. Vous pouvez jouer hors ligne contre trois adversaires IA sans minuteur, vous asseoir à une table publique ou créer une salle privée et partager un lien avec vos amis. Quatre jeux de règles sont inclus : Hong Kong, Riichi japonais, Chinois officiel (MCR) et Sichuan Bloody Battle, chacun avec ses propres notes de score, et l'IA peut jouer de façon détendue ou redoutable. Une main du jour et des puzzles de défausse aident les nouveaux joueurs à apprendre.",
+  "instructions": "Choisissez un jeu de règles et un style d'IA, puis lancez la partie. Piochez une tuile, puis cliquez sur une tuile de votre main pour la défausser. Revendiquez les défausses pour un brelan, un carré ou une suite lorsque c'est proposé, et complétez une main gagnante avant les autres.",
+  "guide": {
+   "intro": "mahjongs.io est un mahjong à quatre joueurs sur table, un jeu de pioche et de défausse joué sur une table entièrement en 3D. Vous pouvez jouer hors ligne contre trois adversaires IA, rejoindre une table publique ou inviter vos amis dans une salle privée.",
+   "tips": [
+    "Réglez l'IA sur détendue pendant que vous apprenez comment fonctionnent les pioches, les défausses et les revendications, puis passez en redoutable dès que vous êtes à l'aise.",
+    "Lisez les notes de score d'un jeu de règles avant d'essayer les autres, car chacun a sa propre façon de compter les mains.",
+    "Observez les tuiles que vos adversaires jettent, car leurs défausses vous indiquent ce qu'ils cherchent à réunir et ce qu'ils sont susceptibles de garder.",
+    "Ne revendiquez une défausse pour un brelan, un carré ou une suite que si elle améliore votre main, car prendre une tuile change les tuiles que vous pourrez défausser ensuite. Si vous voulez essayer d'autres jeux de tuiles, [[mahjong|parcourir d'autres jeux de tuiles]] après quelques manches.",
+    "Utilisez la main du jour et les puzzles de défausse pour vous entraîner à analyser une main avant de vous asseoir à une table complète avec d'autres joueurs."
+   ],
+   "faq": [
+    [
+     "Comment jouer mon tour ?",
+     "Piochez une tuile, puis cliquez sur une tuile de votre main pour la défausser. Lorsqu'une revendication est proposée, vous pouvez prendre la défausse pour un brelan, un carré ou une suite."
+    ],
+    [
+     "Comment gagner une manche ?",
+     "Complétez une main gagnante avant que les trois autres joueurs n'y parviennent. Revendiquer les bonnes défausses au bon moment est l'un des principaux moyens de la construire plus vite."
+    ]
+   ]
+  }
+ },
+ "sa-chinese-chess": {
+  "description": "SA Chinese Chess est un plateau épuré de Xiangqi (échecs chinois) où vous jouez les Rouges contre le moteur Pikafish. Cliquez sur une pièce pour voir ses coups légaux, puis cliquez sur la case d'arrivée ; le moteur répond en quelques secondes. Un réglage de Profondeur vous permet de choisir son niveau de réflexion : les débutants peuvent apprendre les mouvements du canon, du cavalier et de l'éléphant face à un adversaire accessible, tandis que les joueurs plus forts peuvent le relever. Il y a un bouton Précédent pour reprendre un coup, Retourner le plateau, Nouvelle partie, le son et le plein écran, et le plateau fonctionne en anglais, en chinois et en vietnamien. Aucun compte n'est nécessaire.",
+  "instructions": "Cliquez ou touchez une pièce pour voir où elle peut se déplacer, puis cliquez sur la case d'arrivée. Les Rouges jouent en premier. Capturez ou donnez le mat au général adverse pour gagner. Modifiez la Profondeur pour un moteur plus faible ou plus fort, et utilisez Précédent pour reprendre un coup.",
+  "guide": {
+   "intro": "SA Chinese Chess s'ouvre sur un plateau de Xiangqi standard, vous jouez les Rouges en bas contre le moteur Pikafish. La Profondeur par défaut est 6 ; lorsque nous avons ouvert avec le canon central, le moteur a répondu par un coup de cavalier en quelques secondes.",
+   "tips": [
+    "Cliquez sur une pièce pour voir ses coups légaux, puis cliquez sur la case visée ; inutile de faire glisser.",
+    "Baissez la Profondeur si vous débutez. À 6, le moteur sanctionne déjà les pièces mal protégées.",
+    "Ouvrir avec un canon sur la colonne centrale (canon 2 vers 5) est le début classique, et c'est un bon moyen de comprendre comment le canon saute exactement une pièce pour capturer.",
+    "Utilisez Précédent pour reprendre un coup et tester une autre idée au lieu de commencer une nouvelle partie.",
+    "Retourner le plateau permet de voir la position du côté des Noirs, ce qui aide à repérer les menaces du moteur."
+   ],
+   "faq": [
+    [
+     "Faut-il un compte ?",
+     "Non. Le plateau se lance immédiatement contre l'ordinateur."
+    ],
+    [
+     "Peut-on changer la langue ?",
+     "Oui, le sélecteur en haut permet de passer de l'anglais au chinois ou au vietnamien."
+    ],
+    [
+     "Comment gagner ?",
+     "Donnez le mat ou le pat au général adverse, selon les règles standard du Xiangqi."
+    ]
+   ]
+  }
+ },
+ "sunroom-cats": {
+  "description": "Sunroom Cats est un puzzle de pavage paisible sur un plancher de bois chaud. Douze chats veulent faire la sieste sur la même courtepointe, mais seuls certains y tiennent au départ. Fais glisser les autres dans les espaces vides en les tournant pour qu'ils s'adaptent à leurs formes allongées, enroulées ou rondes, autour des chats déjà endormis et marqués pour rester en place. Un arrosoir, un tournesol assoiffé et les bords roulés de la courtepointe modifient l'espace au fil de la partie, et à partir de la couverture 21, les paires de fleurs roses doivent être couvertes par un seul chat. Il y a 40 couvertures sans limite de temps, chacune avec trois souhaits facultatifs, ainsi que les boutons Annuler, Réinitialiser et un indice en deux temps.",
+  "instructions": "Fais glisser un chat sur un espace vide, ou touche un chat puis son emplacement. Touche-le à nouveau ou appuie sur R pour le tourner. Les chats marqués Z restent à leur place. Touche l'arrosoir ou tire l'onglet orange pour ouvrir plus d'espace. Touche Indice une fois pour un conseil et deux fois pour effectuer le coup.",
+  "guide": {
+   "intro": "Sunroom Cats commence avec la couverture 01, Dewdrop : une courtepointe sur un plancher de bois, avec neuf chats déjà installés et trois autres qui attendent près des plantes. Le compteur en haut à gauche indique combien des douze ont une place, et une tuile soleil sur la courtepointe marque un endroit spécial pour Sprout.",
+   "tips": [
+    "Commence par la consigne en bas de l'écran ; sur la première couverture, c'est \"Fais glisser Sprout sur le soleil\", ce qui te fait passer de 9/12 à 10/12 d'un coup.",
+    "Les chats avec un badge Z dorment et restent en place, alors prévois tes coups autour d'eux plutôt que d'essayer de les déplacer.",
+    "Tourne un chat avec le bouton Tourner ou la touche R avant de le déposer ; les chats longs ne tiennent souvent que dans le sens de la longueur, le long d'un bord.",
+    "Remplis d'abord les espaces délicats. Les chats ronds tiennent presque partout, alors garde-les pour la fin.",
+    "À partir de la couverture 21, les paires de fleurs roses doivent être couvertes ensemble par un seul chat, ce qui écarte beaucoup d'emplacements."
+   ],
+   "faq": [
+    [
+     "Combien y a-t-il de couvertures ?",
+     "40, toutes sans limite de temps, chacune avec trois souhaits facultatifs."
+    ],
+    [
+     "À quoi sert Indice ?",
+     "Touche-le une fois pour un conseil, et deux fois pour qu'il effectue le coup à ta place."
+    ],
+    [
+     "Puis-je annuler ?",
+     "Oui, Annuler et Réinitialiser se trouvent en bas à gauche."
     ]
    ]
   }
