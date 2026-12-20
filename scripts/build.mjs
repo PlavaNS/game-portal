@@ -1545,6 +1545,11 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     const promo = RV.promoUntil && TODAY <= RV.promoUntil && RV.promoPrice;
     const price = promo ? RV.promoPrice : RV.price;
     const payLink = (promo ? RV.promoLink : RV.regularLink) || '';
+    // Review + Retest package (Marko 20.12.2026): retest within 7 days of the review
+    const RT = RV.retest || null;
+    const rtPrice = RT ? (promo && RT.promoPrice ? RT.promoPrice : RT.price) : '';
+    const rtLink = RT ? ((promo && RT.promoPrice ? RT.promoLink : RT.regularLink) || '') : '';
+    const rtBox = RT && rtLink ? `<div class="rv-pkg"><div><span class="eyebrow">Review + Retest</span><h3>Fix it, then let us check it again</h3><p>Everything in the review, plus a second round after you update the game: we play the new version the same way, check every fix one by one, give you a new score and a before/after video. Send the update within ${RT.days || 7} days of your report.</p><p class="gc-price">${promo && RT.promoPrice ? `<s>${esc(RT.price)}</s> ` : ''}<strong>${esc(rtPrice)}</strong> \u00b7 review + one retest${promo && RT.promoPrice ? ' \u00b7 Christmas price' : ''} \u00b7 <a href="${ur('/game-review/sample/retest/')}">see a sample retest</a></p></div><a class="btn big" href="${esc(rtLink)}" target="_blank" rel="noopener">Order review + retest \u2014 ${esc(rtPrice)}</a></div>` : '';
     const buyBtn = payLink
       ? `<a class="btn big" href="${esc(payLink)}" target="_blank" rel="noopener">Order a review \u2014 ${esc(price)}</a>`
       : `<a class="btn big" href="mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('Game review order')}&body=${encodeURIComponent('Game link:\n')}">Order a review \u2014 ${esc(price)}</a>`;
@@ -1569,6 +1574,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 </div>
 <p class="gc-price">${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong> \u00b7 report by email within ${RV.days || 2} days${promo ? ` \u00b7 Christmas price until ${esc(new Date(RV.promoUntil + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : ''}</p>
 ${buyBtn}
+${rtBox}
 <p class="gc-note">A review is a separate service. Buying one has no effect on whether we publish your game on ${esc(cfg.name)}: <a href="${ur('/submit-game/')}">submitting a game</a> stays free and every game is judged the same way.</p>
 </section>
 <h2>What a report looks like</h2>
@@ -1586,6 +1592,7 @@ ${buyBtn}
 <div class="faq-list">
 <details class="faq-item"><summary>What do I get in a review?</summary><p>Our team plays your game for at least 30 minutes on a computer and a phone. You get an email report with a score, a first-play diary with timestamps, notes on the first 10 seconds, a new title and description, bugs with steps, the top 5 fixes, creative ideas (look, power-ups, story, cover concept) and a private video of our first session. It takes up to ${RV.days || 2} days.</p></details>\n<details class="faq-item"><summary>Can my game still be early or unfinished?</summary><p>Yes. A playable build is enough. The earlier you hear how a new player reacts, the cheaper it is to fix.</p></details>
 <details class="faq-item"><summary>Does a review help my game get published here?</summary><p>No. Publishing is free and every submitted game is judged the same way. A review is only for you.</p></details>
+${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p>With the Review + Retest package, you update your game after the report and send us the new link within ${RT.days || 7} days of the report. We play it again the same way and send a short follow-up: a new score, each fix checked, any new bugs and a before/after video.</p></details>` : ''}
 <details class="faq-item"><summary>What if my game does not load?</summary><p>We tell you what went wrong and refund you in full, or review it once you send a working link.</p></details>
 </div>
 <div class="dev-end"><p>Not sure portals can embed your build? Start with the free check.</p><a class="btn" href="${ur('/game-check/')}">Free game check</a></div>`, 'HTML5 game review by real players: our team plays your browser game for 30+ minutes on desktop and phone and sends a report with a score, bugs, top fixes and a playthrough video.', [], 0.6, { eyebrow: 'For game developers', seoTitle: 'HTML5 Game Review Service: Real Players, Report in 2 Days', lead: 'Find out how a new player really meets your game before you send it to Poki, CrazyGames or Playgama. Score, bugs, top 5 fixes and a video of our playthrough.', cta: `<a class="btn" href="#order">Order a review \u2014 ${esc(price)}</a><a class="ghost-cta" href="${ur('/game-review/sample/')}">See a sample report</a>` });

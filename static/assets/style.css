@@ -1354,3 +1354,8 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .cc-mini-t img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .cc-mini ul{list-style:none;margin:6px 0 8px;padding:0}.cc-mini li{margin:3px 0;line-height:1.4}
 @media(max-width:480px){.cc-mini{flex-direction:column}.cc-mini-t{width:100%}}
+/* Review + Retest package box (20.12.2026) */
+.rv-pkg{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 8px;padding:18px 20px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;background:rgba(255,61,110,.06)}
+.rv-pkg>div{flex:1 1 320px}
+.rv-pkg h3{margin:4px 0 6px}
+.rv-pkg p{margin:6px 0}
