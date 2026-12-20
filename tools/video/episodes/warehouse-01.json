@@ -1,0 +1,126 @@
+{
+ "game": "Warehouse",
+ "studio": "onley me",
+ "vo": "vo_warehouse",
+ "sources": {
+  "g": {
+   "file": "warehouse.webm",
+   "crop": [
+    200,
+    0,
+    675,
+    640
+   ]
+  },
+  "menu": {
+   "file": "warehouse.webm",
+   "crop": [
+    330,
+    60,
+    720,
+    600
+   ]
+  },
+  "site": {
+   "file": "site_warehouse.webm",
+   "crop": [
+    180,
+    80,
+    720,
+    690
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Could you survive one night in this warehouse?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 66.0
+    },
+    {
+     "src": "g",
+     "at": 16.2
+    }
+   ]
+  },
+  {
+   "t": "By day, you build your walls.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 53.0
+    }
+   ]
+  },
+  {
+   "t": "At night, something hunts you.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 59.0
+    },
+    {
+     "src": "g",
+     "at": 72.9
+    }
+   ]
+  },
+  {
+   "t": "The aisles never end.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 64.0
+    },
+    {
+     "src": "g",
+     "at": 67.5
+    }
+   ]
+  },
+  {
+   "t": "Shoot, build cover, and hold out until morning.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 45.5
+    },
+    {
+     "src": "g",
+     "at": 55.0
+    }
+   ]
+  },
+  {
+   "t": "Last the night, and you make the survivors board.",
+   "shots": [
+    {
+     "src": "menu",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "t": "Warehouse. Play free on I Love Web Games.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 5.5
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.5,
+  3,
+  5.5,
+  7,
+  9,
+  12,
+  15,
+  18,
+  21
+ ]
+}

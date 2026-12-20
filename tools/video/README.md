@@ -69,3 +69,13 @@ youtube.com can be on another channel than Studio: switch at youtube.com/channel
 ## Developer trailers (Marko 18.12.2026)
 Developers may send a trailer link (optional): column `trailer_url` in public.game_submissions, or in an email/receipt reply for a Featured/Boost/Month buy. If there is one, cut the Short from the trailer plus our own gameplay, in our style (LEARNINGS.md rules). Only use a trailer the developer sent us themselves. No trailer = record gameplay as usual.
 
+
+## Indie games (Marko 19.12.2026: all 3 nightly Shorts are indie games from data/community-games.json)
+The container cannot reach external game sites (proxy 403), so footage is recorded on Marko's PC (Desktop Commander,
+Python + Playwright with channel='chrome', headless, --enable-gpu --use-angle=d3d11, context record_video at the game's
+viewport; ~17-24 real fps, check the SOURCE with mpdecimate). Bots: tools/video/bots/<slug>.py (real mouse/keyboard/touch).
+For puzzle games without a readable state, play by hand from screenshots while recording, then cut out the thinking pauses
+(mpdecimate timestamps -> select ranges, see mountain-trail-tiles-01.json, source mt_dense.mp4). Voice: edge-tts on the PC.
+Raw footage, VO and site clips go PC -> GitHub branch raw-<MMDD> (force push) -> container -> engine_clip.py.
+engine_clip.py episodes accept "cta" (pill text), e.g. "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM" for submit Shorts.
+YouTube comment box: type with document.execCommand('insertText') - a "/" typed as keys jumps to the search box.

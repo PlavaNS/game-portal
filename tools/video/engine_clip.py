@@ -37,7 +37,11 @@ def base_layer(ep):
         t = "SPONSORED"; ff = font(26); tw = d.textlength(t, font=ff)
         d.rounded_rectangle([(W - tw) / 2 - 22, FY + FH + 388, (W + tw) / 2 + 22, FY + FH + 434], radius=23, fill=(71, 85, 105))
         d.text((W / 2, FY + FH + 411), t, font=ff, fill=WHITE, anchor="mm")
-    f = font(44); t = "PLAY FREE  ILOVEWEBGAMES.COM"; tw = d.textlength(t, font=f) + 46
+    t = ep.get("cta", "PLAY FREE  ILOVEWEBGAMES.COM"); fs = 44   # submit Shorts: "SUBMIT YOUR GAME  ..."
+    while True:
+        f = font(fs); tw = d.textlength(t, font=f) + 46
+        if tw + 88 <= W - 40 or fs <= 26: break
+        fs -= 2
     x0 = (W - tw) / 2 - 44; y0 = 1745; pw = int(tw + 88)
     pill = Image.new("RGBA", (pw, 96)); pd = ImageDraw.Draw(pill)
     for i in range(pw): pd.line([(i, 0), (i, 95)], fill=tuple(int(PINK[j] + (PURP[j] - PINK[j]) * i / pw) for j in range(3)) + (255,))
