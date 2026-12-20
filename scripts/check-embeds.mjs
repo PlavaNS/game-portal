@@ -1,7 +1,7 @@
 // Checks every indie game's embed URL before each build (runs in CI, which can reach the developers' sites).
 // A site that forbids being framed (X-Frame-Options or CSP frame-ancestors) shows "refused to connect" inside
 // our player, so build.mjs leaves those games off the site until the site allows framing (it reads
-// data/embed-status.json). Sites that do not answer are only reported: one failed request is not proof.
+// data/embed-status.json). The request carries our Referer and Sec-Fetch-Dest: iframe like a real framed load, so sites that allow-list us by referer (e.g. sachess.com/embed) pass. Sites that do not answer are only reported: one failed request is not proof.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -27,7 +27,7 @@ function framingBlock(h) {
 
 async function check(url) {
   try {
-    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', accept: 'text/html,*/*' } });
+    const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', accept: 'text/html,*/*', referer: 'https://ilovewebgames.com/', 'sec-fetch-dest': 'iframe' } });
     const block = framingBlock(r.headers);
     if (block) return { status: 'blocked', reason: block };
     if (r.status >= 400) return { status: 'error', reason: `HTTP ${r.status}` };
