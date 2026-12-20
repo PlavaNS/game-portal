@@ -1383,3 +1383,5 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 :root[data-theme=light] .news-tag.nw-tag-site{background:#8a5b00;color:#fff}
 /* Sample review: two buttons side by side (20.12.2026) */
 .rv-dl{display:flex;flex-wrap:wrap;gap:10px}
+:root[data-theme=light] .text .news-item a.btn.ghost{color:#16182e}
+:root[data-theme=light] .text .news-item a.btn.ghost:hover{color:var(--accent)}
