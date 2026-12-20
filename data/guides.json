@@ -248413,5 +248413,101 @@
         "Press 1 for Pistol, 2 for Build and 3 for Move. Use Build during the day and the Pistol when night comes."
       ]
     ]
+  },
+  "hitofude-hanabi-2": {
+    "intro": "Hitofude Hanabi 2 opens on a dark riverside festival: tap the single fuse to light it, and the title screen offers Continue, New Run, a Yokai & Charm Book and a World Ranking. Night 1 of the Riverside Festival asks for 460 points with three strokes, and the boss arrives on night 8.",
+    "tips": [
+      "Start your stroke on the shell with the glowing ring; the game marks it with \"Click & hold here, then drag\" on night 1.",
+      "Longer lines score far more than short ones. Our first stroke through four shells scored 360 of the 460 needed, and the game itself reminds you that longer lines score bigger.",
+      "Do not let go too early: the flame chases your fuse from its start, and letting it get close turns on the HOT x2 to x4 bonus. Release while it is hot for a Close Call and +1 MULT.",
+      "Gold shells add multiplier, so bend your line through them even if it costs a pink shell or two.",
+      "Keep the retries in the top right for the boss nights; night 1 can be cleared in two good strokes."
+    ],
+    "faq": [
+      [
+        "How many nights are there?",
+        "Three worlds and 24 nights, with yokai boss fights. Night 8 is the first great yokai."
+      ],
+      [
+        "What do coins do?",
+        "Clearing a night pays coins (night 1 gave us 5). Spend them between nights on charms and extra shells for your bag."
+      ],
+      [
+        "Can I play on a phone?",
+        "Yes. Drag with one finger the same way you drag with a mouse."
+      ]
+    ]
+  },
+  "tugboat-post": {
+    "intro": "Tugboat Post starts in Saltwater Bay with route 01, First Delivery: a letter sits three squares to the right of your tug, between four rocks, and the target is two moves. The tug never stops on its own, so every bay is about which rock or edge will catch you.",
+    "tips": [
+      "On the first route, tap the arrow to the right: the tug slides past the letter, picks it up and stops at the edge, then one move left brings it home to the red roof.",
+      "Before moving, trace each direction in your head to the first rock or wall; that square is the only place the tug can end up.",
+      "Use rocks as brakes on purpose. Often the right move is one that seems to go the wrong way, just to reach a rock you can stop against.",
+      "Undo is free, so test a line and take it back rather than restarting the whole bay.",
+      "For three stars match the Target number shown under Letters and Moves; finish first, then come back to optimise."
+    ],
+    "faq": [
+      [
+        "How many routes are there?",
+        "36 hand-made routes. Later bays add currents that carry the tug around corners."
+      ],
+      [
+        "How do I steer?",
+        "Swipe, tap the arrow next to the tug, or use the arrow keys."
+      ],
+      [
+        "Is there a hint?",
+        "Yes, the yellow Hint button, or tap the tug itself."
+      ]
+    ]
+  },
+  "sunroom-cats": {
+    "intro": "Sunroom Cats begins with quilt 01, Dewdrop: a patchwork quilt on a wooden floor with nine cats already settled and three more waiting by the plants. The counter at the top left shows how many of the twelve have a spot, and a sun tile on the quilt marks a special place for Sprout.",
+    "tips": [
+      "Start with the instruction at the bottom of the screen; on the first quilt it is \"Drag Sprout onto the sun\", which takes you from 9/12 to 10/12 at once.",
+      "Cats with a Z badge are asleep and stay put, so plan around them rather than trying to move them.",
+      "Turn a cat with the Turn button or the R key before you drop it; long cats often only fit lengthways along an edge.",
+      "Fill the awkward gaps first. Round cats fit almost anywhere, so save them for last.",
+      "From quilt 21, pink flower pairs must both be covered by a single cat, which rules out many placements."
+    ],
+    "faq": [
+      [
+        "How many quilts are there?",
+        "40, all untimed, each with three optional wishes."
+      ],
+      [
+        "What does Hint do?",
+        "Tap it once for a clue and twice to have it make the move for you."
+      ],
+      [
+        "Can I undo?",
+        "Yes, Undo and Reset sit in the bottom left corner."
+      ]
+    ]
+  },
+  "sa-chinese-chess": {
+    "intro": "SA Chinese Chess opens on a standard Xiangqi board with you playing Red at the bottom against the Pikafish engine. The default Depth is 6; when we opened with the central cannon, the engine answered with a horse move within a few seconds.",
+    "tips": [
+      "Click a piece to see its legal moves, then click the target point; there is no dragging needed.",
+      "Lower the Depth setting if you are learning. At 6 the engine already punishes loose pieces.",
+      "Opening with a cannon to the centre file (cannon 2 to 5) is the classic start, and it is a good way to learn how the cannon jumps over exactly one piece to capture.",
+      "Use Previous to take back a move and try another idea instead of starting a new game.",
+      "Flip Board lets you look at the position from Black's side, which helps you spot the engine's threats."
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. The board plays straight away against the computer."
+      ],
+      [
+        "Can I change the language?",
+        "Yes, the selector at the top switches between English, Chinese and Vietnamese."
+      ],
+      [
+        "How do I win?",
+        "Checkmate or stalemate the opposing general, as in standard Xiangqi rules."
+      ]
+    ]
   }
 }
