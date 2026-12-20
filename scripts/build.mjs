@@ -640,7 +640,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <hr>
     <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
-    <a href="${ur('/cover-check/')}"><i aria-hidden="true">&#127912;</i>Free cover check</a>
     <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
@@ -1779,6 +1778,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
     ['GamePix', '50% of net revenue', 'No', 'SDK integration, then approval', 'Not published'],
     ['GameMonetize', '45% (90% if you also own the site it plays on)', 'No', 'Manual review by their testers', '$30, PayPal or USDT, Net 30'],
     ['GameDistribution', '33% of net revenue (in-game ads and in-game purchases)', 'No (non-exclusive licence), but the build must match your latest version elsewhere', 'Developer game licence agreement', 'EUR 100 threshold, paid within 60 days after the monthly report'],
+    ['BoomJoy Games', '65% of net ad revenue. Sharing begins when their ad monetization launches; earlier private tests earn no payout', 'No', 'Verified account, SDK QA and automatic scans, then auto-publish or manual review', 'US$50, Net-45, methods confirmed before the first payout'],
     ['Y8', '50% of eligible in-game ad revenue', 'Not stated', 'Open upload, then approval; studio and support request to enable revenue share', 'Not published'],
     ['Kongregate', 'Time-limited 2026 program: 70% of net ad revenue for games approved after April 6, 2026', 'Not stated', 'Apply as a developer, then review in Alpha &rarr; Beta &rarr; Publish', 'Not published'],
     ['Armor Games', 'Deal by agreement: paid branding (their logo and links), in-game purchases through their API, or timed site exclusivity; no percentage published', 'Optional: timed site exclusivity is one of their best-paying options', 'Email the game to mygame@armorgames.com; HTML5 only (iframe for multiplayer or MMO)', 'Not published'],
@@ -1803,7 +1803,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
     ['How much does it cost to submit?', 'Nothing. None of the portals in this guide charges a submission or listing fee.'],
   ];
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-12-01', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
+  const artLd = { '@context': 'https://schema.org', '@type': 'Article', headline: 'Where to publish your HTML5 game: portals compared', dateModified: '2026-12-20', author: { '@type': 'Organization', name: cfg.studio }, publisher: { '@type': 'Organization', name: cfg.name, url: cfg.url } };
   const pubRaw = `<p class="muted">We run one of these portals ourselves (${esc(cfg.name)}), so we say where we fit and where we don't. Terms change: check each portal's own page before you sign anything.</p>
 <h2>The short version</h2>
 ${table}
@@ -1822,6 +1822,8 @@ ${table}
 <p>Non-exclusive, 45% for developers, and 90% if you also run the website the game is played on. Minimum payout is $30 by PayPal or USDT, paid Net 30. Every game is reviewed by their testers. As of late 2026 their review notes say they no longer accept AI-generated games, and that repeated low-quality submissions can get an account suspended, so only send polished work.</p>
 <h3>GameDistribution</h3>
 <p>A syndication network that distributes your game to third-party sites. Under its developer game licence agreement (last updated 19 June 2025) you get 33% of net revenue, meaning in-game ad revenue and in-game purchase revenue. The licence is worldwide, royalty-free and non-exclusive, with the right to sublicense, but the version on GameDistribution must always be identical to the latest version you publish on other platforms, and every update and feature has to be available there too. Games can't be distributed as part of a subscription or pay-to-own model, or through native apps. Payment is monthly, within 60 days after the report for the preceding month becomes available, once your share reaches EUR 100 (smaller amounts accumulate) and your payment details are filled in. Their agreement says it may be updated periodically, so reread it before you accept.</p>
+<h3>BoomJoy Games</h3>
+<p>A newer portal with published terms: 65% of net advertising revenue to the developer, under a non-exclusive licence (developer terms effective 14 December 2026). The catch is timing: their page says sharing begins when ad monetization launches, and earlier private tests earn no payout, so for now it is exposure, not income. Games need their SDK (lifecycle calls like loadingStart and gameplayStart) and pass automatic QA and scans before they publish or go to manual review. Balances under US$50 roll over, payment is Net-45, and payout methods are confirmed before the first payout. They also offer upload from AI coding agents through MCP or a CLI.</p>
 <h3>Y8</h3>
 <p>Developers in their managed partnership receive 50% of eligible advertising revenue from in-game ads. Y8 also has an open upload page for HTML5 and WebGL games: you don't need a studio to upload, and a game that meets their guidelines is approved and published. To earn from ads you then create a studio, ask Y8 support to enable revenue share for your published game, and apply for AdSense for platforms from the studio page. Their rules say no excessive ads, no ad pop-ups or overlays, no misleading links, and no gambling, nudity or harmful content; adding the Y8 logo in the game is suggested to improve your chances of being listed. Review time and payout terms are not published.</p>
 <h3>Kongregate</h3>
@@ -1855,6 +1857,8 @@ ${table}
 <li>${ext('https://partners.gamepix.com/developers', 'GamePix for developers')}</li>
 <li>${ext('https://static.gamedistribution.com/terms/developer.html', 'GameDistribution: developer game licence agreement')}</li>
 <li>${ext('https://gamemonetize.com/faq', 'GameMonetize FAQ')}</li>
+<li>${ext('https://developers.boomjoygames.com/', 'BoomJoy Games for developers: revenue share and payouts')}</li>
+<li>${ext('https://developers.boomjoygames.com/developer-terms/', 'BoomJoy Games developer terms')}</li>
 <li>${ext('https://www.bountyboard.gg/blog/how-to-monetize-an-html5-game', 'Bountyboard: HTML5 game revenue shares (Y8, GamePix history)')}</li>
 <li>${ext('https://blog.kongregate.com/hc/en-us/articles/44395849259661', 'Kongregate: 7-step game publishing process')}</li>
 <li>${ext('https://kongregatedevelopers.zendesk.com/hc/en-us/articles/44770578988429', 'Kongregate: 2026 Welcome Back revenue share program')}</li>
@@ -1867,7 +1871,7 @@ ${table}
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
 </ul></details>
-<p class="muted">Last updated: 1 December 2026 (Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
+<p class="muted">Last updated: 20 December 2026 (BoomJoy Games added from its own developer pages; 1 December: Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
 <div class="dev-end"><p>Want your game on ${esc(cfg.name)}? Free, non-exclusive, played by a person within about two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`;
   // Portal-by-portal: each h3 + paragraph becomes a card with an exclusivity chip taken from the table rows.
   const exOf = name => { const r = rows.find(x => x[0] === name); if (!r) return ''; return r[2] === 'No' || r[2].startsWith('No ') ? '<span class="pub-chip ok">Non-exclusive</span>' : r[2].startsWith('Yes') ? '<span class="pub-chip ex">Exclusive</span>' : r[2].startsWith('Optional') ? '<span class="pub-chip">Exclusivity optional</span>' : ''; };
@@ -1875,9 +1879,9 @@ ${table}
   const [pubMid, pubB] = pubRest.split('<h2>A sensible order</h2>');
   const pubCards = pubMid.replace(/<h3>([\s\S]*?)<\/h3>\n<p>([\s\S]*?)<\/p>/g, (m, t, body) => `<article class="pub-card${t === esc(cfg.name) ? ' us' : ''}"><h3>${t}${exOf(t)}</h3><p>${body}</p></article>`);
   textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `${pubA}<h2>Portal by portal</h2><div class="pub-grid">${pubCards}</div><h2>A sensible order</h2>${pubB}`,
-    'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
+    'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, BoomJoy, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
     [faqLd, artLd], 0.8,
-    { eyebrow: 'Developer guide', lead: `You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026, with sources linked at the bottom.`,
+    { eyebrow: 'Developer guide', lead: `You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026 (BoomJoy Games added 20 December), with sources linked at the bottom.`,
       cta: `<a class="btn" href="#cmp">See the comparison</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 {
