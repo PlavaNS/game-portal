@@ -1359,3 +1359,7 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .rv-pkg>div{flex:1 1 320px}
 .rv-pkg h3{margin:4px 0 6px}
 .rv-pkg p{margin:6px 0}
+/* Footer social icons (20.12.2026) */
+.foot-social{display:flex;justify-content:center;gap:14px;margin:10px 0}
+.foot-social a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(127,127,160,.16);color:inherit;opacity:.85;transition:opacity .15s,background .15s}
+.foot-social a:hover{opacity:1;background:rgba(255,61,110,.22)}
