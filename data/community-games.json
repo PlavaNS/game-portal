@@ -4699,7 +4699,11 @@
   },
   {
     "slug": "warehouse",
-    "screens": ["https://ilovewebgames.com/assets/community/screens/warehouse-1.jpg","https://ilovewebgames.com/assets/community/screens/warehouse-2.jpg","https://ilovewebgames.com/assets/community/screens/warehouse-3.jpg"],
+    "screens": [
+      "https://ilovewebgames.com/assets/community/screens/warehouse-1.jpg",
+      "https://ilovewebgames.com/assets/community/screens/warehouse-2.jpg",
+      "https://ilovewebgames.com/assets/community/screens/warehouse-3.jpg"
+    ],
     "title": "Warehouse",
     "studio": "onley me",
     "studioUrl": "https://project-12x.netlify.app/",
@@ -4756,5 +4760,126 @@
       "note": "Calm and good-looking; the seven-slot tray keeps every tap a small decision."
     },
     "thumb": "https://ilovewebgames.com/assets/community/mountain-trail-tiles.jpg?v=1"
+  },
+  {
+    "slug": "hitofude-hanabi-2",
+    "title": "Hitofude Hanabi 2",
+    "studio": "ViewsEngineer",
+    "studioUrl": "https://yuichi916.github.io/",
+    "added": "2026-12-20",
+    "short": "Draw one unbroken fuse through the fireworks before the flame chasing it catches up.",
+    "description": "Hitofude Hanabi 2 is a one-stroke drawing puzzle with roguelike runs, set at a Japanese summer festival by a river. Each night shows a sky full of firework shells: press, drag one line through as many as you can, then let go and the fuse burns along your path while the crowd watches the shells burst. The flame follows your line from where you started, so letting it get close earns HOT bonus points, but if it catches you the stroke ends. Gold shells add multiplier, opening every shell in one stroke is a Full Bloom, and you get only a few strokes to hit each night's target. Between nights you buy charms and pick your road across three worlds and 24 nights with yokai bosses.",
+    "instructions": "Press and drag through the shells to draw a fuse, then let go to light it. The flame chases your line from the start, so let it get close for bonus points but do not get caught. Open every shell in one stroke for a Full Bloom. Reach the target score before you run out of strokes. P pauses.",
+    "category": "puzzle",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Drawing",
+      "Roguelike",
+      "Fireworks",
+      "Japanese",
+      "Score Attack"
+    ],
+    "embed": "https://playgama.com/export/game/hitofude-hanabi-2?clid=p_6e26841c-048f-4295-98d3-d32c7ecb22a0",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 9,
+      "controls": 8,
+      "visuals": 9,
+      "note": "A lovely festival night and a clever risk-reward hook; two good strokes cleared night 1 for us."
+    },
+    "studioAbout": "One person in Japan making small browser games and short videos, with a lot of help from AI tools (code with Claude, music with Suno, voices with ElevenLabs). The fireworks and the town are drawn with Blender and WebGL.",
+    "thumb": "https://ilovewebgames.com/assets/community/hitofude-hanabi-2.jpg?v=1"
+  },
+  {
+    "slug": "tugboat-post",
+    "title": "Tugboat Post",
+    "studio": "SpriteFerry",
+    "studioUrl": "https://spriteferry.itch.io/tugboat-post",
+    "added": "2026-12-20",
+    "short": "Slide a brakeless little tugboat around the rocks to pick up every letter and bring it home.",
+    "description": "Tugboat Post is a pixel-art sliding puzzle about a mail boat that cannot stop on its own. Pick a direction and the tug keeps going until it bumps into a rock or the edge of the bay, so every route is about finding the right stones to stop against. Collect all the letters on the board, then sail back to the red-roofed post office. The first route, Saltwater Bay, teaches the idea in two moves; later ones add currents that carry you around corners. There are 36 hand-made routes, each with a target move count for three stars, plus Undo, Restart and a Hint button when a bay has you stuck.",
+    "instructions": "Swipe, tap an arrow or use the arrow keys to set the tug moving. It only stops at a rock or the edge. Pick up every letter, then return to the red roof. Match the target move count for three stars. Use Undo, Restart or Hint if you get stuck.",
+    "category": "puzzle",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Sliding Puzzle",
+      "Logic",
+      "Pixel Art",
+      "Boat",
+      "Relaxing"
+    ],
+    "embed": "https://play.gamepix.com/tugboat-post/embed?sid=5E198",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 9,
+      "note": "Charming pixel art and a clear rule; the no-brakes idea makes every bay a small plan."
+    },
+    "thumb": "https://ilovewebgames.com/assets/community/tugboat-post.jpg?v=1"
+  },
+  {
+    "slug": "sunroom-cats",
+    "title": "Sunroom Cats",
+    "studio": "Cozy Games Online",
+    "studioUrl": "https://cozygamesonline.deed.page/",
+    "added": "2026-12-20",
+    "short": "Turn and tuck twelve sleepy cats into one quilt in 40 cozy 3D tiling puzzles.",
+    "description": "Sunroom Cats is a calm tiling puzzle on a warm wooden floor. Twelve cats want to nap on the same patchwork quilt, but only some of them fit at the start. Drag the others into the gaps, turning them to fit their long, curled or round shapes around the cats that are already asleep and marked to stay put. A watering can, a thirsty sunflower and rolled-up quilt edges change the space as you go, and from quilt 21 pink flower pairs must be covered by a single cat. There are 40 untimed quilts, each with three optional wishes, plus Undo, Reset and a two-step Hint.",
+    "instructions": "Drag a cat onto an empty space, or tap a cat and then its spot. Tap it again or press R to turn it. Cats marked Z stay where they are. Tap the watering can or pull the orange tab to open more space. Tap Hint once for a clue and twice to make the move.",
+    "category": "puzzle",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Tiling",
+      "Cats",
+      "Cozy",
+      "Logic",
+      "Relaxing"
+    ],
+    "embed": "https://cozygamesonline.deed.page/board.html?from=ilovewebgames",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 10,
+      "note": "Gorgeous and genuinely tricky packing puzzles; the hint is there when a cat will not fit."
+    },
+    "thumb": "https://ilovewebgames.com/assets/community/sunroom-cats.jpg?v=1"
+  },
+  {
+    "slug": "sa-chinese-chess",
+    "title": "SA Chinese Chess",
+    "studio": "SA Chinese Chess",
+    "studioUrl": "https://sachess.com/",
+    "added": "2026-12-20",
+    "short": "Play Xiangqi against the Pikafish engine, from a gentle opponent to a very strong one.",
+    "description": "SA Chinese Chess is a clean Xiangqi (Chinese chess) board where you play Red against the Pikafish engine. Click a piece to see its legal moves, then click where it should go; the engine answers within a few seconds. A Depth setting lets you choose how hard it thinks, so beginners can learn the cannon, horse and elephant moves against a soft opponent and stronger players can turn it up. There is a Previous button to take back a move, Flip Board, New Game, sound and fullscreen, and the board works in English, Chinese and Vietnamese. No account is needed.",
+    "instructions": "Click or tap a piece to see where it can move, then click the destination. Red moves first. Capture or checkmate the opposing general to win. Change Depth for a weaker or stronger engine, and use Previous to take back a move.",
+    "category": "puzzle",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Xiangqi",
+      "Chinese Chess",
+      "Strategy",
+      "Board",
+      "AI"
+    ],
+    "embed": "https://sachess.com/embed/ilovewebgames/",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 9,
+      "controls": 8,
+      "visuals": 7,
+      "note": "A serious engine in a tidy board; answered our central cannon opening in seconds."
+    },
+    "thumb": "https://ilovewebgames.com/assets/community/sa-chinese-chess.jpg?v=1"
   }
 ]
