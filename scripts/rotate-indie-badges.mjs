@@ -40,7 +40,8 @@ if (!gotw || days(today) - days(gotw.since) >= 7) {
   const used = new Set(gotwHist.map(h => h.slug));
   let candidates = pool.filter(g => !used.has(g.slug));
   if (!candidates.length) { used.clear(); candidates = pool.slice(); }   // pool exhausted: start the queue over
-  candidates.sort((a, b) => (a.added || '').localeCompare(b.added || ''));   // oldest-waiting game first = fair queue
+  // Marko 21.12.2026: most thumbs-up first (players decide), ties go to the oldest-waiting game
+  candidates.sort((a, b) => (VOTES[b.slug] || 0) - (VOTES[a.slug] || 0) || (a.added || '').localeCompare(b.added || ''));
   const pick = candidates[0];
   if (pick) {
     gotw = { slug: pick.slug, since: today, why: why(pick) };
