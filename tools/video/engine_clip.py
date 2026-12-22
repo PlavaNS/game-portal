@@ -1,10 +1,10 @@
 """ILWG-style Short from REAL game footage: video clips in a gold-edged card, site fonts and colours,
-word-by-word captions, new upbeat music. Usage: python3 engine_clip.py episode.json out.mp4 [--preview]"""
+word-by-word captions, the next of our 10 music tracks (music.py). Usage: python3 engine_clip.py episode.json out.mp4 [--preview]"""
 import sys, os, json, re, subprocess
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from music_upbeat import make as make_music
+from music import pick as pick_music
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -121,7 +121,7 @@ def build(ep_path, out, preview=False):
     mix = np.zeros(int(total * SR) + SR, np.float32); vo = np.zeros_like(mix)
     for (st, dur), s in zip(segs, voice): i = int(st * SR); mix[i:i + len(s)] += s; vo[i:i + len(s)] += np.abs(s)
     env = np.convolve(vo, np.ones(SR // 5) / (SR // 5), "same"); duck = 1 - 0.55 * np.clip(env / 0.03, 0, 1)
-    mu = make_music(total); mix[:len(mu)] += mu * duck[:len(mu)] * ep.get("music_level", 0.22)
+    track, mu = pick_music(os.path.basename(ep_path)[:-5], total, remember=not preview); print('music:', track, '(commit tools/video/music-log.json)'); mix[:len(mu)] += mu * duck[:len(mu)] * ep.get("music_level", 0.22)
     mix = mix[:int(total * SR)]; wav = "/tmp/clip_mix.wav"; sf.write(wav, np.clip(mix, -1, 1), SR)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1]); an = "/tmp/clip_mix_norm.wav"

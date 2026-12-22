@@ -2,7 +2,7 @@
 
 ## APPROVED STYLE (Marko, 18.12.2026: "Meni je OK") - use this for every game Short from now on
 Real gameplay clips that show what the game is about, in the look of ilovewebgames.com, max 30 s (vary the length),
-voice-over + word-by-word captions, NEW upbeat music (never the Unsolved Codes underscore). First one: Vela Mundi
+voice-over + word-by-word captions, music from our own circle of 10 tracks (see Music). First one: Vela Mundi
 https://youtube.com/shorts/3qJuU09xGRU. Marko wants to see a Featured (paid) game's video before it goes public.
 1. Footage: record the real game (capture.py, or a screen recording of the game page in Chrome). Video only is fine.
 2. Script: 6-9 short lines, every claim must be true for that game (from its description / from playing it).
@@ -11,7 +11,7 @@ https://youtube.com/shorts/3qJuU09xGRU. Marko wants to see a Featured (paid) gam
    text on screen says ilovewebgames.com.
 4. Episode JSON (example: tools/video/episodes/vela-mundi-01.json - game, studio, sponsored, vo, sources{file,crop,bright},
    lines[{t, shots[{src, at}]}]) -> `python3 tools/video/engine_clip.py ep.json out.mp4 --preview` (look at the frames),
-   then without --preview. Music = music_upbeat.py (code-made, no licences). Sponsored games get the SPONSORED tag.
+   then without --preview. Music = the next of our 10 tracks, chosen by itself (see Music). Sponsored games get the SPONSORED tag.
 5. Hover clip for the site (Marko: the video also goes on the site as the hover preview): 8 s, no audio, 640x480, from the
    best footage: `ffmpeg -ss <t> -i <raw> -t 8 -vf "crop=<w>:<h>:<x>:<y>,scale=640:480,fps=24" -an -c:v libx264 -crf 30
    -pix_fmt yuv420p -movflags +faststart static/assets/community/<slug>-preview.mp4`, then add
@@ -22,6 +22,12 @@ https://youtube.com/shorts/3qJuU09xGRU. Marko wants to see a Featured (paid) gam
 The older compose.py flow below (one shot + hook text, 8-12 s) is kept only for quick submit-CTA clips.
 
 
+
+## Music (Marko 22.12.2026: "smorila me muzika, ista je non stop. Kreiraj 10 lepih muzika pa ih u krug vrti")
+10 own tracks in tools/video/assets/music (ukulele, lo-fi, synthwave, funk, orchestral adventure, bossa nova, chiptune, tropical
+house, swing, folk jig). engine_clip.py takes the next one for every new episode and remembers it in tools/video/music-log.json:
+ALWAYS commit that file with the Short, otherwise the same track repeats the next night. Never loop one track over all Shorts.
+New or changed track: make_music.py (instruments: FluidR3 soundfont, MIT licence; the notes are ours).
 
 Before making a Short read tools/video/LEARNINGS.md and apply it; after uploading, run the Viral Hook Analyzer loop described there and add the results.
 Goal: real gameplay Shorts of our own games that send viewers to ilovewebgames.com.
