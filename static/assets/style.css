@@ -1264,7 +1264,8 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .gc-s-h b{font-family:var(--head);font-size:20px;margin-right:8px}.gc-s-h span{color:var(--muted)}
 .gc-s-m{color:var(--muted);font-size:14px}
 :root[data-theme=light] .gc-review .eyebrow{color:#d81b4f}
-@media (max-width:1300px){.top-nav{gap:6px 18px}.top-nav a{font-size:14px}}
+@media (max-width:1400px){.top-nav{gap:6px 18px}.top-nav a{font-size:14px}}
+@media (max-width:1280px){.top-nav{gap:6px 14px}.top-nav a{font-size:13px}}
 /* sample review report */
 .rv-note{background:var(--card,rgba(127,127,127,.08));border-left:4px solid #d81b4f;padding:12px 16px;border-radius:10px}
 .rv-diary{list-style:none;padding:0}.rv-diary li{padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)}.rv-diary b{display:inline-block;min-width:3.2em;color:#d81b4f}
