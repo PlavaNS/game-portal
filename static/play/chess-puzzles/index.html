@@ -4,67 +4,77 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14161c">
+<meta name="theme-color" content="#0d1018">
 <title>Chess Puzzles</title>
 <link rel="stylesheet" href="assets/chessboard.css">
 <link rel="stylesheet" href="assets/extensions/markers/markers.css">
 <link rel="stylesheet" href="assets/extensions/promotion-dialog/promotion-dialog.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4d5dddfb">
 
 </head>
 <body>
-<main class="wrap">
-  <div id="board" class="board"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <g id="badgeOk"><circle cx="34" cy="6" r="8" fill="#22b573" stroke="#0d1018" stroke-width="1"/><path d="M30.2 6.2l2.7 2.7 5-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="badgeBad"><circle cx="34" cy="6" r="8" fill="#ff4d5e" stroke="#0d1018" stroke-width="1"/><path d="M31 3l6 6M37 3l-6 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+</svg>
 
-  <div class="bar">
-    <p id="status" class="status">Loading puzzle…</p>
-    <div class="btns">
-      <span id="timer" class="timer" title="Time on this puzzle">0:00</span>
-      <span id="anav" class="anav" hidden>
-        <button id="aFirst" class="ghost" aria-label="First move">&#x23EE;</button>
-        <button id="aPrev" class="ghost" aria-label="Back">&#x25C0;</button>
-        <span id="aPos" class="apos">0 / 0</span>
-        <button id="aNext" class="ghost" aria-label="Forward">&#x25B6;</button>
-        <button id="aLast" class="ghost" aria-label="Last move">&#x23ED;</button>
-      </span>
-      <button id="hint" class="ghost" hidden>Hint</button>
-      <button id="retry" class="ghost" hidden>Try again</button>
-      <button id="solution" class="ghost" hidden>Solution</button>
-      <button id="analyze" class="ghost" hidden>Analysis</button>
-      <button id="next" hidden>Next</button>
-      <button id="fs" class="ghost icon" aria-label="Full screen" title="Full screen">&#x26F6;</button>
+<main class="app">
+  <header class="head">
+    <h1>Chess <span>Puzzles</span></h1>
+    <button id="mute" class="tool" aria-label="Mute sound" title="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 010 6M18 6.500a8 8 0 010 11"/><path class="cross" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="fs" class="tool" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+
+  <div id="bubble" class="bubble" aria-live="polite">
+    <svg class="door" viewBox="0 0 64 76" aria-hidden="true">
+      <rect x="5" y="3" width="54" height="71" rx="7" fill="#7a2140"/>
+      <rect x="10" y="8" width="44" height="66" rx="4" fill="#ff3d6e"/>
+      <rect x="15" y="49" width="34" height="19" rx="3" fill="#d92a58"/>
+      <circle cx="24" cy="25" r="7" fill="#fff"/><circle cx="41" cy="25" r="7" fill="#fff"/>
+      <circle class="eye" cx="26" cy="26" r="3.200" fill="#14161c"/><circle class="eye" cx="43" cy="26" r="3.200" fill="#14161c"/>
+      <circle cx="48" cy="43" r="3" fill="#ffd34d"/>
+      <path class="m0" d="M27 40h11"/><path class="m1" d="M25 38q7.500 8 15 0"/><path class="m2" d="M26 42q6.500-6 13 0"/>
+    </svg>
+    <div class="talk">
+      <p class="t"><i id="side" class="side"></i><b id="status">Loading puzzle…</b></p>
+      <p id="msg"></p>
     </div>
   </div>
 
-  <p id="pinfo" class="pinfo"></p>
+  <div id="board" class="board"></div>
 
-  <section class="cards">
-    <div class="card rating-card">
-      <div class="rating-head">
-        <div>
-          <div class="label">Your rating</div>
-          <div class="rating-row"><span id="rating">1500</span><span id="delta" class="delta"></span></div>
-          <div id="prov" class="hint">Provisional: settles after a few puzzles.</div>
-        </div>
-      </div>
-      <div class="chart-box">
-        <canvas id="chart"></canvas>
-        <p id="chartEmpty" class="empty">Solve your first puzzle to start the rating graph.</p>
-      </div>
+  <section class="score">
+    <div class="row">
+      <span id="rating">1500</span><span id="delta" class="delta"></span>
+      <span class="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8.500V13l3 2M9.500 2.500h5"/></svg><span id="timer">0:00</span></span>
     </div>
-    <div class="card stats">
+    <canvas id="chart" role="img" aria-label="Rating graph"></canvas>
+  </section>
+
+  <nav class="acts">
+    <button id="hint" hidden><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 00-3.500 10.900V15h7v-.6A6 6 0 0012 3.500z"/></svg>Hint</button>
+    <button id="solution" hidden><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg>Solution</button>
+    <button id="retry" hidden><svg viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 11-2.300-5.400M19.500 3.500v4h-4"/></svg>Try again</button>
+    <button id="analyze" hidden><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg>Analysis</button>
+    <button id="back" disabled><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg>Back</button>
+    <button id="fwd" disabled><svg viewBox="0 0 24 24"><path d="M9.500 5l7 7-7 7"/></svg>Forward</button>
+    <button id="next" class="next" hidden>Next</button>
+  </nav>
+
+  <section class="more">
+    <div class="stats">
       <div><b id="solved">0</b><span>Solved</span></div>
       <div><b id="failed">0</b><span>Failed</span></div>
       <div><b id="acc">–</b><span>Accuracy</span></div>
       <div><b id="streak">0</b><span>Streak</span></div>
-      <div><b id="best">0</b><span>Best streak</span></div>
+      <div><b id="best">0</b><span>Best</span></div>
     </div>
+    <p id="pinfo"></p>
+    <p>Progress is saved in this browser. <button id="reset" class="link">Reset</button></p>
+    <p>Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess database</a> (CC0) ·
+    Pieces: Cburnett, CC BY-SA 3.0 · Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a> (GPL-3.0)</p>
   </section>
-
-  <p class="foot">Progress is saved in this browser. <button id="reset" class="link">Reset</button> ·
-  Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess database</a> (CC0) ·
-  Pieces: Cburnett, CC BY-SA 3.0 · Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a> (GPL-3.0)</p>
 </main>
-<script src="game.js"></script>
+<script src="game.js?v=45c3f67b"></script>
 </body>
 </html>
