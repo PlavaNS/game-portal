@@ -12,10 +12,10 @@ p, h1 { margin: 0; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 8px; }
-.tool svg, .acts svg, .time svg, .door { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool svg, .acts svg, .time svg, .ico { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* phone: everything in one column, the board from edge to edge */
-.app { --size: min(100vw, calc(100vh - 274px)); --size: min(100vw, calc(100dvh - 274px)); display: grid; grid-template-columns: minmax(0, 1fr); }
+.app { --size: min(100vw, calc(100vh - 292px)); --size: min(100vw, calc(100dvh - 292px)); display: grid; grid-template-columns: minmax(0, 1fr); }
 .app > * { width: 100%; max-width: 640px; margin-inline: auto; }
 .board { width: max(var(--size), min(100vw, 300px)); max-width: none; aspect-ratio: 1; }
 .head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 12px; }
@@ -27,11 +27,10 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 #mute.off .cross { display: inline; }
 
 .bubble { display: flex; align-items: flex-end; gap: 14px; padding: 4px 12px 0; }
-.door { flex: none; width: 52px; height: 62px; stroke: none; }
-.door path { display: none; stroke: #14161c; stroke-width: 2.600; }
-.bubble .m0, .bubble.good .m1, .bubble.bad .m2 { display: inline; }
-.bubble.good .m0, .bubble.bad .m0 { display: none; }
-.talk { position: relative; flex: 1; min-height: 78px; margin-bottom: 8px; padding: 8px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.coach { flex: none; width: 76px; height: 78px; }
+.m1, .m2, .good .m0, .bad .m0 { display: none; }
+.good .m1, .bad .m2 { display: inline; }
+.talk { position: relative; flex: 1; min-height: 74px; margin-bottom: 8px; padding: 8px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
 .talk::before { content: ""; position: absolute; left: -8px; bottom: 16px; width: 12px; height: 12px; background: var(--card); border: solid var(--line); border-width: 0 0 2px 2px; transform: rotate(45deg); }
 .good .talk, .good .talk::before { border-color: var(--good); }
 .bad .talk, .bad .talk::before { border-color: var(--bad); }
@@ -57,8 +56,10 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 .acts button svg { display: block; width: 25px; height: 25px; margin: 0 auto 2px; color: var(--muted); }
 .acts button:disabled { opacity: .35; cursor: default; }
 .acts button:not(:disabled):hover svg { color: var(--pink); }
-.acts .next { flex: 1.900 1 0; margin-left: 4px; border-radius: 999px; background: linear-gradient(135deg, #ff3d6e, #d81f59); color: #fff; font: 900 17px/1 var(--head); text-transform: uppercase; }
-.acts .next:hover { filter: brightness(1.1); }
+.acts .again, .acts .next { flex: 1.700 1 0; margin-left: 4px; padding: 13px 0; border-radius: 999px; color: #fff; font: 900 15px/1.2 var(--head); }
+.acts .again { background: var(--card); box-shadow: inset 0 0 0 2px var(--cyan); }
+.acts .next { background: linear-gradient(135deg, #ff3d6e, #d81f59); }
+.acts .again:hover, .acts .next:hover { filter: brightness(1.15); }
 
 .more { padding: 12px; color: var(--muted); font-size: 12px; }
 .more p { margin-top: 8px; }
@@ -72,15 +73,19 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
     grid-template-columns: var(--size) minmax(260px, 400px); grid-template-rows: auto auto auto auto 1fr; justify-content: center; column-gap: 8px; }
   .app > * { grid-column: 2; margin: 0; }
   .board { grid-column: 1; grid-row: 1 / -1; width: var(--size); align-self: start; }
-  .acts { flex-wrap: wrap; position: static; row-gap: 8px; }
-  .acts .next { order: 9; flex: 1 0 100%; margin: 0; padding: 14px 0; }
+  .acts { position: static; }
 }
 
 /* board */
-.cm-chessboard .board .square.white { fill: #ecd9b9; }
-.cm-chessboard .board .square.black { fill: #ae8a68; }
-.cm-chessboard .coordinates .coordinate.white { fill: #ae8a68; }
-.cm-chessboard .coordinates .coordinate.black { fill: #ecd9b9; }
+[data-board] { --light: #ecdab9; --dark: #c5a076; }
+[data-board="forest"] { --light: #edf0d6; --dark: #6f9a5f; }
+[data-board="ocean"] { --light: #dfeaf3; --dark: #6d9cc0; }
+[data-board="candy"] { --light: #ffe9ef; --dark: #f29ab2; }
+[data-board="lilac"] { --light: #eee8f7; --dark: #a68fcb; }
+[data-board="night"] { --light: #8d9ab5; --dark: #4f5d7c; }
+#board .square.white, #board .coordinate.black { fill: var(--light); }
+#board .square.black, #board .coordinate.white { fill: var(--dark); }
+#board .coordinate { font-weight: 700; }
 .cm-chessboard .markers .marker.mk-last, .cm-chessboard .markers .marker.mk-sel { fill: #ffff33; opacity: .42; }
 .cm-chessboard .markers .marker.mk-hint { fill: #17b3d6; opacity: .6; }
 .cm-chessboard .markers .marker.mk-ok { fill: #2fcf87; opacity: .6; }
@@ -88,3 +93,18 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 .cm-chessboard .markers .marker.mk-over { fill: none; stroke: #fff; stroke-width: 3px; opacity: .65; }
 .cm-chessboard .markers .marker.mk-dot { fill: #000; opacity: .16; }
 .cm-chessboard .markers .marker.mk-ring { fill: none; stroke: #000; stroke-width: 4px; opacity: .16; }
+
+/* settings */
+dialog { width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 12px 16px 16px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); overflow-y: auto; }
+dialog::backdrop { background: rgba(5, 7, 12, .7); }
+dialog form { display: flex; align-items: center; justify-content: space-between; }
+dialog h2, dialog h3 { margin: 0; font-family: var(--head); font-weight: 900; font-size: 18px; }
+dialog h3 { margin: 12px 0 6px; font-size: 14px; }
+.opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.opts.three { grid-template-columns: repeat(3, 1fr); }
+.opts button { padding: 6px 2px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 12px; }
+.opts button[aria-pressed="true"] { border-color: var(--pink); }
+.opts svg { display: block; width: 40px; height: 40px; margin: 0 auto 2px; }
+.opts .ico { width: 26px; height: 26px; color: var(--cyan); }
+.sw { display: block; width: 56px; height: 28px; margin: 0 auto 4px; border-radius: 5px; background: conic-gradient(var(--dark) 25%, var(--light) 0 50%, var(--dark) 0 75%, var(--light) 0) 0 0 / 28px 28px; }
+.credit { margin-top: 14px; color: var(--muted); font-size: 11px; }
