@@ -14,25 +14,33 @@
 </head>
 <body>
 <main class="wrap">
-  <section class="board-col">
-    <div id="board" class="board"></div>
-    <div class="bar">
-      <p id="status" class="status">Loading puzzle…</p>
-      <div class="btns">
-        <button id="solution" class="ghost" hidden>Show solution</button>
-        <button id="next" hidden>Next puzzle</button>
-      </div>
-    </div>
-    <p id="pinfo" class="pinfo"></p>
-  </section>
+  <div id="board" class="board"></div>
 
-  <aside class="side">
+  <div class="bar">
+    <p id="status" class="status">Loading puzzle…</p>
+    <div class="btns">
+      <span id="anav" class="anav" hidden>
+        <button id="aFirst" class="ghost" aria-label="First move">&#x23EE;</button>
+        <button id="aPrev" class="ghost" aria-label="Back">&#x25C0;</button>
+        <span id="aPos" class="apos">0 / 0</span>
+        <button id="aNext" class="ghost" aria-label="Forward">&#x25B6;</button>
+        <button id="aLast" class="ghost" aria-label="Last move">&#x23ED;</button>
+      </span>
+      <button id="hint" class="ghost" hidden>Hint</button>
+      <button id="solution" class="ghost" hidden>Solution</button>
+      <button id="analyze" class="ghost" hidden>Analysis</button>
+      <button id="next" hidden>Next puzzle</button>
+    </div>
+  </div>
+
+  <p id="pinfo" class="pinfo"></p>
+
+  <section class="cards">
     <div class="card rating-card">
       <div class="label">Your rating</div>
       <div class="rating-row"><span id="rating">1500</span><span id="delta" class="delta"></span></div>
       <div id="prov" class="hint">Provisional: your rating settles after a few puzzles.</div>
     </div>
-
     <div class="card stats">
       <div><b id="solved">0</b><span>Solved</span></div>
       <div><b id="failed">0</b><span>Failed</span></div>
@@ -40,7 +48,6 @@
       <div><b id="streak">0</b><span>Streak</span></div>
       <div><b id="best">0</b><span>Best streak</span></div>
     </div>
-
     <div class="card chart-card">
       <div class="label">Progress</div>
       <div class="chart-box">
@@ -48,10 +55,11 @@
         <p id="chartEmpty" class="empty">Solve your first puzzle to start the graph.</p>
       </div>
     </div>
+  </section>
 
-    <p class="foot">Progress is saved in this browser. <button id="reset" class="link">Reset</button><br>
-    Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess database</a> (CC0). Pieces: Cburnett, CC BY-SA 3.0.</p>
-  </aside>
+  <p class="foot">Progress is saved in this browser. <button id="reset" class="link">Reset</button> ·
+  Puzzles: <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">Lichess database</a> (CC0) ·
+  Pieces: Cburnett, CC BY-SA 3.0 · Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js</a> (GPL-3.0)</p>
 </main>
 <script src="game.js"></script>
 </body>
