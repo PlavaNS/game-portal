@@ -632,7 +632,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${u('/popular/')}"><i aria-hidden="true">&#128293;</i>${esc(tr('Most played'))}</a>
     <a href="${ur('/our-games/')}"><i aria-hidden="true">&#11088;</i>${esc(tr('Our games'))}</a>
     <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
-    <a href="${ur('/news/')}"><i aria-hidden="true">&#128240;</i>${esc(tr('News & Updates'))}</a>
     <a href="${u('/all/')}"><i aria-hidden="true">&#127918;</i>${esc(tr('All games'))}</a>
     <a href="${ur('/tags/')}"><i aria-hidden="true">&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
     <hr>
@@ -642,6 +641,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
     <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
+    <a href="${ur('/news/')}"><i aria-hidden="true">&#128240;</i>${esc(tr('News & Updates'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
     <a href="${ur('/about/')}"><i aria-hidden="true">&#8505;&#65039;</i>${esc(tr('About'))}</a>
     <a href="${ur('/contact/')}"><i aria-hidden="true">&#9993;&#65039;</i>${esc(tr('Contact'))}</a>
