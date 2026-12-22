@@ -18,7 +18,13 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 /* phone: everything in one column, the board from edge to edge */
 .app { --size: min(100vw, calc(100vh - 300px)); --size: min(100vw, calc(100svh - 300px)); display: grid; grid-template-columns: minmax(0, 1fr); }
 .app > * { width: 100%; max-width: 640px; margin-inline: auto; }
-.board { touch-action: none; user-select: none; -webkit-user-select: none; width: max(var(--size), min(100vw, 300px)); max-width: none; aspect-ratio: 1; }
+/* the board with its coordinates: numbers on the left, letters below, a margin around */
+.frame { --cell: 20px; display: grid; grid-template-columns: var(--cell) auto; grid-template-rows: auto var(--cell); justify-content: center; max-width: none; padding-right: 12px; }
+.board { touch-action: none; user-select: none; -webkit-user-select: none; width: calc(max(var(--size), min(100vw, 300px)) - 32px); aspect-ratio: 1; border-radius: 4px; overflow: hidden; }
+.ranks, .files { display: flex; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1; }
+.ranks { flex-direction: column; }
+.files { grid-column: 2; }
+.ranks span, .files span { flex: 1; display: grid; place-items: center; }
 .head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 0 12px; }
 .head h1 { flex: 1; font: 900 17px/1 var(--head); text-transform: uppercase; }
 .head h1 span { color: var(--pink); }
@@ -60,6 +66,17 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 .acts .again, .acts .next { flex: 1.700 1 0; margin-left: 4px; padding: 13px 0; border-radius: 999px; color: #fff; font: 900 15px/1.2 var(--head); }
 .acts .again { background: var(--card); box-shadow: inset 0 0 0 2px var(--cyan); }
 .acts .next { background: linear-gradient(#58a832, #3d8a1f); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .22); }
+.acts.done .arrow { flex: none; width: 36px; }
+.acts.done .arrow span { display: none; }
+.acts.done .arrow svg { width: 30px; height: 30px; margin-bottom: 0; color: var(--text); }
+@media (max-width: 430px) { .acts.done .again, .acts.done .next { flex-grow: 1.6; font-size: 13px; } }
+@media (max-width: 380px) {
+  .acts.done { padding-left: 4px; padding-right: 4px; }
+  .acts.done button { font-size: 11px; }
+  .acts.done .arrow { width: 32px; }
+  .acts.done .again, .acts.done .next { margin-left: 2px; font-size: 12px; }
+}
+@media (max-width: 340px) { .acts.done button { font-size: 10px; } .acts.done .arrow { width: 27px; } .acts.done .arrow svg { width: 26px; } .acts.done .again, .acts.done .next { font-size: 11px; } }
 .acts .again:hover, .acts .next:hover { filter: brightness(1.15); }
 
 .more { padding: 12px; color: var(--muted); font-size: 12px; }
@@ -74,7 +91,8 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
   .app { --size: min(100vh, calc(100vw - 280px)); --size: min(100svh, calc(100vw - 280px));
     grid-template-columns: var(--size) minmax(260px, 400px); grid-template-rows: auto auto auto auto 1fr; justify-content: center; column-gap: 8px; }
   .app > * { grid-column: 2; margin: 0; }
-  .board { grid-column: 1; grid-row: 1 / -1; width: var(--size); align-self: start; }
+  .frame { --cell: 24px; grid-column: 1; grid-row: 1 / -1; align-self: start; padding: 14px 14px 0 0; }
+  .board { width: calc(var(--size) - 42px); }
   .acts { position: static; }
 }
 
@@ -123,6 +141,19 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; bord
 #board .square.black, #board .coordinate.white { fill: var(--dark); }
 #board .coordinate { font-weight: 700; }
 .cm-chessboard .markers .marker.mk-last, .cm-chessboard .markers .marker.mk-sel { fill: #ffff33; opacity: .42; }
+/* right-click drawing: plain, Shift, Alt, Shift + Alt */
+.arrows { pointer-events: none; }
+.arrows .arrow { opacity: .8; }
+.arrow-success { --draw: #ffa51f; }
+.cm-chessboard .markers .marker.marker-circle-success { fill: #f0503c; stroke: none; opacity: .72; }
+.arrow-danger { --draw: #35c46a; }
+.cm-chessboard .markers .marker.marker-circle-danger { fill: #35c46a; stroke: none; opacity: .72; }
+.arrow-info { --draw: #3aa0ff; }
+.cm-chessboard .markers .marker.marker-circle-info { fill: #3aa0ff; stroke: none; opacity: .72; }
+.arrow-warning { --draw: #f2d024; }
+.cm-chessboard .markers .marker.marker-circle-warning { fill: #f2d024; stroke: none; opacity: .72; }
+.arrows .arrow-line { fill: none; stroke: var(--draw); }
+.arrows .arrow-head { fill: var(--draw); }
 .cm-chessboard .markers .marker.mk-hint { fill: #17b3d6; opacity: .6; }
 .cm-chessboard .markers .marker.mk-ok { fill: #2fcf87; opacity: .6; }
 .cm-chessboard .markers .marker.mk-bad { fill: #ff4d5e; opacity: .65; }
