@@ -30,6 +30,7 @@
       <button id="solution" class="ghost" hidden>Solution</button>
       <button id="analyze" class="ghost" hidden>Analysis</button>
       <button id="next" hidden>Next puzzle</button>
+      <button id="fs" class="ghost icon" aria-label="Full screen" title="Full screen">&#x26F6;</button>
     </div>
   </div>
 
@@ -37,9 +38,17 @@
 
   <section class="cards">
     <div class="card rating-card">
-      <div class="label">Your rating</div>
-      <div class="rating-row"><span id="rating">1500</span><span id="delta" class="delta"></span></div>
-      <div id="prov" class="hint">Provisional: your rating settles after a few puzzles.</div>
+      <div class="rating-head">
+        <div>
+          <div class="label">Your rating</div>
+          <div class="rating-row"><span id="rating">1500</span><span id="delta" class="delta"></span></div>
+          <div id="prov" class="hint">Provisional: settles after a few puzzles.</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="chart"></canvas>
+        <p id="chartEmpty" class="empty">Solve your first puzzle to start the rating graph.</p>
+      </div>
     </div>
     <div class="card stats">
       <div><b id="solved">0</b><span>Solved</span></div>
@@ -47,13 +56,6 @@
       <div><b id="acc">–</b><span>Accuracy</span></div>
       <div><b id="streak">0</b><span>Streak</span></div>
       <div><b id="best">0</b><span>Best streak</span></div>
-    </div>
-    <div class="card chart-card">
-      <div class="label">Progress</div>
-      <div class="chart-box">
-        <canvas id="chart"></canvas>
-        <p id="chartEmpty" class="empty">Solve your first puzzle to start the graph.</p>
-      </div>
     </div>
   </section>
 
