@@ -1391,3 +1391,6 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .rv-dl{display:flex;flex-wrap:wrap;gap:10px}
 :root[data-theme=light] .text .news-item a.btn.ghost{color:#16182e}
 :root[data-theme=light] .text .news-item a.btn.ghost:hover{color:var(--accent)}
+
+/* phones: long translated button text wraps under the heading instead of pushing the page sideways (22.12.2026) */
+@media (max-width:680px){.indie-row .row-h{flex-wrap:wrap;gap:8px}.indie-row .sg-cta{white-space:normal;max-width:100%;text-align:left}}

@@ -2275,8 +2275,17 @@ try {
       write(`${l.code}/games/${s}/index.html`, `<!doctype html>\n<html lang="${l.code}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>${esc(cfg.name)}</title><link rel="canonical" href="${esc(ABS + '/' + l.code + '/')}"><meta http-equiv="refresh" content="0;url=${esc(home)}"></head><body><a href="${esc(home)}">${esc(cfg.name)}</a></body></html>\n`);
     }
   }
+  // developers' games that are off the site (their host refuses to be framed or is down): developers' badges, X posts and
+  // Google still point at these pages, so send visitors to the indie games list instead of a 404. Comes back by itself with the game.
+  const offline = readJSON(path.join(ROOT, 'data/community-games.json'), []).filter(o => !live.has(o.slug));
+  const toIndie = file => { if (!fs.existsSync(path.join(DIST, file))) write(file, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Game moved | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(abs('/indie-games/'))}"><meta http-equiv="refresh" content="0; url=${esc(u('/indie-games/'))}"></head><body><p>This game is not available right now. <a href="${esc(u('/indie-games/'))}">Play other indie games</a>.</p></body></html>\n`); };
+  for (const o of offline) {
+    toIndie(`games/${o.slug}/index.html`);
+    for (const l of LANGS) if ((GAMETR[l.code] || {})[o.slug]) toIndie(`${l.code}/games/${o.slug}/index.html`);
+    if (o.studio) toIndie(`studio/${slugify(o.studio)}/index.html`);
+  }
   fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
-  fs.writeFileSync(path.join(DIST, 'assets/retired.json'), JSON.stringify([...published].filter(s => !live.has(s))));
+  fs.writeFileSync(path.join(DIST, 'assets/retired.json'), JSON.stringify([...published, ...offline.map(o => o.slug)].filter(s => !live.has(s))));
   const next = [...new Set([...published, ...all.filter(g => !g.own && !g.community).map(g => g.slug)])].sort();
   fs.writeFileSync(PUBLISHED_FILE, next.join('\n') + '\n');
   const seen = { ...firstSeen };
