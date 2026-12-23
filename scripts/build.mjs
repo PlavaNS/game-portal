@@ -788,7 +788,7 @@ function emitContent() {
       <h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>
       ${byHtml ? `<p class="trio-by">${byHtml}</p>` : ''}
       ${d ? `<p class="trio-desc">${esc(d.length > 128 ? d.slice(0, 125).replace(/\s+\S*$/, '') + '\u2026' : d)}</p>` : ''}
-      <a class="btn" href="${gHref(g)}">\u25B6 ${esc(tr('Play now'))}</a>
+      <a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a>
     </div>
   </article>`; };
     // Short dates in the card labels (Marko 14.12.2026: "skrati datume"): 14 Dec, Dec 2026, Week 2 · Dec
@@ -879,7 +879,7 @@ function emitContent() {
       <div class="news-text"><p class="news-h">${isNew(g) ? `<b class="news-tag">${esc(tr('NEW'))}</b>` : ''} <strong>${g.community ? esc(tr('New indie game')) : esc(tr('New game'))}: ${esc(g.title)}</strong></p>
       <p class="news-date">${esc(dfmt(g.firstSeen))}${g.community && g.studio ? ` · ${esc(tr('by'))} ${esc(g.studio)}` : ''}</p>
       ${(() => { const d = (g.short || g.description || '').replace(/\s+/g, ' ').trim(); return d ? `<p class="news-desc">${esc(d.length > 160 ? d.slice(0, 157) + '…' : d)}</p>` : ''; })()}</div>
-      <a class="btn ghost news-cta" href="${gHref(g)}">${esc(tr('Play now'))}</a></article>`).join('')}
+      <a class="btn ghost news-cta" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">${esc(tr('Play now'))}</a></article>`).join('')}
   </section>` : '';
     const duos = `<div class="duos">
     ${duo('duo-friends', tr('Play online with friends'), [tr('2 player games'), cHref('two-player'), 'two-player'], [tr('Online multiplayer'), cHref('multiplayer'), 'multiplayer'])}
@@ -2007,7 +2007,7 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
     const d = String(g.short || g.description || '').replace(/\s+/g, ' ').trim();
     return `<article class="news-item" data-k="game"${hide}><a class="news-thumb" href="${gHref(g)}" style="--t:url('${esc(small(g.thumb))}')"><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async"></a>
 <div class="news-text"><p class="news-h"><b class="news-tag">NEW INDIE GAME</b> <strong><a href="${gHref(g)}">${esc(g.title)}</a></strong></p><p class="news-date">${esc(dl(x.date))}${by}</p>${d ? `<p class="news-desc">${esc(d.length > 180 ? d.slice(0, 177) + '…' : d)}</p>` : ''}</div>
-<a class="btn ghost news-cta" href="${gHref(g)}">Play now</a></article>`;
+<a class="btn ghost news-cta" href="${gHref(g)}" aria-label="Play now: ${esc(g.title)}">Play now</a></article>`;
   };
   const nGames = games.length, nSite = site.length;
   const body = `<div class="nw-bar"><div class="nw-filter" role="group" aria-label="Show"><button type="button" class="chip on" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="game" aria-pressed="false">New indie games <span>${nGames}</span></button><button type="button" class="chip" data-f="site" aria-pressed="false">Site news <span>${nSite}</span></button></div>
