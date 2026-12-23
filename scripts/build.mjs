@@ -1917,7 +1917,7 @@ ${table}
 }
 {
   // data/faq.json holds the text; every count in it is a {{TOKEN}} filled in here, so it always matches the rest of the site
-  const FAQ_NUM = { TOTAL: nfmt(roundedCount), OURS: ours.length, INDIE: all.filter(g => g.community).length };
+  const FAQ_NUM = { TOTAL: roundedCount.toLocaleString('en-US'), OURS: ours.length, INDIE: all.filter(g => g.community).length };
   const qs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faq.json'), 'utf8')).map(([q, a]) => {
     if (/\b\d[\d,]*\+? (?:free |browser |indie )*games\b/.test(a)) throw new Error(`data/faq.json: game count typed by hand in "${q}", use {{TOTAL}}, {{OURS}} or {{INDIE}}`);
     return [q, a.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in FAQ_NUM)) throw new Error(`data/faq.json: unknown token ${m}`); return FAQ_NUM[k]; })];
