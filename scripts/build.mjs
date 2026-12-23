@@ -427,7 +427,9 @@ const community = COMMUNITY_RAW.map(o => ({
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
   // optional per-game frame size (e.g. tall dashboard games that get cut off in 16:9)
-  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null, orient: o.orientation || null,
+  w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null,
+  // approvedOnly: the developer allows only the text and pictures they sent, so no guide, notes, FAQ or translations of ours
+  approvedOnly: !!o.approvedOnly, status: o.status || null, orient: o.orientation || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 // a partner feed sometimes carries the same game a developer sent us (Block Bloom, 19.12.2026): the developer's own copy wins
@@ -467,7 +469,7 @@ try {
   fs.mkdirSync(path.join(ROOT, '.cache'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, '.cache/games.json'), JSON.stringify([...ours, ...games].map(g => ({
     slug: g.slug, title: g.title, source: g.source, cat: g.rawCat, tags: g.tags, score: g.score,
-    description: g.description, instructions: g.instructions,
+    description: g.description, instructions: g.instructions, approvedOnly: g.approvedOnly,
   }))));
 } catch (e) { console.warn('games index not written: ' + e.message); }
 const byCat = Object.fromEntries(CATS.map(c => [c.slug, []]));
@@ -773,7 +775,7 @@ function emitContent() {
   // so Google never sees an English page duplicated under /es/, /de/ and so on.
   if (LANG !== 'en' && Object.keys(UI[LANG] || {}).length < 20) return;
   const catOK = c => LANG === 'en' || !!catTr(c);
-  const gameOK = g => LANG === 'en' || !!tgame(g);
+  const gameOK = g => LANG === 'en' || (!g.approvedOnly && !!tgame(g));
   // HOME
   {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
@@ -1072,7 +1074,7 @@ function emitContent() {
     const portrait = g.h > g.w * 1.05;
     const pageUrl = abs(`/games/${g.slug}/`);
     // pages with a guide get a more specific snippet (the guide intro) and a title that promises tips, which app-store results do not offer
-    const GD = (tgame(g) || {}).guide || (LANG === 'en' ? GUIDES[g.slug] : null);
+    const GD = g.approvedOnly ? null : (tgame(g) || {}).guide || (LANG === 'en' ? GUIDES[g.slug] : null);
     const gdesc = gDesc(g), ginstr = gInstr(g);
     const SEO = LANG === 'en' ? SEO_TITLES[g.slug] : null;
     const desc = SEO && SEO.desc ? SEO.desc : trunc(`${tr('Play')} ${g.title} ${tr('online for free.')} ${GD && GD.intro ? unmark(GD.intro) + " " : ""}${gdesc}`, 158);
@@ -1115,8 +1117,8 @@ function emitContent() {
       <h2>${esc(tr('About'))} ${esc(g.title)}</h2>
       ${(LANG === 'en' && REWRITES[g.slug] ? REWRITES[g.slug] : LANG === 'en' && g.paras && g.paras.length > 1 ? g.paras : [gdesc]).map(p => `<p>${esc(p)}</p>`).join('\n    ')}
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
-      ${(g.screens || []).length ? `<h2>${esc(tr('Screenshots'))}</h2><div class="g-shots">${g.screens.slice(0, 6).map((src, i) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(g.title)} screenshot ${i + 1}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
-      ${PLAY_NOTES[g.slug] ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
+      ${(g.screens || []).length ? `<h2>${esc(tr('Screenshots'))}</h2><div class="g-shots${g.approvedOnly ? ' whole' : ''}">${g.screens.slice(0, 6).map((s, i) => [s.src || s, s.alt || `${g.title} screenshot ${i + 1}`]).map(([src, alt]) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
+      ${PLAY_NOTES[g.slug] && !g.approvedOnly ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
       ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
       ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
       <p class="chips">${catLinks}${tagText}</p>
@@ -1124,6 +1126,7 @@ function emitContent() {
       <dl class="info">
         <dt>${esc(tr('Genre'))}</dt><dd>${g.cats.all.filter(c => CAT_BY[c]).slice(0, 4).map(c => esc((catTr(c) || {}).name || CAT_BY[c].name)).join(', ')}</dd>
         <dt>${esc(tr('Platform'))}</dt><dd>${esc(g.mobile ? tr('Web browser (PC, Mac, Android, iPhone, tablet)') : tr('Web browser — best on PC / Mac'))}</dd>
+        ${g.status ? `<dt>Status</dt><dd>${esc(g.status)}</dd>` : ''}
         <dt>${esc(tr('Price'))}</dt><dd>${esc(tr('Free'))}</dd>
         <dt>${esc(tr('Screen'))}</dt><dd>${esc(portrait ? tr('Portrait — great on phones') : tr('Landscape'))}</dd>
         ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>${g.studioUrl ? ` &middot; <a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(tr('their site'))}</a>` : ''}` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio))}</dd>` : ''}
@@ -1133,10 +1136,10 @@ function emitContent() {
         return `<h2>${esc(tr('Embed this game'))}</h2><p>${esc(tr('Put this game on your own website or blog for free. Copy the code below and paste it into your page.'))}</p>
       <textarea class="embed-code" aria-label="${esc(tr('Embed code'))}" readonly rows="4" onclick="this.select()">${esc(code)}</textarea>
       <button class="btn ghost embed-copy" type="button" onclick="var t=this.previousElementSibling;t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);this.textContent='✓ ${esc(tr('Copied'))}'">📋 ${esc(tr('Copy code'))}</button>`; })() : ''}
-      <h2>${esc(tr('FAQ'))}</h2>${GD ? (GD.faq || []).map(([q, a]) => `<h3>${esc(unmark(q))}</h3><p>${esc(unmark(a))}</p>`).join('') : ''}
+      ${g.approvedOnly ? '' : `<h2>${esc(tr('FAQ'))}</h2>${GD ? (GD.faq || []).map(([q, a]) => `<h3>${esc(unmark(q))}</h3><p>${esc(unmark(a))}</p>`).join('') : ''}
       <h3>${esc(tr('Is this game free to play?'))}</h3><p>${esc(tr('Yes. It is completely free here. The game is supported by short ads.'))}</p>
       <h3>${esc(tr('Can I play this game on my phone?'))}</h3><p>${g.mobile ? tr('Yes. It runs in the browser on Android phones, iPhones and tablets as well as on PC and Mac — tap “Play now” and the game opens full screen.') : `${esc(g.title)} is made for computers and plays best with a keyboard and mouse. For phones, check out our <a href="${u('/c/mobile/')}">mobile games</a>.`}</p>
-      <h3>${esc(tr('Do I need to download or sign up?'))}</h3><p>${esc(tr('No. There is nothing to install and no account needed. The game loads instantly in your browser.'))}</p>
+      <h3>${esc(tr('Do I need to download or sign up?'))}</h3><p>${esc(tr('No. There is nothing to install and no account needed. The game loads instantly in your browser.'))}</p>`}
       <p class="muted">${g.own ? `Made by ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)} — the team behind ${esc(cfg.name)}.${g.promo && LANG === 'en' ? ` ${g.promo}` : ''}` : `${esc(tr('Like this game? Try more'))} <a href="${cHref(main.slug)}">${esc(((catTr(main.slug) || {}).h1 || main.h1).toLowerCase())}</a> or browse the <a href="${u('/popular/')}">most played games</a> on ${esc(cfg.name)}.`}</p>
       ${(() => { const cs = COMMENTS[g.slug] || [];
         return `<section class="talk" id="comments">
@@ -1377,7 +1380,7 @@ if (LANG === 'en') {
     const siteHost = site ? esc(site.replace(/^https?:\/\//, '').replace(/\/$/, '')) : '';
     const n = list.length;
     const fmt = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return d || ''; } };
-    const html = `<div class="sg-proof"><div><b>${n}</b><span>${n === 1 ? 'game' : 'games'} on ${esc(cfg.name)}</span></div><div><b>${esc(fmt(first.added))}</b><span>first published here</span></div>${n > 1 ? `<div><b>${esc(fmt(latest.added))}</b><span>most recent</span></div>` : ''}<div><b>Played</b><span>by a person before going up</span></div></div>
+    const html = `<div class="sg-proof"><div><b>${n}</b><span>${n === 1 ? 'game' : 'games'} on ${esc(cfg.name)}</span></div><div><b>${esc(fmt(first.added))}</b><span>first published here</span></div>${n > 1 ? `<div><b>${esc(fmt(latest.added))}</b><span>most recent</span></div>` : ''}<div><b>Played</b><span>by a person here</span></div></div>
 ${(() => { const ab = (list.find(g => g.studioAbout) || {}).studioAbout; return ab ? `<div class="g-note g-dev"><h2>About ${esc(name)}</h2><p>${esc(ab)}</p><p class="g-note-by">&mdash; in their own words</p></div>` : ''; })()}
 <h2>${n === 1 ? 'The game' : 'The games'}</h2>
 <div class="il-grid">${cards}</div>
@@ -1388,7 +1391,7 @@ ${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)
 <pre class="bdg-code"><code>&lt;a href="${badgeTarget}" target="_blank" rel="noopener"&gt;&lt;img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"&gt;&lt;/a&gt;</code></pre>
 <p>More badges, including the Indie Game of the Week and Month ones, are on the <a href="${u('/badge/')}">badges page</a>. Made something new? <a href="${u('/submit-game/')}">Send it over</a>: same deal, free and non-exclusive.</p></section>`;
     const studioHero = { eyebrow: 'Indie studio', seoTitle: `${name}: games on ${cfg.name}`,
-      lead: `${n === 1 ? 'One game' : n + ' games'} by ${esc(name)}, sent in by the developer and played by a person here. The notes are ours, written after playing.`,
+      lead: `${n === 1 ? 'One game' : n + ' games'} by ${esc(name)}, sent in by the developer and played by a person here.${list.some(g => (g.studioRating || {}).note) ? ' The notes are ours, written after playing.' : ''}`,
       cta: `${site ? `<a class="btn" href="${esc(site)}" rel="noopener" target="_blank">Visit ${siteHost}</a>` : ''}<a class="ghost-cta" href="${ur('/indie-games/')}">All indie games</a>` };
     const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} games on ${cfg.name}`,
       url: abs(`/studio/${sslug}/`),

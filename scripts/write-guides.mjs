@@ -30,7 +30,7 @@ const guides = readJSON(GUIDES_FILE, {});
 // (build.mjs already sorts by score); only games without a guide
 const prio = (() => { try { return fs.readFileSync(path.join(ROOT, 'data/priority-slugs.txt'), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).join(',').split(',').map(x => x.trim()).filter(Boolean); } catch { return []; } })();
 const rank = new Map(prio.map((s, i) => [s, i]));
-const cand = games.filter(g => g.slug && !guides[g.slug] && (g.description || '').length >= 60);
+const cand = games.filter(g => g.slug && !g.approvedOnly && !guides[g.slug] && (g.description || '').length >= 60);
 cand.sort((a, b) => (rank.has(a.slug) ? rank.get(a.slug) : 1e9) - (rank.has(b.slug) ? rank.get(b.slug) : 1e9));
 const todo = cand.slice(0, COUNT);
 console.log(`priority list: ${prio.length} pages, ${cand.filter(g => rank.has(g.slug)).length} of them still without a guide`);
