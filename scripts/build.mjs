@@ -583,15 +583,15 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
 <link rel="canonical" href="${esc(canonical)}">
 ${alt}
 <meta name="robots" content="${noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}">
-${preload ? `<link rel="preload" as="image" href="${esc(preload)}" fetchpriority="high">` : ''}
+${[].concat(preload || []).map(p => `<link rel="preload" as="image" href="${esc(p)}" fetchpriority="high">`).join('\n')}
 ${cfg.ga4 ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});try{var c=JSON.parse(localStorage.getItem('consent')||'null');if(c&&c.v==='all')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}catch(e){}gtag('js',new Date());gtag('config','${esc(cfg.ga4)}');</script>
-<script>(function(){var d=document,w=window,done=0;function go(){if(done)return;done=1;var s=d.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${esc(cfg.ga4)}';d.head.appendChild(s)}
+<script>(function(){var d=document,w=window,done=0;function go(){if(done)return;done=1;[['https://www.googletagmanager.com/gtag/js?id=${esc(cfg.ga4)}']${cfg.adsenseClient ? `,['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(cfg.adsenseClient)}',1]` : ''}].forEach(function(x){var s=d.createElement('script');s.async=1;if(x[1])s.crossOrigin='anonymous';s.src=x[0];d.head.appendChild(s)})}
 ['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});
 w.addEventListener('pagehide',go,{once:true});
 function after(){('requestIdleCallback'in w)?w.requestIdleCallback(go,{timeout:1500}):setTimeout(go,600)}
 if(d.readyState==='complete')after();else w.addEventListener('load',function(){setTimeout(after,600)},{once:true});})();</script>` : ''}
 ${cfg.ahrefsAnalytics ? `<script src="https://analytics.ahrefs.com/analytics.js" data-key="${esc(cfg.ahrefsAnalytics)}" async></script>` : ''}
-${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.adsenseClient)}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(cfg.adsenseClient)}" crossorigin="anonymous"></script>` : ''}
+${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.adsenseClient)}">` : ''}
 <meta name="application-name" content="${esc(cfg.name)}">
 <meta name="apple-mobile-web-app-title" content="${esc(cfg.shortName)}">
 <link rel="apple-touch-icon" href="${ur('/assets/icon-180.png')}">
@@ -816,7 +816,6 @@ function emitContent() {
     const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('submitted by independent developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
-    let gotdImg = '';
     // never headline a game that leans on someone else's character or brand
     const BRANDY = /\b(cuphead|mario|luigi|sonic|pokemon|pokémon|pikachu|minecraft|roblox|among ?us|squid ?game|huggy|poppy playtime|fnaf|five nights|granny|subway surf|temple run|gta|grand theft|fortnite|spider ?man|batman|superman|barbie|frozen|elsa|anna|hello kitty|naruto|dragon ?ball|goku|ben ?10|paw patrol|peppa|tom and jerry|angry birds|flappy|slither|zelda|pac ?-?man|tetris|sponge ?bob|mickey|disney|marvel|avengers|star wars|harry potter|minions|skibidi|rainbow friends|geometry dash|stumble guys|brawl stars|clash royale|fall guys|friday night funkin|undertale|terraria|doom|halo|zombie tsunami|talking tom|angela)\b/i;
     // and nothing scary: this sits at the top of a family homepage
@@ -830,7 +829,6 @@ function emitContent() {
       const pool = mostPlayed(300).filter(x => !x.own && !x.community && x !== gw && safe(x));
       if (!pool.length) return '';
       const g = pool[(Math.floor(Date.now() / 864e5) * 7919) % pool.length];
-      gotdImg = g.cover || g.thumb;
       gotdSlug = g.slug;
       const d = (g.short || g.description || '').replace(/\s+/g, ' ').trim();
       const day = new Date().toISOString().slice(0, 10);
@@ -925,7 +923,8 @@ function emitContent() {
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
       desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
-      canonical: abs('/'), body, bodyClass: 'home', preload: ours[0] ? small(ours[0].cover || ours[0].thumb) : gotdImg, altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
+      canonical: abs('/'), body, bodyClass: 'home', // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
+      preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.name.replace(/\s+/g, ''), url: abs('/'), potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
@@ -2266,7 +2265,10 @@ if (process.env.CNAME) write('CNAME', process.env.CNAME + '\n');
   if (cfg.adsenseClient) lines.unshift(`google.com, ${cfg.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0`);
   // partner ads.txt blocks stored as files (e.g. GamePix property snippet)
 for (const f of ['data/ads-gamepix.txt']) { const p = path.join(ROOT, f); if (fs.existsSync(p)) lines.push('', ...fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trimEnd())); }
-if (lines.length) write('ads.txt', lines.join('\n') + '\n');
+// partner lists repeat some sellers: keep the first line of each
+const seen = new Set();
+const uniq = lines.filter(l => { const k = l.replace(/#.*/, '').replace(/\s+/g, '').toLowerCase(); if (!k) return true; if (seen.has(k)) return false; seen.add(k); return true; });
+if (uniq.length) write('ads.txt', uniq.join('\n') + '\n');
 }
 write('.nojekyll', '');
 
