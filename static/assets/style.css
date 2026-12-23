@@ -1400,3 +1400,7 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 /* phones: long translated button text wraps under the heading instead of pushing the page sideways (22.12.2026) */
 @media (max-width:680px){.indie-row .row-h{flex-wrap:wrap;gap:8px}.indie-row .sg-cta{white-space:normal;max-width:100%;text-align:left}}
 @media (max-width:680px){.wrap{overflow-x:clip}}
+
+/* homepage: sections below the first screen are laid out only when they come near, so the page shows sooner (23.12.2026) */
+.home main>.trio:nth-of-type(n+3),.home main>.row,.home main>.seo-text{content-visibility:auto;contain-intrinsic-size:auto 700px;overflow-clip-margin:40px}
+.home .cat-row{content-visibility:auto;contain-intrinsic-size:auto 180px;overflow-clip-margin:16px}

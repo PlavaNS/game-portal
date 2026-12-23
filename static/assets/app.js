@@ -79,6 +79,10 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) io.observe(v);
   });
 
+  // covers of the video cards further down the page load just before they scroll into view
+  const posters = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; posters.unobserve(e.target); } }), { rootMargin: '800px' });
+  $$('video[data-poster]').forEach(v => posters.observe(v));
+
   // trio featured cards: play video only on mouse hover, pause and reset on leave
   if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     $$('video[data-trio-hover]').forEach(v => {
