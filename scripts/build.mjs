@@ -850,8 +850,8 @@ function emitContent() {
     const featHead = (gotd || gotwFeat || gotm) ? `<div class="trio-head"><a class="banner bn-feat-head" href="${ur('/')}"><img class="bn-art l" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Our picks'))}</b><small>${esc(tr('Game of the Day, Week & Month'))}</small></span><img class="bn-art r" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     const catTiles = `<section class="row"><div class="row-h"><h2>${esc(tr('Categories'))}</h2></div><div class="cats">${activeCats.filter(c => catOK(c.slug)).map(c => `<a href="${cHref(c.slug)}"><i>${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length}</small></a>`).join('')}</div></section>`;
     // section heading: a plain coloured bar with the title in the middle, nothing else in it
-    const banner = (cls, href, title, sub) => { const art = `${B}/assets/sec/${cls.replace('bn-', '')}.svg`;
-      return `<a class="banner ${cls}" href="${href}"><img class="bn-art l" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span><img class="bn-art r" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"></a>`; };
+    const banner = (cls, href, title, sub, _pics, id = '') => { const art = `${B}/assets/sec/${cls.replace('bn-', '')}.svg`;
+      return `<a class="banner ${cls}"${id ? ` id="${id}"` : ''} href="${href}"><img class="bn-art l" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span><img class="bn-art r" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"></a>`; };
     const bnOwn = banner('bn-own', ur('/our-games/'), tr('Our games'), `${ours.length} ${tr('games made by')} ${cfg.studio}`, ours);
     const bnTrend = banner('bn-trend', u('/popular/'), tr('Trending now'), tr('The games everyone is opening today'), top('hot', 4));
     // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
@@ -860,7 +860,7 @@ function emitContent() {
     const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending indie games'), tr('Made by independent developers, picked by our players'), indieHot) : '';
     const bnPop = banner('bn-pop', u('/popular/'), tr('Popular games'), tr('Played the most on our site'), mostPlayed(4));
     const bnNew = banner('bn-new', u('/new/'), tr('New games'), tr('Added in the last few days'), newestOnSite(4));
-    const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)} ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean));
+    const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)} ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
     const duoArt = slug => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="" width="200" height="200" loading="lazy" decoding="async">`;
     const duo = (cls, title, a, b) => `<div class="duo ${cls}"><div class="duo-h"><b>${esc(title)}</b></div><div class="duo-opts"><a href="${a[1]}">${duoArt(a[2])}<span>${esc(a[0])}</span><em>${esc(tr('Explore'))}</em></a><a href="${b[1]}">${duoArt(b[2])}<span>${esc(b[0])}</span><em>${esc(tr('Explore'))}</em></a></div></div>`;
     const newsItems = [...all.filter(g => g.community), ...newestOnSite(12)]
@@ -881,7 +881,7 @@ function emitContent() {
     const heroTitle = esc(tr('The Top 10,000 Web Games, Ever.')).replace(/10[.,\s\u00a0\u202f]?000|1万/, m => `<span class="hero-num">${m === '1万' ? TOPN.replace(/,/g, '') : TOPN}</span>`);
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const newWeek = all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - 7 * 864e5).toISOString().slice(0, 10)).length;
-    const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="${u('/all/')}">${esc(tr('Browse by category'))}</a></div></header>
+    const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></header>
   <div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
 
   ${sponHtml}
