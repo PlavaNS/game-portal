@@ -1410,7 +1410,12 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 @media (min-width:861px){.home .trio{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.home .trio{grid-template-columns:repeat(4,1fr);gap:16px}
 .home .trio-s3{grid-template-columns:repeat(3,1fr)}
-.home .trio-s1 .trio-open{grid-column:span 3}.home .trio-s2 .trio-open{grid-column:span 2}}
+/* one or two sponsors: wide cards, picture on the left, text on the right */
+.home .trio-s1 .trio-item,.home .trio-s2 .trio-item{grid-column:span 2;flex-direction:row;align-items:stretch}
+.home .trio-s1 .trio-media,.home .trio-s2 .trio-media{flex:0 0 56%;border-radius:0}
+.home .trio-s1 .trio-text,.home .trio-s2 .trio-text{justify-content:center;padding:18px 20px}
+.home .trio-s1 .trio-desc,.home .trio-s2 .trio-desc{-webkit-line-clamp:4}
+.home .trio-s1 .trio-text .btn,.home .trio-s2 .trio-text .btn{margin-top:4px}}
 @media (min-width:1000px) and (max-width:1399px){.home .trio-text .eyebrow{white-space:normal;flex-wrap:wrap;border-radius:12px;gap:2px 8px}.home .trio-text h2{font-size:18px}}
 .trio-inew{--ec:#4ade80;--tc:#22c55e}
 @media (max-width:860px){.home .trio-inew,.home .trio-submit{display:none}}
