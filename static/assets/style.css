@@ -1269,8 +1269,6 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .gc-s-h b{font-family:var(--head);font-size:20px;margin-right:8px}.gc-s-h span{color:var(--muted)}
 .gc-s-m{color:var(--muted);font-size:14px}
 :root[data-theme=light] .gc-review .eyebrow{color:#d81b4f}
-@media (max-width:1400px){.top-nav{gap:6px 18px}.top-nav a{font-size:14px}}
-@media (max-width:1280px){.top-nav{gap:6px 14px}.top-nav a{font-size:13px}}
 /* sample review report */
 .rv-note{background:var(--card,rgba(127,127,127,.08));border-left:4px solid #d81b4f;padding:12px 16px;border-radius:10px}
 .rv-diary{list-style:none;padding:0}.rv-diary li{padding:8px 0;border-bottom:1px solid rgba(127,127,127,.18)}.rv-diary b{display:inline-block;min-width:3.2em;color:#d81b4f}
@@ -1419,3 +1417,8 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 @media (min-width:1000px) and (max-width:1399px){.home .trio-text .eyebrow{white-space:normal;flex-wrap:wrap;border-radius:12px;gap:2px 8px}.home .trio-text h2{font-size:18px}}
 .trio-inew{--ec:#4ade80;--tc:#22c55e}
 @media (max-width:860px){.home .trio-inew,.home .trio-submit{display:none}}
+
+/* the black menu bar stays in one row: the text follows the width of the window (Marko 23.12.2026) */
+.top-nav{flex-wrap:nowrap;justify-content:safe center;gap:0 clamp(.95em,calc((100vw - 1300px)/16),2em);font-size:clamp(11px,calc((100vw - 64px)/88),15px);overflow-x:auto;scrollbar-width:none}
+.top-nav a{font-size:inherit;white-space:nowrap;flex:none}
+html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/98),15px)}
