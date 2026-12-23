@@ -1331,7 +1331,7 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
   const indieHtml = `<div class="sg-proof"><div><b>${communityGames.length}</b><span>indie games published</span></div><div><b>${ilStudios}</b><span>independent developers</span></div><div><b>1 in 8</b><span>submissions accepted</span></div><div><b>${esc(today)}</b><span>last updated</span></div></div>
 ${indieRows}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
-    { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We test every submission, and a real person plays every game we publish.`,
+    { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
@@ -1413,7 +1413,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <h2>How a game gets on this site</h2>
 <div class="dev-hub">
 <div class="dev-tile" data-ico="\u{1F501}"><b>From our partners, every day</b><span>Most of the catalogue comes from Playgama, GameMonetize and GamePix. The list refreshes daily, family filters run on every game, and we write our own tips and FAQ for each page.</span></div>
-<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/submit-game/')}"><b>From developers, played by a person</b><span>Games sent through the submit form are tested to see that they run, embed and are family-friendly, and a person plays every one we publish. Copies of other people's characters, empty games and non-English games are turned down.</span></a>
+<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/submit-game/')}"><b>From developers, played by a person</b><span>Games sent through the submit form are checked to see that they run, embed and are family-friendly, and a person plays every one we publish. Copies of other people's characters, empty games and non-English games are turned down.</span></a>
 <div class="dev-tile" data-ico="\u{1F3C5}"><b>Credit where it belongs</b><span>Every accepted indie game gets its own page that names the developer and links back to them. We take no share of what the developer earns.</span></div>
 </div>
 <h2>What makes us different</h2>
@@ -1496,7 +1496,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
       .then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
         var r = rows && rows[0];
         if (!r) { box.textContent = 'We could not find a submission for this link. If you sent it by email, just reply to that email and we will tell you where it stands.'; return; }
-        var T = { in_review: ['In review', 'It is in our queue. We test every game, usually within two days of submission, and a real person plays each one we publish.'],
+        var T = { in_review: ['In review', 'It is in our queue. We check every game, usually within two days of submission, and a real person plays each one we publish.'],
                   published: ['Published', 'Your game is live. The link is in the email we sent you, and the game is on our indie games list.'],
                   removed: ['Removed', 'This game was published and later taken down. Reply to our email if you want to know why or send an updated build.'],
                   not_selected: ['Not selected this time', 'We played it and decided not to publish this build. The usual reasons: it does not load inside an iframe, it is unfinished, or it is too close to a template. You are welcome to send an improved version or another game.'] }[r.status] || ['In review', ''];
@@ -1574,7 +1574,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     ['I am not on any network. Can you help me get on one?', `Yes, and it costs you nothing. Tick the box in the form and we will walk you through signing up and uploading your build. It usually takes an afternoon, and for most small games it is revenue that is simply not being collected today.`],
     ['Will you ever change or remove the ads in my game?', `Never. We do not re-host your files, we do not repackage your build and we do not touch anyone's ad code. That is a rule here, and it is also a condition of every network we work with.`],
     ['Will you link back to my site?', `Yes. Every game we accept from a developer credits them, and if you give us your website or store page we link your name to it, so players who like the game can find the rest of your work.`],
-    ['How long does the review take?', `Usually within two days. We test the game: it has to run, load in an iframe and be family-friendly. A real person plays every game we publish. You get one reply that already contains the link to your live game page.`],
+    ['How long does the review take?', `Usually within two days. We check the game: it has to run, load in an iframe and be family-friendly. A real person plays every game we publish. You get one reply that already contains the link to your live game page.`],
     ['How do I know what happened to my submission?', `When you submit through the form you get a private tracking link. It shows whether the game is in review, published or not selected. We only send an email when a game is published, so the tracking link is the quickest way to check.`],
     ['What do you need from me — files, a build, a zip?', `Just a link to a playable HTML5 build. That means a URL that opens the game directly in a browser — something like yourdomain.com/game/index.html, your itch.io embed URL, your Newgrounds embed URL (the one that ends in /embed), or your Playgama, GameMonetize or GamePix game page. A link to a GameJolt or App Store page does not work on its own, because those do not give us an embeddable build. Send the link plus a short description and a cover image if you have one.`],
     ['Can I update or remove the game later?', `Yes. Because the game is loaded from your server, any update you publish is live here immediately, and one email is enough to have the page taken down.`],
@@ -1743,10 +1743,10 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>Where else should you publish?</h2>
 <p>We are non-exclusive, so put your game everywhere it fits. Our <a href="${ur('/publish-html5-game/')}">guide to HTML5 game portals</a> compares revenue share, exclusivity and payouts on Poki, CrazyGames, Playgama, GamePix, GameMonetize, itch.io and more.</p>
 <div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Feature your game</a></div>`,
-    `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. We test it within about two days, and if it fits you get your own game page with a dofollow link back.`,
+    `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. We check it within about two days, and if it fits you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
     { eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Reviewed in 2 Days',
-      lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free, non-exclusive, and you keep every cent it earns. We test every game that comes in, usually within two days, and a real person plays every game we publish.`,
+      lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free, non-exclusive, and you keep every cent it earns. We check every game that comes in, usually within two days, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="#sg">Submit your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
@@ -1754,7 +1754,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 {
   const n = all.filter(g => g.community).length;
   textPage('developers', 'For Game Developers', `<div class="dev-hub">
-<a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. We test it, usually within two days, and a real person plays every game we publish. ${n} indie games published so far.</span></a>
+<a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. We check it, usually within two days, and a real person plays every game we publish. ${n} indie games published so far.</span></a>
 <a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/game-check/')}"><b>Free portal check</b><span>Paste your game link and see in seconds whether portals can embed it: iframe rules, HTTPS, mobile, speed.</span></a>
 <a class="dev-tile" data-ico="\u{1F5BC}" href="${ur('/cover-check/')}"><b>Free cover check</b><span>Drop in your cover and see it at real tile size next to other games, checked against what Poki and CrazyGames ask for.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/game-review/')}"><b>Get a review</b><span>Our team plays your game for 30+ minutes on a computer and a phone and sends a report with bugs, top fixes and a playthrough video.</span></a>
@@ -1766,7 +1766,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <a class="dev-tile" data-ico="\u{2709}\u{FE0F}" href="mailto:${esc(cfg.contactEmail)}"><b>Talk to us</b><span>${esc(cfg.contactEmail)}. Updates, removals, a new build, a question about your page.</span></a>
 </div>
 <h2>How publishing here works</h2>
-<ol class="dev-steps"><li><strong>You send a link</strong> to a playable build through the <a href="${ur('/submit-game/')}">submit form</a> and get a private tracking link.</li><li><strong>We test it.</strong> We check that it loads in an iframe, that it is finished, and that it is family-friendly.</li><li><strong>We build your page.</strong> Title, description, how to play, plus tips and an FAQ we write ourselves after playing. The page credits you and links to your site, and you also get a <a href="${ur('/studio/panda-games/')}">studio page</a> that collects all your games here with our notes and ratings.</li><li><strong>It goes live</strong> in the matching categories, on the indie games list, on our <a href="${ur('/news/')}">News page</a> and on our X account, and in the rotation for Indie Game of the Day, Week and Month on the homepage.</li><li><strong>You stay in control.</strong> The game keeps loading from your server or your network, your ads are untouched, and one email removes it.</li></ol>
+<ol class="dev-steps"><li><strong>You send a link</strong> to a playable build through the <a href="${ur('/submit-game/')}">submit form</a> and get a private tracking link.</li><li><strong>We check it.</strong> It has to load in an iframe, be finished and be family-friendly.</li><li><strong>We build your page.</strong> Title, description, how to play, plus tips and an FAQ we write ourselves after playing. The page credits you and links to your site, and you also get a <a href="${ur('/studio/panda-games/')}">studio page</a> that collects all your games here with our notes and ratings.</li><li><strong>It goes live</strong> in the matching categories, on the indie games list, on our <a href="${ur('/news/')}">News page</a> and on our X account, and in the rotation for Indie Game of the Day, Week and Month on the homepage.</li><li><strong>You stay in control.</strong> The game keeps loading from your server or your network, your ads are untouched, and one email removes it.</li></ol>
 <p><strong>Still a prototype?</strong> Get feedback first on <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a>, where makers play each other's unfinished browser games for free. We only publish finished games, so come back when yours is ready.</p>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
@@ -1796,7 +1796,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <p>A blank frame usually means point 1 or 2. Open the browser console: it names the header that blocked the frame.</p>
 <h2>Ready?</h2>
 <p>To compare other places to publish, see <a href="${ur('/publish-html5-game/')}">where to publish your HTML5 game</a>, or go to <a href="${ur('/developers/')}">everything for developers</a>.</p>
-<div class="dev-end"><p>Passes all ten? We test it within two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`,
+<div class="dev-end"><p>Passes all ten? We check it within two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`,
     `Ten checks before you submit an HTML5 game to any portal: HTTPS, X-Frame-Options and frame-ancestors, direct build link, scaling, keyboard focus, audio, storage and more.`, [ckLd], 0.7,
     { eyebrow: 'Before you submit anywhere',
       lead: `Portals do not copy your files &mdash; they load your game inside an iframe. A game that runs perfectly on your own page can still show a blank box, ignore the keyboard or stay silent once it is embedded. These ten checks cover what we see most often when reviewing submissions, and they apply to every portal, not only ours.`,
@@ -1806,7 +1806,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 {
   const ext = (href, t) => `<a href="${href}" rel="noopener" target="_blank">${t}</a>`;
   const rows = [
-    [cfg.name, 'We take nothing. Your own ads keep running, or your network pays you its share', 'No', 'We test every game, usually within a few days', 'Paid by your own ads or network'],
+    [cfg.name, 'We take nothing. Your own ads keep running, or your network pays you its share', 'No', 'We check every game, usually within a few days', 'Paid by your own ads or network'],
     ['Poki', '100% of revenue from players you bring, 50% from players Poki brings', 'Yes, web-exclusive (5 years by default). A non-exclusive one-time license fee also exists', 'Hand-picked; they offer a deal if the game fits', 'Set in your agreement'],
     ['CrazyGames', 'Ad revenue share after Full Launch (percentage not published)', 'No', 'Open submission &rarr; Basic Launch (no monetization) &rarr; Full Launch for selected games', '&euro;100, monthly, PayPal or wire'],
     ['Playgama', '50% on playgama.com and its partner network', 'No', 'Sandbox with real players first, then review', '$100, PayPal, Wise, crypto or bank'],
