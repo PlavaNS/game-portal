@@ -74,7 +74,10 @@ const u = p => B + PFX() + p;                      // internal link (language aw
 const ur = p => B + p;                             // shared file at the site root (assets, icons)
 const gHref = g => (LANG === 'en' || (GAMETR[LANG] || {})[g.slug]) ? u(`/games/${g.slug}/`) : ur(`/games/${g.slug}/`);
 const cHref = slug => (LANG === 'en' || (CATTR[LANG] || {})[slug]) ? u(`/c/${slug}/`) : ur(`/c/${slug}/`);
-const tHref = slug => (LANG === 'en' || (CATTR[LANG] || {})['topic:' + slug]) ? u(`/${slug}/`) : ur(`/${slug}/`);
+// 23.12.2026: thirteen collections repeated a category (/puzzle-games/ and /c/puzzle/ both answered "puzzle games"), so they competed with each other.
+// "into" in data/topics.json names the category that stays: every link goes there and the old address redirects.
+const TOPIC_INTO = Object.fromEntries(readJSON(path.join(ROOT, 'data/topics.json'), []).filter(t => t.into).map(t => [t.slug, t.into]));
+const tHref = slug => TOPIC_INTO[slug] ? cHref(TOPIC_INTO[slug]) : (LANG === 'en' || (CATTR[LANG] || {})['topic:' + slug]) ? u(`/${slug}/`) : ur(`/${slug}/`);
 const abs = p => ABS + PFX() + p;
 const absIn = (lang, p) => ABS + (lang === 'en' ? '' : '/' + lang) + p;
 // Every plain-text "Door 404" in a page links to the studio's main site (Marko 07.11 + 20.12.2026: "Gde god ima Door 404 na sajtu, linkuj").
@@ -127,7 +130,9 @@ const BLOCK = [
 ];
 BLOCK.push('amongus', 'among', 'shadowgun', 'plants vs zombies', 'pvz', 'sprunki', 'brainrot', 'tralalero', 'drunken', 'kiss', 'bet', 'double dragon', 'left dead', 'left 4 dead', 'mortal kombat', 'street fighter', 'tekken', 'resident evil', 'half-life', 'halo', 'bioshock');
 const BLOCK_RE = new RegExp('(^|[^a-z0-9])(' + [...new Set(BLOCK.map(w => w.trim()))].map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^a-z0-9])', 'i');
-const isBlocked = g => BLOCK_RE.test(g.title) || BLOCK_RE.test(g.tags.join(' , '));
+// single feed games taken off by hand, by exact title: other people's brands the word list misses, and a few that do not fit a family site (23.12.2026)
+const BLOCK_TITLES = new Set(readJSON(path.join(ROOT, 'data/blocked-titles.json'), []));
+const isBlocked = g => BLOCK_TITLES.has(g.title) || BLOCK_RE.test(g.title) || BLOCK_RE.test(g.tags.join(' , '));
 
 const CATS = [
   { slug: 'action', name: 'Action', h1: 'Action Games', cats: ['action', 'fighting', 'boys'], tags: ['action', 'fighting', 'fight', 'battle', 'ninja'] },
@@ -529,7 +534,8 @@ const NEW_SET = new Set(newestOnSite(48).filter(g => (Date.now() - Date.parse(g.
 // keyword collections ("mahjong", "escape room games"...): root-level SEO landing pages
 const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
   let list;
-  if (t.match) {
+  if (t.only) { const by = new Map(all.map(g => [g.slug, g])); list = t.only.map(s => by.get(s)).filter(Boolean); }
+  else if (t.match) {
     const re = new RegExp('(^|[^a-z0-9])(' + t.match + ')(?=$|[^a-z0-9])', 'i');
     list = all.filter(g => re.test(g.title) || (!t.titleOnly && re.test(g.tags.join(' , '))));
     // 04.12.2026: "pin" lists games that belong in the collection but don't say so in their title
@@ -939,7 +945,7 @@ function emitContent() {
   }
 
   // LIST PAGES (category, popular, new, all)
-  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null }) {
+  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [] }) {
     const size = cfg.gridPageSize;
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
@@ -954,7 +960,8 @@ function emitContent() {
     <h2>${esc(tr('Most played'))}: ${esc(h1)}</h2>
     <ul class="picks">${guide.picks.map(g => `<li><a href="${gHref(g)}">${esc(g.title)}</a>${g.short ? ` — ${esc(trunc(g.short, 110))}` : ''}</li>`).join('')}</ul>
     <h2>${esc(tr('FAQ'))}</h2>${guide.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
-  </section>` : ''}`;
+  </section>` : ''}${p === 1 && articles.length ? `
+  <section class="topic-guide"><h2>Guides</h2><ul class="picks">${articles.map(([s, o]) => `<li><a href="${ur(`/guides/${s}/`)}">${esc(o.title)}</a></li>`).join('')}</ul></section>` : ''}`;
       write(path.join(pagePath, 'index.html'), layout({
         title: p === 1 ? title : `${h1} — ${tr('Page')} ${p} | ${cfg.name}`,
         desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body,
@@ -967,7 +974,7 @@ function emitContent() {
       if (p === 1) addUrl(pagePath, 0.8);
     }
   }
-  const topicH1s = new Set(topics.map(t => String(t.h1).toLowerCase()));
+  const topicH1s = new Set(topics.filter(t => !t.into).map(t => String(t.h1).toLowerCase()));
   for (const c of activeCats) {
     if (!catOK(c.slug)) continue;
     listPages(`/c/${c.slug}/`, byCat[c.slug], {
@@ -975,6 +982,7 @@ function emitContent() {
       title: `${(catTr(c.slug) || {}).h1 || c.h1}${topicH1s.has(String(c.h1).toLowerCase()) ? ` (${byCat[c.slug].length}+)` : ''} — ${tr('Play Free Online')} | ${cfg.name}`,
       h1: (catTr(c.slug) || {}).h1 || c.h1, intro: catIntro(c.slug),
       desc: trunc(`${tr('Play')} ${byCat[c.slug].length}+ ${tr('free')} ${((catTr(c.slug) || {}).h1 || c.h1).toLowerCase()} ${tr('online.')} ${catIntro(c.slug)}`, 158),
+      articles: LANG === 'en' ? topics.filter(t => t.into === c.slug).flatMap(t => artsOf(t.slug)) : [],
       altPath: `/c/${c.slug}/`, altLangs: LANGS.filter(l => (CATTR[l.code] || {})[c.slug]).map(l => l.code),
       guide: (LANG === 'en' ? CAT_GUIDES[c.slug] : (catTr(c.slug) || {}).guide) ? { lead: (LANG === 'en' ? CAT_GUIDES[c.slug] : catTr(c.slug).guide).lead.replace('{n}', (Math.floor(byCat[c.slug].length / 10) * 10 || byCat[c.slug].length).toLocaleString(LANG === 'en' ? 'en-US' : LANG)), faq: (LANG === 'en' ? CAT_GUIDES[c.slug] : catTr(c.slug).guide).faq,
         picks: byCat[c.slug].filter(g => !g.own && !g.community && Number.isFinite(g.r?.most)).sort((a, b) => a.r.most - b.r.most).slice(0, 6) } : null,
@@ -1001,6 +1009,11 @@ function emitContent() {
   const topicForTag = (tag, g) => (tagTopics.find(x => x.re.test(tag) || x.re.test(g.title)) || {}).t;
   for (const t of topics) {
     if (!catOK('topic:' + t.slug)) continue;
+    if (t.into) {
+      const to = cHref(t.into), full = ABS + to.slice(B.length);
+      write(`${t.slug}/index.html`, `<!doctype html>\n<html lang="${LANG}"><head><meta charset="utf-8"><title>${esc(t.h1)} | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(full)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(to)}">${esc(t.h1)}</a></p></body></html>\n`);
+      continue;
+    }
     const TT = catTr('topic:' + t.slug) || {};
     const TG0 = LANG === 'en' ? TGUIDES[t.slug] : ((catTr('topic:' + t.slug) || {}).guide || null);
     // Picks whose game was retired are topped up from the collection itself, so the FAQ block never silently disappears (18.12.2026)
@@ -1009,7 +1022,7 @@ function emitContent() {
       return picks.length >= 3 && (TG0.faq || []).length ? { ...TG0, picks } : null; })() : null;
     const th1 = TT.h1 || t.h1, tkw = TT.kw || t.kw;
     const tintro = Array.isArray(TT.intro) ? TT.intro : (typeof TT.intro === 'string' ? [TT.intro] : t.intro);
-    const others = topics.filter(o => o.slug !== t.slug).slice(0, 12);
+    const others = topics.filter(o => o.slug !== t.slug && !o.into).slice(0, 12);
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(th1)}</span></nav>
   <header class="page-h"><h1>${esc(th1)}</h1>${tintro.map(p => `<p>${esc(p)}</p>`).join('')}</header>
   ${t.promo && LANG === 'en' ? `<section class="topic-guide topic-promo">${t.promo}</section>` : ''}
@@ -1643,6 +1656,14 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="dev-tile" data-ico="\u23F1"><b>Phones, speed and weight</b><span>Viewport tag, first response time and how heavy the first page is, because most players arrive on a phone.</span></div>
 <div class="dev-tile" data-ico="\u{1F517}"><b>No walls</b><span>Sign-up forms before play and pages full of outgoing links, two things most portals refuse.</span></div>
 </div>
+<h2>Four things to check yourself</h2>
+<p>Our tool reads the page, it does not play the game. Before you submit, put your game in a frame on any test page and try these:</p>
+<div class="dev-grid">
+<div class="dev-tile" data-ico="\u2328\uFE0F"><b>Arrow keys and Space</b><span>They should move your player, not scroll the page around the game. Call preventDefault() on the keys you use.</span></div>
+<div class="dev-tile" data-ico="\u{1F50A}"><b>Sound</b><span>Start it on the first click or tap, because browsers block it before that. Add a mute button.</span></div>
+<div class="dev-tile" data-ico="\u{1F4F1}"><b>Phone screen</b><span>Play it upright and sideways. No button should be cut off, and nothing should need a keyboard.</span></div>
+<div class="dev-tile" data-ico="\u{1F501}"><b>Restart</b><span>Lose and restart five times. If the game speeds up or slows down, an old loop is still running.</span></div>
+</div>
 <div class="dev-next"><p>Checking your listing too? The free cover check shows your cover at real tile size next to other games.</p><div class="dev-next-b"><a class="btn" href="${ur('/cover-check/')}">Free cover check</a></div></div>
 <aside class="sg-feature gc-teaser"><div><p class="sg-feature-k">Played by our team</p><p class="sg-feature-t">The check reads your page. A <strong>review</strong> is our team playing your game for 30+ minutes on a computer and a phone: score, first-play diary, bugs, top 5 fixes and a video of our playthrough. ${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong>.</p></div><a class="btn big" href="${ur('/game-review/')}">Get a review</a></aside>
 <h2>FAQ</h2>
@@ -1717,7 +1738,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="faq-list">${sgFaqHtml}</div>
 <h2>Where else should you publish?</h2>
 <p>We are non-exclusive, so put your game everywhere it fits. Our <a href="${ur('/publish-html5-game/')}">guide to HTML5 game portals</a> compares revenue share, exclusivity and payouts on Poki, CrazyGames, Playgama, GamePix, GameMonetize, itch.io and more.</p>
-<div class="dev-end"><p>Already published here? Put your game at the top of the homepage for a week.</p><a class="btn" href="${ur('/featured/')}">Feature your game</a></div>`,
+<div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Feature your game</a></div>`,
     `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. A real person plays it within about two days, then you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
     { eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Played by a Person, Live in 2 Days',
@@ -1737,7 +1758,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <a class="dev-tile" data-ico="\u{1F310}" href="${ur('/publish-html5-game/')}"><b>Where to publish an HTML5 game</b><span>Poki, CrazyGames, Playgama, GamePix, itch.io and more, compared: revenue share, exclusivity, review, payouts.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/indie-games/')}"><b>Indie games on the site</b><span>Every developer-submitted game we have published, by month, with credit and a link to each developer.</span></a>
 <a class="dev-tile" data-ico="\u{1F3C5}" href="${ur('/badge/')}"><b>Badges</b><span>"Featured on" and Indie Game of the Day, Week, Month and Year badges for your own site.</span></a>
-<a class="dev-tile" data-ico="\u{1F4E3}" href="${ur('/featured/')}"><b>Feature your game</b><span>Already published here? A week in the Sponsored row of our homepage plus a YouTube Short, ${esc(FEATURED_PRICE_NOW)}.</span></a>
+<a class="dev-tile" data-ico="\u{1F4E3}" href="${ur('/featured/')}"><b>Pin your game at the top</b><span>Already published here? ${FEATURED.days || 7} days at the top of our homepage, plus a YouTube Short and 3 posts on X, ${esc(FEATURED_PRICE_NOW)}.</span></a>
 <a class="dev-tile" data-ico="\u{2709}\u{FE0F}" href="mailto:${esc(cfg.contactEmail)}"><b>Talk to us</b><span>${esc(cfg.contactEmail)}. Updates, removals, a new build, a question about your page.</span></a>
 </div>
 <h2>How publishing here works</h2>
@@ -2226,7 +2247,7 @@ ${[...new Map(indieG.filter(g => g.studio).map(g => [g.studio, g])).values()]
 
 ## Collections
 Hand-picked pages for a kind of game, each with where to start and an FAQ.
-${topics.map(t => `- [${t.h1}](${abs('/' + t.slug + '/')})`).join('\n')}
+${topics.filter(t => !t.into).map(t => `- [${t.h1}](${abs('/' + t.slug + '/')})`).join('\n')}
 
 ## About
 - [About](${abs('/about/')})

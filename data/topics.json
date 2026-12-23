@@ -122,7 +122,7 @@
       "Find clues, solve puzzles and break out in free online escape room games. Every room is a new mystery waiting to be cracked.",
       "Made by the team behind Door 404, a real escape room in Novi Sad — we love a good puzzle. Play instantly in your browser."
     ],
-    "promo": "<h2>Playing with friends?</h2><p>Online escape games are best as a team. <a href=\"https://www.escaperoom.co.rs/online-escape-room\">Better World Alliance</a> is our premium online escape game for 2–6 players: a hacker and an investigative reporter send your team clues by chat, and everyone plays on their own phone or computer, even from different cities. €4.99 per team, no time limit.</p><p>Want a free warm-up first? Try <a href=\"/games/wall-of-riddles/\">Wall of Riddles</a>, nine locked chests built by the team behind <a href=\"https://www.escaperoom.co.rs/en\">Door 404</a>, a real escape room in Novi Sad.</p>"
+    "promo": "<h2>Playing with friends?</h2><p>Online escape games are best as a team. <a href=\"https://www.escaperoom.co.rs/online-escape-room\">Better World Alliance</a> is our premium online escape game for 2–6 players: a hacker and an investigative reporter send your team clues by chat, and everyone plays on their own phone or computer, even from different cities. €9.99 per team, no time limit.</p><p>Want a free warm-up first? Try <a href=\"/games/wall-of-riddles/\">Wall of Riddles</a>, nine locked chests built by the team behind <a href=\"https://www.escaperoom.co.rs/en\">Door 404</a>, a real escape room in Novi Sad.</p>"
   },
   {
     "slug": "merge-games",
@@ -306,7 +306,8 @@
     "intro": [
       "Run a café, bake cakes and serve hungry customers in free cooking and restaurant games.",
       "Time-management fun that plays great on phones and computers alike."
-    ]
+    ],
+    "into": "cooking"
   },
   {
     "slug": "animal-games",
@@ -367,7 +368,8 @@
     "intro": [
       "Grab a friend and play free 2 player games on one keyboard or one phone: races, duels, sports matches and silly physics battles where only one of you can win.",
       "Every game runs instantly in your browser with no download and no account. Perfect for a quick rematch on the sofa, at school or during a break."
-    ]
+    ],
+    "into": "two-player"
   },
   {
     "slug": "io-games",
@@ -388,7 +390,8 @@
       "Drive, race, drift and crash in free car games: from realistic highway racing to stunt tracks, parking challenges and demolition derbies.",
       "All car games here run directly in your browser on desktop and mobile. Pick a car, hit the gas and play instantly, no download needed."
     ],
-    "titleOnly": true
+    "titleOnly": true,
+    "into": "racing"
   },
   {
     "slug": "racing-games",
@@ -399,7 +402,8 @@
       "Free online racing games for every kind of driver: street races, rally stages, karts, bikes and futuristic speed tracks.",
       "Beat your best lap, unlock faster rides and race again in seconds. Everything plays in your browser with no download."
     ],
-    "titleOnly": true
+    "titleOnly": true,
+    "into": "racing"
   },
   {
     "slug": "shooting-games",
@@ -409,7 +413,8 @@
     "intro": [
       "Aim, fire and survive in free shooting games: first-person shooters, sniper missions, zombie waves and arcade gunfights.",
       "These browser shooting games load instantly on PC and many work on mobile too. No download, no registration, just lock and load."
-    ]
+    ],
+    "into": "shooting"
   },
   {
     "slug": "puzzle-games",
@@ -419,7 +424,8 @@
     "intro": [
       "Train your brain with free puzzle games: block puzzles, sorting games, logic challenges, tile matching and clever level-based riddles.",
       "Play one level or a hundred. Every puzzle game here runs in your browser on desktop and mobile with no download or sign-up."
-    ]
+    ],
+    "into": "puzzle"
   },
   {
     "slug": "card-games",
@@ -441,7 +447,8 @@
     "intro": [
       "Simple figures, big action: free stickman games full of fights, ragdoll physics, parkour runs, archery duels and wild stunts.",
       "Stickman games load fast and play instantly in your browser on any device. Pick one and see how far your little hero can go."
-    ]
+    ],
+    "into": "stickman"
   },
   {
     "slug": "clicker-games",
@@ -451,7 +458,8 @@
     "intro": [
       "Click, upgrade and watch the numbers explode in free clicker games. Start small, automate everything and grow an empire one tap at a time.",
       "Clicker and idle games save progress in your browser, so you can come back later and collect what you earned. No download needed."
-    ]
+    ],
+    "into": "clicker-idle"
   },
   {
     "slug": "zombie-games",
@@ -461,7 +469,8 @@
     "intro": [
       "Survive the outbreak in free zombie games: shoot hordes, build defenses, drive through infected cities and hold out until the last wave.",
       "Every zombie game here runs straight in your browser. No download, no sign-up, just you against the undead."
-    ]
+    ],
+    "into": "zombie"
   },
   {
     "slug": "multiplayer-games",
@@ -471,7 +480,8 @@
     "intro": [
       "Play free multiplayer games against real people from around the world: arenas, races, shooters and .io battles that start in seconds.",
       "No installation and no account required for most games. Just open one in your browser and join the match."
-    ]
+    ],
+    "into": "multiplayer"
   },
   {
     "slug": "games-for-girls",
@@ -481,7 +491,8 @@
     "intro": [
       "Free games for girls full of style and creativity: dress up stars and princesses, design outfits, do makeup and nails and run your own salon.",
       "All games play instantly in your browser on phone, tablet and computer. No download, no sign-up, just fun."
-    ]
+    ],
+    "into": "girls"
   },
   {
     "slug": "kids-games",
@@ -491,7 +502,8 @@
     "intro": [
       "Friendly, colorful free games for kids: coloring, simple puzzles, animal games, learning games and gentle adventures.",
       "Games run in the browser with no download and no account. As always, parents should keep an eye on younger children while they play online."
-    ]
+    ],
+    "into": "kids"
   },
   {
     "slug": "brain-games",
@@ -810,7 +822,9 @@
     "kw": "robot games",
     "title": "Free Robot Games Online — Play Robot & Mech Games",
     "match": "robot|robots|robo|mech|mechs|android|cyborg|droid|transform",
-    "pin": ["kaido"],
+    "pin": [
+      "kaido"
+    ],
     "titleOnly": true,
     "intro": [
       "Play robot games online: pilot giant mechs in arena battles, build and transform your own bot, solve puzzles as a tiny droid or race futuristic machines across neon tracks.",
@@ -1106,7 +1120,8 @@
     "intro": [
       "These are browser games built in full 3D: racing and driving games with a chase camera, stickman brawlers, sorting and block puzzles you can rotate, runners and simulators. They load in a normal browser tab with WebGL, so there is nothing to install.",
       "Most of them work on a phone as well as a computer, though a desktop with a keyboard helps for the faster driving and shooting games. All of them are free to play here, with no download and no sign-up."
-    ]
+    ],
+    "into": "3d"
   },
   {
     "slug": "screw-puzzle-games",
