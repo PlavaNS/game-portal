@@ -1405,3 +1405,12 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .home main>.trio:nth-of-type(n+3),.home main>.row,.home main>.seo-text{content-visibility:auto;contain-intrinsic-size:auto 700px;overflow-clip-margin:40px}
 .home .cat-row{content-visibility:auto;contain-intrinsic-size:auto 180px;overflow-clip-margin:16px}
 #categories{scroll-margin-top:90px}
+
+/* homepage: four big cards in a row instead of three (Marko 23.12.2026) */
+@media (min-width:861px){.home .trio{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.home .trio{grid-template-columns:repeat(4,1fr);gap:16px}
+.home .trio-s3{grid-template-columns:repeat(3,1fr)}
+.home .trio-s1 .trio-open{grid-column:span 3}.home .trio-s2 .trio-open{grid-column:span 2}}
+@media (min-width:1000px) and (max-width:1399px){.home .trio-text .eyebrow{white-space:normal;flex-wrap:wrap;border-radius:12px;gap:2px 8px}.home .trio-text h2{font-size:18px}}
+.trio-inew{--ec:#4ade80;--tc:#22c55e}
+@media (max-width:860px){.home .trio-inew,.home .trio-submit{display:none}}
