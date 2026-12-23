@@ -1,0 +1,120 @@
+{
+ "game": "Hemlight Loom",
+ "studio": "Offline Planning Tools",
+ "vo": "vo_hemlight-loom",
+ "sources": {
+  "g": {
+   "file": "hemlight-loom.webm",
+   "crop": [
+    55,
+    110,
+    500,
+    520
+   ]
+  },
+  "panel": {
+   "file": "hemlight-loom.webm",
+   "crop": [
+    580,
+    100,
+    480,
+    500
+   ]
+  },
+  "site": {
+   "file": "site_submit.webm",
+   "crop": [
+    60,
+    60,
+    960,
+    910
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "One arrow moves two buttons. Can you land both?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 8.5
+    }
+   ]
+  },
+  {
+   "t": "Gold goes to the sun. Rose goes to the flower.",
+   "shots": [
+    {
+     "src": "panel",
+     "at": 36.0
+    },
+    {
+     "src": "g",
+     "at": 37.0
+    }
+   ]
+  },
+  {
+   "t": "Every press moves both threads at once.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 39.3
+    }
+   ]
+  },
+  {
+   "t": "A pin stops one, while the other keeps going.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 156.8
+    }
+   ]
+  },
+  {
+   "t": "Both have to land on the same turn.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 161.3
+    }
+   ]
+  },
+  {
+   "t": "Sixteen patterns, from indie studio Offline Planning Tools.",
+   "shots": [
+    {
+     "src": "panel",
+     "at": 166.0
+    },
+    {
+     "src": "g",
+     "at": 177.5
+    }
+   ]
+  },
+  {
+   "t": "Made a game too? Submit it free on I Love Web Games.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 5.5
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.5,
+  3,
+  5.5,
+  7,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24
+ ],
+ "cta": "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM"
+}

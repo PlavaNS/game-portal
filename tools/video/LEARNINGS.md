@@ -20,6 +20,12 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-23 · Little Bloom (indie, play, clip style, 20 s) · https://youtube.com/shorts/vj_6ZkuzJ18
+- Viral IQ 66 (niche avg 64), hook & curiosity 82 (question with a number: "3 tiny seeds"), retention 68, emotion 58, CTR potential 25.
+- Weakest again: cover frame with 2 focal points (garden wide shot). Simulation with all 6 presets: retention +23%, Viral IQ +15, reach +27%; pattern interrupt at 6 s ~23% of the gain.
+Apply next time: frame 0 = one close object (crop tight on one flower/tower/button), keep the number-in-a-question hook, put the hardest cut (zoom on a single event) at ~6 s.
+Capture note: Desktop Commander kills a call that runs longer than its timeout and takes the Python REPL (and its Playwright recording) with it; the webm stays readable. Keep each REPL call under ~2 min.
+
 ## 2026-12-19 · Bubble Wrap (play, compose.py quick clip, 11 s) · https://youtube.com/shorts/6BpfEsG__eI
 - Viral IQ 56 (niche avg 60), retention 61, hook & curiosity 70 (best pillar, stronger than 74% of similar), grade C, confidence 75%.
 - Weakest: thumbnail CTR potential 18/100, no dominant focal subject on the cover frame (the planet sits small under the hook text).

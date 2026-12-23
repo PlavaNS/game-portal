@@ -1,0 +1,137 @@
+{
+ "game": "Card Defense",
+ "studio": "neon-mint",
+ "vo": "vo_card-defense",
+ "sources": {
+  "g": {
+   "file": "card-defense.webm",
+   "crop": [
+    70,
+    55,
+    720,
+    490
+   ]
+  },
+  "bh": {
+   "file": "card-defense.webm",
+   "crop": [
+    70,
+    90,
+    720,
+    630
+   ]
+  },
+  "pick": {
+   "file": "card-defense.webm",
+   "crop": [
+    170,
+    100,
+    740,
+    700
+   ]
+  },
+  "site": {
+   "file": "site_card-defense.webm",
+   "crop": [
+    180,
+    80,
+    720,
+    690
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Could you hold the Core with just a hand of cards?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 254.5
+    },
+    {
+     "src": "g",
+     "at": 258.0
+    }
+   ]
+  },
+  {
+   "t": "Every card is a tower, a buff, or a spell.",
+   "shots": [
+    {
+     "src": "bh",
+     "at": 140.0
+    }
+   ]
+  },
+  {
+   "t": "Drop a Scout Bow next to the path.",
+   "shots": [
+    {
+     "src": "bh",
+     "at": 20.6
+    }
+   ]
+  },
+  {
+   "t": "Slow them down with a Frost Spire.",
+   "shots": [
+    {
+     "src": "bh",
+     "at": 124.8
+    }
+   ]
+  },
+  {
+   "t": "Then hit Wave Start, and watch.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 218.0
+    }
+   ]
+  },
+  {
+   "t": "After every wave, you pick a new card.",
+   "shots": [
+    {
+     "src": "pick",
+     "at": 75.0
+    }
+   ]
+  },
+  {
+   "t": "Fifteen waves. Three bosses.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 312.0
+    },
+    {
+     "src": "g",
+     "at": 320.0
+    }
+   ]
+  },
+  {
+   "t": "Card Defense. Play free on I Love Web Games.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 5.5
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.5,
+  3,
+  5.5,
+  7,
+  9,
+  12,
+  15,
+  18,
+  21,
+  24
+ ]
+}
