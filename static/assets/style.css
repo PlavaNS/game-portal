@@ -1083,6 +1083,11 @@ a.dev-tile:hover::before{transform:rotate(-6deg) scale(1.06);transition:transfor
 .dev-tile[data-ico="✅"]::before{--ico:url(ico/check.svg);--g1:#00b894;--g2:#00796b}
 .dev-tile[data-ico="🎮"]::before{--ico:url(ico/gamepad.svg);--g1:#7c4dff;--g2:#4527a0}
 .dev-tile[data-ico="🏅"]::before{--ico:url(ico/medal.svg);--g1:#ffca28;--g2:#f57f17}
+.dev-tile[data-ico="📢"]::before{--ico:url(ico/megaphone.svg);--g1:#ff3d6e;--g2:#c2185b}
+.dev-tile[data-ico="📰"]::before{--ico:url(ico/page.svg);--g1:#29b6f6;--g2:#1565c0}
+.dev-tile[data-ico="⌨️"]::before{--ico:url(ico/keys.svg);--g1:#29b6f6;--g2:#1565c0}
+.dev-tile[data-ico="🔊"]::before{--ico:url(ico/sound.svg);--g1:#ffb300;--g2:#ef6c00}
+.dev-tile[data-ico="📱"]::before{--ico:url(ico/phone.svg);--g1:#7c4dff;--g2:#4527a0}
 .dev-tile[data-ico="🖼"]::before{--ico:url(ico/picture.svg);--g1:#29b6f6;--g2:#1565c0}
 .dev-tile[data-ico="🎬"]::before{--ico:url(ico/clapper.svg);--g1:#ff7043;--g2:#d84315}
 .dev-tile[data-ico="⏱"]::before{--ico:url(ico/stopwatch.svg);--g1:#00b894;--g2:#00796b}
