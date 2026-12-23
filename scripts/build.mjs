@@ -128,7 +128,7 @@ const BLOCK = [
   'gambling', 'poker', 'blackjack', 'roulette', 'bet ', 'drunk', 'beer', 'cigarette', 'weed', 'gore', 'bloody', 'killer clown', 'suicide', 'hitler', 'nazi',
   'unblocked', 'hacked', 'cheat'
 ];
-BLOCK.push('amongus', 'among', 'shadowgun', 'plants vs zombies', 'pvz', 'sprunki', 'brainrot', 'tralalero', 'drunken', 'kiss', 'bet', 'double dragon', 'left dead', 'left 4 dead', 'mortal kombat', 'street fighter', 'tekken', 'resident evil', 'half-life', 'halo', 'bioshock');
+BLOCK.push('amongus', 'among', 'shadowgun', 'plants vs zombies', 'pvz', 'sprunki', 'brainrot', 'tralalero', 'drunken', 'kiss', 'bet', 'double dragon', 'left dead', 'left 4 dead', 'mortal kombat', 'street fighter', 'tekken', 'resident evil', 'half-life', 'halo', 'bioshock', 'cuphead', 'ben10', 'ben 10', 'friday night funkin', 'fnf', 'masha', 'hugi wugi', 'hugie wugie', 'pregnant', 'slot machines');
 const BLOCK_RE = new RegExp('(^|[^a-z0-9])(' + [...new Set(BLOCK.map(w => w.trim()))].map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^a-z0-9])', 'i');
 // single feed games taken off by hand, by exact title: other people's brands the word list misses, and a few that do not fit a family site (23.12.2026)
 const BLOCK_TITLES = new Set(readJSON(path.join(ROOT, 'data/blocked-titles.json'), []));
@@ -1017,8 +1017,8 @@ function emitContent() {
     const TT = catTr('topic:' + t.slug) || {};
     const TG0 = LANG === 'en' ? TGUIDES[t.slug] : ((catTr('topic:' + t.slug) || {}).guide || null);
     // Picks whose game was retired are topped up from the collection itself, so the FAQ block never silently disappears (18.12.2026)
-    const TG = TG0 ? (() => { const picks = (TG0.picks || []).filter(p => slugSet.has(p.slug));
-      for (const g of t.list) { if (picks.length >= 3) break; const ln = String(g.short || g.description || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim().split(/(?<=\.)\s/)[0].slice(0, 160); if (!picks.some(p => p.slug === g.slug) && ln) picks.push({ slug: g.slug, title: g.title, line: ln }); }
+    const TG = TG0 ? (() => { const own = t.only && new Set(t.only), picks = (TG0.picks || []).filter(p => slugSet.has(p.slug) && (!own || own.has(p.slug)));
+      for (const g of t.list) { if (picks.length >= 3) break; const ln = String((LANG !== 'en' && (tgame(g) || {}).description) || g.short || g.description || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim().split(/(?<=\.)\s/)[0].slice(0, 160); if (!picks.some(p => p.slug === g.slug) && ln) picks.push({ slug: g.slug, title: g.title, line: ln }); }
       return picks.length >= 3 && (TG0.faq || []).length ? { ...TG0, picks } : null; })() : null;
     const th1 = TT.h1 || t.h1, tkw = TT.kw || t.kw;
     const tintro = Array.isArray(TT.intro) ? TT.intro : (typeof TT.intro === 'string' ? [TT.intro] : t.intro);
@@ -1032,6 +1032,7 @@ function emitContent() {
     <ul class="picks">${TG.picks.map(p => `<li><a href="${gHref({ slug: p.slug })}">${esc(p.title)}</a> — ${esc(p.line)}</li>`).join('')}</ul>
     <h2>${esc(tr('FAQ'))}</h2>${TG.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
   </section>` : ''}
+  ${t.tips && LANG === 'en' ? `<section class="topic-guide"><h2>${esc(t.tips.h2)}</h2><ul class="picks">${t.tips.items.map(([b, x]) => `<li><strong>${esc(b)}</strong> ${esc(x)}</li>`).join('')}</ul></section>` : ''}
   ${LANG === 'en' && artsOf(t.slug).length ? `<section class="topic-guide"><h2>Guides</h2><ul class="picks">${artsOf(t.slug).map(([s, o]) => `<li><a href="${ur(`/guides/${s}/`)}">${esc(o.title)}</a></li>`).join('')}</ul></section>` : ''}
   <section class="row" style="margin-top:28px"><div class="row-h"><h2>${esc(tr('More collections'))}</h2></div><p class="chips">${others.map(o => `<a class="chip" href="${tHref(o.slug)}">${esc((catTr('topic:' + o.slug) || {}).h1 || o.h1)}</a>`).join('')}</p></section>`;
     write(`${t.slug}/index.html`, layout({
@@ -1984,13 +1985,14 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: ${today}</p>
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
 textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${today}</p>
-<p>Everything on ${esc(cfg.name)} is free to play. The only thing we sell is a <a href="${ur('/featured/')}">featured slot</a> for developers whose game is already published here. Payments are processed by PayPal.</p>
+<p>Everything on ${esc(cfg.name)} is free to play. We sell two things to game developers: a <a href="${ur('/featured/')}">featured slot</a> for a game that is already published here, and a <a href="${ur('/game-review/')}">game review</a> by our team. Payments are processed by PayPal.</p>
 <h2>Full refund, no questions asked</h2>
-<p>You can ask for a full refund within 14 days of your purchase. Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or simply reply to your PayPal receipt.</p>
+<p><strong>Featured slot:</strong> you can ask for a full refund within 14 days of your purchase. <strong>Game review:</strong> you can ask for a full refund any time before we send you the report.</p>
+<p>Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or simply reply to your PayPal receipt.</p>
 <h2>Automatic refund</h2>
-<p>If we cannot run your slot, for example because the game is not published here, stops loading, or breaks our content rules, we refund the full amount without you having to ask.</p>
+<p>If we cannot run your slot, for example because the game is not published here, stops loading, or breaks our content rules, we refund the full amount without you having to ask. The same goes for a review if your game does not load and you cannot send a working link.</p>
 <h2>How long it takes</h2>
-<p>Refunds go back to the original payment method through PayPal, usually within 5 to 10 business days depending on your bank.</p>`, `Refund policy for featured slots on ${cfg.name}.`);
+<p>Refunds go back to the original payment method through PayPal, usually within 5 to 10 business days depending on your bank.</p>`, `Refund policy for featured slots and game reviews on ${cfg.name}.`);
 
 // /news/ — News & Updates (Marko 20.12.2026): every indie game we publish gets a news item automatically,
 // plus site news from data/news.json. The homepage "News & Updates" banner links here.
