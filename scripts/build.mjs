@@ -894,7 +894,7 @@ function emitContent() {
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
   ${bnOwn}
-  <section class="trio trio-own" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
+  <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
