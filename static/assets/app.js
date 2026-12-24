@@ -113,7 +113,10 @@
     const remember = () => store.set('recent', [info, ...store.get('recent', []).filter(g => g.id !== info.id)].slice(0, 24));
     const frame = () => {
       const f = document.createElement('iframe');
-      f.src = p.dataset.src;
+      // INP: the overlay and the frame paint first; the game itself starts loading on the next frame.
+      // On phones a cross-site game can share the page's main thread, so loading it inside the tap
+      // delayed the first paint after Play now.
+      afterPaint(() => { f.src = p.dataset.src; });
       f.title = info.title;
       f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write';
       f.allowFullscreen = true;
