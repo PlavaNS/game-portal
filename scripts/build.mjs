@@ -1789,12 +1789,13 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <blockquote class="dev-quote"><p>"I decided to take another look and realized a large part of the fault lies on my side. It is always the creator of the software who is the last to see the problem."</p><footer>Pascal Junger, developer of <a href="${ur('/games/yard-life/')}">Yard Life</a>, after reading our notes on his game</footer></blockquote>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
-<div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`,
+<div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
+<p class="muted">This page is also available in <a href="${ur('/ja/developers/')}" hreflang="ja">Japanese (<span lang="ja">日本語</span>)</a>.</p>`,
     `For HTML5 game developers: submit your browser game to ${cfg.name} for free, check the iframe checklist, compare game portals and get badges. Non-exclusive, no revenue cut.`, [], 0.8,
     { eyebrow: 'Developer hub',
       altTags: devAlt,
       lead: `${esc(cfg.name)} is a curated portal for HTML5 and WebGL games, and a place where independent developers publish their browser games for free. Everything you need is on this page.`,
-      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/html5-game-iframe-checklist/')}">Iframe checklist</a><a class="ghost-cta" href="${ur('/ja/developers/')}" hreflang="ja" lang="ja">日本語</a>` });
+      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/html5-game-iframe-checklist/')}">Iframe checklist</a>` });
 
   const ck = [
     ['Serve the game over HTTPS', `Portals are served over HTTPS, and browsers block an http:// game inside an https:// page as mixed content. Every file the game loads has to be HTTPS too: scripts, images, audio, fonts and API calls.`],
