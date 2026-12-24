@@ -1,0 +1,126 @@
+{
+ "game": "Windblade Warrior",
+ "studio": "Mukesh Singh",
+ "vo": "vo_windblade-warrior",
+ "cta": "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM",
+ "sources": {
+  "g": {
+   "file": "windblade.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    720
+   ]
+  },
+  "site": {
+   "file": "site_submit.mp4",
+   "crop": [
+    60,
+    40,
+    960,
+    880
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "One warrior, one red robe. How far can you run?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 0.5,
+     "crop": [
+      300,
+      180,
+      460,
+      460
+     ]
+    },
+    {
+     "src": "g",
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "t": "Start in Riverside Village, through the red gate.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 4.0
+    }
+   ]
+  },
+  {
+   "t": "Dash, jump, and swing the Wind Blade.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 9.8
+    },
+    {
+     "src": "g",
+     "at": 45.3
+    }
+   ]
+  },
+  {
+   "t": "Run across the river, out to the horse plains.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 16.0
+    },
+    {
+     "src": "g",
+     "at": 40.0
+    }
+   ]
+  },
+  {
+   "t": "Keep your sword ready. Not everyone on the river is friendly.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 51.0
+    },
+    {
+     "src": "g",
+     "at": 62.0
+    }
+   ]
+  },
+  {
+   "t": "Windblade Warrior, by indie developer Mukesh Singh.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 12.0
+    }
+   ]
+  },
+  {
+   "t": "Made a game too? Submit it free on ilovewebgames.com",
+   "shots": [
+    {
+     "src": "site",
+     "at": 5.5
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  2.5,
+  5,
+  7,
+  9.5,
+  12,
+  15,
+  18,
+  21,
+  24,
+  26
+ ]
+}

@@ -20,6 +20,12 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-24 · Smuk (indie, play, clip style, 23 s) · https://youtube.com/shorts/iSLiD6jxpIs
+- Viral IQ 60 (niche avg 64), retention 62, emotion 52, curiosity 76 (speed number in the hook works). Weakest again: first frame with 3 focal points (card + snowmobile + headline).
+- Simulation with all 6 presets: retention +23%, Viral IQ +17, reach +30%; rewriting the opening hook ~23% of the gain.
+Apply next time: open on the payoff itself (the crash, the restored garden) instead of a calm establishing shot; frame 0 = one object filling the card.
+Capture notes: games that show live time of day (Smuk) are dark at night: look for an in-game weather/time preset (Smuk: Weather -> "Sunny morning"). Start the canvas recorder BEFORE the first action, the best moment (94 km/h jump) came in the first seconds and was missed. Canvas capture of a 7-minute run is ~400 MB: cut segments with ffmpeg on the PC before pushing (GitHub 100 MB limit). Open itch.io games at their html-classic.itch.zone URL so the canvas is not inside a cross-origin iframe.
+
 ## 2026-12-23 · Little Bloom (indie, play, clip style, 20 s) · https://youtube.com/shorts/vj_6ZkuzJ18
 - Viral IQ 66 (niche avg 64), hook & curiosity 82 (question with a number: "3 tiny seeds"), retention 68, emotion 58, CTR potential 25.
 - Weakest again: cover frame with 2 focal points (garden wide shot). Simulation with all 6 presets: retention +23%, Viral IQ +15, reach +27%; pattern interrupt at 6 s ~23% of the gain.

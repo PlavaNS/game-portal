@@ -1,0 +1,134 @@
+{
+ "game": "Smuk",
+ "studio": "XTRSLAB",
+ "vo": "vo_smuk",
+ "sources": {
+  "a": {
+   "file": "smuk_a.mp4",
+   "crop": [
+    100,
+    0,
+    824,
+    682
+   ]
+  },
+  "b": {
+   "file": "smuk_b.mp4",
+   "crop": [
+    100,
+    0,
+    824,
+    682
+   ]
+  },
+  "site": {
+   "file": "site_smuk.mp4",
+   "crop": [
+    180,
+    60,
+    720,
+    640
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Can you ski a real mountain at ninety kilometres an hour?",
+   "shots": [
+    {
+     "src": "b",
+     "at": 0.3,
+     "crop": [
+      230,
+      100,
+      560,
+      560
+     ]
+    },
+    {
+     "src": "b",
+     "at": 3.2
+    }
+   ]
+  },
+  {
+   "t": "Smuk is built from laser scans of thirty seven real ski resorts.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 38.5
+    },
+    {
+     "src": "b",
+     "at": 8.0
+    }
+   ]
+  },
+  {
+   "t": "Off the piste, the clock stops. The mountain is yours.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 5.0
+    }
+   ]
+  },
+  {
+   "t": "Hit a rock? Hold R and turn back time.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 12.5
+    },
+    {
+     "src": "a",
+     "at": 29.0
+    }
+   ]
+  },
+  {
+   "t": "Crash too hard, and the ski patrol comes for you.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 53.5
+    },
+    {
+     "src": "a",
+     "at": 74.5
+    }
+   ]
+  },
+  {
+   "t": "Ski today's real weather, or pick a sunny morning.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 59.5
+    }
+   ]
+  },
+  {
+   "t": "Smuk. Play free on ilovewebgames.com",
+   "shots": [
+    {
+     "src": "site",
+     "at": 5.5
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  2.5,
+  5,
+  7,
+  9.5,
+  12,
+  15,
+  18,
+  21,
+  24,
+  26
+ ]
+}

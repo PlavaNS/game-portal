@@ -1,0 +1,143 @@
+{
+ "game": "RELUMA",
+ "studio": "Mukesh Singh",
+ "vo": "vo_reluma",
+ "sources": {
+  "s0": {
+   "file": "reluma_s0.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    720
+   ]
+  },
+  "s1": {
+   "file": "reluma_s1.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    720
+   ]
+  },
+  "s3": {
+   "file": "reluma_s3.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    720
+   ]
+  },
+  "site": {
+   "file": "site_reluma.mp4",
+   "crop": [
+    180,
+    60,
+    720,
+    640
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Three switches. Can you bring a dead island back to life?",
+   "shots": [
+    {
+     "src": "s3",
+     "at": 1.0,
+     "crop": [
+      255,
+      120,
+      400,
+      400
+     ]
+    },
+    {
+     "src": "s0",
+     "at": 7.0
+    }
+   ]
+  },
+  {
+   "t": "Follow the blue light pillar.",
+   "shots": [
+    {
+     "src": "s1",
+     "at": 6.0
+    }
+   ]
+  },
+  {
+   "t": "Wake the first switch, and flowers start to grow.",
+   "shots": [
+    {
+     "src": "s1",
+     "at": 14.0
+    },
+    {
+     "src": "s1",
+     "at": 24.0
+    }
+   ]
+  },
+  {
+   "t": "Every switch brings more of the garden back.",
+   "shots": [
+    {
+     "src": "s3",
+     "at": 0.5
+    },
+    {
+     "src": "s3",
+     "at": 12.0
+    }
+   ]
+  },
+  {
+   "t": "Wake all three, and the rivers flow again.",
+   "shots": [
+    {
+     "src": "s3",
+     "at": 18.5
+    },
+    {
+     "src": "s3",
+     "at": 28.5
+    }
+   ]
+  },
+  {
+   "t": "Then the next island is even bigger.",
+   "shots": [
+    {
+     "src": "s3",
+     "at": 32.0
+    }
+   ]
+  },
+  {
+   "t": "RELUMA. Play free on ilovewebgames.com",
+   "shots": [
+    {
+     "src": "site",
+     "at": 8.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  2.5,
+  5,
+  7,
+  9.5,
+  12,
+  15,
+  18,
+  21,
+  24,
+  26
+ ]
+}
