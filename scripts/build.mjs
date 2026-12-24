@@ -1485,7 +1485,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
 <p class="sg-msg" id="sg-msg" role="status" aria-live="polite"></p>
 </form>
-<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We play every submission ourselves, usually within two days. If we publish it, you get one email that already contains the link to the live game page.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
+<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We check every submission, usually within two days, and a real person plays every game we publish. If we publish it, you get one email that already contains the link to the live game page.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
 <script>
 (function(){
   var f = document.getElementById('sg'); if (!f) return;
@@ -1503,7 +1503,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
         var T = { in_review: ['In review', 'It is in our queue. We check every game, usually within two days of submission, and a real person plays each one we publish.'],
                   published: ['Published', 'Your game is live. The link is in the email we sent you, and the game is on our indie games list.'],
                   removed: ['Removed', 'This game was published and later taken down. Reply to our email if you want to know why or send an updated build.'],
-                  not_selected: ['Not selected this time', 'We played it and decided not to publish this build. The usual reasons: it does not load inside an iframe, it is unfinished, or it is too close to a template. You are welcome to send an improved version or another game.'] }[r.status] || ['In review', ''];
+                  not_selected: ['Not selected this time', 'We checked it and decided not to publish this build. The usual reasons: it does not load inside an iframe, it is unfinished, or it is too close to a template. You are welcome to send an improved version or another game.'] }[r.status] || ['In review', ''];
         box.innerHTML = ''; var h = document.createElement('strong'); h.textContent = r.title + ' — ' + T[0]; var p2 = document.createElement('p'); p2.textContent = T[1] + ' (Submitted ' + r.submitted + '.)';
         box.appendChild(h); box.appendChild(p2); box.className = 'sg-status st-' + r.status;
         if (r.status === 'published') {
@@ -1677,7 +1677,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>FAQ</h2>
 <div class="faq-list">
 <details class="faq-item"><summary>Is the check really free?</summary><p>Yes. Use it as often as you like. It runs a few automatic checks on the first page of your game; it does not play the game.</p></details>
-<details class="faq-item"><summary>My game passed. Will it be accepted on ${esc(cfg.name)}?</summary><p>Passing means a portal can technically embed it. We still play every submitted game and only publish complete, polished games with real depth, about one in eight. Submitting is free.</p></details>
+<details class="faq-item"><summary>My game passed. Will it be accepted on ${esc(cfg.name)}?</summary><p>Passing means a portal can technically embed it. We still check every submitted game and only publish complete, polished games with real depth, about one in eight. Submitting is free.</p></details>
 <details class="faq-item"><summary>Do you store my game link?</summary><p>No. The free check does not store anything.</p></details>
 </div>
 <div class="dev-end"><p>Ready? Send your game to ${esc(cfg.name)}. It's free and non-exclusive.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
@@ -1737,7 +1737,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>Send us your game</h2>
 <div class="sg-send"><div class="sg-card">${form}</div>
 <aside><h3>How it works</h3>
-<ol class="dev-steps"><li>You fill in the form (or email <a href="mailto:${esc(cfg.contactEmail)}?subject=${subj}&amp;body=${body}">${esc(cfg.contactEmail)}</a> if you prefer) and get a tracking link.</li><li>We play it and check quality, performance and content, usually within two days. Not sure your build will load inside another site? Run through our <a href="${ur('/html5-game-iframe-checklist/')}">iframe checklist</a> first.</li><li>If it fits, we publish it with a link and credit back to you, and reply with the link to the live game page.</li></ol>
+<ol class="dev-steps"><li>You fill in the form (or email <a href="mailto:${esc(cfg.contactEmail)}?subject=${subj}&amp;body=${body}">${esc(cfg.contactEmail)}</a> if you prefer) and get a tracking link.</li><li>We check quality, performance and content, usually within two days, and a real person plays every game we publish. Not sure your build will load inside another site? Run through our <a href="${ur('/html5-game-iframe-checklist/')}">iframe checklist</a> first.</li><li>If it fits, we publish it with a link and credit back to you, and reply with the link to the live game page.</li></ol>
 <h3>Good to know</h3>
 <p>We do not host files: the game stays on your server or your distribution platform, and you can ask us to remove it at any time. Games from other people that you do not own will not be accepted.</p>
 <p class="muted">We only use the details you send here to review your game and reply to you. Nothing is shared with third parties. See our <a href="${ur('/privacy/')}">privacy policy</a>.</p>
