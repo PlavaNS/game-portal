@@ -1407,6 +1407,8 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 /* homepage: four big cards in a row instead of three (Marko 23.12.2026) */
 @media (min-width:861px){.home .trio{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.home .trio{grid-template-columns:repeat(4,1fr);gap:16px}
+/* our games row: as many columns as games, no empty "Your game here" filler (Marko 24.12.2026) */
+@media (min-width:1000px){.home .trio.trio-own{grid-template-columns:repeat(var(--own-cols,4),1fr)}}
 .home .trio-s3{grid-template-columns:repeat(3,1fr)}
 /* one or two sponsors: wide cards, picture on the left, text on the right */
 .home .trio-s1 .trio-item,.home .trio-s2 .trio-item{grid-column:span 2;flex-direction:row;align-items:stretch}
