@@ -1081,10 +1081,14 @@ function emitContent() {
     const desc = SEO && SEO.desc ? SEO.desc : trunc(`${tr('Play')} ${g.title} ${tr('online for free.')} ${GD && GD.intro ? unmark(GD.intro) + " " : ""}${gdesc}`, 158);
     const pageTitle = SEO && SEO.title ? `${SEO.title} | ${cfg.name}` : GD ? `${g.title} — ${tr('Play Free Online, Tips & FAQ')} | ${cfg.name}` : `${g.title} — ${tr('Play Online for Free')} | ${cfg.name}`;
     const tps = (topicsOf.get(g.id) || []).filter(t => catOK('topic:' + t.slug));
-    const catLinks = tps.map(tp => `<a class="chip" href="${tHref(tp.slug)}">${esc((catTr('topic:' + tp.slug) || {}).h1 || tp.h1)}</a>`).join('') + g.cats.all.filter(c => CAT_BY[c]).map(c => `<a class="chip" href="${cHref(c)}">${esc((catTr(c) || {}).name || CAT_BY[c].name)}</a>`).join('');
+    // One chip per page: a topic folded into a category (e.g. "Games for Kids" → /c/kids/) or a tag
+    // pointing at a page already linked (tag "3D" → /c/3d/) would repeat that chip, so it is left out.
+    const hrefSeen = new Set();
+    const chipOnce = (href, label, cls = 'chip') => { if (hrefSeen.has(href)) return ''; hrefSeen.add(href); return `<a class="${cls}" href="${href}">${esc(label)}</a>`; };
+    const catLinks = tps.map(tp => chipOnce(tHref(tp.slug), (catTr('topic:' + tp.slug) || {}).h1 || tp.h1)).join('') + g.cats.all.filter(c => CAT_BY[c]).map(c => chipOnce(cHref(c), (catTr(c) || {}).name || CAT_BY[c].name)).join('');
     const tagSeen = new Set(tps.map(t => t.slug));
     const tagText = g.tags.slice(0, 8).map(t => { const tt = topicForTag(t, g);
-      if (tt && catOK('topic:' + tt.slug) && !tagSeen.has(tt.slug)) { tagSeen.add(tt.slug); return `<a class="chip ghost" href="${tHref(tt.slug)}">${esc(t)}</a>`; }
+      if (tt && catOK('topic:' + tt.slug) && !tagSeen.has(tt.slug)) { tagSeen.add(tt.slug); return chipOnce(tHref(tt.slug), t, 'chip ghost'); }
       return `<span class="chip ghost">${esc(t)}</span>`; }).join('');
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <a href="${cHref(main.slug)}">${esc((catTr(main.slug) || {}).h1 || main.h1)}</a> › <span>${esc(g.title)}</span></nav>
   <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
@@ -1786,7 +1790,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>What developers say</h2>
 <blockquote class="dev-quote"><p>"I really appreciate the personal approach and genuine support offered by I Love Web Games. As an independent game developer, it means a lot to find people who take the time to discover our creations, share constructive feedback and help our games reach new players."</p><footer>Philippe Siadous, creator of <a href="https://pokduel.com" target="_blank" rel="noopener">POKDUEL</a></footer></blockquote>
 <blockquote class="dev-quote"><p>"Thanks for explaining, and for being so helpful and responsive."</p><footer>Christine Berlier, Founder and Creative Director of SapienIQ LLC, makers of <a href="${ur('/games/ink-and-alibi/')}">Ink &amp; Alibi: Two-Case Demo</a></footer></blockquote>
-<blockquote class="dev-quote"><p>"I decided to take another look and realized a large part of the fault lies on my side. It is always the creator of the software who is the last to see the problem."</p><footer>Pascal Junger, developer of <a href="${ur('/games/yard-life/')}">Yard Life</a>, after reading our notes on his game</footer></blockquote>
+<blockquote class="dev-quote"><p>"I decided to take another look and realized a large part of the fault lies on my side. It is always the creator of the software who is the last to see the problem."</p><footer>Pascal Junger, developer of <a href="https://yard-life.app/" rel="noopener" target="_blank">Yard Life</a>, after reading our notes on his game</footer></blockquote>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
 <div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
