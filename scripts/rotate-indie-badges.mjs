@@ -18,7 +18,9 @@ const days = iso => Math.floor(new Date(iso + 'T00:00:00Z').getTime() / 86400000
 
 // hidden games and games whose embed no longer answers (data/embed-status.json, written just before) never get a badge
 const embedStatus = read('data/embed-status.json', {});
-const pool = read('data/community-games.json', []).filter(g => !g.hidden && !g.external && embedStatus[g.slug]?.status !== 'blocked' && !(embedStatus[g.slug]?.status === 'error' && !/429/.test(embedStatus[g.slug].reason)));
+// 24.12.2026: a game cannot win a badge while its paid Sponsored slot runs, so an award never looks bought
+const sponsored = new Set((read('data/featured.json', {}).active || []).filter(x => x.until >= today).map(x => x.slug));
+const pool = read('data/community-games.json', []).filter(g => !sponsored.has(g.slug) && !g.hidden && !g.external && embedStatus[g.slug]?.status !== 'blocked' && !(embedStatus[g.slug]?.status === 'error' && !/429/.test(embedStatus[g.slug].reason)));
 const bySlug = Object.fromEntries(pool.map(g => [g.slug, g]));
 const why = g => (g.short || g.description || `A game by ${g.studio}.`).replace(/\s+/g, ' ').trim();
 
@@ -60,7 +62,7 @@ if (!gotm || gotm.month !== month) {
 }
 {
   const thisMonth = gotwHist.filter(h => h.since.slice(0, 7) === month);
-  if (gotw && gotw.since.slice(0, 7) === month) thisMonth.push({ slug: gotw.slug, since: gotw.since });
+  // only finished weeks count, so the running Game of the Week never fills two cards on the homepage
   const best = thisMonth.map(h => bySlug[h.slug]).filter(Boolean)
     .sort((a, b) => (VOTES[b.slug] || 0) - (VOTES[a.slug] || 0))[0];
   if (best && best.slug !== gotm.slug) { gotm = { slug: best.slug, month, why: why(best) }; changes.push(`Indie Game of the Month (so far, ${month}) -> ${best.title}.`); }
