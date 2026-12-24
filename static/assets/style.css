@@ -1225,7 +1225,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 /* game page screenshots (19.12.2026) */
 .g-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:0 0 22px}
 .g-shots a{display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.g-shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .2s}
+.g-shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d0e1c;transition:transform .2s}
 .g-shots a:hover img{transform:scale(1.03)}
 
 /* /game-check/ (19.12.2026) */

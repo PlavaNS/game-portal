@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'Game slug in data/community-games.json', required: true }
-      urls: { description: 'Screenshot URLs from game_submissions.screenshots, space-separated', required: true }
+      urls: { description: 'Screenshot URLs, space-separated: from game_submissions.screenshots (max 3) or official ones on the studio site (max 6)', required: true }
+      alts: { description: 'Alt text per screenshot, separated by | (optional)', required: false, default: '' }
 
 permissions:
   contents: write
@@ -23,6 +24,7 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           URLS: ${{ inputs.urls }}
+          ALTS: ${{ inputs.alts }}
       - name: Commit the screenshots
         run: |
           git config user.name "github-actions[bot]"
