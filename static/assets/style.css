@@ -1425,3 +1425,6 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .top-nav a{font-size:inherit;white-space:nowrap;flex:none}
 html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/98),15px)}
 .g-shots.whole img{object-fit:contain;background:#0d0e1c}
+.dev-quote{margin:0 0 24px;padding:18px 22px;border-left:4px solid var(--accent);background:var(--bg2);border-radius:0 12px 12px 0}
+.dev-quote p{margin:0 0 8px;font-size:18px;line-height:1.55}
+.dev-quote footer{font-size:14px;opacity:.85}

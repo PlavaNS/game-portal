@@ -561,7 +561,7 @@ const iconSvg = id => ICON_SVG_RAW.replaceAll('id="g"', `id="${id}"`).replaceAll
 const ICON_SVG = iconSvg('ilwg-logo-grad');
 const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 
-function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null }) {
+function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '' }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
   if (title.length > 65) title = title.slice(0, 62).replace(/\s+\S*$/, '') + '…';
   // desc too short: pad with a generic but accurate sentence
@@ -573,7 +573,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
   const alt = langsHere.length > 1
     ? langsHere.map(l => `<link rel="alternate" hreflang="${esc(l === 'en' ? 'en' : (LANGS.find(x => x.code === l) || {}).hreflang || l)}" href="${esc(absIn(l, altPath))}">`).join('\n')
       + `\n<link rel="alternate" hreflang="x-default" href="${esc(absIn('en', altPath))}">`
-    : '';
+    : altTags;
   return `<!doctype html>
 <html lang="${esc(LANG === 'en' ? 'en' : ((LANGS.find(x => x.code === LANG) || {}).hreflang || LANG))}">
 <head>
@@ -1208,7 +1208,7 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   const head = hero && hero.lead
     ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
-  write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text${hero && hero.lead ? ' wide' : ''}">${head}${html}</article>`, jsonld }));
+  write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text${hero && hero.lead ? ' wide' : ''}">${head}${html}</article>`, jsonld, altTags: (hero && hero.altTags) || '' }));
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);
@@ -1757,6 +1757,17 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 // DEVELOPER HUB + IFRAME CHECKLIST
 {
   const n = all.filter(g => g.community).length;
+  // Japanese developers page, translated by Masato of Gogashare (23.12.2026); counts and price come from the build
+  const devAlt = ['en', 'ja', 'x-default'].map(l => `<link rel="alternate" hreflang="${l}" href="${abs(l === 'ja' ? '/ja/developers/' : '/developers/')}">`).join('\n');
+  {
+    const ja = fs.readFileSync(path.join(ROOT, 'data/pages/developers-ja.html'), 'utf8')
+      .replaceAll('{{BASE}}', B).replaceAll('{{INDIE}}', String(n)).replaceAll('{{DAYS}}', String(FEATURED.days || 7)).replaceAll('{{PRICE}}', esc(FEATURED_PRICE_NOW));
+    if (ja.includes('{{')) throw new Error('developers-ja.html: unknown token');
+    write('ja/developers/index.html', layout({ title: `ゲーム開発者の方へ | ${cfg.name}`,
+      desc: 'I Love Web Gamesは、HTML5／WebGLゲームを厳選して掲載するポータルです。インディー開発者がブラウザゲームを無料で公開できます。非独占で、収益から差し引くこともありません。投稿の流れ、チェックツール、公開先の比較など、必要な情報をまとめています。',
+      canonical: abs('/ja/developers/'), body: ja, altTags: devAlt }).replace('<html lang="en">', '<html lang="ja">'));
+    addUrl('/ja/developers/', 0.6);
+  }
   textPage('developers', 'For Game Developers', `<div class="dev-hub">
 <a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. We check it, usually within two days, and a real person plays every game we publish. ${n} indie games published so far.</span></a>
 <a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/game-check/')}"><b>Free portal check</b><span>Paste your game link and see in seconds whether portals can embed it: iframe rules, HTTPS, mobile, speed.</span></a>
@@ -1772,13 +1783,16 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>How publishing here works</h2>
 <ol class="dev-steps"><li><strong>You send a link</strong> to a playable build through the <a href="${ur('/submit-game/')}">submit form</a> and get a private tracking link.</li><li><strong>We check it.</strong> It has to load in an iframe, be finished and be family-friendly.</li><li><strong>We build your page.</strong> Title, description, how to play, plus tips and an FAQ we write ourselves after playing. The page credits you and links to your site, and you also get a <a href="${ur('/studio/panda-games/')}">studio page</a> that collects all your games here with our notes and ratings.</li><li><strong>It goes live</strong> in the matching categories, on the indie games list, on our <a href="${ur('/news/')}">News page</a> and on our X account, and in the rotation for Indie Game of the Day, Week and Month on the homepage.</li><li><strong>You stay in control.</strong> The game keeps loading from your server or your network, your ads are untouched, and one email removes it.</li></ol>
 <p><strong>Still a prototype?</strong> Get feedback first on <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a>, where makers play each other's unfinished browser games for free. We only publish finished games, so come back when yours is ready.</p>
+<h2>From a developer</h2>
+<blockquote class="dev-quote"><p>"I decided to take another look and realized a large part of the fault lies on my side. It is always the creator of the software who is the last to see the problem."</p><footer>Pascal Junger, developer of <a href="${ur('/games/yard-life/')}">Yard Life</a>, after reading our notes on his game</footer></blockquote>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
 <div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`,
     `For HTML5 game developers: submit your browser game to ${cfg.name} for free, check the iframe checklist, compare game portals and get badges. Non-exclusive, no revenue cut.`, [], 0.8,
     { eyebrow: 'Developer hub',
+      altTags: devAlt,
       lead: `${esc(cfg.name)} is a curated portal for HTML5 and WebGL games, and a place where independent developers publish their browser games for free. Everything you need is on this page.`,
-      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/html5-game-iframe-checklist/')}">Iframe checklist</a>` });
+      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/html5-game-iframe-checklist/')}">Iframe checklist</a><a class="ghost-cta" href="${ur('/ja/developers/')}" hreflang="ja" lang="ja">日本語</a>` });
 
   const ck = [
     ['Serve the game over HTTPS', `Portals are served over HTTPS, and browsers block an http:// game inside an https:// page as mixed content. Every file the game loads has to be HTTPS too: scripts, images, audio, fonts and API calls.`],
@@ -1910,14 +1924,26 @@ ${table}
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
 </ul></details>
-<p class="muted">Last updated: 20 December 2026 (BoomJoy Games added from its own developer pages; 1 December: Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
+<p class="muted">Last updated: 24 December 2026 (small indie listing sites added; 20 December: BoomJoy Games added from its own developer pages; 1 December: Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
 <div class="dev-end"><p>Want your game on ${esc(cfg.name)}? Free, non-exclusive, reviewed within about two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`;
   // Portal-by-portal: each h3 + paragraph becomes a card with an exclusivity chip taken from the table rows.
   const exOf = name => { const r = rows.find(x => x[0] === name); if (!r) return ''; return r[2] === 'No' || r[2].startsWith('No ') ? '<span class="pub-chip ok">Non-exclusive</span>' : r[2].startsWith('Yes') ? '<span class="pub-chip ex">Exclusive</span>' : r[2].startsWith('Optional') ? '<span class="pub-chip">Exclusivity optional</span>' : ''; };
   const [pubA, pubRest] = pubRaw.split('<h2>Portal by portal</h2>');
   const [pubMid, pubB] = pubRest.split('<h2>A sensible order</h2>');
   const pubCards = pubMid.replace(/<h3>([\s\S]*?)<\/h3>\n<p>([\s\S]*?)<\/p>/g, (m, t, body) => `<article class="pub-card${t === esc(cfg.name) ? ' us' : ''}"><h3>${t}${exOf(t)}</h3><p>${body}</p></article>`);
-  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `${pubA}<h2>Portal by portal</h2><div class="pub-grid">${pubCards}</div><h2>A sensible order</h2>${pubB}`,
+  textPage('publish-html5-game', 'Where to Publish Your HTML5 Game', `${pubA}<h2>Portal by portal</h2><div class="pub-grid">${pubCards}</div>
+<h2>Small sites that list indie browser games</h2>
+<p>These don't pay you. They help the first players find you, and most of them send people straight to your own page. Checked on 24 December 2026.</p>
+<ul class="dev-nots dev-yes dev-long">
+<li><strong>${ext('https://gamehub.ignlab.net/submit', 'GameHub by IgnLab')}.</strong> Free, no account. Play buttons go to your own page, a person reviews each game, usually within a day, and links are checked daily.</li>
+<li><strong>${ext('https://indielisted.com/submit/', 'Indielisted')}.</strong> Free, no account, reviewed by hand. A good fit for daily games, trivia, word games and small web toys.</li>
+<li><strong>${ext('https://foundplay.io/submit', 'Foundplay')}.</strong> A large list of indie and AI-made browser games that links out to where the game lives. You sign in to submit.</li>
+<li><strong>${ext('https://discovergg.com/submit.php', 'Discovergg')}.</strong> New free browser games with upvotes and comments. Needs a free account.</li>
+<li><strong>${ext('https://slowden.com/submit/', 'SlowDen')}.</strong> Run by one developer. You send a link, the page goes live right away and is checked afterwards.</li>
+<li><strong>${ext('https://browsergames.top/submit/', 'browsergames.top')}.</strong> Only for multiplayer worlds that keep running while you are logged out.</li>
+<li><strong>${ext('https://gogashare.com/en/', 'Gogashare')}.</strong> For games that are not finished yet: makers play each other's builds and leave feedback.</li>
+</ul>
+<h2>A sensible order</h2>${pubB}`,
     'Where to publish an HTML5 game in 2026: Poki, CrazyGames, Playgama, GamePix, GameMonetize, GameDistribution, BoomJoy, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared. Revenue share, exclusivity, review and payouts.',
     [faqLd, artLd], 0.8,
     { eyebrow: 'Developer guide', lead: `You finished a browser game. Now where do you put it so people play it and it earns something? Here are the main HTML5 game portals side by side: what you earn, whether they want exclusivity, and how you get in. Checked in November 2026 and re-checked on 1 December 2026 (BoomJoy Games added 20 December), with sources linked at the bottom.`,
