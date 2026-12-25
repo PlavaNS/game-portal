@@ -6269,5 +6269,733 @@
     "added": "2026-12-25",
     "orientation": "landscape",
     "thumb": "https://ilovewebgames.com/assets/community/wash-the-giant.jpg?v=1"
+  },
+  {
+    "slug": "threejs-punk",
+    "title": "Threejs Punk",
+    "studio": "Anderson Mancini & Sunag",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "Neon cyberpunk driving: take fares from Pops and race for the crown of the city.",
+    "description": "Threejs Punk is a cyberpunk driving game in a rain-wet neon city, built in WebGPU and Three.js by Anderson Mancini and Sunag. Nyx the Fixer opens with the stakes: every night this city crowns an owner, and tonight the crown is up for grabs. Then Pops gets on the radio with \"Got a fare for you, rookie\" and you are off. We held the throttle for four seconds and were doing 98 km/h in third gear between the towers. The city streams in as you drive, so the first load takes close to a minute. Besides the story you can open a public room and drive the same streets with up to four players.",
+    "instructions": "Drive with WASD or the arrow keys, or the on-screen joystick on a phone. Follow the fares Pops sends you. Open Multiplayer to join a public room with up to four drivers.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Cyberpunk",
+      "Driving",
+      "Open world",
+      "WebGPU",
+      "Neon"
+    ],
+    "embed": "https://threejspunk.com/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Give it a minute to load the city, then take Pops' first fare."
+    },
+    "devNote": "Made by Anderson Mancini together with Sunag, as a showcase of what WebGPU and Three.js can do in a browser.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/threejs-punk.jpg?v=1"
+  },
+  {
+    "slug": "project-endurance",
+    "title": "Project Endurance: Race the Rain",
+    "studio": "Anderson Mancini",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "A rain-soaked race track with seven modes, from a medevac run to laps where your past self is the traffic.",
+    "description": "Project Endurance is a racing game on a rain-soaked circuit, built in WebGPU and Three.js. The menu is a stack of very different ideas on one track: Free Drive on the Ring in the rain, Challenges that unlock cars, Photo Run where eight photographers replay your lap, Echo where your earlier laps become the traffic, and a creepy one called I Want to Believe where something follows you. We started Rescue: Kestrel, the spotter in Heli-1, radios race control that there is a pile-up at the final corner, a driver is trapped and the medevac cannot land, so you race the doctor there yourself. Public rooms take up to four drivers. The first load streams the models and takes about 45 seconds.",
+    "instructions": "Drive with WASD or the arrow keys, or the on-screen controls on a phone. Pick a mode from the menu: Free Drive, Rescue, Challenges, Photo Run, Echo, I Want to Believe or Multiplayer.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Racing",
+      "Rain",
+      "Race track",
+      "WebGPU",
+      "Rescue"
+    ],
+    "embed": "https://endurance-racing.vercel.app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Try Rescue first: you drive the doctor to a crash the helicopter cannot reach."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/project-endurance.jpg?v=1"
+  },
+  {
+    "slug": "graveyard-pinball",
+    "title": "Graveyard Pinball",
+    "studio": "Anderson Mancini",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "A 3D haunted pinball table with tombstone targets, a glowing crypt and its own Crypt Radio.",
+    "description": "Graveyard Pinball is a 3D pinball table set in a cemetery at night, built in WebGPU and Three.js. The title comes up as Graveyard Pinball Madness in orange dot-matrix letters, like an old machine, and Enter drops you onto the table. Four lit tombstones wait above the flippers, a crypt glows blue at the top, torches burn along the walls and bats hang over the GRAVEYARD banner. You pull the plunger by holding the key and letting go, or by dragging the knob on screen, shake the table with Space when the ball sticks, and flip between a close camera and one that shows the whole table. A Crypt Radio plays while you go, and a good game ends with your initials on the board.",
+    "instructions": "Left flipper: A or Left arrow. Right flipper: D or Right arrow. Hold S or Down to pull the plunger and let go to shoot, or drag the knob on screen. Space shakes the table, C changes the camera, N skips to the next track on the Crypt Radio, Enter starts a new game.",
+    "category": "arcade",
+    "extraCats": [
+      "3d",
+      "mobile"
+    ],
+    "tags": [
+      "Pinball",
+      "Halloween",
+      "Graveyard",
+      "WebGPU",
+      "High score"
+    ],
+    "embed": "https://graveyard-pinball.vercel.app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Press C for the far camera if you lose track of the ball."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/graveyard-pinball.jpg?v=1"
+  },
+  {
+    "slug": "lantern-valley",
+    "title": "Lantern Valley",
+    "studio": "Anderson Mancini",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "A cozy 3D village adventure: find the lost sparks before the Night of a Thousand Lights.",
+    "description": "Lantern Valley is a small cozy adventure in a painted autumn village. Every autumn the valley celebrates the Night of a Thousand Lights, and the opening story shows everyone getting ready: Tito hangs lanterns on the pier, Mrs. Wheat bakes the festival bread and Pine dresses up the pine trees. You start on the village square in the morning with a pup called Cornmeal at your feet. We stopped to pet the pup first, of course. Your first errand is to talk to Master Ember next to the cottage, and from there you hunt for 12 lost sparks around the valley, with a clock, a map and a journal to keep track. It needs half a minute to compile its shaders on the first load.",
+    "instructions": "Move with WASD or the on-screen controls, press E to talk, pet or pick up. Follow the arrow to your next errand and find all 12 sparks. The map and journal are in the top right.",
+    "category": "adventure",
+    "extraCats": [
+      "3d",
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Cozy",
+      "Village",
+      "Exploration",
+      "Autumn",
+      "Story"
+    ],
+    "embed": "https://lanternvalley.vercel.app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Watch the short story once, it tells you who everyone in the village is."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/lantern-valley.jpg?v=1"
+  },
+  {
+    "slug": "odd-and-out",
+    "title": "Odd & Out",
+    "studio": "Anderson Mancini",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "Two aliens, one broken ship: find the 16 lost parts on floating islands, alone or with a friend.",
+    "description": "Odd & Out is a 3D adventure about two aliens whose ship falls apart in mid-air, because Out pressed the button nobody was supposed to press. You play Odd, calm and curious with more health and better sight, or Out, faster and impatient with less of both. The first level, Suburb, is a scatter of floating islands in thick fog that clears only around you, and 16 ship parts are hidden on them. We picked Out, ran straight down the road and off the edge of the island into the fog. The game just said \"Oops! Back to the star\" and put us back on the road. You can play solo, invite a friend by link, or split one screen on the same computer.",
+    "instructions": "Move with WASD or the arrow keys, or the on-screen controls on a phone. Find the 16 ship parts in each level. Fall off an island and you go back to the last star. Same computer mode: Odd on WASD, Out on the arrows or a gamepad.",
+    "category": "adventure",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Aliens",
+      "Co-op",
+      "Exploration",
+      "Floating islands",
+      "Split screen"
+    ],
+    "embed": "https://odd-and-out-game.vercel.app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Odd sees farther in the fog, which helps when you look for parts."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/odd-and-out.jpg?v=1"
+  },
+  {
+    "slug": "slice-tilt",
+    "title": "Slice Tilt",
+    "studio": "Anderson Mancini",
+    "studioUrl": "https://andersonmancini.dev/",
+    "short": "3D pinball on a pizza cut into four tables: forest, factory, castle and village.",
+    "description": "Slice Tilt is a 3D pinball game where the machine is a pizza cut into four tables: a forest camp with archers, a factory with a robot, a castle and a little village around a brick oven. You start on the Forest slice with ten balls. We pulled the plunger, the ball rattled round the targets for 125 points, and then it shot off the slice and the whole pizza turned to the factory table, with \"SLICE 1 OF 5\" on the board. That is the trick of it: you are not stuck on one table, the ball travels around the pie. Flippers are A and D or the arrows, Space nudges the table and the number keys change the camera.",
+    "instructions": "Hold Down or S to pull the plunger and let go to shoot, or drag the plunger on screen. Flippers: A and D or the Left and Right arrows. Space nudges the table. 1, 4 and 0 change the camera. H shows the controls.",
+    "category": "arcade",
+    "extraCats": [
+      "3d",
+      "mobile"
+    ],
+    "tags": [
+      "Pinball",
+      "Pizza",
+      "Four tables",
+      "WebGPU",
+      "High score"
+    ],
+    "embed": "https://slice-tilt.vercel.app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 9,
+      "note": "Keep the ball alive long enough and it visits all four slices."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/slice-tilt.jpg?v=1"
+  },
+  {
+    "slug": "day-against-night",
+    "title": "Day Against Night",
+    "studio": "After School Play",
+    "studioUrl": "https://afterschoolplay.com/",
+    "short": "Sixteen 10-second duels for two players on one phone. Best with a friend next to you.",
+    "description": "Day Against Night is a set of sixteen quick duels for two people on one phone or one keyboard, in a paper-cut art style. It is best with two players on one device. Each half of the screen belongs to one side, a duel lasts 10 to 20 seconds, the loser picks the next duel from two cards, and five points win the match. The tutorial is a lantern rally where the game shouts \"Press Space now! Hit the lantern back.\" With nobody beside you there is the Long Night, eight hours against computer rivals. Our first hour was against The Night Baker and we lost 0:2, then had to choose between High Water, a quick-eyes duel, and Echo, a timing one.",
+    "instructions": "One half of the screen belongs to Day, the other to Night. Tap or hold in your own half. On a keyboard Day uses A (and S), Night uses K (and L). Each player has one wax seal per match that makes a duel count double. Two players on one device, not online.",
+    "category": "multiplayer",
+    "extraCats": [
+      "two-player",
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "2 player",
+      "Local multiplayer",
+      "Duels",
+      "Party",
+      "Paper cut"
+    ],
+    "embed": "https://afterschoolplay.com/play/day-against-night/index.html",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 8,
+      "note": "Best with a second player on the same phone. Try The Owl duel first."
+    },
+    "devNote": "We wanted a game for two people who have one phone and three minutes. Try The Owl first: you creep toward a sleeping bird and freeze when it opens its eyes. We make our games with the help of AI tools, for the code as well as the art, music and text.",
+    "studioAbout": "After School Play makes original browser games that are free and need no account. Their other games include a tower defense about crossing light, a kitchen on a station platform and a digging game.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/day-against-night.jpg?v=1"
+  },
+  {
+    "slug": "zad-flight-simulator",
+    "title": "Zad World Flight Simulator 3D",
+    "studio": "AI Viral Lab",
+    "studioUrl": "https://aiviralab.com/",
+    "short": "Fly 12 aircraft over 8 regions, from an ultralight over New York to a fighter jet.",
+    "description": "Zad World Flight Simulator 3D is a free flight simulator with 12 aircraft and 8 regions. You start as a Student Pilot with 400 coins and two aircraft unlocked. The Skylark Ultralight is free, while the rescue helicopter, the An-225 cargo giant, the F-15 and a delta jet cost coins you earn by flying. New York, Dubai and Green Valley are open from the start, with Singapore, Sydney, the Himalayas, desert canyons and ocean islands to unlock. We took off over New York at 3,333 feet and 63 knots. You can set the weather from clear skies to a thunderstorm or a strong crosswind, and there is a flight school plus 43 career missions.",
+    "instructions": "Pick an aircraft and a region, then take off. Steer with the keyboard, touch, tilting the phone or a gamepad. Do the flight school lessons first, then the career missions.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "mobile"
+    ],
+    "tags": [
+      "Flight simulator",
+      "Airplanes",
+      "Helicopter",
+      "Open world",
+      "Weather"
+    ],
+    "embed": "https://aiviralab.com/zad-flight-app/",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 7,
+      "note": "Start with the free Skylark over New York before you spend coins."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/zad-flight-simulator.jpg?v=1"
+  },
+  {
+    "slug": "stick-skate-riot",
+    "title": "Stick Skate Riot: Ink Streets",
+    "studio": "Deathwish Games",
+    "studioUrl": "https://deathwish-games.itch.io/",
+    "short": "A hand-drawn stickman skate sandbox: grind buses, trains and power lines across five districts.",
+    "description": "Stick Skate Riot: Ink Streets is a hand-drawn 3D skate sandbox with stick figures, released as a free Early Access game. The menu has Drop In, a tutorial for the basic tricks, a Rookie career, Street Stories, a Daily Grind and S.K.A.T.E. against a rival. We dropped in at Ink Plaza with $20 of game cash, pushed off and rolled straight over the edge into Downhill District, which got us a bail and the achievement \"Mind the Gap\". You chain flips and manuals, grind moving buses, trains and power lines, and chase scores across five connected districts. There is some mild cartoon stick-figure fighting. The free edition runs here, and a full online version with accounts lives on the developer's site.",
+    "instructions": "Keyboard and mouse on a computer, on-screen joysticks on a phone held sideways. Start with Learn the basic tricks, then Drop In and explore the city. Land tricks and bank combos for score.",
+    "category": "sports",
+    "extraCats": [
+      "3d",
+      "mobile"
+    ],
+    "tags": [
+      "Skateboarding",
+      "Stickman",
+      "Open world",
+      "Tricks",
+      "Sandbox"
+    ],
+    "embed": "https://itch.io/embed-upload/21852220?color=333333",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 6,
+      "visuals": 8,
+      "note": "Do the basic tricks tutorial first, the controls take a minute."
+    },
+    "added": "2026-12-25",
+    "thumb": "https://ilovewebgames.com/assets/community/stick-skate-riot.jpg?v=1"
+  },
+  {
+    "slug": "found-it-in-the-dungeon",
+    "title": "Found It in the Dungeon",
+    "studio": "Dungeon Porters",
+    "studioUrl": "https://i.cheolm.in/dungeon/",
+    "short": "A co-op dungeon where you carry lost guests home on your back instead of fighting.",
+    "description": "Found It in the Dungeon is a free 3D co-op dungeon game where guests got lost below ground and you carry them home to the campfire. You cannot fight while carrying, so each of the nine big monsters needs a trick instead. Our hero was the Ladle Knight, who hits with a ladle and is tough, and the game named us Shy Pumpkin. The first mission is to bring home the egg with legs and earn a hat. A few steps in we got 12 XP and level 2. There is also a daily rescue: ours was No. 2, \"Your torch won't stay lit\", a timed run to bring a burning head back to the campfire from 58 metres away. Invite a friend and carry together.",
+    "instructions": "WASD to walk, mouse to look, click or Space to hit, E to pick up and put down, G for hats. On a phone, drag the left side to walk and the right side to look. You cannot fight while carrying someone.",
+    "category": "adventure",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Dungeon",
+      "Co-op",
+      "RPG",
+      "Rescue",
+      "Funny"
+    ],
+    "embed": "https://i.cheolm.in/dungeon/online/?lang=en&utm_source=ilovewebgames",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 7,
+      "visuals": 8,
+      "note": "Carry the egg first. It shouts on the way home and the monsters hear it."
+    },
+    "devNote": "Try carrying the egg first. It shouts on the way home and the monsters hear it. Then go past the great snail and let the mother hen chase you into a wall.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/found-it-in-the-dungeon.jpg?v=1"
+  },
+  {
+    "slug": "stardust-guardian",
+    "title": "Stardust Guardian",
+    "studio": "Kaimo Games",
+    "studioUrl": "https://games.kaimomedia.com/",
+    "short": "Survive eight minutes in a space swarm, stack upgrades and take down the Eclipse Colossus.",
+    "description": "Stardust Guardian is a survivor-style auto-shooter: your weapons fire by themselves and your job is to move. The goal is to last eight minutes in a growing swarm and then kill the Eclipse Colossus. The first level-up came two seconds in and offered Stardust Cannon level 2, Orbit Blades or Nova Pulse. We took Orbit Blades, added Chain Lightning at five seconds, and by 0:13 we had 46 kills and a 46 combo. Between runs the Stardust Shop sells permanent upgrades, there are four guardians, three difficulties and 30 unlocks, and a Codex for everything you meet. Double-tap or Space dashes you through a gap when the pack closes in.",
+    "instructions": "Move with the joystick on a phone or WASD and the arrows. Weapons fire on their own. Dash with the dash button, a double-tap or Space. On level-up, pick one of three upgrade cards. Walk over gems and chests to collect them.",
+    "category": "shooting",
+    "extraCats": [
+      "action",
+      "mobile"
+    ],
+    "tags": [
+      "Survivor",
+      "Auto shooter",
+      "Roguelite",
+      "Space",
+      "Upgrades"
+    ],
+    "embed": "https://keithwy1030.github.io/stardust-guardian/",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 7,
+      "note": "Orbit Blades early make the first minutes much safer."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/stardust-guardian.jpg?v=1"
+  },
+  {
+    "slug": "demon-realm-revival",
+    "title": "Demon Realm REVIVAL",
+    "studio": "Lee Hammer Time Games",
+    "short": "An isometric action RPG: hatch companions, upgrade gear and beat a demon general with 18 lives.",
+    "description": "Demon Realm REVIVAL is an isometric action RPG. The Demon General has 18 lives, and you pick a Warrior, a Mage or a Psychic to break the totem that keeps bringing the general back. Our Warrior started in Cronus Outskirts with a Longsaber and Ringmail, a Veteran, Flora and a Cronus Ranger standing around town, and a Balanced Warrior companion walking at our side. The first quest, Training I, asks for six Antler Beasts. We took the portal to Cronus Fields 1 and the first beast went down for 1 of 6, level 2 and 18 EXP. Companions hatch from eggs and either fight next to you or shield you, and the gear upgrades as you go.",
+    "instructions": "Choose New Game and make your hero. Take the left portal and click or tap an Antler Beast to attack; six of them finish the first quest. Move with WASD or the arrows, J attacks, K and L are skills, Space collects loot.",
+    "category": "action",
+    "extraCats": [
+      "adventure",
+      "mobile"
+    ],
+    "tags": [
+      "Action RPG",
+      "Isometric",
+      "Pets",
+      "Loot",
+      "Fantasy"
+    ],
+    "embed": "https://wavedash.com/embed/games/demon-realm-revival",
+    "studioRating": {
+      "gameplay": 7,
+      "controls": 7,
+      "visuals": 7,
+      "note": "Take the left portal right away, the first quest is just outside town."
+    },
+    "studioAbout": "They build browser games in JavaScript. For Demon Realm REVIVAL they adapted pet combat, gear upgrades and a single-player campaign to mouse, keyboard and touchscreen controls.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/demon-realm-revival.jpg?v=1"
+  },
+  {
+    "slug": "freeboard",
+    "title": "Freeboard",
+    "studio": "MMIX Games",
+    "studioUrl": "https://freeboard.mmix.biz/",
+    "short": "A flooded city, three people on the last dry roof, 100 days to turn it into a home.",
+    "description": "Freeboard is a cozy survival game on the last roof above a flooded city. Three people stand on it, and you pick one job for the whole crew and let the days roll. Day 1 gave us 90 litres of water, enough for seven days, 32 kg of food and 8 materials. We chose Clear the wreckage, two days with everyone on it, and by Day 3 the roof was clean, materials were up from 8 to 38 and water was down to 66 litres. That opened new jobs: a tarp tent so the rain stops wearing you down, a canopy with 400 litres of rain barrels, searching the floors below, fishing off the edge. Later come garden beds, solar panels, a greenhouse and a searchlight. Water, food and power are shown in real units and there is a weather forecast every night.",
+    "instructions": "Pick a job and press Start; the days pass until the job is done or something happens. Watch how many days of water and food are left. Pause or play at x1, x2 or x3. Tap on a phone, mouse or keyboard on a computer. Progress saves by itself.",
+    "category": "clicker-idle",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Survival",
+      "Flood",
+      "Management",
+      "Cozy",
+      "Building"
+    ],
+    "embed": "https://freeboard.mmix.biz/?lang=en",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 8,
+      "note": "Clear the wreckage first, it pays back in materials."
+    },
+    "devNote": "The art was rendered in Blender. AI tools helped with the art, code and texts.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/freeboard.jpg?v=1"
+  },
+  {
+    "slug": "ambulance-rescue-india",
+    "title": "Ambulance Rescue India",
+    "studio": "Mukesh Singh",
+    "studioUrl": "https://mukeshsingh.itch.io/",
+    "short": "Drive an ambulance through Indian city traffic to the patient and on to hospital before time runs out.",
+    "description": "Ambulance Rescue India is a 3D driving game on busy Indian city roads. The first level, Clear City Roads, puts the patient pickup 250 metres away with 53 seconds on the clock and the patient at 98 percent. The patient bar does not wait for you: we sat still at the start for a few seconds and watched it slide to 93 percent while the clock ran down to 46. On a phone you get big LEFT, RIGHT, GAS and BRAKE buttons, a horn to clear the traffic and optional tilt steering. Levels keep coming, and later ones add night, rain and fog. The developer made it with AI tools for code and art, and the developer directed and tested it.",
+    "instructions": "On a phone: on-screen LEFT and RIGHT, GAS, BRAKE and HORN, or tilt to steer. On a computer: arrow keys or WASD, Space for the horn. Reach the patient pickup, then drive to the hospital before time runs out. Play in landscape.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "mobile"
+    ],
+    "tags": [
+      "Ambulance",
+      "Driving",
+      "Traffic",
+      "India",
+      "Rescue"
+    ],
+    "embed": "https://itch.io/embed-upload/21904610?color=333333",
+    "orientation": "landscape",
+    "studioRating": {
+      "gameplay": 6,
+      "controls": 7,
+      "visuals": 6,
+      "note": "Lean on the horn, the traffic moves out of the way."
+    },
+    "added": "2026-12-25",
+    "thumb": "https://ilovewebgames.com/assets/community/ambulance-rescue-india.jpg?v=1"
+  },
+  {
+    "slug": "rarefy",
+    "title": "Rarefy",
+    "studio": "Rarefy",
+    "studioUrl": "https://kasochip-png.github.io/rarefy-demo/",
+    "short": "A trivia game where rare answers win: name something that fits and dig deeper for rarer gems.",
+    "description": "Rarefy is a trivia game where obvious answers lose. Each question asks you to name something that fits, and the less common your answer, the deeper your little drill robot digs and the rarer the gem it finds. Our first question in Unlimited was \"Name a fruit\". We typed durian, which came back as Pyrite tier with \"Too clever\", 125 points, 125 metres down and the badge First find. The results screen shows what most people said (apple, banana, orange, strawberry) and the deep cuts, like blackthorn and lukuma. There is a Daily Dig of seven questions, an endless mode with three lives where a skip costs a life, and rooms against friends.",
+    "instructions": "Read the question, type any answer that fits and press Enter. The rarer the answer, the deeper you dig. Hints are limited and a skip costs a life in Unlimited. In the Hideout, walk with WASD, jump with Space and place blocks with right-click; on phones use the on-screen stick and buttons.",
+    "category": "puzzle",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Trivia",
+      "Word game",
+      "Daily",
+      "Quiz",
+      "Digging"
+    ],
+    "embed": "https://kasochip-png.github.io/rarefy-demo/play/",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 7,
+      "note": "Skip the first answer that comes to mind, the second one scores better."
+    },
+    "studioAbout": "Rarefy was built with help from Claude, Anthropic's AI.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/rarefy.jpg?v=1"
+  },
+  {
+    "slug": "stars-go-home",
+    "title": "Stars Go Home",
+    "studio": "Smalltaps",
+    "studioUrl": "https://smalltaps.com/",
+    "short": "A fox with a lantern walks fallen stars home in a long parade before dawn.",
+    "description": "Stars Go Home is a cozy arcade game about a small fox with a lantern. The stars fell down last night, and you have to walk them home before dawn. Walk close to a star and it falls in behind you, so you end up leading a glowing parade back to the stone ring. The longer the parade, the more each star is worth, but shadowy Glooms nibble at the end of the line. We gathered six stars, the game said \"Your parade is full\", and on the way back a Gloom ate the tail and we got home with five. Flashing the lantern scares them off if you time it. Saved stars fill 10 constellations and open 4 lands.",
+    "instructions": "Mouse: move to walk, click to flash the lantern. Keyboard: WASD or arrows to walk, Space to flash. Touch: drag to walk, tap to flash. Lead your parade back to the stone ring before dawn.",
+    "category": "arcade",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Cozy",
+      "Fox",
+      "Stars",
+      "Night",
+      "One button"
+    ],
+    "embed": "https://stars.smalltaps.com/",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 8,
+      "note": "Keep the lantern ready for the walk back, that is when the Glooms come."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/stars-go-home.jpg?v=1"
+  },
+  {
+    "slug": "bad-cat",
+    "title": "Bad Cat",
+    "studio": "Smalltaps",
+    "studioUrl": "https://smalltaps.com/",
+    "short": "You are the cat. Push your human's things off the table while they look you in the eye.",
+    "description": "Bad Cat is a one-button game where you play the cat and your human's favourite things are on the table. Pushing is safe while they read their phone, but pushing while they look you in the eye pays many times more. Our first try the human caught us mid-push: \"DON'T.\", hand out, and the game flashed LOOK INNOCENT. Let go too late and you get the spray bottle, three times and you are out. The second push sent their glass of water over the edge, it smashed for $5, and the human said \"IT WAS FULL.\" There are 13 things to knock off, each with its own way of falling.",
+    "instructions": "Hold the mouse button, a finger or Space to push. Let go to stop and look innocent. Push while they are watching for a bigger multiplier, but let go before they reach for the spray bottle.",
+    "category": "hypercasual",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Cat",
+      "Funny",
+      "One button",
+      "Timing",
+      "Animals"
+    ],
+    "embed": "https://badcat.smalltaps.com/",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 8,
+      "note": "The big points come when they are looking. Let go a moment early."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/bad-cat.jpg?v=1"
+  },
+  {
+    "slug": "cute-aggression",
+    "title": "Cute Aggression",
+    "studio": "Smalltaps",
+    "studioUrl": "https://smalltaps.com/",
+    "short": "Squeeze things so cute you want to squash them, and let go at the very last moment.",
+    "description": "Cute Aggression is a push-your-luck timing game about things so cute you want to squash them. Two big hairy hands hold a little creature, and you hold to squeeze and let go at the last possible moment. A short squeeze on the pink bunny only got \"THAT TICKLES\". Holding longer made its eyes go huge with a drop of sweat, \"AWWWWW\", and letting go right there scored us 72. Next up was a green alien with antennae, and each of the eight creatures gives itself away differently, some of them bluff. You have three lives and it speeds up as you go.",
+    "instructions": "Hold the mouse button, a finger or Space to squeeze. Let go to let go. Watch the creature's face for the warning sign. B opens the book, M toggles the sound.",
+    "category": "hypercasual",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Cute",
+      "Funny",
+      "Timing",
+      "One button",
+      "Push your luck"
+    ],
+    "embed": "https://cuteaggression.smalltaps.com/",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 8,
+      "note": "Watch the eyes, not the score."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/cute-aggression.jpg?v=1"
+  },
+  {
+    "slug": "rally-up-badminton",
+    "title": "Rally Up! Badminton",
+    "studio": "SMPark Lab",
+    "studioUrl": "https://rallyup.smparklab.com/",
+    "short": "Pixel-art badminton: time your shot as the ring closes, from the local court to the national team.",
+    "description": "Rally Up! Badminton is a pixel-art badminton game with singles, doubles, a story mode and daily challenges. The story, Road to the Top, takes you from the local court to the national team, and it starts with your coach's warm-up: \"Hit just 3 slow shuttles!\" Our first return got a \"Nice!\" and Warm-up 1/3. Your player runs to the shuttle by itself, so the game is all timing: hit as the ring closes, power shot or soft shot, and a special goes off when the gauge is full. On a phone it switches to a portrait view with four big buttons. English, Korean, Japanese and Chinese.",
+    "instructions": "Move with the arrow keys (your player also runs toward the shuttle). Time your shot as the ring closes: Ctrl or left-click for a power shot, Alt or right-click for a soft shot. Specials fire when the power gauge is full. On a phone, use the touch buttons.",
+    "category": "sports",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Badminton",
+      "Pixel art",
+      "Sports",
+      "Story mode",
+      "Timing"
+    ],
+    "embed": "https://rallyup.smparklab.com/?src=ilovewebgames",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 7,
+      "visuals": 8,
+      "note": "Mix in soft shots, the power shot every time is easy to read."
+    },
+    "studioAbout": "SMPark Lab is an independent studio making pixel-art sports and arcade browser games. Rally Up! Badminton is their first title.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/rally-up-badminton.jpg?v=1"
+  },
+  {
+    "slug": "last-one-lit",
+    "title": "Last One Lit",
+    "studio": "Último Aceso",
+    "studioUrl": "https://ultimoaceso.com.br/en",
+    "short": "64 matches are lit. Every quick test puts the worse half out until one stays lit.",
+    "description": "Last One Lit is a party of quick tests: 64 matches are lit, yours is the blue one, and after every round the worse half of the room goes out until one match is left. The tests are small and sharp, like stopping a hidden clock at 5.00, filling a glass to the line, balancing an ember on a board or copying a rhythm. Our first one was \"Cut the bread in half, the more equal the better\". Our cut landed right of the middle, we fell in the worse half, and the game relit us anyway: the first fall does not count. After each test you see exactly how far off you were. There are 13 tests with harder versions, a daily room, badges and a party mode for 2 to 8 people on one device.",
+    "instructions": "Finish each round in the better half of the room. One finger or the mouse does everything: tap, hold or drag, the screen tells you which. On a keyboard, Space acts and the arrows aim. A game takes about a minute.",
+    "category": "arcade",
+    "extraCats": [
+      "casual",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Reflex",
+      "Party",
+      "Timing",
+      "Daily",
+      "Matches"
+    ],
+    "embed": "https://ultimoaceso.com.br/en?v=ilovewebgames",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 7,
+      "note": "Your first fall does not count, so use the first round to learn the test."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/last-one-lit.jpg?v=1"
+  },
+  {
+    "slug": "miles-away",
+    "title": "Miles Away",
+    "studio": "YapCup",
+    "studioUrl": "https://yapcup.onrender.com/",
+    "short": "A painted mountain drive from a river town over the clouds to a snow lake.",
+    "description": "Miles Away is a painted mountain drive with no goal you have to reach. You start in a river town under strings of prayer flags in golden evening light and drive up through mustard fields and seven bends, over the clouds to a snow lake. The first sign says Snow Lake 9.6 km. We floored it and hit 101 km/h in second gear within five seconds, then slid wide on the very first bend into the flowers. There are six cars, eight places to stop, a radio, a clear morning or golden evening, and timed runs if you want them. Send a link and friends drive the same road with you.",
+    "instructions": "Arrow keys or WASD to drive, Space for the handbrake; on a phone, use your thumbs. Stop at a viewpoint, change the car or try a timed run.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Driving",
+      "Mountains",
+      "Relaxing",
+      "Scenic",
+      "Multiplayer"
+    ],
+    "embed": "https://yapcup.onrender.com/miles-away/?from=ilove",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 9,
+      "note": "Slow down for the first bend, it comes sooner than you think."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/miles-away.jpg?v=1"
+  },
+  {
+    "slug": "out-for-delivery",
+    "title": "Out for Delivery",
+    "studio": "YapCup",
+    "studioUrl": "https://yapcup.onrender.com/",
+    "short": "Ride a scooter through an old Indian city with hot chai that must not spill.",
+    "description": "Out for Delivery has you on a scooter in the narrow lanes of an old Indian city, carrying hot chai, cake, flowers and one very large sofa. Our first order was tea for Scooter chacha, 90 metres away, with 24 seconds on the clock and the glasses riding on the back at 100 percent safe. We got up to 30 km/h into a lane of spice and grocery shops, and the game told us to steer along the chalk arrows. Brake hard and the load slides. There are 26 orders, shopkeepers to dodge, four times of day from morning to festival night, and a link that lets up to eight of you ride the same city.",
+    "instructions": "Arrow keys or WASD to ride, Space to brake; on a phone, use your thumbs. Pick up the order, follow the chalk arrows to the door and do not spill it.",
+    "category": "racing",
+    "extraCats": [
+      "3d",
+      "multiplayer",
+      "mobile"
+    ],
+    "tags": [
+      "Delivery",
+      "Scooter",
+      "India",
+      "Driving",
+      "Multiplayer"
+    ],
+    "embed": "https://yapcup.onrender.com/out-for-delivery/?from=ilove",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 9,
+      "note": "Ease off before corners, the tea slides when you brake hard."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/out-for-delivery.jpg?v=1"
+  },
+  {
+    "slug": "rug-wash",
+    "title": "Rug Wash",
+    "studio": "YapCup",
+    "studioUrl": "https://yapcup.onrender.com/",
+    "short": "Hose, soap, scrub and squeegee a muddy rug and see what is hiding underneath.",
+    "description": "Rug Wash is a relaxing cleaning game. A filthy rug, a hose, soap, a brush and a squeegee, and the game tells you only one thing: there is something under this mud. We hosed the first rug from top to bottom, the mud ran off in brown streaks, and a red Persian-style rug with a big medallion in the middle came through. That got it to 44 percent, with soap, scrubbing and the squeegee still to go. A red dot shows which tool helps next, but the order is up to you. A rug takes about two minutes, there are ten with a picture under the mud, and after that a new pattern every day, the same for everybody.",
+    "instructions": "Hold and move with a finger or the mouse. Hose the mud off, add soap, scrub until the foam covers everything, then pull the squeegee across. Keys 1 to 4 switch tools.",
+    "category": "hypercasual",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Cleaning",
+      "Relaxing",
+      "Satisfying",
+      "Daily",
+      "Rugs"
+    ],
+    "embed": "https://yapcup.onrender.com/rug-wash/?from=ilove",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 8,
+      "note": "Do the hose in straight rows, the mud runs down with you."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/rug-wash.jpg?v=1"
   }
 ]
