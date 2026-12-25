@@ -3167,7 +3167,28 @@
   },
   {
     "slug": "envara",
-    "screens": [{"src":"https://ilovewebgames.com/assets/community/screens/envara-1.jpg","alt":"ENVARA: a Mage fighting two Thorn Stalkers in the Old Wood, with the hotbar, spell cooldowns and quest panel"},{"src":"https://ilovewebgames.com/assets/community/screens/envara-2.jpg","alt":"ENVARA: four heroes at the well in the Village, where every player starts"},{"src":"https://ilovewebgames.com/assets/community/screens/envara-3.jpg","alt":"ENVARA: the Endless Wilds dungeon path map at tier 1, with four bosses above branching rooms"},{"src":"https://ilovewebgames.com/assets/community/screens/envara-4.jpg","alt":"ENVARA: a private island with a house, a well, a wheat plot and trees"},{"src":"https://ilovewebgames.com/assets/community/screens/envara-5.jpg","alt":"ENVARA: the inventory with a tooltip comparing a Magic drop to the equipped leggings"}],
+    "screens": [
+      {
+        "src": "https://ilovewebgames.com/assets/community/screens/envara-1.jpg",
+        "alt": "ENVARA: a Mage fighting two Thorn Stalkers in the Old Wood, with the hotbar, spell cooldowns and quest panel"
+      },
+      {
+        "src": "https://ilovewebgames.com/assets/community/screens/envara-2.jpg",
+        "alt": "ENVARA: four heroes at the well in the Village, where every player starts"
+      },
+      {
+        "src": "https://ilovewebgames.com/assets/community/screens/envara-3.jpg",
+        "alt": "ENVARA: the Endless Wilds dungeon path map at tier 1, with four bosses above branching rooms"
+      },
+      {
+        "src": "https://ilovewebgames.com/assets/community/screens/envara-4.jpg",
+        "alt": "ENVARA: a private island with a house, a well, a wheat plot and trees"
+      },
+      {
+        "src": "https://ilovewebgames.com/assets/community/screens/envara-5.jpg",
+        "alt": "ENVARA: the inventory with a tooltip comparing a Magic drop to the equipped leggings"
+      }
+    ],
     "video": "/assets/community/envara-preview.mp4",
     "title": "ENVARA",
     "studio": "ENVARA",
@@ -5922,5 +5943,160 @@
     "orientation": "landscape",
     "thumb": "https://ilovewebgames.com/assets/community/smuk.jpg?v=1",
     "studioAbout": "XTRSLAB is the personal project site of Nik Bogataj from Kranj, Slovenia. Other games are Ikar, a flight simulator of the whole Earth, and Volan, driving across all of Slovenia."
+  },
+  {
+    "slug": "tidelight-night-i",
+    "title": "Tidelight: Night I",
+    "studio": "Pandi Lamp Games",
+    "studioUrl": "https://pandilamp.itch.io/tidelight",
+    "short": "A lighthouse escape room where your mother's lantern turns back time to the storm of 1877.",
+    "description": "Tidelight: Night I is a quiet point-and-click escape room set in a lighthouse keeper's room in 1907. Your mother's old lantern is the key: set it down anywhere and everything inside its glow goes back to the stormy night of 1877, when her ship went down. You fix small things in the past so the present changes around you. When we played, the room opened on a desk, an old photograph and a rain-streaked window, and the first job was carrying the lit lantern over to that window. It runs about 45 to 60 minutes and has a hint button.",
+    "instructions": "Click or tap to look around, pick things up and use them. Hold the lit lantern and tap the room to set it down: inside its glow it is 1877, outside it is 1907. Press Hint if you get stuck.",
+    "category": "puzzle",
+    "extraCats": [
+      "escape-room",
+      "adventure",
+      "mobile"
+    ],
+    "tags": [
+      "Escape room",
+      "Point and click",
+      "Mystery",
+      "Time travel",
+      "Story"
+    ],
+    "embed": "https://itch.io/embed-upload/21415491?color=0b0e14",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 8,
+      "note": "Carry the lantern to the window first and watch the room change around its glow."
+    },
+    "devNote": "I'm a one-person studio. The story and puzzles are mine, and the art is AI-assisted. Start by carrying the lantern to the window. Night II is in the works.",
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/tidelight-night-i.jpg?v=1"
+  },
+  {
+    "slug": "fragile-screws",
+    "title": "Fragile Screws",
+    "studio": "LinChengMing",
+    "studioUrl": "https://www.gamepix.com/play/fragile-screws",
+    "short": "Unscrew wooden boards one by one without smashing the china on the shelf below.",
+    "description": "Fragile Screws is a physics screw puzzle with something breakable under every board. You pull screws out and put them into empty holes, and each board swings on whatever screws are left, so you have to think about where it will fall before you move. On Level 3 we moved the top pink screw into a free hole and watched the pink board swing down and drop onto the board below it, right next to a blue vase. There are 100 levels across Tutorial, Beginner, Advanced, Expert, Master, Legend and Ultimate, with boss levels, a daily puzzle, a move par with stars, and undo, hint and restart buttons.",
+    "instructions": "Tap a screw to pull it out, then tap an empty hole to put it in. When a board hole lines up with a wall hole you can screw them together to make a new pivot. Clear every board within the move limit without breaking the china. Z undoes and R restarts.",
+    "category": "puzzle",
+    "extraCats": [
+      "casual",
+      "mobile"
+    ],
+    "tags": [
+      "Screw puzzle",
+      "Physics",
+      "Logic",
+      "Levels",
+      "Daily puzzle"
+    ],
+    "embed": "https://play.gamepix.com/fragile-screws/embed?sid=5E198",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 7,
+      "note": "Pull the glowing screw first on the early levels, then plan where each board will swing."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/fragile-screws.jpg?v=1"
+  },
+  {
+    "slug": "pack-rush",
+    "title": "Pack Rush",
+    "studio": "LinChengMing",
+    "studioUrl": "https://www.gamepix.com/play/pack-rush",
+    "orientation": "portrait",
+    "short": "Fit odd-shaped gear into a nine-slot pack, merge twins and let your heroes fight the wave.",
+    "description": "Pack Rush is a backpack auto-battler. Your Dragon Pack has nine slots, and every weapon has its own shape: the Taotie Hammer takes two slots in a column and the Fuxi Mirror takes a two by two square, so placing one can push another out. Whatever fits in the pack is what your hero takes into the fight. When we played, we merged two hammers into a blue tier-two hammer, which raised attack from 36 to 43, merged two mirrors for more health, and added a Fortune Bowl that pays extra silver after each wave. Then we pressed Fight, the hero cleared wave 1 of 5 on its own, and leveling up offered a choice of skills, such as a second hammer that orbits the hero.",
+    "instructions": "Drag gear from the tray into the pack. Drop an item on the same item of the same tier to merge it into a stronger one. Use Reroll for new gear, then press Fight. Your heroes battle on their own, and you pick a new skill when they level up.",
+    "category": "puzzle",
+    "extraCats": [
+      "strategy",
+      "mobile"
+    ],
+    "tags": [
+      "Auto battler",
+      "Backpack",
+      "Merge",
+      "Inventory puzzle",
+      "Fantasy"
+    ],
+    "embed": "https://play.gamepix.com/pack-rush/embed?sid=5E198",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 9,
+      "note": "Merge the two hammers on wave 1 and watch the attack number jump before you press Fight."
+    },
+    "added": "2026-12-25",
+    "thumb": "https://ilovewebgames.com/assets/community/pack-rush.jpg?v=1"
+  },
+  {
+    "slug": "skyline-ledger",
+    "title": "Skyline Ledger",
+    "studio": "Lindenmere Logic",
+    "studioUrl": "https://lindenmerelogic.itch.io/skyline-ledger-demo",
+    "short": "Skyscrapers logic puzzles: place towers so the edge clues show how many you can see.",
+    "description": "Skyline Ledger is a free demo of Skyscrapers logic puzzles. You fill a grid with towers of height 1 to N so each row and column has every height once, and the numbers around the edge say how many towers you can see from that side, since tall ones hide short ones behind them. The demo has 15 puzzles with one solution each, in five tiers from a 4 by 4 Warm-Up to 6 by 6 Master. We started Warm-Up 1 and put a 2 in the top left corner, where the clues 3 on the left and 3 on top meet. It has a pen mode, a pencil mode for notes, a logic hint that explains the next step, and full keyboard controls.",
+    "instructions": "Click or tap a cell, then pick a height. Every row and column holds each height once, and an edge number tells you how many towers are visible from that side. Switch to Pencil for notes, use Logic Hint when stuck. On a keyboard, arrows or WASD move, number keys place and Shift with a number adds a note.",
+    "category": "puzzle",
+    "extraCats": [
+      "mobile"
+    ],
+    "tags": [
+      "Logic",
+      "Skyscrapers",
+      "Number puzzle",
+      "Brain teaser"
+    ],
+    "embed": "https://html-classic.itch.zone/html/21814710/index.html",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 9,
+      "visuals": 6,
+      "note": "Start on Warm-Up and use Logic Hint once to see how the edge clues work."
+    },
+    "added": "2026-12-25",
+    "orientation": "landscape",
+    "thumb": "https://ilovewebgames.com/assets/community/skyline-ledger.jpg?v=1"
+  },
+  {
+    "slug": "the-last-message-dead-signal",
+    "title": "The Last Message: Dead Signal",
+    "studio": "WeisenGames",
+    "studioUrl": "https://weisen720.itch.io/the-last-message-case-01",
+    "short": "A mystery played on a dead woman's phone: messages, call logs, notes and 11 clues.",
+    "description": "The Last Message: Dead Signal is a detective story you play inside a simulated smartphone. Three years after your sister died in a storm, a journalist slips her phone through your mail slot, and at 2:17 AM a text arrives. When we swiped Nora Lind's phone open, the first message was from Maya Mercer: \"Don't call me. He's right next to me.\" The Messages list held threads with Tessa Morales, Owen Hale about Harbor Storage at 11:30, and Greg the landlord, and the home screen has Messages, Calls, Notes, Photos, Voicemail and a Clues app that tracks the 11 clues of Chapter 1. You cross-check times and names to unlock notes with the right PIN.",
+    "instructions": "Click or tap to use the phone. Open Messages, Calls, Photos, Notes and Voicemail, compare times and details, and enter the right PIN to unlock locked notes. The Clues app shows what you have found. No sound is needed.",
+    "category": "puzzle",
+    "extraCats": [
+      "adventure",
+      "mobile"
+    ],
+    "tags": [
+      "Mystery",
+      "Detective",
+      "Phone simulator",
+      "Story",
+      "Investigation"
+    ],
+    "embed": "https://html-classic.itch.zone/html/21740775/index.html",
+    "orientation": "any",
+    "studioRating": {
+      "gameplay": 8,
+      "controls": 8,
+      "visuals": 8,
+      "note": "Read Maya's text first, then check Owen's message about Harbor Storage against the call log."
+    },
+    "added": "2026-12-25",
+    "thumb": "https://ilovewebgames.com/assets/community/the-last-message-dead-signal.jpg?v=1"
   }
 ]
