@@ -1079,7 +1079,11 @@ function emitContent() {
     const gdesc = gDesc(g), ginstr = gInstr(g);
     const SEO = LANG === 'en' ? SEO_TITLES[g.slug] : null;
     const desc = SEO && SEO.desc ? SEO.desc : trunc(`${tr('Play')} ${g.title} ${tr('online for free.')} ${GD && GD.intro ? unmark(GD.intro) + " " : ""}${gdesc}`, 158);
-    const pageTitle = SEO && SEO.title ? `${SEO.title} | ${cfg.name}` : GD ? `${g.title} — ${tr('Play Free Online, Tips & FAQ')} | ${cfg.name}` : `${g.title} — ${tr('Play Online for Free')} | ${cfg.name}`;
+    // A name over 45 characters pushes the translated part out of the title (cut at 65 in layout), which leaves
+    // the same title in every language: there the name is shortened and the short translated ending kept.
+    const longTail = tr('Play Online for Free');
+    const longName = LANG !== 'en' && g.title.length > 45;
+    const pageTitle = SEO && SEO.title ? `${SEO.title} | ${cfg.name}` : longName ? `${g.title.slice(0, 61 - longTail.length).replace(/\s+\S*$/, '').replace(/[\s:,&–—-]+$/, '')}… — ${longTail}` : GD ? `${g.title} — ${tr('Play Free Online, Tips & FAQ')} | ${cfg.name}` : `${g.title} — ${tr('Play Online for Free')} | ${cfg.name}`;
     const tps = (topicsOf.get(g.id) || []).filter(t => catOK('topic:' + t.slug));
     // One chip per page: a topic folded into a category (e.g. "Games for Kids" → /c/kids/) or a tag
     // pointing at a page already linked (tag "3D" → /c/3d/) would repeat that chip, so it is left out.

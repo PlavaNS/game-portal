@@ -33,9 +33,10 @@ const titles = new Map();
 for (const [url, h] of live) {
   const title = (h.match(/<title>([^<]*)/) || [])[1];
   if (!title) add('no title', url, '-');
-  if (!/<meta name="description" content="[^"]{20,}/.test(h)) add('no description', url, '-');
-  if (!/name="robots" content="noindex/.test(h) && title) titles.set(title, [...(titles.get(title) || []), url]);
-  if ((h.match(/<h1[\s>]/g) || []).length !== 1) add('h1 count is not 1', url, '-');
+  const noindex = /name="robots" content="noindex/.test(h); // bare game files and legal pages, not search results
+  if (!noindex && !/<meta name="description" content="[^"]{20,}/.test(h)) add('no description', url, '-');
+  if (!noindex && title) titles.set(title, [...(titles.get(title) || []), url]);
+  if (!noindex && (h.match(/<h1[\s>]/g) || []).length !== 1) add('h1 count is not 1', url, '-');
   for (const m of h.matchAll(/<img(?![^>]*\salt=)[^>]*>/g)) add('img without alt', url, m[0].slice(0, 80));
   for (const m of h.matchAll(/<a [^>]*href="(?:https:\/\/ilovewebgames\.com)?(\/[^"#?]*)/g)) {
     const to = m[1];
