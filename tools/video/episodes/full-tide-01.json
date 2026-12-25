@@ -1,0 +1,112 @@
+{
+ "game": "Full Tide",
+ "studio": "YapCup",
+ "vo": "vo_full-tide",
+ "sources": {
+  "c": {
+   "file": "ft_c.mp4",
+   "crop": [
+    100,
+    25,
+    500,
+    475
+   ]
+  },
+  "b": {
+   "file": "ft_b.mp4",
+   "crop": [
+    90,
+    0,
+    380,
+    360
+   ]
+  },
+  "site": {
+   "file": "site_full-tide.mp4",
+   "crop": [
+    180,
+    60,
+    720,
+    640
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Seven riders, one water bike. Can you win on these waves?",
+   "shots": [
+    {
+     "src": "c",
+     "at": 4.2,
+     "crop": [
+      200,
+      150,
+      330,
+      320
+     ]
+    },
+    {
+     "src": "c",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "t": "Full Tide is a water bike race on the coast of Kerala.",
+   "shots": [
+    {
+     "src": "c",
+     "at": 5.0
+    },
+    {
+     "src": "c",
+     "at": 16.0
+    }
+   ]
+  },
+  {
+   "t": "Two laps through buoys, ramps and rolling waves.",
+   "shots": [
+    {
+     "src": "c",
+     "at": 7.6
+    },
+    {
+     "src": "c",
+     "at": 22.3
+    }
+   ]
+  },
+  {
+   "t": "Slide through a bend, let go, and get a push.",
+   "shots": [
+    {
+     "src": "c",
+     "at": 30.0
+    }
+   ]
+  },
+  {
+   "t": "Soak the riders ahead with your water blaster.",
+   "shots": [
+    {
+     "src": "b",
+     "at": 4.0
+    },
+    {
+     "src": "c",
+     "at": 13.8
+    }
+   ]
+  },
+  {
+   "t": "Full Tide. Play free on I Love Web Games dot com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 3.0
+    }
+   ]
+  }
+ ]
+}

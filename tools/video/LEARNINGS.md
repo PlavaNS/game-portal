@@ -20,6 +20,12 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-25 · Full Tide (indie, play, clip style, 20 s) · https://youtube.com/shorts/BFxXJ13ISo4
+- Viral IQ 67 (niche avg 64), curiosity 83, retention 74, emotion 64, CTR potential 21 (weakest again).
+- Simulation with all 6 presets: retention +23%, Viral IQ +14, reach +26%; pattern interrupt at 6 s ~24% of the gain. Strategist: open on a crash/collision at 0:02, cut calm riding mid-clip.
+Apply next time: frame 0 = one object tight (worked: our bike filling the card), then a real stakes moment (crash, wicket, goal) within 2 s, not calm riding.
+Capture notes (YapCup games: Full Tide, Six Needed, 89th Minute): Full Tide picks its own render size by frame rate, so the canvas drops to ~700x500 while MediaRecorder runs (Picture "Best" does not hold); third-person camera (C) looks far better than first person. Six Needed shows the batting timing ring only to a new player, so every take uses a fresh browser context; a six gives a free replay + ball-in-crowd shots. 89th Minute: teams swap ends at half time (read the keeper side from the radar), "Today's moment" corners end seconds after Play, the camera is wide so crop ~560x530. bots in tools/video/bots/{full-tide,six-needed,89th-minute}.py. edge-tts on the PC fails now and then (close code 1006): retry each line.
+
 ## 2026-12-24 · Smuk (indie, play, clip style, 23 s) · https://youtube.com/shorts/iSLiD6jxpIs
 - Viral IQ 60 (niche avg 64), retention 62, emotion 52, curiosity 76 (speed number in the hook works). Weakest again: first frame with 3 focal points (card + snowmobile + headline).
 - Simulation with all 6 presets: retention +23%, Viral IQ +17, reach +30%; rewriting the opening hook ~23% of the gain.

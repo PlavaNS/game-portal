@@ -1,0 +1,113 @@
+{
+ "game": "Six Needed",
+ "studio": "YapCup",
+ "vo": "vo_six-needed",
+ "sources": {
+  "a": {
+   "file": "sn_a.mp4",
+   "crop": [
+    150,
+    0,
+    790,
+    750
+   ]
+  },
+  "site": {
+   "file": "site_six-needed.mp4",
+   "crop": [
+    180,
+    60,
+    720,
+    640
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Six runs off one ball. Can you time it?",
+   "shots": [
+    {
+     "src": "a",
+     "at": 9.0,
+     "crop": [
+      330,
+      120,
+      420,
+      420
+     ]
+    },
+    {
+     "src": "a",
+     "at": 2.4
+    }
+   ]
+  },
+  {
+   "t": "Six Needed is a full 3D cricket game, free in your browser.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 15.6
+    },
+    {
+     "src": "a",
+     "at": 20.4
+    }
+   ]
+  },
+  {
+   "t": "Press just before the ball reaches the bat.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 2.7,
+     "crop": [
+      200,
+      150,
+      640,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Get it right, and it flies into the crowd.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 3.9
+    },
+    {
+     "src": "a",
+     "at": 5.4
+    },
+    {
+     "src": "a",
+     "at": 12.1
+    }
+   ]
+  },
+  {
+   "t": "Play a match, a career, a World Cup, or a friend online.",
+   "shots": [
+    {
+     "src": "a",
+     "at": 10.4
+    },
+    {
+     "src": "a",
+     "at": 108.0
+    }
+   ]
+  },
+  {
+   "t": "Six Needed. Play free on I Love Web Games dot com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 3.0
+    }
+   ]
+  }
+ ]
+}
