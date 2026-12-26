@@ -798,6 +798,17 @@ const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card ca
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
+// Category sponsor (data/category-sponsors.json, Marko 26.12.2026): one banner at the top of a category page, live only from..until,
+// so the daily build takes it down by itself. One sponsor per category; a taken category shows "Booked until" on /featured/.
+const CATSPON = readJSON(path.join(ROOT, 'data/category-sponsors.json'), { active: [] });
+const CATSPON_NOW = new Map((CATSPON.active || []).filter(x => x.cat && x.url && x.from <= TODAY && x.until >= TODAY).map(x => [x.cat, x]));
+const CATSPON_ORDER = CATSPON.price ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Category sponsor on ' + cfg.name)}` : '';
+const dayLabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const catSponBanner = slug => {
+  const x = CATSPON_NOW.get(slug); if (!x) return '';
+  const img = x.image ? ` style="background-image:url('${esc(x.image)}')"` : '';
+  return `<aside class="cat-spon"${img}><a href="${esc(x.url)}" rel="sponsored noopener" target="_blank"><span class="cat-spon-lbl">Sponsored</span><b>${esc(x.name)}</b>${x.text ? `<span class="cat-spon-txt">${esc(x.text)}</span>` : ''}<span class="cat-spon-go">Visit ›</span></a></aside>`;
+};
 const FEATURED_PAY_LINK = ((FEATURED.paypal || {})[FEATURED_PROMO ? 'promoLink' : 'regularLink']) || '';
 // Everything below is produced once per language: English at the root, each other language under /<code>/.
 function emitContent() {
@@ -988,7 +999,7 @@ function emitContent() {
   }
 
   // LIST PAGES (category, popular, new, all)
-  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '' }) {
+  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '', sponsorCat = null }) {
     const size = cfg.gridPageSize;
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
@@ -996,7 +1007,7 @@ function emitContent() {
       const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !SPON_NOW.has(g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
       const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(h1)}</span></nav>
-  <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>
+  <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>${p === 1 && sponsorCat ? catSponBanner(sponsorCat) : ''}
   <div class="grid">${slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8)).join('')}</div>
   ${pager(u(basePath), p, pages)}${p === 1 && guide ? `
   <section class="topic-guide">
@@ -1021,6 +1032,7 @@ function emitContent() {
   for (const c of activeCats) {
     if (!catOK(c.slug)) continue;
     listPages(`/c/${c.slug}/`, byCat[c.slug], {
+      sponsorCat: c.slug,
       // a collection page (/kids-games/) can carry the same h1 as the category (/c/kids/): the game count keeps the two titles apart
       title: `${(catTr(c.slug) || {}).h1 || c.h1}${topicH1s.has(String(c.h1).toLowerCase()) ? ` (${byCat[c.slug].length}+)` : ''} — ${tr('Play Free Online')} | ${cfg.name}`,
       h1: (catTr(c.slug) || {}).h1 || c.h1, intro: catIntro(c.slug),
@@ -2527,6 +2539,7 @@ ${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span
 <h2>What money does not buy</h2>
 <ul class="dev-nots"><li>Publication, a review or a better rating</li><li>A promised number of views, visits or plays</li><li>Any badge or award</li></ul>
 ${FEATURED.article ? `<section class="dev-hero ft-art-hero" id="sponsored-article"><span class="eyebrow">For businesses</span><h2>${esc(FEATURED.article.name)}</h2><p>Not a game developer? Place one article on a games-related topic in our <a href="${ur('/guides/')}">Game guides</a> section. <strong>${esc(FEATURED.article.price)}</strong>, paid after it is published.</p><ul class="ft-art-list">${FEATURED.article.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="hero-cta"><a class="btn" href="${esc(ART_ORDER)}">Email us to order</a><span class="ft-art-mail">${esc(cfg.contactEmail)}</span></div></section>` : ''}
+${CATSPON.price ? (() => { const taken = [...CATSPON_NOW.values()].map(x => { const c = activeCats.find(k => k.slug === x.cat); return c ? `<li><a href="${cHref(c.slug)}">${esc(c.h1 || c.name || c.slug)}</a>: Booked until ${esc(dayLabel(x.until))}</li>` : ''; }).join(''); return `<section class="dev-hero ft-art-hero ft-cat-hero" id="category-sponsor"><span class="eyebrow">For businesses</span><h2>${esc(CATSPON.name)}</h2><p>Put your brand at the top of one of our ${activeCats.length} category pages, for example <a href="${cHref('puzzle')}">Puzzle</a>. <strong>${esc(CATSPON.price)}</strong> for ${CATSPON.days} days, paid after we approve your banner.</p><ul class="ft-art-list">${CATSPON.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${taken ? `<p class="ft-cat-booked-h">Taken right now</p><ul class="ft-cat-booked">${taken}</ul><p class="ft-cat-wait">Want a taken category? We put you on its waiting list, and you can take another category in the meantime.</p>` : ''}<div class="hero-cta"><a class="btn" href="${esc(CATSPON_ORDER)}">Email us to order</a><span class="ft-art-mail">${esc(cfg.contactEmail)}</span></div></section>`; })() : ''}
 <h2>Questions</h2>
 <div class="faq-list">${[
   ['Do I need a PayPal account?', 'No. The PayPal page also takes a debit or credit card without an account.'],

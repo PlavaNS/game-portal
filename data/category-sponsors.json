@@ -1,0 +1,16 @@
+{
+ "note": "Marko 26.12.2026 ('Može $49'): Category sponsor package. One sponsor per category page (/c/<slug>/), banner at the top of page 1, link rel=\"sponsored\". USD 49 for 30 days from payment, ordered by email, PayPal invoice after we approve, no pay button. The banner shows only while from <= today <= until (the daily build removes it). When a category is taken, /featured/ shows 'Booked until <date>' and new buyers go to that category's waitlist or pick another category. When a slot ends, offer the current sponsor renewal first, then the first on the waitlist.",
+ "name": "Category sponsor",
+ "price": "$49",
+ "days": 30,
+ "items": [
+  "One banner at the top of one category page, for example Puzzle or Racing",
+  "Your image, a short line and one link to your site, marked rel=\"sponsored\"",
+  "The banner is clearly labelled Sponsored",
+  "Only one sponsor per category at a time",
+  "We check your banner and link before it goes live",
+  "You pay after we approve it, by PayPal invoice"
+ ],
+ "active": [],
+ "waitlist": {}
+}
