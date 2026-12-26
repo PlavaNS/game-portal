@@ -1271,20 +1271,20 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 <div class="dev-hub">
 <div class="dev-tile" data-ico="\u{1F4E3}"><b>Campaign games</b><span>A branded game for a product launch, a season or a campaign, with your logo, products and message built into the gameplay.</span></div>
 <div class="dev-tile" data-ico="\u{1F3C6}"><b>Prize games and giveaways</b><span>A score to beat, a leaderboard or a reward screen at the end, made for a contest on your website or social media.</span></div>
-<div class="dev-tile" data-ico="\u{1F3AA}"><b>Events and fairs</b><span>A game on a screen or tablet at your stand, or a QR code that visitors scan and play on their own phone.</span></div>
-<div class="dev-tile" data-ico="\u{1F9E9}"><b>Team building puzzles</b><span>An escape room style game for your team, online or in the office, from the people who build real escape rooms.</span></div>
+<div class="dev-tile" data-ico="\u{1F4F1}"><b>Events and fairs</b><span>A game on a screen or tablet at your stand, or a QR code that visitors scan and play on their own phone.</span></div>
+<div class="dev-tile" data-ico="\u{1F512}"><b>Team building puzzles</b><span>An escape room style game for your team, online or in the office, from the people who build real escape rooms.</span></div>
 <div class="dev-tile" data-ico="\u{1F310}"><b>A game for your website</b><span>A playable page that gives visitors a reason to stay, come back and share it with friends.</span></div>
-<div class="dev-tile" data-ico="\u{1F4F1}"><b>Works everywhere</b><span>Phone, tablet and computer, in every modern browser. One link for ads, posts, newsletters and print.</span></div>
+<div class="dev-tile" data-ico="\u{2705}"><b>Works everywhere</b><span>Phone, tablet and computer, in every modern browser. One link for ads, posts, newsletters and print.</span></div>
 </div>
 <div class="dev-end"><p>Have a campaign or an event coming up? Tell us about it.</p><a class="btn" href="${bizMail}">Ask about a brand game</a></div>
 <h2 id="gift">As a personal gift</h2>
 <p>A game made for one person, full of their names, places and inside jokes. It is a gift they can open on their phone and play again whenever they want.</p>
 <div class="dev-hub">
-<div class="dev-tile" data-ico="\u{1F382}"><b>Birthday game</b><span>Levels built from their life, with a birthday message waiting at the end.</span></div>
-<div class="dev-tile" data-ico="\u{1F48D}"><b>Proposal game</b><span>A puzzle game where the last level asks the big question.</span></div>
-<div class="dev-tile" data-ico="\u{1F49E}"><b>Anniversary or wedding</b><span>Your story as a game: where you met, your trips, your photos, your song.</span></div>
-<div class="dev-tile" data-ico="\u{1F606}"><b>A game about a friend</b><span>Your friend as the hero, inside jokes as obstacles. Made for a birthday, a farewell or just for fun.</span></div>
-<div class="dev-tile" data-ico="\u{1F510}"><b>Escape room gift</b><span>Riddles only they can solve, because the answers come from your life together.</span></div>
+<div class="dev-tile" data-ico="\u{1F381}"><b>Birthday game</b><span>Levels built from their life, with a birthday message waiting at the end.</span></div>
+<div class="dev-tile" data-ico="\u{2709}\u{FE0F}"><b>Proposal game</b><span>A puzzle game where the last level asks the big question.</span></div>
+<div class="dev-tile" data-ico="\u{1F5BC}"><b>Anniversary or wedding</b><span>Your story as a game: where you met, your trips, your photos, your song.</span></div>
+<div class="dev-tile" data-ico="\u{1F3AE}"><b>A game about a friend</b><span>Your friend as the hero, inside jokes as obstacles. Made for a birthday, a farewell or just for fun.</span></div>
+<div class="dev-tile" data-ico="\u{1F9ED}"><b>Escape room gift</b><span>Riddles only they can solve, because the answers come from your life together.</span></div>
 <div class="dev-tile" data-ico="\u{1F517}"><b>Private by default</b><span>The game lives on its own private link. Only the people you send it to can play it.</span></div>
 </div>
 <div class="dev-end"><p>Planning a surprise? Tell us who it is for.</p><a class="btn" href="${giftMail}">Ask about a gift game</a></div>
