@@ -1478,7 +1478,7 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 /* section heading icons as CSS backgrounds (decorative, no <img> in the page) */
 .bn-spon{--art:url(sec/spon.svg)}.bn-indie-head{--art:url(sec/indie.svg)}.bn-feat-head{--art:url(sec/feat.svg)}.bn-own{--art:url(sec/own.svg)}.bn-trend{--art:url(sec/trend.svg)}.bn-indie{--art:url(sec/indie.svg)}.bn-pop{--art:url(sec/pop.svg)}.bn-new{--art:url(sec/new.svg)}.bn-cats{--art:url(sec/cats.svg)}.bn-news{--art:url(sec/news.svg)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* Category sponsor (26.12.2026): one banner at the top of a category page, and its package card on /featured/ */
+/* Category sponsor (26.12.2026): one banner at the top of a category page, and its package card on /featured/ (#category-top: ad blockers hide #category-sponsor) */
 .cat-spon{position:relative;margin:0 0 22px;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#3b1d5e,#7a2e8f) center/cover no-repeat}
 .cat-spon::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,20,.82),rgba(10,6,20,.45) 70%,rgba(10,6,20,.25))}
 .cat-spon a{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:18px 22px;min-height:84px;color:#fff;text-decoration:none}
