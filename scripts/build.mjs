@@ -1800,6 +1800,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <blockquote class="dev-quote"><p>"Thanks a lot for catching this and sending such a clear repro!"</p><footer>David, <a href="https://creasegameonline.com/" target="_blank" rel="noopener">Crease Game Online</a>, after we sent a bug report</footer></blockquote>
 <blockquote class="dev-quote"><p>"Your portal comparison is the clearest I've seen &mdash; especially separating published shares from unpublished ones."</p><footer>Minghai, <a href="https://boomjoygames.com" target="_blank" rel="noopener">BoomJoy Games</a></footer></blockquote>
 <blockquote class="dev-quote"><p>"That was a nice surprise, and the write-up reads great."</p><footer>MoZa Games, makers of <a href="https://funox.com/en/game/neon-leap" target="_blank" rel="noopener">Neon Leap</a>, about their studio page here</footer></blockquote>
+<blockquote class="dev-quote"><p>"We checked out I Love Web Games and really like what you're building with the studio pages and indie spotlight."</p><footer>Mirage Interactive, <a href="https://mirageinteractive.itch.io/" target="_blank" rel="noopener">mirageinteractive.itch.io</a></footer></blockquote>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
 <div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
