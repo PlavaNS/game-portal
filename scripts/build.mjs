@@ -1264,8 +1264,61 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
     ['How long does it take?', 'It depends on the size of the game. You get the date before we start, and you see the game at each step on the way.'],
     ['How much does it cost?', 'Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
     ['Which languages?', 'English and Serbian, or any language you send us the texts in.'],
+    ['Can we track how the campaign does?', 'Yes. A campaign game can get its own links with UTM tags for each ad, post or QR code, so you see the visits in your own Google Analytics. Gift games are kept out of search engines with noindex and open only from their private link.'],
+    ['Who owns the game, and how long does it stay online?', 'Ownership, how long we host the game and whether you also get the source files to host it yourself are agreed for each project before we start, and written into the quote.'],
   ];
-  textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><div><b>10+</b><span>years experience</span></div><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>in-house games</span></a><div><b>No app</b><span>plays in any browser</span></div><div><b>100%</b><span>your brand &amp; story</span></div></div>
+  const SB_URL = 'https://pxjlcbjwdalctlyeljql.supabase.co', SB_KEY = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
+  const inquiryForm = `<form id="cg" class="sg-form" novalidate>
+<div class="sg-two">
+<div class="sg-row"><label for="cg-kind">What is the game for? <b>*</b></label><select id="cg-kind" name="kind" required><option value="">Choose&hellip;</option><option value="brand">A brand, campaign or event</option><option value="gift">A personal gift</option><option value="team">Team building</option></select></div>
+<div class="sg-row"><label for="cg-pkg">Starting point</label><select id="cg-pkg" name="package"><option value="">Not sure yet</option><option>Starter gift / mini-game</option><option>Campaign &amp; QR event</option><option>Full custom escape / puzzle</option></select></div>
+</div>
+<div class="sg-row"><label for="cg-deadline">When do you need it?</label><input id="cg-deadline" name="deadline" maxlength="80" placeholder="A date, or &ldquo;no rush&rdquo;" autocomplete="off"></div>
+<div class="sg-row"><label for="cg-note">Budget or a short note</label><textarea id="cg-note" name="budget_note" rows="4" maxlength="2000" placeholder="A rough budget, who will play it, an idea you already have&hellip;"></textarea></div>
+<div class="sg-two">
+<div class="sg-row"><label for="cg-name">Your name <b>*</b></label><input id="cg-name" name="name" maxlength="100" autocomplete="name" required></div>
+<div class="sg-row"><label for="cg-email">Your email <b>*</b></label><input id="cg-email" name="email" type="email" maxlength="160" autocomplete="email" required><small>We reply here.</small></div>
+</div>
+<p class="sg-hp"><label>Leave this field empty <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
+<p><button class="btn big" type="submit" id="cg-send">Send my inquiry</button></p>
+<p class="sg-msg" id="cg-msg" role="status" aria-live="polite"></p>
+</form>
+<div class="sg-done" id="cg-done" hidden><h2>Thanks, we got it!</h2><p>We read every inquiry ourselves and reply by email. If you do not see our reply, check your spam folder or write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>
+<script>
+(function(){
+  var f = document.getElementById('cg'); if (!f) return;
+  var msg = document.getElementById('cg-msg'), btn = document.getElementById('cg-send'), MAIL = '${esc(cfg.contactEmail)}';
+  document.querySelectorAll('a[href="#inquiry"][data-kind]').forEach(function(a){ a.addEventListener('click', function(){
+    f.elements.kind.value = a.getAttribute('data-kind'); if (a.getAttribute('data-pkg')) f.elements['package'].value = a.getAttribute('data-pkg'); }); });
+  function v(n){ var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; }
+  function say(t, ok){ msg.textContent = t; msg.className = 'sg-msg ' + (ok ? 'ok' : 'bad'); }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (v('nickname')) return;
+    var d = { kind: v('kind'), package: v('package') || null, deadline: v('deadline') || null, budget_note: v('budget_note') || null,
+              name: v('name'), email: v('email'), status: 'new', referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+    if (!d.kind) return say('Please choose what the game is for.', false);
+    if (d.name.length < 2) return say('Please tell us your name.', false);
+    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)) return say('Please add an email address we can reply to.', false);
+    btn.disabled = true; say('Sending\u2026', true);
+    fetch('${SB_URL}/rest/v1/custom_game_inquiries', { method: 'POST', headers: { 'apikey': '${SB_KEY}', 'Authorization': 'Bearer ${SB_KEY}', 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) })
+      .then(function(r){
+        if (!r.ok) throw new Error('http ' + r.status);
+        f.hidden = true; var done = document.getElementById('cg-done'); done.hidden = false;
+        try { if (window.gtag) window.gtag('event', 'custom_game_inquiry', { kind: d.kind }); } catch (err) {}
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function(){
+        btn.disabled = false;
+        var body = 'Type: ' + d.kind + '\\nStarting point: ' + (d.package || '-') + '\\nDeadline: ' + (d.deadline || '-') + '\\nName: ' + d.name + '\\n\\n' + (d.budget_note || '');
+        msg.className = 'sg-msg bad'; msg.textContent = 'We could not send that from your browser. ';
+        var a = document.createElement('a'); a.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Custom game inquiry') + '&body=' + encodeURIComponent(body); a.textContent = 'Send it by email instead';
+        msg.appendChild(a);
+      });
+  });
+})();
+<\/script>`;
+  textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><div><b>10</b><span>years experience</span></div><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>in-house games</span></a><div><b>No app</b><span>plays in any browser</span></div><div><b>100%</b><span>your brand &amp; story</span></div></div>
 <h2 id="brands">For businesses</h2>
 <p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal.</p>
 <div class="dev-hub">
@@ -1276,7 +1329,9 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 <div class="dev-tile" data-ico="\u{1F310}"><b>A game for your website</b><span>A playable page that gives visitors a reason to stay, come back and share it with friends.</span></div>
 <div class="dev-tile" data-ico="\u{2705}"><b>Works everywhere</b><span>Phone, tablet and computer, in every modern browser. One link for ads, posts, newsletters and print.</span></div>
 </div>
-<div class="dev-end"><p>Have a campaign or an event coming up? Tell us about it.</p><a class="btn" href="${bizMail}">Ask about a brand game</a></div>
+<h3>Example: a game at your stand</h3>
+<ol class="dev-steps"><li><strong>Scan.</strong> Visitors scan a QR code on your stand or poster and the game opens on their own phone.</li><li><strong>Play.</strong> About two minutes of a game built around your product, with your logo and colours.</li><li><strong>Win.</strong> At the end they get a coupon code or a place on the leaderboard, and a reason to come back to your stand.</li></ol>
+<div class="dev-end"><p>Have a campaign or an event coming up? Tell us about it.</p><a class="btn" href="#inquiry" data-kind="brand">Ask about a brand game</a></div>
 <h2 id="gift">As a personal gift</h2>
 <p>A game made for one person, full of their names, places and inside jokes. It is a gift they can open on their phone and play again whenever they want.</p>
 <div class="dev-hub">
@@ -1287,7 +1342,19 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 <div class="dev-tile" data-ico="\u{1F9ED}"><b>Escape room gift</b><span>Riddles only they can solve, because the answers come from your life together.</span></div>
 <div class="dev-tile" data-ico="\u{1F517}"><b>Private by default</b><span>The game lives on its own private link. Only the people you send it to can play it.</span></div>
 </div>
-<div class="dev-end"><p>Planning a surprise? Tell us who it is for.</p><a class="btn" href="${giftMail}">Ask about a gift game</a></div>
+<h3>Example: a birthday game</h3>
+<ol class="dev-steps"><li><strong>Open.</strong> They get a link on their birthday and the game starts with their name on the screen.</li><li><strong>Play.</strong> Three to five short challenges built from their life: a riddle about your first trip, a quiz about their favourite band, a puzzle made from your photos.</li><li><strong>Unlock.</strong> The last challenge opens your message, a photo or a video, or the real gift you are about to hand over.</li></ol>
+<div class="dev-end"><p>Planning a surprise? Tell us who it is for.</p><a class="btn" href="#inquiry" data-kind="gift">Ask about a gift game</a></div>
+<h2 id="packages">Where to start</h2>
+<p>Three common starting points. Every game still gets its own fixed quote once we know what you need.</p>
+<div class="dev-hub">
+<a class="dev-tile" data-ico="\u{1F381}" href="#inquiry" data-kind="gift" data-pkg="Starter gift / mini-game"><b>Starter gift / mini-game</b><span>One short game for one person or one moment: a few levels or riddles, their names and photos, and a message at the end.</span></a>
+<a class="dev-tile" data-ico="\u{1F4E3}" href="#inquiry" data-kind="brand" data-pkg="Campaign &amp; QR event"><b>Campaign &amp; QR event</b><span>A branded game for a campaign, a contest or a stand: your logo and products in the game, a QR code to start it, and a reward or score screen at the end.</span></a>
+<a class="dev-tile" data-ico="\u{1F9ED}" href="#inquiry" data-kind="team" data-pkg="Full custom escape / puzzle"><b>Full custom escape / puzzle</b><span>A bigger escape room style game with its own story and puzzles, for a team, a launch or a special gift, from the people who design real escape rooms.</span></a>
+</div>
+<h2 id="inquiry">Tell us about your game</h2>
+<p>Four quick answers are enough to start. We reply by email with questions or a first idea.</p>
+${inquiryForm}
 <h2>Games we have made</h2>
 <p>Every game here was designed and built by our own team. Play a few to see what we can do.</p>
 <div class="il-grid">${ours.map(card).join('')}</div>
@@ -1298,6 +1365,15 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 </div>
 <h2>How it works</h2>
 <ol class="dev-steps"><li><strong>Brief.</strong> You write to us: what the game is for, who will play it and when you need it.</li><li><strong>Design.</strong> We send you the game idea, how it plays and how it looks, with a fixed quote and a date.</li><li><strong>Build.</strong> We make the game and you play it while it is being built, so changes happen early.</li><li><strong>Launch.</strong> You get the finished game on its own link or on your website, ready to share.</li></ol>
+<h2>What you get</h2>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F5BC}"><b>Your branding and visuals</b><span>Your logo, colours, products, photos and texts, designed into the game and not just pasted on top.</span></div>
+<div class="dev-tile" data-ico="\u{1F4F1}"><b>Phone, tablet and computer</b><span>One game that plays in every modern browser, with touch and mouse controls.</span></div>
+<div class="dev-tile" data-ico="\u{1F3C6}"><b>A reward or leaderboard screen</b><span>An end screen with a coupon code, a prize message or a leaderboard, whichever fits your goal.</span></div>
+<div class="dev-tile" data-ico="\u{1F517}"><b>Private link or embed</b><span>Hosted on its own link, or a version to embed on your website or landing page.</span></div>
+<div class="dev-tile" data-ico="\u{1F501}"><b>A round of changes</b><span>An agreed round of changes after you play it, so the finished game is what you had in mind.</span></div>
+<div class="dev-tile" data-ico="\u{1F30D}"><b>Your language</b><span>English, Serbian, or any language you send us the texts in.</span></div>
+</div>
 <h2>Questions</h2>
 <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <div class="dev-end"><p>Write to us at <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and tell us about your idea.</p><div class="dev-next-b"><a class="btn" href="${bizMail}">For a business</a><a class="btn" href="${giftMail}">As a gift</a></div></div>`,
