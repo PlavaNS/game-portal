@@ -1463,3 +1463,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(10px,calc((100vw - 40px)/122),15px)
 .ft-art .ft-pkg{cursor:default}
 .ft-art .btn{align-self:flex-start;margin-top:8px}
 .spon-label{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+/* 12 menu items: on narrower desktops the least used ones step out (still in the burger menu) (26.12.2026) */
+@media (max-width:1199px){.top-nav .tn-opt{display:none}}
+@media (max-width:1049px){.top-nav .tn-opt2{display:none}}

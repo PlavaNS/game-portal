@@ -655,7 +655,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a>${FEATURED.article ? `<a class="tn-hot" href="${ur('/sponsored-article/')}">Sponsored article</a>` : ''}</nav>
+<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a class="tn-opt2" href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a class="tn-opt" href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a>${FEATURED.article ? `<a class="tn-hot" href="${ur('/sponsored-article/')}">Sponsored article</a>` : ''}</nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
@@ -675,6 +675,8 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
     <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
+    <a href="${ur('/featured/')}"><i aria-hidden="true">&#128227;</i>Feature your game</a>
+    ${FEATURED.article ? `<a href="${ur('/sponsored-article/')}"><i aria-hidden="true">&#128240;</i>Sponsored article</a>` : ''}
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/news/')}"><i aria-hidden="true">&#128240;</i>${esc(tr('News & Updates'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
