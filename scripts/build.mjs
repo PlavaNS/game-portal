@@ -655,7 +655,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a class="tn-opt2" href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a class="tn-opt" href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a>${FEATURED.article ? `<a class="tn-hot" href="${ur('/sponsored-article/')}">Sponsored article</a>` : ''}</nav>
+<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
@@ -676,7 +676,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
     <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
     <a href="${ur('/featured/')}"><i aria-hidden="true">&#128227;</i>Feature your game</a>
-    ${FEATURED.article ? `<a href="${ur('/sponsored-article/')}"><i aria-hidden="true">&#128240;</i>Sponsored article</a>` : ''}
     <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/news/')}"><i aria-hidden="true">&#128240;</i>${esc(tr('News & Updates'))}</a>
     <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
@@ -692,7 +691,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/custom-games/')}">Custom games for brands and gifts</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/sponsored-article/')}">Advertise</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
+  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/custom-games/')}">Custom games for brands and gifts</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/featured/#sponsored-article')}">Advertise</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   ${Object.keys(ARTICLES).length ? `<p class="foot-guides"><a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a></p>` : ''}
@@ -797,10 +796,8 @@ const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toIS
 const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
 const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
-// Sponsored article (data/featured.json "article"): one card, shown on /featured/ and on its own page /sponsored-article/
+// Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
-const artCard = () => FEATURED.article ? `<div class="ft-pkgs ft-art"><div class="ft-pkg"><span class="ft-pkg-in"><b class="ft-pkg-n">${esc(FEATURED.article.name)}</b><span class="ft-pkg-p"><strong>${esc(FEATURED.article.price)}</strong> <small>/ one article</small></span><ul>${FEATURED.article.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><a class="btn" href="${esc(ART_ORDER)}">Email us to order</a></span></div></div>
-<p class="muted small">Write to ${esc(cfg.contactEmail)} with your site and the topic you have in mind. We say no to topics that do not fit a games site.</p>` : '';
 const FEATURED_PAY_LINK = ((FEATURED.paypal || {})[FEATURED_PROMO ? 'promoLink' : 'regularLink']) || '';
 // Everything below is produced once per language: English at the root, each other language under /<code>/.
 function emitContent() {
@@ -853,7 +850,7 @@ function emitContent() {
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
-    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><img class="bn-art l" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
+    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><img class="bn-art l" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
     const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
@@ -2428,11 +2425,13 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const gwF = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
   // Example slot = the most recent paying sponsor (Marko 18.12.2026), else the indie Game of the Week
   const lastSpon = [...(FEATURED.active || [])].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
+  // the preview's Live dot shows only while that sponsor's slot is running today
+  const LIVE_EX = !!lastSpon && (FEATURED.active || []).some(x => x.slug === lastSpon.slug && (x.from || '') <= today && x.until >= today);
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
 <a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"${g.video ? ' hidden' : ''}><video${ids ? ' id="ft-pv-vid"' : ''} ${g.video ? `src="${esc(g.video)}" ` : 'hidden '}poster="${esc(im)}" muted loop playsinline autoplay preload="metadata"></video></a>
-<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
+<div class="trio-text"><p class="eyebrow">\u{1F4E3} Sponsored${ids && LIVE_EX ? ' <span class="live-dot" id="ft-pv-live">Live</span>' : ''}</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
 </article>`; };
   // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
   const preview = exG ? `<h2>How your slot looks</h2>
@@ -2453,6 +2452,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
     document.getElementById('ft-pv-desc').textContent=d[3];
     document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look in the Sponsored row.';
+    var lv=document.getElementById('ft-pv-live'); if(lv) lv.hidden=true;
   });
 })();
 </script>` : '';
@@ -2526,10 +2526,7 @@ ${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span
 <ul class="dev-nots dev-yes"><li>Developers of games already published on ${esc(cfg.name)}</li><li>Every game is played and accepted for free first</li><li>Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing</li></ul>
 <h2>What money does not buy</h2>
 <ul class="dev-nots"><li>Publication, a review or a better rating</li><li>A promised number of views, visits or plays</li><li>Any badge or award</li></ul>
-${FEATURED.article ? `<h2 id="sponsored-article">Sponsored article</h2>
-<p>Not a game developer? Businesses can place one sponsored article in our <a href="${ur('/guides/')}">Game guides</a> section. We agree the topic by email and you pay after it is live.</p>
-${artCard()}
-<p>More on how it works: <a href="${ur('/sponsored-article/')}">Sponsored article</a>.</p>` : ''}
+${FEATURED.article ? `<section class="dev-hero ft-art-hero" id="sponsored-article"><span class="eyebrow">For businesses</span><h2>${esc(FEATURED.article.name)}</h2><p>Not a game developer? Place one article on a games-related topic in our <a href="${ur('/guides/')}">Game guides</a> section. <strong>${esc(FEATURED.article.price)}</strong>, paid after it is published.</p><ul class="ft-art-list">${FEATURED.article.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="hero-cta"><a class="btn" href="${esc(ART_ORDER)}">Email us to order</a><span class="ft-art-mail">${esc(cfg.contactEmail)}</span></div></section>` : ''}
 <h2>Questions</h2>
 <div class="faq-list">${[
   ['Do I need a PayPal account?', 'No. The PayPal page also takes a debit or credit card without an account.'],
@@ -2548,25 +2545,8 @@ ${artCard()}
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
   body: `<article class="text center"><h1>404 — Game over?</h1><p>This page doesn't exist (anymore). But there are ${all.length} games that do.</p><p><a class="btn big" href="${u('/')}">Back to games</a></p></article>${row('Try one of these', null, top('hot', 12))}` }));
 
-if (FEATURED.article) textPage('sponsored-article', 'Sponsored article', `${artCard()}
-<h2>How it works</h2>
-<ol>
-<li>Email us your site and the topic you have in mind.</li>
-<li>We agree the topic. It has to fit a games site: games, gaming gear, apps, puzzles, hobbies and similar.</li>
-<li>You send the text, or we write it with you. We read it and approve it before it goes live.</li>
-<li>We publish it in our <a href="${ur('/guides/')}">Game guides</a> section, labelled Sponsored, with one link to your site marked rel="sponsored".</li>
-<li>You pay ${esc(FEATURED.article.price)} after it is published. The article stays up for good.</li>
-</ol>
-<h2>What we do not publish</h2>
-<ul>
-<li>Gambling, betting and casino content</li>
-<li>Adult content</li>
-<li>Topics that have nothing to do with games</li>
-<li>Text written only to carry a link, with nothing in it for our players</li>
-</ul>
-<h2>Are you a game developer?</h2>
-<p>To promote a game that is already published here, see <a href="${ur('/featured/')}">Feature your game</a>. To get your game on the site, <a href="${ur('/submit-game/')}">submit it for free</a>.</p>
-<div class="dev-end"><p>Tell us your site and your topic. We answer by email.</p><a class="btn" href="${esc(ART_ORDER)}">Email us to order</a></div>`, `Sponsored article on ${cfg.name}: one article in our Game guides section with one link to your site, labelled Sponsored, ${FEATURED.article.price}, paid after publication.`, [], 0.3, { eyebrow: 'For businesses', seoTitle: 'Sponsored article on a games site', lead: `Place one article about a games-related topic on ${esc(cfg.name)}. ${esc(FEATURED.article.price)}, paid after it is published.`, cta: `<a class="btn" href="${esc(ART_ORDER)}">Email us to order</a>` });
+// /sponsored-article/ was its own page for one hour (26.12.2026); Marko wanted it only on /featured/, so the old address forwards there
+if (FEATURED.article) { const to = ur('/featured/#sponsored-article'); write('sponsored-article/index.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Sponsored article | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(abs('/featured/'))}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(to)}">Sponsored article</a></p></body></html>`); }
 
 emitArticles({ ART: ARTICLES, all, topics, layout, write, addUrl, textPage, abs, ur, esc, gHref, tHref, cfg });
 let SITEMAP_OFFERED = 0;
