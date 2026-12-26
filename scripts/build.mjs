@@ -345,13 +345,18 @@ try {
   console.log(`play counts (90 days): ${Object.keys(PLAY_90).length} games`);
 } catch (e) { console.log('90-day play counts unavailable:', e.message); }
 // how many games developers have sent us (Supabase rpc submission_counts); shown rounded down, e.g. "1,350+"
-let SUBMITTED = 0, SUB_PUBLISHED = 0;
+let SUBMITTED = 0, SUB_PUBLISHED = 0, SUB_STUDIOS = 0;
 try {
   const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
   const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/submission_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(15000) });
-  if (r.ok) { const j = await r.json(); SUBMITTED = Number(j.total) || 0; SUB_PUBLISHED = Number(j.published) || 0; }
+  if (r.ok) { const j = await r.json(); SUBMITTED = Number(j.total) || 0; SUB_PUBLISHED = Number(j.published) || 0; SUB_STUDIOS = Number(j.studios) || 0; }
   console.log(`submissions: ${SUBMITTED}`);
 } catch (e) { console.log('submission count unavailable:', e.message); }
+// game plays counted by our own counter in the last 28 days (site_events), shown on /developers/ and /featured/
+const PLAYS_28 = Object.values(SITE_COUNTS.play).reduce((a, b) => a + b, 0);
+// how many submissions make it in, e.g. 7 for "one in seven"; 0 when the database could not be read
+const ACCEPT_1_IN = SUB_PUBLISHED ? Math.round(SUBMITTED / SUB_PUBLISHED) : 0;
+const ACCEPT_WORD = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][ACCEPT_1_IN] || String(ACCEPT_1_IN);
 const submittedLabel = () => SUBMITTED >= 100 ? (Math.floor(SUBMITTED / 50) * 50).toLocaleString('en-US') + '+' : '';
 games.sort((a, b) => a.score - b.score);
 // every game page we ever published (data/published.txt) stays published while the game is still in a feed,
@@ -436,6 +441,13 @@ const embedDead = s => { const x = EMBED_STATUS[s]; if (!x || x.status !== 'erro
 // 19.12.2026 (Marko): every game must play on our own page. A game whose site refuses to be framed, or that only opens
 // on the developer's site, is not shown at all (retired redirect) until the developer sends an embeddable link.
 const COMMUNITY_RAW = readJSON(path.join(ROOT, 'data/community-games.json'), []).filter(o => !o.hidden && !o.external && !embedDead(o.slug) && EMBED_STATUS[o.slug]?.status !== 'blocked');
+// 26.12.2026 (Marko: numbers on the site always update themselves): one count of published indie games and their
+// developers for every page, read from game_submissions on each build (daily schedule + every push).
+// If the database cannot be read, the live list of indie games stands in.
+const INDIE_N = SUB_PUBLISHED || COMMUNITY_RAW.length;
+const Y26 = readJSON(path.join(ROOT, 'data/year-2026.json'), null);
+if (!Y26) throw new Error('data/year-2026.json missing');
+const INDIE_STUDIOS = SUB_STUDIOS || new Set(COMMUNITY_RAW.map(g => (g.studio || '').trim().toLowerCase()).filter(Boolean)).size;
 const community = COMMUNITY_RAW.map(o => ({
   id: 'com-' + o.slug, own: false, community: true, source: 'community', slug: o.slug, title: o.title, description: o.description, instructions: o.instructions, short: o.short,
   embed: o.embed, thumb: o.thumb, cover: o.cover || o.thumb, video: o.video ? u(o.video) : null, screens: o.screens || [],
@@ -834,7 +846,7 @@ function emitContent() {
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
     const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><img class="bn-art l" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
-    const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('submitted by independent developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
+    const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
     // never headline a game that leans on someone else's character or brand
@@ -903,7 +915,7 @@ function emitContent() {
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const newWeek = all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - 7 * 864e5).toISOString().slice(0, 10)).length;
     const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></header>
-  <div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
+  <div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${ur('/indie-games/')}"><b>${nfmt(INDIE_N)}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
 
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
@@ -1502,8 +1514,7 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
     }).join('');
     return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length} games)</small></h2><div class="il-grid">${rows}</div>`;
   }).join('');
-  const ilStudios = new Set(communityGames.map(g => (g.studio || '').trim().toLowerCase()).filter(Boolean)).size;
-  const indieHtml = `<div class="sg-proof"><div><b>${communityGames.length}</b><span>indie games published</span></div><div><b>${ilStudios}</b><span>independent developers</span></div><div><b>1 in 8</b><span>submissions accepted</span></div><div><b>${esc(today)}</b><span>last updated</span></div></div>
+  const indieHtml = `<div class="sg-proof"><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${ACCEPT_1_IN ? `<div><b>1 in ${ACCEPT_1_IN}</b><span>submissions accepted</span></div>` : ''}<div><b>${esc(today)}</b><span>last updated</span></div></div>
 ${indieRows}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
     { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
@@ -1718,7 +1729,7 @@ ${countChart('How did you find us?', fv.rows, fv.answered, `Share of the ${fmt(f
   globalThis.YEAR_REPORT = { url: URL_PATH, best };
 }
 
-textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${all.filter(g => g.community).length}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
+textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
 <h2>Who runs this site</h2>
 <div class="ab-who"><div class="ab-badge" aria-hidden="true">MP</div><div class="ab-who-t">
 <p class="ab-name">Marko Plav\u0161i\u0107 <span>Founder, ${esc(cfg.studio)} \u00b7 Novi Sad, Serbia</span></p>
@@ -1900,7 +1911,6 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
   const sgFaqHtml = sgFaq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   const sgLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: sgFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   const sgIndie = all.filter(g => g.community).sort((a, b) => String(b.added).localeCompare(String(a.added)));
-  const sgStudios = new Set(sgIndie.map(g => g.studio).filter(Boolean)).size;
   // /game-check/: free portal-readiness check (Cloudflare Worker, tools/game-check/worker.js) + paid review by a person (19.12.2026)
   {
     const RV = readJSON(path.join(ROOT, 'data/review.json'), {});
@@ -2017,12 +2027,12 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 </script>`, 'Free check: can portals embed your HTML5 game? X-Frame-Options, HTTPS, mobile, speed. Plus a paid review where our team plays your game and tells you what to fix.', [], 0.6, { eyebrow: 'Free tool for game developers', seoTitle: 'HTML5 Game Portal Checker: Is Your Game Ready to Embed?', lead: 'Paste your game link and see in seconds whether Poki, CrazyGames, Playgama and other portals can embed it, and what to fix if they can\u2019t.', cta: `<a class="btn" href="#gc-url">Check my game</a><a class="ghost-cta" href="${ur('/game-review/')}">Get a review</a>` });
   }
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
-<div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${sgStudios}</b><span>independent developers</span></div>`}<div><b>${sgIndie.length}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
+<div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>`}<div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
 <aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
 <div class="dev-next"><p>Not sure portals can embed your build? The free portal check takes a few seconds. Want to hear how players see it? Our team can review it.</p><div class="dev-next-b"><a class="btn" href="${ur('/game-check/')}">Free portal check</a><a class="ghost-cta" href="${ur('/game-review/')}">Get a review</a></div></div>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
-<p><a href="${ur('/indie-games/')}">See all ${sgIndie.length} indie games</a></p>
+<p><a href="${ur('/indie-games/')}">See all indie games</a></p>
 <h2>What you get</h2>
 <div class="dev-hub sg-get">
 <div class="dev-tile" data-ico="\u{1F4B8}"><b>It costs nothing</b><span>No listing fee, no review fee, and we take no share of what your game earns.</span></div>
@@ -2043,7 +2053,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>What we are looking for</h2>
 <ul class="dev-nots dev-yes"><li>HTML5 / WebGL games that run in a browser and can be embedded in an iframe</li><li>Games you made yourself or have the rights to publish</li><li>Family-friendly content: no adult content, gambling or hate</li><li>Works on desktop; mobile support is a big plus</li></ul>
 <h2>What we turn down</h2>
-<p>We publish roughly one game in eight, so here is what usually does not make it. Check before you spend time on the form:</p>
+<p>${ACCEPT_1_IN ? `We publish roughly one game in ${ACCEPT_WORD}, so` : 'Many games do not make it, so'} here is what usually does not make it. Check before you spend time on the form:</p>
 <ul class="dev-nots dev-long"><li><strong>Daily guess-the-word, guess-the-number or guess-the-picture clones.</strong> One puzzle a day built on a familiar template is not enough for a game page.</li><li><strong>A handful of levels.</strong> Three or four small puzzles, or a demo that ends after a minute, is too thin. Send it when there is a real game to play.</li><li><strong>Pure-luck toys, joke pages and parody sites.</strong> If the player has no decisions to make, it is not for us.</li><li><strong>A whole site instead of a game.</strong> Links to another portal, or to a page with sign-up, log-in and premium menus around the game, cannot be embedded. Send the direct link to the game alone.</li><li><strong>Menus that are not in English.</strong> Other languages are welcome as an option, but a player must be able to start and play in English.</li><li><strong>Other people's brands.</strong> Games built on characters, teams or logos you do not have the rights to.</li></ul>
 <p>Not selected does not mean never: fix the reason and send the game again. Before you send it, go through our <a href="${ur('/developers/#before-you-submit')}">eight technical checks</a>.</p>
 <p><strong>Still a prototype?</strong> Get feedback first on <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a>, a free site from Japan where makers play each other's unfinished browser games. When the game is finished, send it to us.</p>
@@ -2069,7 +2079,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 
 // DEVELOPER HUB + IFRAME CHECKLIST
 {
-  const n = all.filter(g => g.community).length;
+  const n = INDIE_N.toLocaleString('en-US');
   // Japanese developers page, translated by Masato of Gogashare (23.12.2026); counts and price come from the build
   const devAlt = ['en', 'ja', 'x-default'].map(l => `<link rel="alternate" hreflang="${l}" href="${abs(l === 'ja' ? '/ja/developers/' : '/developers/')}">`).join('\n');
   {
@@ -2081,7 +2091,8 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
       canonical: abs('/ja/developers/'), body: ja, altTags: devAlt }).replace('<html lang="en">', '<html lang="ja">'));
     addUrl('/ja/developers/', 0.6);
   }
-  textPage('developers', 'For Game Developers', `<div class="dev-hub">
+  textPage('developers', 'For Game Developers', `<div class="sg-proof"><div><b>${n}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games reviewed</span></div>` : ''}${PLAYS_28 ? `<div><b>${PLAYS_28.toLocaleString('en-US')}</b><span>game plays in the last 28 days</span></div>` : ''}</div>
+<div class="dev-hub">
 <a class="dev-tile" data-ico="\u{1F4E4}" href="${ur('/submit-game/')}"><b>Submit your game</b><span>Free, non-exclusive, no revenue cut. We check it, usually within two days, and a real person plays every game we publish. ${n} indie games published so far.</span></a>
 <a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/game-check/')}"><b>Free portal check</b><span>Paste your game link and see in seconds whether portals can embed it: iframe rules, HTTPS, mobile, speed.</span></a>
 <a class="dev-tile" data-ico="\u{1F5BC}" href="${ur('/cover-check/')}"><b>Free cover check</b><span>Drop in your cover and see it at real tile size next to other games, checked against what Poki and CrazyGames ask for.</span></a>
@@ -2089,7 +2100,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <a class="dev-tile" data-ico="\u{2705}" href="${ur('/html5-game-iframe-checklist/')}"><b>Iframe checklist</b><span>Ten things to check so your build loads and plays correctly inside any portal, not only ours.</span></a>
 <a class="dev-tile" data-ico="\u{1F310}" href="${ur('/publish-html5-game/')}"><b>Where to publish an HTML5 game</b><span>Poki, CrazyGames, Playgama, GamePix, itch.io and more, compared: revenue share, exclusivity, review, payouts.</span></a>
 <a class="dev-tile" data-ico="\u{1F3AE}" href="${ur('/indie-games/')}"><b>Indie games on the site</b><span>Every developer-submitted game we have published, by month, with credit and a link to each developer.</span></a>
-<a class="dev-tile" data-ico="\u{1F3C6}" href="${ur('/state-of-indie-web-games-2026/')}"><b>State of Indie Web Games 2026</b><span>What 1,775 submissions taught us: what gets in, the top reasons for a no, genres, hosting, and the 20 best indie games of the year.</span></a>
+<a class="dev-tile" data-ico="\u{1F3C6}" href="${ur('/state-of-indie-web-games-2026/')}"><b>State of Indie Web Games 2026</b><span>What ${Y26.totals.submissions.toLocaleString('en-US')} submissions taught us: what gets in, the top reasons for a no, genres, hosting, and the 20 best indie games of the year.</span></a>
 <a class="dev-tile" data-ico="\u{1F3C5}" href="${ur('/badge/')}"><b>Badges</b><span>"Featured on" and Indie Game of the Day, Week, Month and Year badges for your own site.</span></a>
 <a class="dev-tile" data-ico="\u{1F4E3}" href="${ur('/featured/')}"><b>Pin your game at the top</b><span>Already published here? ${FEATURED.days || 7} days at the top of our homepage, plus a YouTube Short and 3 posts on X, ${esc(FEATURED_PRICE_NOW)}.</span></a>
 <a class="dev-tile" data-ico="\u{2709}\u{FE0F}" href="mailto:${esc(cfg.contactEmail)}"><b>Talk to us</b><span>${esc(cfg.contactEmail)}. Updates, removals, a new build, a question about your page.</span></a>
@@ -2277,7 +2288,7 @@ ${table}
 }
 {
   // data/faq.json holds the text; every count in it is a {{TOKEN}} filled in here, so it always matches the rest of the site
-  const FAQ_NUM = { TOTAL: roundedCount.toLocaleString('en-US'), OURS: ours.length, INDIE: all.filter(g => g.community).length };
+  const FAQ_NUM = { TOTAL: roundedCount.toLocaleString('en-US'), OURS: ours.length, INDIE: INDIE_N };
   const qs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/faq.json'), 'utf8')).map(([q, a]) => {
     if (/\b\d[\d,]*\+? (?:free |browser |indie )*games\b/.test(a)) throw new Error(`data/faq.json: game count typed by hand in "${q}", use {{TOTAL}}, {{OURS}} or {{INDIE}}`);
     return [q, a.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in FAQ_NUM)) throw new Error(`data/faq.json: unknown token ${m}`); return FAQ_NUM[k]; })];
@@ -2485,7 +2496,7 @@ ${thanks}
 ${slotsNote}
 ${buy}
 ${preview}
-${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${all.filter(g => g.community).length}</b><span>indie games published</span></div><div><b>${new Set(all.filter(g => g.community).map(g => g.studio).filter(Boolean)).size}</b><span>independent developers</span></div>${SUB_PUBLISHED ? `<div><b>1 in ${Math.round(SUBMITTED / SUB_PUBLISHED)}</b><span>submissions accepted</span></div>` : ''}</div>` : ''}
+${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${PLAYS_28 ? `<div><b>${PLAYS_28.toLocaleString('en-US')}</b><span>game plays in the last 28 days</span></div>` : ''}</div>` : ''}
 <h2>What every package includes</h2>
 <div class="dev-hub sg-get">
 <div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 3} games share the row.</span></div>
@@ -2567,8 +2578,8 @@ ${activeCats.map(c => `- [${c.h1}](${abs(cHref(c.slug).replace(B, ''))})`).join(
 
 ${Object.keys(ARTICLES).length ? `## Guides\n- [Game guides and tips](${abs('/guides/')}): original articles on how to get better at, start with and tell apart each kind of game on the site\n\n` : ''}## For game developers
 - [Submit your HTML5 game](${abs('/submit-game/')}): free and non-exclusive. A real person plays every game we publish; accepted games get their own page with credit and a link back to the developer, and stay embedded from the developer's own URL with their own ads. Games on Playgama, GameMonetize or GamePix earn the developer their network share for every play on the site.
-- What gets published: roughly one submission in eight. Accepted: complete, polished HTML5/WebGL games with real depth, an English interface, family-friendly content, and a direct link that can be embedded in an iframe. Usually turned down: daily guess-the-word style clones, demos with only a few levels, pure-luck toys, joke or parody pages, links to a whole portal or to a page wrapped in sign-up and premium menus, and games built on brands the developer has no rights to. A game that was not selected can be fixed and sent again.
-- [State of Indie Web Games 2026](${abs('/state-of-indie-web-games-2026/')}): yearly report counted from the site's own data. 1,775 indie browser games submitted by 913 developers from 29 Oct to 26 Dec 2026, 260 published (14.6%). Charts by week, genre, hosting, game network and phone support, the top reasons games were turned down, how developers found the site (an AI assistant was the most common answer), and the 20 best indie web games of 2026. Raw numbers: ${abs('/state-of-indie-web-games-2026/data.json')}
+- What gets published: ${ACCEPT_1_IN ? `roughly one submission in ${ACCEPT_WORD}` : 'a minority of submissions'}. Accepted: complete, polished HTML5/WebGL games with real depth, an English interface, family-friendly content, and a direct link that can be embedded in an iframe. Usually turned down: daily guess-the-word style clones, demos with only a few levels, pure-luck toys, joke or parody pages, links to a whole portal or to a page wrapped in sign-up and premium menus, and games built on brands the developer has no rights to. A game that was not selected can be fixed and sent again.
+- [State of Indie Web Games 2026](${abs('/state-of-indie-web-games-2026/')}): yearly report counted from the site's own data. ${Y26.totals.submissions.toLocaleString('en-US')} indie browser games submitted by ${Y26.totals.developers.toLocaleString('en-US')} developers from 29 Oct to 26 Dec 2026, ${Y26.totals.published} published (${(100 * Y26.totals.published / Y26.totals.submissions).toFixed(1)}%). Charts by week, genre, hosting, game network and phone support, the top reasons games were turned down, how developers found the site (an AI assistant was the most common answer), and the 20 best indie web games of 2026. Raw numbers: ${abs('/state-of-indie-web-games-2026/data.json')}
 - [For game developers](${abs('/developers/')}): how publishing on the site works, with links to the submit form, badges and guides.
 - [HTML5 game iframe checklist](${abs('/html5-game-iframe-checklist/')}): ten checks so a browser game loads and plays correctly when a portal embeds it (HTTPS, X-Frame-Options, frame-ancestors, focus, audio, storage).
 - [Where to publish your HTML5 game](${abs('/publish-html5-game/')}): Poki, CrazyGames, Playgama, GamePix, GameMonetize, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared side by side: revenue share, exclusivity, review and payouts.
