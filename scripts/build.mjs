@@ -630,7 +630,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Indie games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
+<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Indie games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
@@ -640,6 +640,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${u('/new/')}"><i aria-hidden="true">&#127381;</i>${esc(tr('New games'))}</a>
     <a href="${u('/popular/')}"><i aria-hidden="true">&#128293;</i>${esc(tr('Most played'))}</a>
     <a href="${ur('/our-games/')}"><i aria-hidden="true">&#11088;</i>${esc(tr('Our games'))}</a>
+    <a href="${ur('/custom-games/')}"><i aria-hidden="true">&#127873;</i>Custom games</a>
     <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('Indie games'))}</a>
     <a href="${u('/all/')}"><i aria-hidden="true">&#127918;</i>${esc(tr('All games'))}</a>
     <a href="${ur('/tags/')}"><i aria-hidden="true">&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
@@ -664,7 +665,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
+  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/custom-games/')}">Custom games for brands and gifts</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a></p>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   ${Object.keys(ARTICLES).length ? `<p class="foot-guides"><a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a></p>` : ''}
@@ -1236,10 +1237,75 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 <a class="dev-tile" data-ico="\u{1F512}" href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank"><b>Escape room roots</b><span>${esc(cfg.studio)} started as a live escape room in Novi Sad, Serbia. Years of building puzzle rooms taught us clear rules, fair challenges and instant feedback.</span></a>
 <div class="dev-tile" data-ico="\u{1F3AE}"><b>Built in-house</b><span>Artwork, code, music and mechanics, all made by our own team. Every game runs at full speed in Chrome, Firefox, Safari and Edge, on desktop and phone.</span></div>
 <div class="dev-tile" data-ico="\u{23F1}"><b>Free, instant, no sign-up</b><span>No app store, no install, no account. Open a game and you are playing in seconds.</span></div>
+<a class="dev-tile" data-ico="\u{1F381}" href="${ur('/custom-games/')}"><b>Made to order</b><span>We also build custom browser games for brands and as personal gifts. See what we make.</span></a>
 </div>
 <h2>About our games</h2>
 <div class="faq-list">${ours.map(o => `<details class="faq-item"><summary>${esc(o.title)}</summary><p>${esc(o.description || o.short || '')}</p>${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>` : ''}<p><a class="btn" href="${u(`/games/${o.slug}/`)}">\u25B6 Play</a></p></details>`).join('')}</div>
 <div class="dev-end"><p>Want more? ${roundedCount.toLocaleString('en-US')}+ free browser games from around the web.</p><a class="btn" href="${u('/all/')}">Browse all games</a></div>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`, [], 0.5, { eyebrow: `Made by ${cfg.studio}`, lead: `Every game on this page is ours, built by our own team in Novi Sad, Serbia. Free to play, with no download and no sign-up.`, cta: `<a class="btn" href="${u('/all/')}">All games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
+
+// /custom-games/: custom browser games made to order, for businesses and as personal gifts (Marko 26.12.2026).
+// No prices on the page until Marko sets them; enquiries go by email to contact@.
+{
+  const mail = (subject, body) => `mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
+  const bizMail = mail('Custom game for our brand', 'Hi,\n\nCompany / brand:\nWhat the game is for (campaign, event, giveaway, website...):\nWho will play it:\nWhen it should go live:\nAnything you already have in mind:\n\nThanks,\n');
+  const giftMail = mail('Custom game as a gift', 'Hi,\n\nWho the game is for:\nThe occasion (birthday, proposal, anniversary...):\nThe date you need it by:\nA few things about them (hobbies, inside jokes, places):\n\nThanks,\n');
+  const card = o => { const gameUrl = u(`/games/${o.slug}/`); const img = esc(small(o.cover || o.thumb || ''));
+    return `<article class="il-card il-own">
+<a class="il-media" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(o.title)}"><img src="${img}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<div class="il-body"><h3><a href="${gameUrl}">${esc(o.title)}</a></h3>
+<p class="il-desc">${esc(o.short || '')}</p>
+<div class="il-foot"><span class="il-date">Made by ${esc(cfg.studio)}</span><a class="btn" href="${gameUrl}">\u25B6 Play</a></div></div>
+</article>`; };
+  const faq = [
+    ['Do players need to download anything?', 'No. The game opens in the browser from one link, on a phone, tablet or computer. No app store, no install, no account.'],
+    ['Can you use our logo, colours, products or photos?', 'Yes. Your logo, colours, products, characters, photos and texts can all go into the game. Send us only material you have the rights to use.'],
+    ['Can the game run on our own website?', 'Yes. We can host it for you on its own link, or give you a version to embed on your site or landing page.'],
+    ['Will the game show up on I Love Web Games?', 'Only if you want it to. A brand game or a gift stays on its own private link unless you ask us to publish it here.'],
+    ['How long does it take?', 'It depends on the size of the game. You get the date before we start, and you see the game at each step on the way.'],
+    ['How much does it cost?', 'Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
+    ['Which languages?', 'English and Serbian, or any language you send us the texts in.'],
+  ];
+  textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>games made by us</span></a><div><b>2016</b><span>designing puzzles since</span></div><div><b>0</b><span>downloads for players</span></div><div><b>1</b><span>link to share</span></div></div>
+<h2 id="brands">For businesses</h2>
+<p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal.</p>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F4E3}"><b>Campaign games</b><span>A branded game for a product launch, a season or a campaign, with your logo, products and message built into the gameplay.</span></div>
+<div class="dev-tile" data-ico="\u{1F3C6}"><b>Prize games and giveaways</b><span>A score to beat, a leaderboard or a reward screen at the end, made for a contest on your website or social media.</span></div>
+<div class="dev-tile" data-ico="\u{1F3AA}"><b>Events and fairs</b><span>A game on a screen or tablet at your stand, or a QR code that visitors scan and play on their own phone.</span></div>
+<div class="dev-tile" data-ico="\u{1F9E9}"><b>Team building puzzles</b><span>An escape room style game for your team, online or in the office, from the people who build real escape rooms.</span></div>
+<div class="dev-tile" data-ico="\u{1F310}"><b>A game for your website</b><span>A playable page that gives visitors a reason to stay, come back and share it with friends.</span></div>
+<div class="dev-tile" data-ico="\u{1F4F1}"><b>Works everywhere</b><span>Phone, tablet and computer, in every modern browser. One link for ads, posts, newsletters and print.</span></div>
+</div>
+<div class="dev-end"><p>Have a campaign or an event coming up? Tell us about it.</p><a class="btn" href="${bizMail}">Ask about a brand game</a></div>
+<h2 id="gift">As a personal gift</h2>
+<p>A game made for one person, full of their names, places and inside jokes. It is a gift they can open on their phone and play again whenever they want.</p>
+<div class="dev-hub">
+<div class="dev-tile" data-ico="\u{1F382}"><b>Birthday game</b><span>Levels built from their life, with a birthday message waiting at the end.</span></div>
+<div class="dev-tile" data-ico="\u{1F48D}"><b>Proposal game</b><span>A puzzle game where the last level asks the big question.</span></div>
+<div class="dev-tile" data-ico="\u{1F49E}"><b>Anniversary or wedding</b><span>Your story as a game: where you met, your trips, your photos, your song.</span></div>
+<div class="dev-tile" data-ico="\u{1F606}"><b>A game about a friend</b><span>Your friend as the hero, inside jokes as obstacles. Made for a birthday, a farewell or just for fun.</span></div>
+<div class="dev-tile" data-ico="\u{1F510}"><b>Escape room gift</b><span>Riddles only they can solve, because the answers come from your life together.</span></div>
+<div class="dev-tile" data-ico="\u{1F517}"><b>Private by default</b><span>The game lives on its own private link. Only the people you send it to can play it.</span></div>
+</div>
+<div class="dev-end"><p>Planning a surprise? Tell us who it is for.</p><a class="btn" href="${giftMail}">Ask about a gift game</a></div>
+<h2>Games we have made</h2>
+<p>Every game here was designed and built by our own team. Play a few to see what we can do.</p>
+<div class="il-grid">${ours.map(card).join('')}</div>
+<h2>Who makes them</h2>
+<div class="dev-hub">
+<a class="dev-tile" data-ico="\u{1F512}" href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank"><b>Escape room designers</b><span>Door 404 is an escape room and game studio from Novi Sad, Serbia. Marko Plav\u0161i\u0107 has been designing escape rooms and puzzles since 2016.</span></a>
+<div class="dev-tile" data-ico="\u{1F3AE}"><b>Game makers</b><span>Design, code, art and music are done by our own team. We also run this site and play every game we publish on it.</span></div>
+</div>
+<h2>How it works</h2>
+<ol class="dev-steps"><li><strong>Brief.</strong> You write to us: what the game is for, who will play it and when you need it.</li><li><strong>Design.</strong> We send you the game idea, how it plays and how it looks, with a fixed quote and a date.</li><li><strong>Build.</strong> We make the game and you play it while it is being built, so changes happen early.</li><li><strong>Launch.</strong> You get the finished game on its own link or on your website, ready to share.</li></ol>
+<h2>Questions</h2>
+<div class="faq-list">${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<div class="dev-end"><p>Write to us at <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and tell us about your idea.</p><div class="dev-next-b"><a class="btn" href="${bizMail}">For a business</a><a class="btn" href="${giftMail}">As a gift</a></div></div>`,
+    `Custom browser games made to order by ${cfg.studio}: branded games for campaigns, events and giveaways, and personal games as gifts for birthdays, proposals and anniversaries. Play on any phone, no download.`, [], 0.6,
+    { eyebrow: `Made to order by ${cfg.studio}`, seoTitle: 'Custom Browser Games for Brands, Events and Gifts',
+      lead: 'We design and build browser games to order: branded games for campaigns, events and giveaways, and personal games made as a gift for someone special. They play on any phone or computer, with no download.',
+      cta: `<a class="btn" href="#brands">For businesses</a><a class="ghost-cta" href="#gift">As a gift</a>` });
+}
 
 {
   const badgeBlock = (file, w, h, label, slug, blurb) => {
@@ -2262,6 +2328,9 @@ ${Object.keys(ARTICLES).length ? `## Guides\n- [Game guides and tips](${abs('/gu
 - [For game developers](${abs('/developers/')}): how publishing on the site works, with links to the submit form, badges and guides.
 - [HTML5 game iframe checklist](${abs('/html5-game-iframe-checklist/')}): ten checks so a browser game loads and plays correctly when a portal embeds it (HTTPS, X-Frame-Options, frame-ancestors, focus, audio, storage).
 - [Where to publish your HTML5 game](${abs('/publish-html5-game/')}): Poki, CrazyGames, Playgama, GamePix, GameMonetize, Kongregate, Armor Games, YouTube Playables, Google GameSnacks, itch.io, Game Jolt and Newgrounds compared side by side: revenue share, exclusivity, review and payouts.
+
+## Custom games made to order
+- [Custom games for brands and people](${abs('/custom-games/')}): ${cfg.studio} designs and builds browser games to order. For businesses: branded campaign games, prize games and giveaways, games for events and fairs, escape room style team building puzzles. As personal gifts: birthday, proposal, anniversary or wedding games and games about a friend, on a private link. Plays on any phone or computer with no download. Enquiries: ${cfg.contactEmail}
 
 ## Games made by ${cfg.studio}
 ${ownG.map(line).join('\n')}
