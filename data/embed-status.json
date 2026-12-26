@@ -5,18 +5,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "brudvig-hockey-2027": {
-  "status": "blocked",
-  "reason": "CSP frame-ancestors 'self'",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "louvers": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "stonkrider": {
+ "crease-game-online": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -27,7 +16,18 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "crease-game-online": {
+ "brudvig-hockey-2027": {
+  "status": "blocked",
+  "reason": "CSP frame-ancestors 'self'",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "stonkrider": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "louvers": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -52,17 +52,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "lemonade-tycoon": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "snowball-fight-online": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "guessnow": {
+ "lemonade-tycoon": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -72,17 +67,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "merge-numbers-2048": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-26"
- },
  "block-bloom": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "snake-trail": {
+ "guessnow": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "merge-numbers-2048": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-26"
@@ -92,9 +87,8 @@
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "vibestead": {
-  "status": "blocked",
-  "reason": "X-Frame-Options: sameorigin",
+ "jumping-panda": {
+  "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
@@ -109,7 +103,18 @@
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "jumping-panda": {
+ "vibestead": {
+  "status": "blocked",
+  "reason": "X-Frame-Options: sameorigin",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "snake-trail": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-26"
+ },
+ "zombie-survival-blackout": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -118,11 +123,6 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-22"
- },
- "zombie-survival-blackout": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
  },
  "mars-rally-championship": {
   "status": "ok",
@@ -134,6 +134,11 @@
   "reason": "HTTP 503",
   "checked": "2026-12-26",
   "since": "2026-12-21"
+ },
+ "fuzeborn": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
  },
  "free-nassau": {
   "status": "ok",
@@ -151,11 +156,6 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "fuzeborn": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "banana-ops": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -166,23 +166,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "crypt-crawlers": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-26"
- },
- "boardclash": {
-  "status": "blocked",
-  "reason": "X-Frame-Options: sameorigin",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "beat-the-chefs": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "vice-arcade": {
+ "boardclash": {
   "status": "blocked",
   "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
@@ -194,12 +183,23 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "legend-court": {
+ "crypt-crawlers": {
   "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-26"
+ },
+ "vice-arcade": {
+  "status": "blocked",
+  "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
  "city-stakes": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "legend-court": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -224,8 +224,9 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "fix-my-watch": {
-  "status": "ok",
+ "monkey-business": {
+  "status": "blocked",
+  "reason": "CSP frame-ancestors 'none'",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
@@ -234,9 +235,8 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "monkey-business": {
-  "status": "blocked",
-  "reason": "CSP frame-ancestors 'none'",
+ "fix-my-watch": {
+  "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
@@ -256,22 +256,22 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "pho-street-tycoon-3d": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "penguin-iceberg-empire": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "byte-heist": {
+ "pho-street-tycoon-3d": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
  "scrap-steel": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "byte-heist": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -292,12 +292,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "the-comet": {
+ "space-trick-battle": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "space-trick-battle": {
+ "the-comet": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -312,23 +312,23 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "stiky-2": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "evening-club-191-durak": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "keepfall": {
+ "stiky-2": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "pixel-apex-rally": {
   "status": "blocked",
   "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "pixel-apex-rally": {
+ "keepfall": {
   "status": "blocked",
   "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
@@ -340,12 +340,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "kithland": {
+ "sugar-pow": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "sugar-pow": {
+ "kithland": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -354,11 +354,6 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
- },
- "yard-life": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
  },
  "roadrival": {
   "status": "ok",
@@ -370,8 +365,24 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
+ "yard-life": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
  "knowantis": {
   "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "ink-blade": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "ant-sand-sort": {
+  "status": "blocked",
+  "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
@@ -380,31 +391,20 @@
   "checked": "2026-12-26",
   "since": "2026-12-22"
  },
- "cryptid-chase": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "ant-sand-sort": {
-  "status": "blocked",
-  "reason": "X-Frame-Options: sameorigin",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "cold-armor": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "cryptid-chase": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
  "bridge-stress-test": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
- },
- "ink-blade": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
  },
  "reflex-survive": {
   "status": "ok",
@@ -416,12 +416,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "splitpush-io": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "urtle": {
+ "scarecrow-smasher": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -431,22 +426,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "scarecrow-smasher": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "warship-workshop": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "universalum-chronicles": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "nexora-rush": {
+ "urtle": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -456,12 +441,32 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "nexora-rush": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "universalum-chronicles": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "splitpush-io": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "offset-press": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
  "arrow-grid-escape": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "offset-press": {
+ "kavi-letters-to-lia": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -475,11 +480,6 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-22"
- },
- "kavi-letters-to-lia": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
  },
  "podi-pond": {
   "status": "ok",
@@ -501,12 +501,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "whitewire": {
+ "ward-the-verdant": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "ward-the-verdant": {
+ "whitewire": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -516,12 +516,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "timeloop-temporal-fracture": {
+ "magnet-salvage": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "magnet-salvage": {
+ "timeloop-temporal-fracture": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -536,16 +536,6 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "slackwater-trials": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "one-wall-harbor": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "ninja-cat-ascent": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -556,13 +546,18 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "slackwater-trials": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
  "robot-kings": {
   "status": "blocked",
   "reason": "CSP frame-ancestors 'none'",
   "checked": "2026-12-26",
   "since": "2026-12-23"
  },
- "afterchime": {
+ "one-wall-harbor": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -572,32 +567,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "who-stomped-here": {
+ "afterchime": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "prism-rails": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "chronocraft": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "gravity-shift": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "echo-depths": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "kaze-lightning-cut": {
+ "who-stomped-here": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -607,10 +582,35 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "prism-rails": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
+ "kaze-lightning-cut": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "gravity-shift": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
  "the-lava-ladle": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
+ },
+ "chronocraft": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
+ "echo-depths": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
  },
  "gun-exe": {
   "status": "ok",
@@ -622,18 +622,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "ski-game": {
-  "status": "blocked",
-  "reason": "CSP frame-ancestors 'self'",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "turnbell": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "gumivoo": {
+ "happy-bistro-3d": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -643,7 +632,13 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "happy-bistro-3d": {
+ "ski-game": {
+  "status": "blocked",
+  "reason": "CSP frame-ancestors 'self'",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "gumivoo": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -658,7 +653,27 @@
   "checked": "2026-12-26",
   "since": "2026-12-22"
  },
+ "turnbell": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
  "moonbeam-theatre": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "golf-globe": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
+ "starflare-racing": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "ashen-crown": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -668,22 +683,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-22"
  },
- "golf-globe": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
  "mochi-marches-on": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "starflare-racing": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "ashen-crown": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -698,27 +698,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "neon-runner-dimension-shift": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "super-terra-quest": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "cannon-forge": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "power-hungry": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
- "the-fox-asks-the-way": {
+ "neon-runner-dimension-shift": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -728,7 +713,22 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "power-hungry": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
  "midnight-circuit": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "cannon-forge": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "the-fox-asks-the-way": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -742,11 +742,6 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
- },
- "skyline-builder": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
  },
  "molten-relay": {
   "status": "ok",
@@ -762,6 +757,11 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
+ },
+ "skyline-builder": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
  },
  "cat-tower": {
   "status": "ok",
@@ -783,11 +783,6 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
- "blob-arena": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
  "drift-lot": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -803,7 +798,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-19"
  },
+ "blob-arena": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
  "why-me": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-19"
+ },
+ "songless": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -813,17 +818,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "songless": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "tugboat-post": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-20"
  },
- "warehouse": {
+ "hitofude-hanabi-2": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-20"
+ },
+ "mountain-trail-tiles": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-19"
@@ -834,12 +839,13 @@
   "checked": "2026-12-26",
   "since": "2026-12-24"
  },
- "mountain-trail-tiles": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-19"
- },
  "peter-pan-the-thread-to-neverland": {
+  "status": "blocked",
+  "reason": "X-Frame-Options: sameorigin",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
+ "one-breath-the-red-ledger": {
   "status": "blocked",
   "reason": "X-Frame-Options: sameorigin",
   "checked": "2026-12-26",
@@ -850,21 +856,10 @@
   "checked": "2026-12-26",
   "since": "2026-12-20"
  },
- "one-breath-the-red-ledger": {
-  "status": "blocked",
-  "reason": "X-Frame-Options: sameorigin",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
- "hitofude-hanabi-2": {
+ "warehouse": {
   "status": "ok",
   "checked": "2026-12-26",
-  "since": "2026-12-20"
- },
- "tiny-genesis": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
+  "since": "2026-12-19"
  },
  "koyoi": {
   "status": "ok",
@@ -876,6 +871,11 @@
   "checked": "2026-12-26",
   "since": "2026-12-21"
  },
+ "tiny-genesis": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
+ },
  "battle-karts": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -886,12 +886,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-22"
  },
- "late-to-work-again": {
+ "foldshore": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-22"
  },
- "foldshore": {
+ "late-to-work-again": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-22"
@@ -916,11 +916,6 @@
   "checked": "2026-12-26",
   "since": "2026-12-23"
  },
- "zad-snooker-3d": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-22"
- },
  "bodycam-strike": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -930,6 +925,11 @@
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-23"
+ },
+ "zad-snooker-3d": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-22"
  },
  "little-bloom": {
   "status": "ok",
@@ -946,22 +946,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-24"
  },
- "nutrika": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-24"
- },
  "the-roots": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-24"
  },
- "six-needed": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-24"
- },
- "89th-minute": {
+ "nutrika": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-24"
@@ -981,6 +971,16 @@
   "checked": "2026-12-26",
   "since": "2026-12-24"
  },
+ "six-needed": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-24"
+ },
+ "89th-minute": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-24"
+ },
  "fragile-screws": {
   "status": "ok",
   "checked": "2026-12-26",
@@ -991,20 +991,20 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "windblade-warrior": {
+ "reluma": {
   "status": "ok",
   "checked": "2026-12-26",
-  "since": "2026-12-24"
+  "since": "2026-12-25"
  },
  "tidelight-night-i": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "reluma": {
+ "windblade-warrior": {
   "status": "ok",
   "checked": "2026-12-26",
-  "since": "2026-12-25"
+  "since": "2026-12-24"
  },
  "skyline-ledger": {
   "status": "ok",
@@ -1021,27 +1021,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-24"
  },
- "white-fox-crossing": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
  "polar-night-defense": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "the-last-message-dead-signal": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "wash-the-giant": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "snowball-fight-3d": {
+ "white-fox-crossing": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1051,7 +1036,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "yard-rush": {
+ "snowball-fight-3d": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "the-last-message-dead-signal": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1061,7 +1051,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "zad-flight-simulator": {
+ "yard-rush": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "wash-the-giant": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1076,7 +1071,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
+ "zad-flight-simulator": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
  "odd-and-out": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "slice-tilt": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1087,32 +1092,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "slice-tilt": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
  "day-against-night": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
  "found-it-in-the-dungeon": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "ambulance-rescue-india": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "stars-go-home": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "cute-aggression": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1127,7 +1112,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "bad-cat": {
+ "freeboard": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1137,7 +1122,22 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "freeboard": {
+ "stars-go-home": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "ambulance-rescue-india": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "bad-cat": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "cute-aggression": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1147,12 +1147,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "reelkeep": {
+ "make-a-banh-mi": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
  "moto-highway-legends": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
+ "reelkeep": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1163,11 +1168,6 @@
   "since": "2026-12-25"
  },
  "miles-away": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "make-a-banh-mi": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1187,12 +1187,17 @@
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
+ "dont-laugh-at-a-funeral": {
+  "status": "ok",
+  "checked": "2026-12-26",
+  "since": "2026-12-25"
+ },
  "moonicure": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
  },
- "dont-laugh-at-a-funeral": {
+ "pizza-street-tycoon": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1203,11 +1208,6 @@
   "since": "2026-12-25"
  },
  "car-controller": {
-  "status": "ok",
-  "checked": "2026-12-26",
-  "since": "2026-12-25"
- },
- "pizza-street-tycoon": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-25"
@@ -1232,7 +1232,7 @@
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "night-market-tycoon": {
+ "voidtalon": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-26"
@@ -1242,12 +1242,12 @@
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "voidtalon": {
+ "suneater": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-26"
  },
- "suneater": {
+ "night-market-tycoon": {
   "status": "ok",
   "checked": "2026-12-26",
   "since": "2026-12-26"
