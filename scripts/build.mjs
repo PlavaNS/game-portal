@@ -840,8 +840,10 @@ function emitContent() {
     const gotmIndie = indieFeat('imonth', 'game-of-month.json', `\u{1F4C5} ${esc(tr('Indie Game of the Month'))}`, false, 'month', mfmt);
     // fourth card of the Indie Spotlight: the newest indie game that is not already one of the three picks
     const picked = ['game-of-day-badge.json', 'game-of-week.json', 'game-of-month.json'].map(f => (readJSON(path.join(ROOT, 'data', f), null) || {}).slug);
-    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || ''))[0];
-    const newestIndie = newestI ? feat('inew', `\u{2728} ${esc(tr('Newest indie game'))}`, newestI, newestI.short, `${esc(tr('by'))} ${newestI.studioUrl ? `<a href="${esc(newestI.studioUrl)}" rel="noopener" target="_blank">${esc(newestI.studio)}</a>` : esc(newestI.studio)}`) : '';
+    // Marko 26.12.2026 ("stavi kartice u 2 reda"): the Spotlight fills two rows of four on desktop, so the
+    // three picks are followed by the five newest indie games (hidden on phones, like the single newest card was)
+    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 5);
+    const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr(i === 0 ? 'Newest indie game' : 'New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
