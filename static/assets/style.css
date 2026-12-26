@@ -1450,3 +1450,5 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/108),15px)
 :root[data-theme=light] .yr-track{background:#fff}
 :root[data-theme=light] .il-card .yr-award{background:#fff3cc;border-color:#e6c25a;color:#6b4a00}
 @media(max-width:680px){.yr-row{grid-template-columns:1fr 132px;gap:4px 10px;padding:7px 0}.yr-l{grid-column:1/-1}.yr-track{grid-column:1}.yr-n{font-size:12px}}
+
+.cg-ready{margin:-12px 0 26px;text-align:center;font-family:var(--head);font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}

@@ -1261,7 +1261,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
     ['Can you use our logo, colours, products or photos?', 'Yes. Your logo, colours, products, characters, photos and texts can all go into the game. Send us only material you have the rights to use.'],
     ['Can the game run on our own website?', 'Yes. We can host it for you on its own link, or give you a version to embed on your site or landing page.'],
     ['Will the game show up on I Love Web Games?', 'Only if you want it to. A brand game or a gift stays on its own private link unless you ask us to publish it here.'],
-    ['How long does it take?', 'It depends on the size of the game. You get the date before we start, and you see the game at each step on the way.'],
+    ['How long does it take?', 'Most games are ready in 2–3 weeks. You get the exact date before we start, and you see the game at each step on the way.'],
     ['How much does it cost?', 'Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
     ['Which languages?', 'English and Serbian, or any language you send us the texts in.'],
     ['Can we track how the campaign does?', 'Yes. A campaign game can get its own links with UTM tags for each ad, post or QR code, so you see the visits in your own Google Analytics. Gift games are kept out of search engines with noindex and open only from their private link.'],
@@ -1319,6 +1319,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 })();
 <\/script>`;
   textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><div><b>10</b><span>years experience</span></div><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>in-house games</span></a><div><b>No app</b><span>plays in any browser</span></div><div><b>100%</b><span>your brand &amp; story</span></div></div>
+<p class="cg-ready">⏱ Ready in 2–3 weeks</p>
 <h2 id="brands">For businesses</h2>
 <p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal.</p>
 <div class="dev-hub">
