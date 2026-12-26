@@ -937,9 +937,8 @@ function emitContent() {
       ...all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)),
       // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
       ...all.filter(g => !g.own && !isTopRated(g) && VOTES[g.slug] && VOTES[g.slug].up > 0 && !VOTES[g.slug].down).sort((a, b) => VOTES[b.slug].up - VOTES[a.slug].up)
-    ].slice(0, 12); // Marko 26.12.2026 ("Top rated by players - stavi isto u 3 reda"): same big cards as Indie Spotlight, 3 rows of 4 on desktop.
-    const pct = g => { const v = VOTES[g.slug]; return Math.round(v.up / (v.up + v.down) * 100); };
-    return tr8.length >= 4 ? `<section class="row top-rated"><div class="row-h"><h2>${esc('👍 ' + tr('Top rated by players'))}</h2></div><div class="trio trio-top">${tr8.slice(0, tr8.length - tr8.length % 4).map(g => feat('top', `\u{1F44D} ${pct(g)}% ${esc(tr('liked it'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</div></section>` : ''; })()}
+    ].slice(0, 24); // Marko 26.12.2026 ("stavi isto u 3 reda", then "ali ne velike kartice"): small game cards, 3 rows of 8 on a wide screen.
+    return tr8.length >= 4 ? `<section class="row top-rated"><div class="row-h"><h2>${esc('👍 ' + tr('Top rated by players'))}</h2></div><div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${news}
