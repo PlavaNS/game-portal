@@ -72,6 +72,19 @@ const catIntro = slug => { const v = (catTr(slug) || {}).intro; return (Array.is
 
 const u = p => B + PFX() + p;                      // internal link (language aware)
 const ur = p => B + p;                             // shared file at the site root (assets, icons)
+// What we check before publishing a submitted game. Shown on /developers/ and in the yearly report (one source).
+const SUBMIT_CHECKS = [
+  ['The link opens the game itself.', 'Not a store page, a portal page or a landing page with menus around it. Usually that is the index.html of the build; on itch.io it is the embed link of the HTML build.'],
+  ['It plays inside a frame.', 'No X-Frame-Options DENY or SAMEORIGIN and no frame-ancestors \'self\' on your server, or the game shows a blank box on every other site.'],
+  ['Everything loads over HTTPS.', 'The game and every file it loads: scripts, images, audio, fonts and API calls.'],
+  ['Nothing stands between the player and the game.', 'No account, payment, invite code or age gate before the first round.'],
+  ['It can be played in English.', 'Other languages are welcome as an option.'],
+  ['Phones get touch controls.', 'If you tick that it works on mobile, it has to be playable by touch, not only with a keyboard.'],
+  ['It is finished and has something to come back to.', 'Not a demo of a few levels, a one-minute toy or one more daily guess game.'],
+  ['It is family-friendly and yours.', 'No gambling, crypto or adult content, and no characters, teams or logos you do not have the rights to.'],
+];
+const submitChecksHtml = () => `<ol class="dev-steps">${SUBMIT_CHECKS.map(([t, d]) => `<li><strong>${esc(t)}</strong> ${esc(d)}</li>`).join('')}</ol>
+<p>Not sure about the first three? Paste your link into our <a href="${ur('/game-check/')}">free game check</a>. We check every game we get, usually within two days, and a game we turned down can be fixed and sent again.</p>`;
 const gHref = g => (LANG === 'en' || (GAMETR[LANG] || {})[g.slug]) ? u(`/games/${g.slug}/`) : ur(`/games/${g.slug}/`);
 const cHref = slug => (LANG === 'en' || (CATTR[LANG] || {})[slug]) ? u(`/c/${slug}/`) : ur(`/c/${slug}/`);
 // 23.12.2026: thirteen collections repeated a category (/puzzle-games/ and /c/puzzle/ both answered "puzzle games"), so they competed with each other.
@@ -1588,6 +1601,9 @@ ${site ? '' : `<p class="muted">We do not have a website on file for ${esc(name)
   const nov = Y.months.find(m => m.label === 'November'), dec = Y.months.find(m => m.label.startsWith('December'));
   const rejTotal = Y.rejections.reduce((s, r) => s + r.count, 0);
   if (rejTotal !== T.rejected) throw new Error(`year-2026: rejection reasons add up to ${rejTotal}, not ${T.rejected}`);
+  const dmy = d => d.split('-').reverse().join('.');
+  const dmyLong = (d, year) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+  if (T.published + T.rejected + T.removed + T.inReview !== T.submissions) throw new Error('year-2026.json: totals do not add up');
   const fixable = Y.rejections.filter(r => /^(Not a clean|Blocked|Not in English|Needs an account|No touch)/.test(r.label)).reduce((s, r) => s + r.count, 0);
   const fv = Y.foundVia, fvAi = fv.rows.find(r => r.label === 'An AI assistant');
   const onNet = Y.networks.filter(r => r.label !== 'Not on any network').reduce((s, r) => ({ total: s.total + r.total, published: s.published + r.published }), { total: 0, published: 0 });
@@ -1624,6 +1640,8 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
 
   const faq = [
     ['Where do these numbers come from?', `From our own database: every game sent through our submit form between ${esc(Y.window.from.split('-').reverse().join('.'))} and ${esc(Y.window.to.split('-').reverse().join('.'))}, and every play and thumbs-up logged on our game pages since 1 November. We counted them on ${esc(Y.snapshot.split('-').reverse().join('.'))}. Nothing here is a survey, an estimate or a guess.`],
+    ['Do the totals add up?', `Yes. ${fmt(T.submissions)} submissions = ${fmt(T.published)} published + ${fmt(T.rejected)} turned down + ${fmt(T.removed)} taken down after going live in our first week + ${fmt(T.inReview)} still in review on ${dmy(Y.snapshot)}.`],
+    ['What are the limits of this data?', `It covers ${dmy(Y.window.from)} to ${dmy(Y.window.to)}, the first two months of our submit form, and only games sent to us. Differences between groups show what happened here, not what causes it: games already on a network, for example, are often already packaged for portals.`],
     ['How is a developer counted?', `One email address on the form counts as one developer. ${fmt(T.developers)} different addresses sent at least one game; ${fmt(T.studios)} different studio names were typed.`],
     ['Why does the site list fewer indie games than were published here?', `These numbers count submissions, not unique games. Some developers sent the same game more than once, for example with a new build or a fixed link, and a few games were taken down later because they stopped loading or the developer asked. So the list of indie games live on the site is shorter than the ${fmt(T.published)} accepted submissions.`],
     ['How was the genre counted?', 'Developers type their own genre. We took the first genre they wrote and sorted it by keyword into one group, so each game counts once.'],
@@ -1638,7 +1656,7 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
 <h2>Seven things the data shows</h2>
 <ol class="dev-steps yr-key">
 <li><strong>December brought twice as many games as November.</strong> ${fmt(nov.total)} games came in November and ${fmt(dec.total)} in December, before the month was even over.</li>
-<li><strong>Most games do not get in.</strong> ${fmt(T.published)} of ${fmt(T.submissions)} were published, ${pct(T.published, T.submissions)}%. Every rejected game got a written reason.</li>
+<li><strong>Most games do not get in.</strong> ${fmt(T.published)} of ${fmt(T.submissions)} were published, ${pct(T.published, T.submissions)}%, and ${fmt(T.rejected)} were turned down, each with a written reason. The other ${fmt(T.removed + T.inReview)}: ${fmt(T.removed)} went live in our first week and were taken down again, and ${fmt(T.inReview)} were still being checked when we counted.</li>
 <li><strong>The link matters more than the game.</strong> The top reason for a no was a link that opened a portal page, a menu or a store instead of the game itself: ${fmt(Y.rejections[0].count)} games, ${pct(Y.rejections[0].count, T.rejected)}% of all rejections.</li>
 <li><strong>Puzzle is the most crowded genre.</strong> ${fmt(g.Puzzle.total)} puzzle games came in and ${pct(g.Puzzle.published, g.Puzzle.total)}% got in. Action and horror got in at ${pct(g['Action and horror'].published, g['Action and horror'].total)}%, adventure and RPG at ${pct(g['Adventure, RPG and story'].published, g['Adventure, RPG and story'].total)}%.</li>
 <li><strong>Daily word games had a hard year.</strong> ${fmt(g.Word.total)} word games and ${fmt(g['Trivia and quiz'].total)} trivia games came in; ${g.Word.published + g['Trivia and quiz'].published} were published. Daily guess games were also a reason of their own: ${fmt(Y.rejections.find(r => r.label.startsWith('Daily')).count)} games were turned down for being one more daily word or guess format.</li>
@@ -1653,13 +1671,17 @@ ${pubChart('Games submitted and published per week, 2026', Y.weeks, 'Counted by 
 <p>Puzzle games were ${pct(g.Puzzle.total, T.submissions)}% of everything we received. Action, adventure, simulation and multiplayer games got in about three times as often as puzzle games.</p>
 ${pubChart('Submitted and published by genre', Y.genres, 'Genre as typed by the developer, first genre only, grouped by keyword.')}
 <h2 id="rejections">Why games were turned down</h2>
-<p>${fmt(T.rejected)} games were turned down. ${fmt(fixable)} of them, ${pct(fixable, T.rejected)}%, were turned down for something a developer can fix: a direct game link, a build that loads inside a frame, no account wall, touch controls, an English version. If you are about to submit anywhere, run your link through our <a href="${ur('/game-check/')}">free game check</a> and the <a href="${ur('/html5-game-iframe-checklist/')}">iframe checklist</a> first.</p>
+<p>${fmt(T.rejected)} games were turned down. ${fmt(fixable)} of them, ${pct(fixable, T.rejected)}%, were turned down for something a developer can fix: a direct game link, a build that loads inside a frame, no account wall, touch controls, an English version. If you are about to submit anywhere, run your link through our <a href="${ur('/game-check/')}">free game check</a> and go through the <a href="#before-you-submit">eight checks below</a> first.</p>
 ${countChart('Reasons for rejection, each game counted once', Y.rejections, T.rejected, `Share of all ${fmt(T.rejected)} rejected games. Counted from the written reason in our review notes.`)}
 <h2 id="hosting">Where the games were hosted</h2>
 <p>${pct(h['Own domain'].total, T.submissions)}% of games came on the developer's own domain. itch.io, Cloudflare Pages, Netlify, GitHub Pages and Vercel together sent ${fmt(['itch.io', 'Cloudflare Pages', 'Netlify', 'GitHub Pages', 'Vercel'].reduce((s, k) => s + h[k].total, 0))} games.</p>
 ${pubChart('Submitted and published by where the game link pointed', Y.hosting, 'Grouped by the address of the game link.')}
 ${pubChart('Already on a game network?', Y.networks, 'As told by the developer on the form.')}
+<p class="yr-note"><strong>Read this with care.</strong> These are two months of data, ${dmy(Y.window.from)} to ${dmy(Y.window.to)}. A game that is already on Playgama or GamePix has usually been packaged for portals once already: a direct link, a build that plays in a frame, touch controls. Part of its higher pass rate may come from that, not from the network itself.</p>
 ${pubChart('Does it work on phones?', Y.mobile, `As told by the developer on the form; ${fmt(T.submissions - Y.mobile.reduce((s, r) => s + r.total, 0))} left it blank.`)}
+<h2 id="before-you-submit">Before you submit: eight checks</h2>
+<p>Most games come from the developer's own domain, and own domains got in less often than itch.io or network links. These are the eight things we check before a game goes live.</p>
+${submitChecksHtml()}
 <h2 id="found-via">How developers found us</h2>
 <p>We added this question to the form on ${esc(fv.since.split('-').reverse().join('.'))}. Since then ${fmt(fv.asked)} games came in and ${fmt(fv.answered)} of the forms had an answer.</p>
 ${countChart('How did you find us?', fv.rows, fv.answered, `Share of the ${fmt(fv.answered)} answers.`)}
@@ -1688,7 +1710,7 @@ ${countChart('How did you find us?', fv.rows, fv.answered, `Share of the ${fmt(f
   textPage('state-of-indie-web-games-2026', title, html, desc, ld, 0.7, {
     eyebrow: 'Yearly report \u00b7 2026',
     seoTitle: 'State of Indie Web Games 2026: Stats and the Best Indie Browser Games',
-    lead: `${fmt(T.submissions)} indie browser games reached us in the last two months of 2026. Here is what got in, what did not and why, counted from our own data. Plus the ${best.length} best indie web games of the year.`,
+    lead: `${fmt(T.submissions)} indie browser games reached us from ${dmyLong(Y.window.from)} to ${dmyLong(Y.window.to, true)}. Here is what got in, what did not and why, counted from our own data. Plus the ${best.length} best indie web games of the year.`,
     cta: `<a class="btn" href="#best-of-2026">Best of 2026</a><a class="ghost-cta" href="#submissions">The numbers</a>`,
   });
   const { best: _b, ...pub } = Y;
@@ -2023,7 +2045,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>What we turn down</h2>
 <p>We publish roughly one game in eight, so here is what usually does not make it. Check before you spend time on the form:</p>
 <ul class="dev-nots dev-long"><li><strong>Daily guess-the-word, guess-the-number or guess-the-picture clones.</strong> One puzzle a day built on a familiar template is not enough for a game page.</li><li><strong>A handful of levels.</strong> Three or four small puzzles, or a demo that ends after a minute, is too thin. Send it when there is a real game to play.</li><li><strong>Pure-luck toys, joke pages and parody sites.</strong> If the player has no decisions to make, it is not for us.</li><li><strong>A whole site instead of a game.</strong> Links to another portal, or to a page with sign-up, log-in and premium menus around the game, cannot be embedded. Send the direct link to the game alone.</li><li><strong>Menus that are not in English.</strong> Other languages are welcome as an option, but a player must be able to start and play in English.</li><li><strong>Other people's brands.</strong> Games built on characters, teams or logos you do not have the rights to.</li></ul>
-<p>Not selected does not mean never: fix the reason and send the game again.</p>
+<p>Not selected does not mean never: fix the reason and send the game again. Before you send it, go through our <a href="${ur('/developers/#before-you-submit')}">eight technical checks</a>.</p>
 <p><strong>Still a prototype?</strong> Get feedback first on <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a>, a free site from Japan where makers play each other's unfinished browser games. When the game is finished, send it to us.</p>
 <h2>Send us your game</h2>
 <div class="sg-send"><div class="sg-card">${form}</div>
@@ -2074,6 +2096,9 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 </div>
 <h2>How publishing here works</h2>
 <ol class="dev-steps"><li><strong>You send a link</strong> to a playable build through the <a href="${ur('/submit-game/')}">submit form</a> and get a private tracking link.</li><li><strong>We check it.</strong> It has to load in an iframe, be finished and be family-friendly.</li><li><strong>We build your page.</strong> Title, description, how to play, plus tips and an FAQ we write ourselves after playing. The page credits you and links to your site, and you also get a <a href="${ur('/studio/panda-games/')}">studio page</a> that collects all your games here with our notes and ratings.</li><li><strong>It goes live</strong> in the matching categories, on the indie games list, on our <a href="${ur('/news/')}">News page</a> and on our X account, and in the rotation for Indie Game of the Day, Week and Month on the homepage.</li><li><strong>You stay in control.</strong> The game keeps loading from your server or your network, your ads are untouched, and one email removes it.</li></ol>
+<h2 id="before-you-submit">Before you submit: eight checks</h2>
+<p>These are the things we check before a game goes live. In our <a href="${ur('/state-of-indie-web-games-2026/#rejections')}">2026 numbers</a>, four in ten turned-down games failed one of the first six.</p>
+${submitChecksHtml()}
 <p><strong>Still a prototype?</strong> Get feedback first on <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a>, where makers play each other's unfinished browser games for free. We only publish finished games, so come back when yours is ready.</p>
 <h2>What developers say</h2>
 <blockquote class="dev-quote"><p>"What I loved about I Love Web Games is your standard: unfinished games are not accepted; finish it first, then send it."</p><footer>Masato, <a href="https://gogashare.com/en/" target="_blank" rel="noopener">Gogashare</a></footer></blockquote>
