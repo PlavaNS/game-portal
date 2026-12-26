@@ -1265,7 +1265,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
     ['How much does it cost?', 'Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
     ['Which languages?', 'English and Serbian, or any language you send us the texts in.'],
   ];
-  textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>games made by us</span></a><div><b>2016</b><span>designing puzzles since</span></div><div><b>0</b><span>downloads for players</span></div><div><b>1</b><span>link to share</span></div></div>
+  textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><div><b>10+</b><span>years experience</span></div><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>in-house games</span></a><div><b>No app</b><span>plays in any browser</span></div><div><b>100%</b><span>your brand &amp; story</span></div></div>
 <h2 id="brands">For businesses</h2>
 <p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal.</p>
 <div class="dev-hub">
