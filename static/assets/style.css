@@ -1456,3 +1456,7 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 :root[data-theme=light] .yr-note{background:#fff8e1;border-color:#f3d27a}
 .sg-proof.five{grid-template-columns:repeat(5,1fr)}
 @media(max-width:680px){.sg-proof.five{grid-template-columns:repeat(2,1fr)}.sg-proof.five>a:last-child{grid-column:1/-1}}
+/* Top rated by players as big cards, 26.12.2026 */
+.trio-top{--ec:#facc15;--tc:#eab308}
+:root[data-theme=light] .trio-top{--ec:#a16207}
+@media (max-width:860px){.home .trio-top .trio-item:nth-child(n+5){display:none}}

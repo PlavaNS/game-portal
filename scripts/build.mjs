@@ -933,7 +933,9 @@ function emitContent() {
   ${grid([...new Map([...ours, ...mostPlayed(18)].map(g => [g.slug, g])).values()].slice(0, 18))}
   ${bnNew}
   ${grid(newestOnSite(18))}
-  ${(() => { const tr8 = all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)).slice(0, 12); return tr8.length >= 6 ? row('👍 ' + tr('Top rated by players'), null, tr8) : ''; })()}
+  ${(() => { const tr8 = all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)).slice(0, 12); // Marko 26.12.2026 ("Top rated by players - stavi isto u 3 reda"): same big cards as Indie Spotlight, 3 rows of 4 on desktop.
+    const pct = g => Math.round(voteScore(g) * 100);
+    return tr8.length >= 6 ? `<section class="row top-rated"><div class="row-h"><h2>${esc('👍 ' + tr('Top rated by players'))}</h2></div><div class="trio trio-top">${tr8.slice(0, tr8.length - tr8.length % 4).map(g => feat('top', `\u{1F44D} ${pct(g)}% ${esc(tr('liked it'))}`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${news}
