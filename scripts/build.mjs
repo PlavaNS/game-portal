@@ -748,7 +748,7 @@ const small = u => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
-const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill">👍 ${votePct(g)}%</b>` : ''}${g.own ? '<b class="badge">Our game</b>' : isHot(g) ? '<b class="badge hot">🔥 HOT</b>' : isTopRated(g) ? '<b class="badge toprated">👍 TOP RATED</b>' : isNew(g) ? '<b class="badge new">NEW</b>' : ''}</a>`;
+const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill">👍 ${votePct(g)}%</b>` : ''}${g.own ? '<i class="badge">Our game</i>' : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">👍 TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -811,7 +811,7 @@ function emitContent() {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
     const feat = (kind, eyebrow, g, why, byHtml, eager = false) => { const d = String(why || '').replace(/\s+/g, ' ').trim();
       return `<article class="trio-item trio-${kind}">
-    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video>` : `<img src="${esc(small(g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
+    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(small(g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
       <h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>
@@ -850,8 +850,8 @@ function emitContent() {
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
-    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><img class="bn-art l" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span><img class="bn-art r" src="${B}/assets/sec/spon.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
-    const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><img class="bn-art l" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span><img class="bn-art r" src="${B}/assets/sec/indie.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
+    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
+    const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
     // never headline a game that leans on someone else's character or brand
@@ -885,11 +885,11 @@ function emitContent() {
       let label = mon; try { label = now.toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { month: 'short', year: 'numeric' }); } catch {}
       return feat('month', `\u{1F4C5} ${esc(tr('Game of the Month'))} <time datetime="${mon}">${esc(label)}</time>`, g, d, '');
     })();
-    const featHead = (gotd || gotwFeat || gotm) ? `<div class="trio-head"><a class="banner bn-feat-head" href="${ur('/')}"><img class="bn-art l" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"><span class="bn-text"><b>${esc(tr('Our picks'))}</b><small>${esc(tr('Game of the Day, Week & Month'))}</small></span><img class="bn-art r" src="${B}/assets/sec/feat.svg" alt="" width="160" height="160" loading="eager" decoding="async"></a></div>` : '';
+    const featHead = (gotd || gotwFeat || gotm) ? `<div class="trio-head"><a class="banner bn-feat-head" href="${ur('/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Our picks'))}</b><small>${esc(tr('Game of the Day, Week & Month'))}</small></span></a></div>` : '';
     const catTiles = `<section class="row"><div class="row-h"><h2>${esc(tr('Categories'))}</h2></div><div class="cats">${activeCats.filter(c => catOK(c.slug)).map(c => `<a href="${cHref(c.slug)}"><i>${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length}</small></a>`).join('')}</div></section>`;
     // section heading: a plain coloured bar with the title in the middle, nothing else in it
-    const banner = (cls, href, title, sub, _pics, id = '') => { const art = `${B}/assets/sec/${cls.replace('bn-', '')}.svg`;
-      return `<a class="banner ${cls}"${id ? ` id="${id}"` : ''} href="${href}"><img class="bn-art l" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span><img class="bn-art r" src="${art}" alt="" width="160" height="160" loading="lazy" decoding="async"></a>`; };
+    const banner = (cls, href, title, sub, _pics, id = '') => {
+      return `<a class="banner ${cls}"${id ? ` id="${id}"` : ''} href="${href}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span></a>`; };
     const bnOwn = banner('bn-own', ur('/our-games/'), tr('Our games'), `${ours.length} ${tr('games made by')} ${cfg.studio}`, ours);
     const bnTrend = banner('bn-trend', u('/popular/'), tr('Trending now'), tr('The games everyone is opening today'), top('hot', 4));
     // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
@@ -907,7 +907,7 @@ function emitContent() {
     const bnNews = newsItems.length ? banner('bn-news', ur('/news/'), tr('News & Updates'), tr('New indie games and site news'), newsItems) : '';
     const news = newsItems.length ? `${bnNews}<section class="row news">
     ${newsItems.map(g => `<article class="news-item"><a class="news-thumb" href="${gHref(g)}" style="--t:url('${esc(small(g.thumb))}')"><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async"></a>
-      <div class="news-text"><p class="news-h">${isNew(g) ? `<b class="news-tag">${esc(tr('NEW'))}</b>` : ''} <strong>${g.community ? esc(tr('New indie game')) : esc(tr('New game'))}: ${esc(g.title)}</strong></p>
+      <div class="news-text"><p class="news-h">${isNew(g) ? `<i class="news-tag">${esc(tr('NEW'))}</i>` : ''} <strong>${g.community ? esc(tr('New indie game')) : esc(tr('New game'))}: ${esc(g.title)}</strong></p>
       <p class="news-date">${esc(dfmt(g.firstSeen))}${g.community && g.studio ? ` · ${esc(tr('by'))} ${esc(g.studio)}` : ''}</p>
       ${(() => { const d = (g.short || g.description || '').replace(/\s+/g, ' ').trim(); return d ? `<p class="news-desc">${esc(d.length > 160 ? d.slice(0, 157) + '…' : d)}</p>` : ''; })()}</div>
       <a class="btn ghost news-cta" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">${esc(tr('Play now'))}</a></article>`).join('')}
@@ -2375,13 +2375,13 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const art = (x, i) => {
     const hide = i >= SHOW ? ' hidden data-more' : '';
     if (x.k === 'site') { const n = x.n; return `<article class="news-item nw-site" data-k="site"${hide}><a class="news-thumb nw-ico" href="${esc(href(n.link))}"${ext(n.link)} aria-hidden="true" tabindex="-1"><img src="${ur('/favicon.svg')}" alt="" width="64" height="64" loading="lazy" decoding="async"></a>
-<div class="news-text"><p class="news-h"><b class="news-tag nw-tag-site">SITE NEWS</b> <strong>${esc(n.title)}</strong></p><p class="news-date">${esc(dl(n.date))}</p><p class="news-desc nw-full">${esc(n.text)}</p></div>
+<div class="news-text"><p class="news-h"><i class="news-tag nw-tag-site">SITE NEWS</i> <strong>${esc(n.title)}</strong></p><p class="news-date">${esc(dl(n.date))}</p><p class="news-desc nw-full">${esc(n.text)}</p></div>
 <a class="btn ghost news-cta" href="${esc(href(n.link))}"${ext(n.link)}>${esc(n.cta || 'Read more')}</a></article>`; }
     const g = x.g, sl = g.studio && STUDIO_SLUGS.get(String(g.studio).trim());
     const by = g.studio ? ` · by ${sl ? `<a href="${ur(`/studio/${sl}/`)}">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
     const d = String(g.short || g.description || '').replace(/\s+/g, ' ').trim();
     return `<article class="news-item" data-k="game"${hide}><a class="news-thumb" href="${gHref(g)}" style="--t:url('${esc(small(g.thumb))}')"><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async"></a>
-<div class="news-text"><p class="news-h"><b class="news-tag">NEW INDIE GAME</b> <strong><a href="${gHref(g)}">${esc(g.title)}</a></strong></p><p class="news-date">${esc(dl(x.date))}${by}</p>${d ? `<p class="news-desc">${esc(d.length > 180 ? d.slice(0, 177) + '…' : d)}</p>` : ''}</div>
+<div class="news-text"><p class="news-h"><i class="news-tag">NEW INDIE GAME</i> <strong><a href="${gHref(g)}">${esc(g.title)}</a></strong></p><p class="news-date">${esc(dl(x.date))}${by}</p>${d ? `<p class="news-desc">${esc(d.length > 180 ? d.slice(0, 177) + '…' : d)}</p>` : ''}</div>
 <a class="btn ghost news-cta" href="${gHref(g)}" aria-label="Play now: ${esc(g.title)}">Play now</a></article>`;
   };
   const nGames = games.length, nSite = site.length;
