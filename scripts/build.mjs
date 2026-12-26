@@ -793,8 +793,7 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paypal: {} });
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
 // Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
-// paused: true takes a sponsor out of every Sponsored spot (e.g. its embed stops playing) without losing the record
-const SPON_NOW = new Set((FEATURED.active || []).filter(x => !x.paused && x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
+const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
 const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
@@ -850,7 +849,7 @@ function emitContent() {
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr(i === 0 ? 'Newest indie game' : 'New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
-    const sponGames = (FEATURED.active || []).filter(x => !x.paused && x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
+    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 3);
     const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `\u{1F4E3} ${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
     const indieHead = (gotdIndie || gotw || gotmIndie) ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
@@ -2425,9 +2424,9 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   // Preview uses a real published indie game, clearly marked as an example.
   const gwF = readJSON(path.join(ROOT, 'data/game-of-week.json'), null);
   // Example slot = the most recent paying sponsor (Marko 18.12.2026), else the indie Game of the Week
-  const lastSpon = [...(FEATURED.active || []).filter(x => !x.paused)].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
+  const lastSpon = [...(FEATURED.active || [])].sort((a, b) => String(b.from || '').localeCompare(String(a.from || ''))).map(x => all.find(g => g.slug === x.slug)).find(Boolean);
   // the preview's Live dot shows only while that sponsor's slot is running today
-  const LIVE_EX = !!lastSpon && (FEATURED.active || []).some(x => x.slug === lastSpon.slug && !x.paused && (x.from || '') <= today && x.until >= today);
+  const LIVE_EX = !!lastSpon && (FEATURED.active || []).some(x => x.slug === lastSpon.slug && (x.from || '') <= today && x.until >= today);
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
   const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
