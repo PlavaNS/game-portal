@@ -72,8 +72,8 @@
     (async () => {
       const wide = matchMedia('(min-width: 760px)').matches;
       for (const slot of $$('[data-ad="lead"]')) await banner(slot, AD_BANNER[wide ? 'lead_d' : 'lead_m']);
-      const side = $('[data-ad="side"]');
-      if (side && matchMedia('(min-width: 1100px)').matches && side.offsetParent) await banner(side, AD_BANNER.side);
+      const side = $('[data-ad="side"]'); // the empty slot is display:none, so ask whether its sidebar shows
+      if (side && matchMedia('(min-width: 1100px)').matches && side.parentElement.offsetParent) await banner(side, AD_BANNER.side);
       const nat = $('[data-ad="native"]');
       if (nat) {
         nat.innerHTML = `<div id="container-${AD_NATIVE}"></div>`;
