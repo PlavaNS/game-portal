@@ -57,9 +57,11 @@
   const AD_HOST = 'https://bauval.org';
   const AD_BANNER = { lead_d: ['a8a34ed1094b5f255312c40b2724c5ae', 728, 90], lead_m: ['9f39117eb8d47add50a69fcf395f338a', 320, 50], side: ['1409b178406162b31794f1217b84c89b', 300, 250], rail: ['7afd51ca3875a8fc0cda5717b6770c08', 160, 600] };
   const AD_NATIVE = 'c35e677a7fdc231cb725f06d32a16430';
+  // Paused 27.12.2026 (Marko): Google Ads disapproved the sponsor ads as "Compromised Site" the day these banners went up.
+  const ADS_ON = false;
   let adsStarted = false;
   function loadAds() {
-    if (adsStarted || !$('[data-ad]')) return;
+    if (!ADS_ON || adsStarted || !$('[data-ad]')) return;
     adsStarted = true;
     const banner = (slot, [key, width, height]) => new Promise(done => {
       window.atOptions = { key, format: 'iframe', height, width, params: {} };
