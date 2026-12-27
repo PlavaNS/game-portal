@@ -1492,3 +1492,8 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 .ft-cat-booked{margin:0;padding-left:20px;color:#e8dff0;line-height:1.6}
 .ft-cat-booked a,:root[data-theme=light] .text .ft-cat-booked a{color:#fff}
 .ft-cat-wait{color:#e8dff0;font-size:.92rem;margin:6px 0 0}
+/* Adsterra slots (27.12.2026): centered, outside the player; empty slots take no room */
+.ad{display:flex;justify-content:center;align-items:center;overflow:hidden;margin:16px auto 0;max-width:100%}
+.ad:empty{display:none}
+.ad-side{margin:0 0 16px}
+.ad-native{display:block;margin:22px 0}

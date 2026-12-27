@@ -458,6 +458,7 @@ const community = COMMUNITY_RAW.map(o => ({
   // pageCover (FOCUSCo, 27.12.2026): the developer lets their cover show ONLY on the game's own page, unchanged.
   // thumb is then our own text tile, so cards, news, search, og:image and studio pages never carry their art.
   pageCover: o.pageCover || null,
+  noAds: !!o.ownerRules,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 // a partner feed sometimes carries the same game a developer sent us (Block Bloom, 19.12.2026): the developer's own copy wins
@@ -589,7 +590,12 @@ const iconSvg = id => ICON_SVG_RAW.replaceAll('id="g"', `id="${id}"`).replaceAll
 const ICON_SVG = iconSvg('ilwg-logo-grad');
 const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 
-function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '' }) {
+// Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
+// smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages
+// of games whose developer limits how their page is used (ownerRules, e.g. FOCUSCo).
+const KID_TOPICS = new Set(['kids-games', 'preschool-and-learning-games', 'coloring-and-drawing-games']);
+const adSlot = kind => `<div class="ad ad-${kind}" data-ad="${kind}"></div>`;
+function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '', ads = false }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
   if (title.length > 65) title = title.slice(0, 62).replace(/\s+\S*$/, '') + '…';
   // desc too short: pad with a generic but accurate sentence
@@ -689,6 +695,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <div class="wrap">
 <main id="main">
 ${body}
+${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
 ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div class="row-h"><h2>${esc(tr('Browse by category'))}</h2><a href="${u('/all/')}">${esc(tr('All games'))} ›</a></div><div class="cat-grid">${activeCats.map(c => catTile(c)).join('')}</div></section>`}
 </main>
 </div>
@@ -981,7 +988,7 @@ function emitContent() {
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
       desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
-      canonical: abs('/'), body, bodyClass: 'home', // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
+      canonical: abs('/'), body, bodyClass: 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
       preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
@@ -1002,7 +1009,7 @@ function emitContent() {
   }
 
   // LIST PAGES (category, popular, new, all)
-  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '', sponsorCat = null }) {
+  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '', sponsorCat = null, ads = true }) {
     const size = cfg.gridPageSize;
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
@@ -1021,7 +1028,7 @@ function emitContent() {
   <section class="topic-guide"><h2>Guides</h2><ul class="picks">${articles.map(([s, o]) => `<li><a href="${ur(`/guides/${s}/`)}">${esc(o.title)}</a></li>`).join('')}</ul></section>` : ''}`;
       write(path.join(pagePath, 'index.html'), layout({
         title: p === 1 ? title : `${h1} — ${tr('Page')} ${p} | ${cfg.name}`,
-        desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body,
+        desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body, ads,
         ...(p === 1 && altPath ? { altPath, altLangs } : {}),
         jsonld: [crumbs([[tr('Home'), abs('/')], [h1, abs(basePath)]]),
           { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: abs(pagePath),
@@ -1035,7 +1042,7 @@ function emitContent() {
   for (const c of activeCats) {
     if (!catOK(c.slug)) continue;
     listPages(`/c/${c.slug}/`, byCat[c.slug], {
-      sponsorCat: c.slug,
+      sponsorCat: c.slug, ads: c.slug !== 'kids',
       // a collection page (/kids-games/) can carry the same h1 as the category (/c/kids/): the game count keeps the two titles apart
       title: `${(catTr(c.slug) || {}).h1 || c.h1}${topicH1s.has(String(c.h1).toLowerCase()) ? ` (${byCat[c.slug].length}+)` : ''} — ${tr('Play Free Online')} | ${cfg.name}`,
       h1: (catTr(c.slug) || {}).h1 || c.h1, intro: catIntro(c.slug),
@@ -1095,7 +1102,7 @@ function emitContent() {
   <section class="row" style="margin-top:28px"><div class="row-h"><h2>${esc(tr('More collections'))}</h2></div><p class="chips">${others.map(o => `<a class="chip" href="${tHref(o.slug)}">${esc((catTr('topic:' + o.slug) || {}).h1 || o.h1)}</a>`).join('')}</p></section>`;
     write(`${t.slug}/index.html`, layout({
       title: (LANG === 'en' && t.title) ? `${t.title} | ${cfg.name}` : `${th1} — ${tr('Play Free Online')} | ${cfg.name}`,
-      desc: trunc(`${t.list.length}+ ${tr('free')} ${tkw}. ${tintro[0]}`, 158), canonical: abs(`/${t.slug}/`), body,
+      desc: trunc(`${t.list.length}+ ${tr('free')} ${tkw}. ${tintro[0]}`, 158), canonical: abs(`/${t.slug}/`), body, ads: !KID_TOPICS.has(t.slug),
       altPath: `/${t.slug}/`, altLangs: LANGS.filter(l => (CATTR[l.code] || {})['topic:' + t.slug]).map(l => l.code),
       jsonld: [crumbs([[tr('Home'), abs('/')], [th1, abs(`/${t.slug}/`)]]),
         ...(TG && TG.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: TG.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
@@ -1137,6 +1144,7 @@ function emitContent() {
     const longName = LANG !== 'en' && g.title.length > 45;
     const pageTitle = SEO && SEO.title ? `${SEO.title} | ${cfg.name}` : longName ? `${g.title.slice(0, 61 - longTail.length).replace(/\s+\S*$/, '').replace(/[\s:,&–—-]+$/, '')}… — ${longTail}` : GD ? `${g.title} — ${tr('Play Free Online, Tips & FAQ')} | ${cfg.name}` : `${g.title} — ${tr('Play Online for Free')} | ${cfg.name}`;
     const tps = (topicsOf.get(g.id) || []).filter(t => catOK('topic:' + t.slug));
+    const gAds = !g.noAds && !g.cats.all.includes('kids') && !(topicsOf.get(g.id) || []).some(t => KID_TOPICS.has(t.slug));
     // One chip per page: a topic folded into a category (e.g. "Games for Kids" → /c/kids/) or a tag
     // pointing at a page already linked (tag "3D" → /c/3d/) would repeat that chip, so it is left out.
     const hrefSeen = new Set();
@@ -1171,7 +1179,7 @@ function emitContent() {
     <div class="rate-ask"><span class="rate-q">${esc(tr('Did you enjoy this game?'))}</span>
       <button class="btn ghost up" type="button" data-up>👍 ${esc(tr('Yes'))} <b>${(VOTES[g.slug] || {}).up || 0}</b></button>
       <button class="btn ghost down" type="button" data-down>👎 ${esc(tr('No'))} <b>${(VOTES[g.slug] || {}).down || 0}</b></button></div>
-  </section>
+  </section>${gAds ? adSlot('lead') : ''}
   <section class="play-next"><h2>▶ ${esc(tr('Play next'))}</h2><div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
   <div class="game-cols">
     <article class="about">
@@ -1202,6 +1210,7 @@ function emitContent() {
       <h3>${esc(tr('Can I play this game on my phone?'))}</h3><p>${g.mobile ? tr('Yes. It runs in the browser on Android phones, iPhones and tablets as well as on PC and Mac — tap “Play now” and the game opens full screen.') : `${esc(g.title)} is made for computers and plays best with a keyboard and mouse. For phones, check out our <a href="${u('/c/mobile/')}">mobile games</a>.`}</p>
       <h3>${esc(tr('Do I need to download or sign up?'))}</h3><p>${esc(tr('No. There is nothing to install and no account needed. The game loads instantly in your browser.'))}</p>`}
       <p class="muted">${g.own ? `Made by ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)} — the team behind ${esc(cfg.name)}.${g.promo && LANG === 'en' ? ` ${g.promo}` : ''}` : `${esc(tr('Like this game? Try more'))} <a href="${cHref(main.slug)}">${esc(((catTr(main.slug) || {}).h1 || main.h1).toLowerCase())}</a> or browse the <a href="${u('/popular/')}">most played games</a> on ${esc(cfg.name)}.`}</p>
+      ${gAds ? adSlot('native') : ''}
       ${(() => { const cs = COMMENTS[g.slug] || [];
         return `<section class="talk" id="comments">
         <h2>\u{1F4AC} ${esc(tr('Comments'))} <span class="talk-n">${cs.length ? `(${cs.length})` : ''}</span></h2>
@@ -1218,7 +1227,7 @@ function emitContent() {
       <p class="dev-cta">${esc(tr('Made a game like this?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your HTML5 game'))}</a> ${esc(tr('— free, non-exclusive, and we link back to your site.'))}</p>
       ${g.community && LANG === 'en' ? `<p class="dev-own">Are you the developer of ${esc(g.title)}? <a href="${u('/badge/')}?game=${esc(g.slug)}" rel="nofollow">Get the badge for your own site</a> &mdash; the code is ready to paste and links to this page.</p>` : ''}
     </article>
-    <aside class="similar"><h2>${esc(tr('Similar games'))}</h2><div class="grid small">${sim.map(s => card(s)).join('')}</div></aside>
+    <aside class="similar">${gAds ? adSlot('side') : ''}<h2>${esc(tr('Similar games'))}</h2><div class="grid small">${sim.map(s => card(s)).join('')}</div></aside>
   </div>`;
     const ld = {
       '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: pageUrl, image: g.thumb.startsWith('http') ? g.thumb : abs(g.thumb.slice(B.length)),
@@ -2344,9 +2353,9 @@ textPage('privacy', 'Privacy Policy', `<p class="muted">Last updated: ${today}</
 <p>This Privacy Policy explains how ${esc(cfg.name)} ("we", "us"), operated by ${esc(cfg.studio)}, handles information when you visit ${esc(cfg.url)}.</p>
 <h2>1. Information we collect</h2><p>We do not ask you to create an account and we do not collect your name, email or other directly identifying information unless you contact us by email. Our website stores small amounts of data in your own browser (local storage), such as your recently played and favorite games and your cookie choice. This data never leaves your device.</p>
 <h2>2. Games and advertising partners</h2><p>Games on this site are provided by third-party distribution platforms and shown inside embedded frames. These partners serve advertisements inside the games and may use cookies, device identifiers and similar technologies to deliver, measure and personalize ads and to prevent fraud. Our partners include:</p>
-<ul>${cfg.adsenseClient ? '<li>Google AdSense — <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li>' : ''}<li>Playgama — <a href="https://playgama.com/privacy-policy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li><li>GamePix — <a href="https://www.gamepix.com/privacy-policy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li><li>GameMonetize — <a href="https://gamemonetize.com/privacypolicy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li></ul>
+<ul>${cfg.adsenseClient ? '<li>Google AdSense — <a href="https://policies.google.com/privacy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li>' : ''}<li>Playgama — <a href="https://playgama.com/privacy-policy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li><li>GamePix — <a href="https://www.gamepix.com/privacy-policy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li><li>GameMonetize — <a href="https://gamemonetize.com/privacypolicy" rel="nofollow noopener" target="_blank">Privacy Policy</a></li><li>Adsterra (banner ads on our pages) — <a href="https://adsterra.com/privacy-policy-managed/" rel="nofollow noopener" target="_blank">Privacy Policy</a></li></ul>
 <p>These partners act as independent data controllers for the data they collect. Please read their policies to learn how they process data and how to opt out of personalized advertising.</p>
-<h2>3. Cookies and your choices</h2><p>Visitors in Europe see our cookie notice on the first visit and can accept or reject non-essential cookies. In the EEA, the UK and Switzerland, analytics and advertising cookies stay off until you accept.${cfg.adsenseClient ? ' This site uses Google AdSense; Google uses cookies to serve ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google Ads Settings</a>. Learn how <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">Google uses data from partner sites</a>.' : ''} You can change your choice at any time using "Cookie settings" in the footer. You can also block or delete cookies in your browser settings and opt out of personalized ads at <a href="https://www.youronlinechoices.eu/" rel="nofollow noopener" target="_blank">youronlinechoices.eu</a> or <a href="https://optout.aboutads.info/" rel="nofollow noopener" target="_blank">aboutads.info</a>.</p>
+<h2>3. Cookies and your choices</h2><p>Visitors in Europe see our cookie notice on the first visit and can accept or reject non-essential cookies. In the EEA, the UK and Switzerland, analytics and advertising cookies stay off until you accept.${cfg.adsenseClient ? ' This site uses Google AdSense; Google uses cookies to serve ads based on your visits to this and other websites. You can opt out of personalized advertising in <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google Ads Settings</a>. Learn how <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">Google uses data from partner sites</a>.' : ''} Banner ads on our pages come from Adsterra, which may use cookies and device data to show and measure ads; in the EEA, the UK and Switzerland they only load after you accept. You can change your choice at any time using "Cookie settings" in the footer. You can also block or delete cookies in your browser settings and opt out of personalized ads at <a href="https://www.youronlinechoices.eu/" rel="nofollow noopener" target="_blank">youronlinechoices.eu</a> or <a href="https://optout.aboutads.info/" rel="nofollow noopener" target="_blank">aboutads.info</a>.</p>
 <h2>Analytics</h2><p>We use Google Analytics 4 to see how the site is used: which pages are visited, which games are started, the device and browser type and an approximate location (country and city). We do not send your name or email to Google Analytics. In the EEA, UK and Switzerland analytics cookies are only set after you accept them in the cookie notice. You can opt out of personalized ads in your <a href="https://adssettings.google.com/" rel="nofollow noopener" target="_blank">Google Ads Settings</a> or with the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow noopener" target="_blank">Google Analytics opt-out add-on</a>. See <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">how Google uses data from sites that use its services</a>.</p>
 <h2>4. Hosting and logs</h2><p>Our hosting provider may process technical data such as IP address and browser type in server logs for security and performance purposes.</p>
 <h2>5. Legal basis (GDPR)</h2><p>Where the GDPR applies, non-essential cookies and personalized advertising are based on your consent, which you can withdraw at any time. Essential storage is based on our legitimate interest in running the site.</p>

@@ -39,6 +39,7 @@
     store.set('consent', { v, t: Date.now() }); if (box) box.hidden = true;
     const g = v === 'all' ? 'granted' : 'denied';
     try { if (window.gtag) window.gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g }); } catch (e) {}
+    if (v === 'all') loadAds();
   };
   $('[data-consent-accept]')?.addEventListener('click', () => setConsent('all'));
   $('[data-consent-reject]')?.addEventListener('click', () => setConsent('essential'));
@@ -49,6 +50,45 @@
     window.googlefc = window.googlefc || {}; window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
     window.googlefc.callbackQueue.push(() => window.googlefc.showRevocationMessage && window.googlefc.showRevocationMessage());
   }));
+
+  // Adsterra banners (display + native only). They fill the [data-ad] slots that the build puts outside the game
+  // frame, and only where the visitor is outside Europe or accepted ads. Every banner tag reads the same global
+  // atOptions, so banners load one after another, and only once the page has settled (first tap/scroll or 3 s).
+  const AD_HOST = 'https://bauval.org';
+  const AD_BANNER = { lead_d: ['a8a34ed1094b5f255312c40b2724c5ae', 728, 90], lead_m: ['9f39117eb8d47add50a69fcf395f338a', 320, 50], side: ['1409b178406162b31794f1217b84c89b', 300, 250] };
+  const AD_NATIVE = 'c35e677a7fdc231cb725f06d32a16430';
+  let adsStarted = false;
+  function loadAds() {
+    if (adsStarted || !$('[data-ad]')) return;
+    adsStarted = true;
+    const banner = (slot, [key, width, height]) => new Promise(done => {
+      window.atOptions = { key, format: 'iframe', height, width, params: {} };
+      const s = document.createElement('script');
+      s.dataset.cfasync = 'false'; s.src = `${AD_HOST}/22/${key}`;
+      s.onload = () => done();
+      s.onerror = () => { s.remove(); slot.style.minHeight = ''; done(); }; // ad blocker: leave no empty gap
+      slot.style.minHeight = height + 'px'; slot.appendChild(s);
+    });
+    (async () => {
+      const wide = matchMedia('(min-width: 760px)').matches;
+      for (const slot of $$('[data-ad="lead"]')) await banner(slot, AD_BANNER[wide ? 'lead_d' : 'lead_m']);
+      const side = $('[data-ad="side"]');
+      if (side && matchMedia('(min-width: 1100px)').matches && side.offsetParent) await banner(side, AD_BANNER.side);
+      const nat = $('[data-ad="native"]');
+      if (nat) {
+        nat.innerHTML = `<div id="container-${AD_NATIVE}"></div>`;
+        const s = document.createElement('script');
+        s.async = true; s.dataset.cfasync = 'false'; s.src = `${AD_HOST}/21/${AD_NATIVE}`;
+        s.onerror = () => { nat.innerHTML = ''; };
+        nat.appendChild(s);
+      }
+    })();
+  }
+  if (!inEurope || (choice && choice.v === 'all')) {
+    const go = () => { removeEventListener('pointerdown', go); removeEventListener('scroll', go); loadAds(); };
+    addEventListener('pointerdown', go, { once: true, passive: true }); addEventListener('scroll', go, { once: true, passive: true });
+    addEventListener('load', () => setTimeout(go, 3000));
+  }
 
   // our own anonymous counter (no cookies, no personal data): which categories people open and which games they start.
   // The daily build reads the totals to order the menu and the Most played lists.
