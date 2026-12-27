@@ -1506,3 +1506,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 
 .rnd .ad-box{margin:16px auto 0}
 @media (min-width:900px){.rnd:has(.ad-box:not(:empty)){display:flex;gap:20px;align-items:stretch}.rnd:has(.ad-box:not(:empty)) .rnd-in{flex:1;justify-content:center}.rnd .ad-box{margin:0;flex:0 0 300px}}
+.grid>.ad{grid-column:1/-1;margin:6px 0}
+.grid:has(>.ad){grid-auto-flow:row dense}
+.page-h+.ad,.text .ad{margin:16px auto 20px}

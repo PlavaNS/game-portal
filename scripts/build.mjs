@@ -595,6 +595,10 @@ const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 // of games whose developer limits how their page is used (ownerRules, e.g. FOCUSCo).
 const KID_TOPICS = new Set(['kids-games', 'preschool-and-learning-games']);
 const adSlot = kind => `<div class="ad ad-${kind}" data-ad="${kind}"></div>`;
+// a second banner inside a long list of games, after 5 rows of 8 cards (Marko 27.12.2026: "PROFIT pod jedan")
+const midAd = cards => cards.length > 48 ? [...cards.slice(0, 40), adSlot('lead'), ...cards.slice(40)] : cards;
+// put a banner after the n-th closing tag of a list of items, when the list is long enough
+const afterNth = (html, tag, n, slot) => { let i = -1; for (let k = 0; k < n; k++) { i = html.indexOf(tag, i + 1); if (i < 0) return html; } i += tag.length; return html.slice(0, i) + slot + html.slice(i); };
 function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '', ads = false }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
   if (title.length > 65) title = title.slice(0, 62).replace(/\s+\S*$/, '') + '…';
@@ -1018,8 +1022,8 @@ function emitContent() {
       const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !SPON_NOW.has(g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
       const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(h1)}</span></nav>
-  <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>${p === 1 && sponsorCat ? catSponBanner(sponsorCat) : ''}
-  <div class="grid">${slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8)).join('')}</div>
+  <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>${ads ? adSlot('lead') : ''}${p === 1 && sponsorCat ? catSponBanner(sponsorCat) : ''}
+  <div class="grid">${(ads ? midAd : x => x)(slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8))).join('')}</div>
   ${pager(u(basePath), p, pages)}${p === 1 && guide ? `
   <section class="topic-guide">
     <h2>${esc(tr('Most played'))}: ${esc(h1)}</h2>
@@ -1029,7 +1033,7 @@ function emitContent() {
   <section class="topic-guide"><h2>Guides</h2><ul class="picks">${articles.map(([s, o]) => `<li><a href="${ur(`/guides/${s}/`)}">${esc(o.title)}</a></li>`).join('')}</ul></section>` : ''}`;
       write(path.join(pagePath, 'index.html'), layout({
         title: p === 1 ? title : `${h1} — ${tr('Page')} ${p} | ${cfg.name}`,
-        desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body, ads,
+        desc: p === 1 ? desc : `${tr('Page')} ${p}: ${desc}`, canonical: abs(pagePath), body, // banners are in the body
         ...(p === 1 && altPath ? { altPath, altLangs } : {}),
         jsonld: [crumbs([[tr('Home'), abs('/')], [h1, abs(basePath)]]),
           { '@context': 'https://schema.org', '@type': 'CollectionPage', name: h1, url: abs(pagePath),
@@ -1090,10 +1094,12 @@ function emitContent() {
     const th1 = TT.h1 || t.h1, tkw = TT.kw || t.kw;
     const tintro = Array.isArray(TT.intro) ? TT.intro : (typeof TT.intro === 'string' ? [TT.intro] : t.intro);
     const others = topics.filter(o => o.slug !== t.slug && !o.into).slice(0, 12);
+    const tAds = !KID_TOPICS.has(t.slug);
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(th1)}</span></nav>
   <header class="page-h"><h1>${esc(th1)}</h1>${tintro.map(p => `<p>${esc(p)}</p>`).join('')}</header>
+  ${tAds ? adSlot('lead') : ''}
   ${t.promo && LANG === 'en' ? `<section class="topic-guide topic-promo">${t.promo}</section>` : ''}
-  <div class="grid">${t.list.map((g, i) => card(g, i < 8)).join('')}</div>
+  <div class="grid">${(tAds ? midAd : x => x)(t.list.map((g, i) => card(g, i < 8))).join('')}</div>
   ${TG ? `<section class="topic-guide">
     <h2>${esc(tr('Where to start'))}</h2>
     <ul class="picks">${TG.picks.map(p => `<li><a href="${gHref({ slug: p.slug })}">${esc(p.title)}</a> — ${esc(p.line)}</li>`).join('')}</ul>
@@ -1104,7 +1110,7 @@ function emitContent() {
   <section class="row" style="margin-top:28px"><div class="row-h"><h2>${esc(tr('More collections'))}</h2></div><p class="chips">${others.map(o => `<a class="chip" href="${tHref(o.slug)}">${esc((catTr('topic:' + o.slug) || {}).h1 || o.h1)}</a>`).join('')}</p></section>`;
     write(`${t.slug}/index.html`, layout({
       title: (LANG === 'en' && t.title) ? `${t.title} | ${cfg.name}` : `${th1} — ${tr('Play Free Online')} | ${cfg.name}`,
-      desc: trunc(`${t.list.length}+ ${tr('free')} ${tkw}. ${tintro[0]}`, 158), canonical: abs(`/${t.slug}/`), body, ads: !KID_TOPICS.has(t.slug),
+      desc: trunc(`${t.list.length}+ ${tr('free')} ${tkw}. ${tintro[0]}`, 158), canonical: abs(`/${t.slug}/`), body, // banners are in the body
       altPath: `/${t.slug}/`, altLangs: LANGS.filter(l => (CATTR[l.code] || {})['topic:' + t.slug]).map(l => l.code),
       jsonld: [crumbs([[tr('Home'), abs('/')], [th1, abs(`/${t.slug}/`)]]),
         ...(TG && TG.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: TG.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
@@ -1554,7 +1560,7 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
     return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length} games)</small></h2><div class="il-grid">${rows}</div>`;
   }).join('');
   const indieHtml = `<div class="sg-proof"><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${ACCEPT_1_IN ? `<div><b>1 in ${ACCEPT_1_IN}</b><span>submissions accepted</span></div>` : ''}<div><b>${esc(today)}</b><span>last updated</span></div></div>
-${indieRows}`;
+${adSlot('lead')}${afterNth(indieRows, '</article>', 8, adSlot('lead'))}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
     { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
@@ -2335,7 +2341,9 @@ ${table}
   const faqHtml = qs.map(([q, a]) => `<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('');
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   textPage('faq', 'Frequently Asked Questions', `<p class="lead">Everything players ask us about ${esc(cfg.name)}: what it costs, what you need, and what to do when something does not work.</p>
+${adSlot('lead')}
 ${faqHtml}
+${adSlot('lead')}
 <h2>Still stuck?</h2><p>Email <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and a real person will answer.</p>`,
     `Answers about ${cfg.name}: the games are free, there is no account and no download, they work on phones, and here is what to do if a game will not load.`, [ld], 0.6);
 }
@@ -2343,7 +2351,9 @@ ${faqHtml}
   const ok = c => LANG === 'en' || !!catTr(c);
   const list = topics.filter(t => ok('topic:' + t.slug));
   textPage('tags', 'All Tags & Collections', `<p class="lead">Every themed collection on ${esc(cfg.name)}, from car crash games to jigsaw puzzles. Each one is a hand-picked page of games on that theme.</p>
+${adSlot('lead')}
 <div class="tagbox-in tagbox-page">${list.map(t => `<a class="tag" href="${tHref(t.slug)}"><i>${tagIcon(t.slug)}</i>${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join('')}</div>
+${adSlot('lead')}
 <h2>${esc(tr('Browse by category'))}</h2>
 <div class="cat-grid">${activeCats.map(c => catTile(c)).join('')}</div>`,
     `All ${list.length} game collections on ${cfg.name}: car crash, mahjong, hidden object, idle and tycoon, 2 player, horror and more.`, [], 0.6);
@@ -2415,7 +2425,7 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: ${tod
   const nGames = games.length, nSite = site.length;
   const body = `<div class="nw-bar"><div class="nw-filter" role="group" aria-label="Show"><button type="button" class="chip on" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="game" aria-pressed="false">New indie games <span>${nGames}</span></button><button type="button" class="chip" data-f="site" aria-pressed="false">Site news <span>${nSite}</span></button></div>
 <p class="nw-follow">Follow along: <a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener">X @ILoveWebGames</a> · <a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener">YouTube</a></p></div>
-<section class="nw-list" id="nw-list">${items.map(art).join('\n')}</section>
+${adSlot('lead')}<section class="nw-list" id="nw-list">${afterNth(items.map(art).join('\n'), '</article>', 6, adSlot('lead'))}</section>
 ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" id="nw-more">Show older news</button></p>` : ''}
 <div class="dev-end"><p>Made a game? Every game we publish gets its own news here and a post on X.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
 <script>
@@ -2577,7 +2587,7 @@ write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page no
 // /sponsored-article/ was its own page for one hour (26.12.2026); Marko wanted it only on /featured/, so the old address forwards there
 if (FEATURED.article) { const to = ur('/featured/#sponsored-article'); write('sponsored-article/index.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Sponsored article | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(abs('/featured/'))}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(to)}">Sponsored article</a></p></body></html>`); }
 
-emitArticles({ ART: ARTICLES, all, topics, layout, write, addUrl, textPage, abs, ur, esc, gHref, tHref, cfg });
+emitArticles({ ART: ARTICLES, all, topics, layout, write, addUrl, textPage, abs, ur, esc, gHref, tHref, cfg, adSlot, KID_TOPICS });
 let SITEMAP_OFFERED = 0;
 // SITEMAP / ROBOTS / MANIFEST
 // one child sitemap per language (Google reads at most 50,000 URLs per file), listed from a sitemap index at the same /sitemap.xml
