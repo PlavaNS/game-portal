@@ -753,12 +753,22 @@ const preferWebp = u => u.replace(/\/assets\/(community|our)\/([^/?]+)-s\.jpg/, 
 // site.config.json to turn this off.
 const GM_HOST = /^https?:\/\/img\.gamemonetize\.com\//i;
 const GM_PROXY = cfg.gmThumbProxy !== false;
+// Playgama serves ~50 KB JPEGs even when we ask for ?width=320 (measured 27.12.2026:
+// 57.4 KB for one cover). The same picture through the proxy as webp q=72 is 20.2 KB, 65% less,
+// and a game page carries about twenty of them. Only the small card covers go through the proxy:
+// the big cover on a game page is the LCP element, so it keeps coming straight from Playgama's
+// own CDN and a cold proxy cache can never delay first paint. Set pgThumbProxy:false to turn off.
+const PG_HOST = /^https?:\/\/static\.playgama\.com\//i;
+const PG_PROXY = cfg.pgThumbProxy !== false;
+// ask Playgama for 512px so the proxy has enough pixels for its 400px output, never less
+const pgWide = s => /[?&]width=\d+/.test(s) ? s.replace(/([?&])width=\d+/, '$1width=512') : s + (s.includes('?') ? '&' : '?') + 'width=512';
 // Known reliable CDNs that serve images without hotlink protection
 const KNOWN_CDN = /^https?:\/\/(ilovewebgames\.com|img\.gamemonetize\.com|img\.gamepix\.com|static\.playgama\.com|m\.gjcdn\.net|wsrv\.nl)\//i;
 const proxied = u => `https://wsrv.nl/?url=${encodeURIComponent(String(u).replace(/^https?:\/\//, ''))}&w=400&output=webp&q=72`;
-const small = u => {
+const small = (u, hero = false) => {
   const s = String(u || '');
   if (GM_PROXY && GM_HOST.test(s)) return proxied(s);
+  if (PG_PROXY && !hero && PG_HOST.test(s)) return proxied(pgWide(s));
   // Proxy thumbnails from unknown domains (community games with their own og.png etc.)
   if (s.startsWith('https://') && !KNOWN_CDN.test(s)) return proxied(s);
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
@@ -1168,9 +1178,9 @@ function emitContent() {
   ${gAds ? `<div class="ad ad-rail" data-ad="rail"></div><div class="ad ad-top" data-ad="lead" data-dev="d"></div>` : ''}
   <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
     <div class="stage">
-      <img class="stage-bg" src="${esc(small(g.thumb))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
+      <img class="stage-bg" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
-        <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb))}" alt="${esc(g.title)}" width="256" height="192">
+        <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="256" height="192">
         <h1>${esc(g.title)}</h1>${g.community ? `
         <p class="indie-badge">🧑‍💻 ${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
         <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
@@ -1254,7 +1264,7 @@ function emitContent() {
     // keep it for players, but noindex it and leave it out of the sitemap until its guide exists, so Google only sees our own pages
     const thin = !g.own && !g.community && !GD;
     write(`games/${g.slug}/index.html`, layout({
-      title: pageTitle, desc, canonical: pageUrl, body, bodyClass: 'game-page', preload: small(g.thumb), noindex: thin,
+      title: pageTitle, desc, canonical: pageUrl, body, bodyClass: 'game-page', preload: small(g.thumb, true), noindex: thin,
       altPath: `/games/${g.slug}/`, altLangs: langsFor(g).map(l => l.code),
       ogImage: g.thumb.startsWith('http') ? g.thumb : abs(g.thumb.slice(B.length)),
       jsonld: [ld, crumbs([['Home', abs('/')], [main.h1, abs(`/c/${main.slug}/`)], [g.title, pageUrl]])],
