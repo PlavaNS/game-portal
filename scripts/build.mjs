@@ -2168,6 +2168,7 @@ ${submitChecksHtml()}
 <blockquote class="dev-quote"><p>"We checked out I Love Web Games and really like what you're building with the studio pages and indie spotlight."</p><footer>Mirage Interactive, <a href="https://mirageinteractive.itch.io/" target="_blank" rel="noopener">mirageinteractive.itch.io</a></footer></blockquote>
 <h2>What we do not do</h2>
 <ul class="dev-nots"><li>Charge anything, now or later</li><li>Take a share of your revenue</li><li>Re-host, repackage or modify your build</li><li>Ask for exclusivity</li></ul>
+<p>Have your own game site? You can earn from its traffic with <a href="https://beta.publishers.adsterra.com/referral/55gNNGJT8i" rel="sponsored nofollow noopener" target="_blank">Adsterra</a>, the ad network we use here (referral link).</p>
 <div class="dev-end"><p>Ready when you are &mdash; it takes about two minutes.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>
 <p class="muted">This page is also available in <a href="${ur('/ja/developers/')}" hreflang="ja">Japanese (<span lang="ja">日本語</span>)</a>.</p>`,
     `For HTML5 game developers: submit your browser game to ${cfg.name} for free, check the iframe checklist, compare game portals and get badges. Non-exclusive, no revenue cut.`, [], 0.8,
