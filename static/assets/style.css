@@ -1418,7 +1418,7 @@ a,button,.btn,.ghost-cta{touch-action:manipulation}
 .home .trio-s1 .trio-desc,.home .trio-s2 .trio-desc{-webkit-line-clamp:4}
 .home .trio-s1 .trio-text .btn,.home .trio-s2 .trio-text .btn{margin-top:4px}}
 /* Sponsored row: one card per active sponsor, up to 5 in the row (Marko 27.12.2026) */
-@media (min-width:861px) and (max-width:999px){.home .trio-s3 .trio-item:last-child,.home .trio-s5 .trio-item:last-child{grid-column:span 2}}
+@media (min-width:861px) and (max-width:999px){.home .trio-s3 .trio-item:last-child,.home .trio-s5 .trio-item:last-child{grid-column:span 2;flex-direction:row;align-items:stretch}.home .trio-s3 .trio-item:last-child .trio-media,.home .trio-s5 .trio-item:last-child .trio-media{flex:0 0 50%;border-radius:0}.home .trio-s3 .trio-item:last-child .trio-text,.home .trio-s5 .trio-item:last-child .trio-text{justify-content:center;padding:16px 18px}}
 @media (min-width:1000px){.home .trio-s4{grid-template-columns:repeat(4,1fr)}
 .home .trio-s5{grid-template-columns:repeat(6,1fr)}.home .trio-s5 .trio-item{grid-column:span 2}.home .trio-s5 .trio-item:nth-last-child(-n+2){grid-column:span 3;flex-direction:row;align-items:stretch}
 .home .trio-s5 .trio-item:nth-last-child(-n+2) .trio-media{flex:0 0 50%;border-radius:0}
