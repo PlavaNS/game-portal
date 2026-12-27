@@ -57,6 +57,12 @@ for (const [url, h] of live) {
   // English labels left on translated pages
   if (/^\/(es|pt|de|fr|zh)\//.test(url)) for (const en of ['Our game', 'Random game', 'or browse the most played games']) if (text.includes(` ${en} `)) add('English label on a translated page', url, en);
 }
+// a developer who uploads a new itch.io build gets a new embed number, the old one turns 404 and the game drops off the site
+// (27.12.2026: 3 games): take the new number from the html/<number> on the game's itch page
+const ROOT = path.join(DIST, '..');
+const embeds = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/embed-status.json'), 'utf8'));
+for (const g of JSON.parse(fs.readFileSync(path.join(ROOT, 'data/community-games.json'), 'utf8')))
+  if (!g.hidden && !g.external && /itch\.io/.test(g.embed) && /HTTP 40[4]|HTTP 410/.test(embeds[g.slug]?.reason || '')) add('itch game off the site, embed number changed', g.slug, g.embed);
 for (const [t, u] of titles) if (u.length > 1) add('same title on several pages', u[0], `${t} (${u.length})`);
 
 console.log(`Audit: ${live.length} live pages, ${moved.size} moved, ${problems.size} problems`);
