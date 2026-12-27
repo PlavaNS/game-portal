@@ -47,6 +47,16 @@ for (const [url, h] of live) {
     if (!fs.existsSync(path.join(DIST, m[1]))) add('missing file', url, m[1]);
   if (/\bundefined\b|\{\{[A-Z]+\}\}|\bNaN\b/.test(h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' '))) add('undefined or unfilled text', url, '-');
 }
+// the number of indie games we state must be the number we list (27.12.2026: 281 stated, 247 listed)
+const listed = ((live.find(([u]) => u === '/indie-games/') || [])[1]?.match(/<article class="il-/g) || []).length;
+if (!listed) add('indie games list is empty or its markup changed', '/indie-games/', '-');
+for (const [url, h] of live) {
+  const text = h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  if (/^\/($|submit-game|developers|featured|indie-games|about|faq)/.test(url))
+    for (const m of text.matchAll(/\b([\d,]+) indie games\b/gi)) if (Number(m[1].replace(/,/g, '')) !== listed) add('indie game count differs from the list', url, `${m[0]} stated, ${listed} listed`);
+  // English labels left on translated pages
+  if (/^\/(es|pt|de|fr|zh)\//.test(url)) for (const en of ['Our game', 'Random game', 'or browse the most played games']) if (text.includes(` ${en} `)) add('English label on a translated page', url, en);
+}
 for (const [t, u] of titles) if (u.length > 1) add('same title on several pages', u[0], `${t} (${u.length})`);
 
 console.log(`Audit: ${live.length} live pages, ${moved.size} moved, ${problems.size} problems`);
