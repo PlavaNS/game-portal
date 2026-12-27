@@ -1509,3 +1509,11 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 .grid>.ad{grid-column:1/-1;margin:6px 0}
 .grid:has(>.ad){grid-auto-flow:row dense}
 .page-h+.ad,.text .ad{margin:16px auto 20px}
+/* guide articles: our own illustrations and game cards inside the text (27.12.2026) */
+.text .art-fig{margin:18px 0 20px}
+.text .art-fig img{width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg2)}
+.text .art-fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.text .art-games{margin:16px 0 8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.text .art-games a{text-decoration:none;color:inherit}
+.text .art-games .card span{opacity:1;transform:none}
+.text a.card,:root[data-theme=light] .text a.card{color:#fff;text-decoration:none}

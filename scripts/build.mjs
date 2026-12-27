@@ -2588,7 +2588,7 @@ write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page no
 // /sponsored-article/ was its own page for one hour (26.12.2026); Marko wanted it only on /featured/, so the old address forwards there
 if (FEATURED.article) { const to = ur('/featured/#sponsored-article'); write('sponsored-article/index.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Sponsored article | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(abs('/featured/'))}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(to)}">Sponsored article</a></p></body></html>`); }
 
-emitArticles({ ART: ARTICLES, all, topics, layout, write, addUrl, textPage, abs, ur, esc, gHref, tHref, cfg, adSlot, KID_TOPICS });
+emitArticles({ ART: ARTICLES, all, topics, layout, write, addUrl, textPage, abs, ur, esc, gHref, tHref, cfg, adSlot, KID_TOPICS, card });
 let SITEMAP_OFFERED = 0;
 // SITEMAP / ROBOTS / MANIFEST
 // one child sitemap per language (Google reads at most 50,000 URLs per file), listed from a sitemap index at the same /sitemap.xml
