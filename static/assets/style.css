@@ -1525,3 +1525,18 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 .text .art-games a{text-decoration:none;color:inherit}
 .text .art-games .card span{opacity:1;transform:none}
 .text a.card,:root[data-theme=light] .text a.card{color:#fff;text-decoration:none}
+
+/* Marko 27.12.2026: the whole black menu fits in one row, and the sponsored games show without scrolling on a laptop screen */
+@media (max-width:1360px){.top-nav{font-size:clamp(9.5px,calc((100vw - 24px)/100),13.5px);gap:0 .7em;padding-left:8px;padding-right:8px;letter-spacing:0}.top-nav a{letter-spacing:.005em}
+html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);gap:0 .6em}}
+@media (min-width:861px){
+.home .home-hero{margin:8px 0 10px;padding:14px 24px;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+.home .home-hero h1{font-size:clamp(24px,2.6vw,34px);margin:0 0 4px}
+.home .home-hero p{margin:0;font-size:14px}
+.home .home-hero .hero-cta{grid-column:2;grid-row:1/span 2;margin:0;flex-wrap:nowrap}
+.home .home-proof{margin-top:0;margin-bottom:0}
+.home .home-proof a{padding:6px 8px}
+.home .home-proof b{font-size:20px}
+.home .trio-spon{margin-top:0}
+.home .trio-spon .trio-head{margin:14px 0 0}
+.home .trio-spon .trio-head .banner{margin:0}}
