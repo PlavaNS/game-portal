@@ -455,6 +455,9 @@ const community = COMMUNITY_RAW.map(o => ({
   w: o.w || (o.orientation === 'portrait' ? 600 : 1280), h: o.h || (o.orientation === 'portrait' ? 1000 : 720), rawCat: o.category, tags: o.tags, studio: o.studio, studioUrl: o.studioUrl || null, added: o.added || '', devNote: o.devNote || null,
   // approvedOnly: the developer allows only the text and pictures they sent, so no guide, notes, FAQ or translations of ours
   approvedOnly: !!o.approvedOnly, status: o.status || null, orient: o.orientation || null,
+  // pageCover (FOCUSCo, 27.12.2026): the developer lets their cover show ONLY on the game's own page, unchanged.
+  // thumb is then our own text tile, so cards, news, search, og:image and studio pages never carry their art.
+  pageCover: o.pageCover || null,
   score: 0.5, r: { most: 0.5, hot: 0.5, best: 0.5, newest: -0.5 }, cats: { main: o.category, all: [o.category, ...(o.extraCats || [])] }, mobile: o.mobile !== false,
 }));
 // a partner feed sometimes carries the same game a developer sent us (Block Bloom, 19.12.2026): the developer's own copy wins
@@ -1148,7 +1151,7 @@ function emitContent() {
     <div class="stage">
       <img class="stage-bg" src="${esc(small(g.thumb))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
-        <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="256" height="192">
+        <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb))}" alt="${esc(g.title)}" width="256" height="192">
         <h1>${esc(g.title)}</h1>${g.community ? `
         <p class="indie-badge">🧑‍💻 ${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
         <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
