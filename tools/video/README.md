@@ -85,3 +85,6 @@ For puzzle games without a readable state, play by hand from screenshots while r
 Raw footage, VO and site clips go PC -> GitHub branch raw-<MMDD> (force push) -> container -> engine_clip.py.
 engine_clip.py episodes accept "cta" (pill text), e.g. "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM" for submit Shorts.
 YouTube comment box: type with document.execCommand('insertText') - a "/" typed as keys jumps to the search box.
+
+## Closing site shot (Marko 27.12, every Short)
+Make it with `python3 tools/video/site_shot.py <slug> <work_dir>`: the bar under the player (likes 0, game name) is hidden. No zero counters anywhere in a video.
