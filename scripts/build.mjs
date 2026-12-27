@@ -593,7 +593,7 @@ const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 // Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
 // smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages
 // of games whose developer limits how their page is used (ownerRules, e.g. FOCUSCo).
-const KID_TOPICS = new Set(['kids-games', 'preschool-and-learning-games', 'coloring-and-drawing-games']);
+const KID_TOPICS = new Set(['kids-games', 'preschool-and-learning-games']);
 const adSlot = kind => `<div class="ad ad-${kind}" data-ad="${kind}"></div>`;
 function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '', ads = false }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
