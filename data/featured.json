@@ -1,223 +1,223 @@
 {
-  "price": "$9",
-  "days": 7,
-  "maxActive": 5,
-  "promoRule": "Marko 19.12.2026 (final, replaces the 18.12 '50% of net' rule): every paid ad is USD 2 (about EUR 1.75; EUR 2 is fine for YT where the minimum step allows), cheapest model only (YouTube Promote goal = views; Google Ads Search, Maximize clicks, max CPC as low as still delivers (0.03 delivered nothing; ENVARA 0.08, check after 24 h and raise if still limited)), and every ad runs for the whole paid sponsorship period. Featured: YT boost on its Short = USD 2. Boost: YT boost on the Short + Google Ads Search = USD 4. Month: YT boost on each of the 2 Shorts + Google Ads Search USD 4 (one campaign, double budget) = USD 8. About 25% of the regular price, about 45% of net at Christmas prices (accepted until 06.01.2027 as investment in first sponsors). Ads account: Escape Room Novi Sad (Marko pays). Never stated on the site or in package texts. Log every ad in the sponsor's 'ads' list (channel, id, budget, currency, from, until, goal) and add results at report time - used for future stats and pricing.",
-  "paddleRejected": {
-    "on": "2026-12-14",
-    "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
-    "clientToken": "live_3e298c4da1db9266f86e8a8f1f9",
-    "priceId": "pri_01m9skz37cvgpnqk38drakq14p"
-  },
-  "active": [
+ "price": "$9",
+ "days": 7,
+ "maxActive": 5,
+ "promoRule": "Marko 19.12.2026 (final, replaces the 18.12 '50% of net' rule): every paid ad is USD 2 (about EUR 1.75; EUR 2 is fine for YT where the minimum step allows), cheapest model only (YouTube Promote goal = views; Google Ads Search, Maximize clicks, max CPC as low as still delivers (0.03 delivered nothing; ENVARA 0.08, check after 24 h and raise if still limited)), and every ad runs for the whole paid sponsorship period. Featured: YT boost on its Short = USD 2. Boost: YT boost on the Short + Google Ads Search = USD 4. Month: YT boost on each of the 2 Shorts + Google Ads Search USD 4 (one campaign, double budget) = USD 8. About 25% of the regular price, about 45% of net at Christmas prices (accepted until 06.01.2027 as investment in first sponsors). Ads account: Escape Room Novi Sad (Marko pays). Never stated on the site or in package texts. Log every ad in the sponsor's 'ads' list (channel, id, budget, currency, from, until, goal) and add results at report time - used for future stats and pricing.",
+ "paddleRejected": {
+  "on": "2026-12-14",
+  "reason": "Paddle declined ilovewebgames.com in domain review: they classify a sponsored homepage slot as 'Advertising and Marketing/Advertising Services', which their Acceptable Use Policy does not support. Checkout cannot be enabled on this domain. Credentials kept here so they can be moved back into 'paddle' if the appeal succeeds or the domain is approved later.",
+  "clientToken": "live_3e298c4da1db9266f86e8a8f1f9",
+  "priceId": "pri_01m9skz37cvgpnqk38drakq14p"
+ },
+ "active": [
+  {
+   "slug": "demon-realm-revival",
+   "from": "2026-12-26",
+   "until": "2027-01-25",
+   "package": "month",
+   "buyer": "Lee Hammer Time Games",
+   "paypalTx": "4M363027EW000673R",
+   "paid": "USD 19.00 (Month, Christmas price), 26.12.2026 15:31 UTC",
+   "report": "reports after 15 days (10.01.2027) and 30 days (25.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
+   "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists; embed: Wavedash was age-gated (sign-in); switched 27.12.2026 to their Playgama version (playgama.com/export with our clid) after signed-out + mobile test, buyer emailed; promo kept on its original schedule (buyer asked, 26.12)",
+   "ads": [
     {
-      "slug": "demon-realm-revival",
-      "from": "2026-12-26",
-      "until": "2027-01-25",
-      "package": "month",
-      "buyer": "Lee Hammer Time Games",
-      "paypalTx": "4M363027EW000673R",
-      "paid": "USD 19.00 (Month, Christmas price), 26.12.2026 15:31 UTC",
-      "report": "reports after 15 days (10.01.2027) and 30 days (25.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
-      "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists; embed: Wavedash was age-gated (sign-in); switched 27.12.2026 to their Playgama version (playgama.com/export with our clid) after signed-out + mobile test, buyer emailed; promo kept on its original schedule (buyer asked, 26.12)",
-      "ads": [
-        {
-          "channel": "google_ads_search",
-          "what": "/games/demon-realm-revival/",
-          "id": "24669112725",
-          "budget": 3.5,
-          "currency": "EUR",
-          "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
-          "from": "2026-12-27",
-          "until": "2027-01-25",
-          "note": "set up by Claude Desktop 27.12 (ENVARA campaign copy: own ad, ENVARA ad paused, RPG keywords); live, Eligible (Learning)"
-        }
-      ]
-    },
-    {
-      "slug": "shanhai-beast-tamer",
-      "from": "2026-12-27",
-      "until": "2027-01-26",
-      "package": "month",
-      "buyer": "Lee Hammer Time Games",
-      "paid": "USD 19.00 (Month, Christmas price), 26.12.2026 16:43",
-      "start": "paid 26.12 but the Wavedash embed needed a sign-in; full 30 days start 27.12.2026, the day the Playgama embed went live and played for guests (agreed with the buyer)",
-      "report": "reports after 15 days (11.01.2027) and 30 days (26.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
-      "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists",
-      "ads": [
-        {
-          "channel": "google_ads_search",
-          "what": "/games/shanhai-beast-tamer/",
-          "id": "24669139152",
-          "budget": 3.5,
-          "currency": "EUR",
-          "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
-          "from": "2026-12-27",
-          "until": "2027-01-26",
-          "status": "enabled 27.12.2026 after Marko's yes (Eligible, Learning)"
-        },
-        {
-          "channel": "youtube_promote",
-          "what": "Short https://youtube.com/shorts/MHPHecMlMLQ",
-          "budget": 2.0,
-          "currency": "EUR",
-          "goal": "video views",
-          "from": "2026-12-27",
-          "until": "2027-01-26",
-          "status": "submitted 27.12.2026 14:05 after Marko's yes, YouTube review pending"
-        }
-      ]
-    },
-    {
-      "slug": "envara",
-      "from": "2026-12-19",
-      "until": "2027-01-18",
-      "package": "month",
-      "buyer": "Kamil Przychodzki",
-      "paypalTx": "6DS00677WM733033C",
-      "paid": "USD 19.00 (Month, Christmas price)",
-      "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves",
-      "ads": [
-        {
-          "channel": "youtube_promote",
-          "what": "Short 1 kOb9Xj9fhfY",
-          "id": "24652500872",
-          "budget": 2.0,
-          "currency": "EUR",
-          "goal": "views",
-          "from": "2026-12-19",
-          "until": "2027-01-18"
-        },
-        {
-          "channel": "youtube_promote",
-          "what": "Short 2 h-u6SHGfVCY",
-          "id": "24653014229",
-          "budget": 2.0,
-          "currency": "EUR",
-          "goal": "views",
-          "from": "2026-12-19",
-          "until": "2027-01-18",
-          "note": "set up when the Short goes public 19.12 18:00",
-          "status": "submitted 19.12.2026 18:19, under YouTube review"
-        },
-        {
-          "channel": "google_ads_search",
-          "what": "/games/envara/",
-          "id": "24652655273",
-          "budget": 3.5,
-          "currency": "EUR",
-          "goal": "clicks, max CPC 0.08 (19.12: 0.03 gave 0 impressions)",
-          "from": "2026-12-19",
-          "until": "2027-01-18",
-          "note": "22.12: 17 broader keywords added so the whole 3.50 gets spent; max CPC unchanged 0.08"
-        }
-      ],
-      "adsTotal": "EUR 7.50 (about USD 8)"
-    },
-    {
-      "slug": "vela-mundi",
-      "from": "2026-12-18",
-      "until": "2026-12-25",
-      "buyer": "Jeremy Gaudin",
-      "paypalTx": "6XR41231GG3886620",
-      "short": "https://youtube.com/shorts/fx6jSF5ftaI",
-      "paidPromo": "Marko 18.12: YT Promote EUR 0.85 total (views, 18-21 Dec, ID/PH/IQ/UA) + Google Ads Search campaign 24643907717 EUR 0.85 total, max CPC 0.05, to /games/vela-mundi/; both on Ads account Escape Room Novi Sad",
-      "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves",
-      "ads": [
-        {
-          "channel": "youtube_promote",
-          "what": "Short fx6jSF5ftaI",
-          "budget": 0.85,
-          "currency": "EUR",
-          "goal": "views",
-          "from": "2026-12-18",
-          "until": "2026-12-21"
-        },
-        {
-          "channel": "google_ads_search",
-          "what": "/games/vela-mundi/",
-          "id": "24643907717",
-          "budget": 0.93,
-          "currency": "EUR",
-          "goal": "clicks, max CPC 0.08 (Marko: 0.15 too expensive; 0.05 was \"Limited by bid strategy\", 22 impressions, 1 click, EUR 0.01 in 1.5 days)",
-          "from": "2026-12-18",
-          "until": "2026-12-25",
-          "note": "22.12: +0.08 moved from the ended Short promo (spent 0.77 of 0.85). Marko 22.12: the whole ad budget must be spent."
-        }
-      ]
+     "channel": "google_ads_search",
+     "what": "/games/demon-realm-revival/",
+     "id": "24669112725",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
+     "from": "2026-12-27",
+     "until": "2027-01-25",
+     "note": "set up by Claude Desktop 27.12 (ENVARA campaign copy: own ad, ENVARA ad paused, RPG keywords); live, Eligible (Learning)"
     }
-  ],
-  "promo": {
-    "label": "Christmas offer",
-    "price": "$4.50",
-    "until": "2027-01-06"
+   ]
   },
-  "paypal": {
-    "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
-    "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
-    "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
-  },
-  "packages": [
+  {
+   "slug": "shanhai-beast-tamer",
+   "from": "2026-12-27",
+   "until": "2027-01-26",
+   "package": "month",
+   "buyer": "Lee Hammer Time Games",
+   "paid": "USD 19.00 (Month, Christmas price), 26.12.2026 16:43",
+   "start": "paid 26.12 but the Wavedash embed needed a sign-in; full 30 days start 27.12.2026, the day the Playgama embed went live and played for guests (agreed with the buyer)",
+   "report": "reports after 15 days (11.01.2027) and 30 days (26.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
+   "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists",
+   "ads": [
     {
-      "id": "featured",
-      "name": "Featured",
-      "price": "$9",
-      "promoPrice": "$4.50",
-      "days": 7,
-      "items": [
-        "7 days in the Sponsored row on our homepage",
-        "A YouTube Short of your game on our channel",
-        "A 2×2 tile (the size of 4 games) on page one of All games and your categories",
-        "3 posts about your game on our X account: at the start, the middle and near the end of your week"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2",
-      "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA"
+     "channel": "google_ads_search",
+     "what": "/games/shanhai-beast-tamer/",
+     "id": "24669139152",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
+     "from": "2026-12-27",
+     "until": "2027-01-26",
+     "status": "enabled 27.12.2026 after Marko's yes (Eligible, Learning)"
     },
     {
-      "id": "boost",
-      "name": "Boost",
-      "price": "$15",
-      "promoPrice": "$9",
-      "days": 7,
-      "tag": "Most reach",
-      "items": [
-        "Everything in Featured",
-        "A 4th X post that shares your YouTube Short",
-        "We promote your Short on YouTube",
-        "A search ad that sends players to your game page",
-        "A report with the numbers when it ends"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/NQAA452ULYYAQ",
-      "promoLink": "https://www.paypal.com/ncp/payment/B4JTCTN75S9L6"
-    },
-    {
-      "id": "month",
-      "name": "Month",
-      "price": "$29",
-      "promoPrice": "$19",
-      "days": 30,
-      "items": [
-        "30 days in the Sponsored row",
-        "30 days as a 2×2 tile (the size of 4 games) in All games and your categories",
-        "2 YouTube Shorts of your game, both promoted",
-        "1 to 2 posts a week on X, each with a different clip or detail from your game",
-        "Reports after 15 and 30 days"
-      ],
-      "regularLink": "https://www.paypal.com/ncp/payment/Y9NQAJVK7VJYU",
-      "promoLink": "https://www.paypal.com/ncp/payment/CSP6J3V2MRQXW"
+     "channel": "youtube_promote",
+     "what": "Short https://youtube.com/shorts/MHPHecMlMLQ",
+     "budget": 2.0,
+     "currency": "EUR",
+     "goal": "video views",
+     "from": "2026-12-27",
+     "until": "2027-01-26",
+     "status": "submitted 27.12.2026 14:05 after Marko's yes, YouTube review pending"
     }
-  ],
-  "article": {
-    "note": "Marko 26.12.2026 ('Dodaj na sajt'): sponsored article for any business with a games-related topic. Price agreed by email, paid after publication; no PayPal button. Never write 'dofollow' or 'links for ranking' on the site.",
-    "name": "Sponsored article",
-    "price": "$100",
-    "items": [
-      "One article in our Game guides section, on a topic that fits games",
-      "One link to your site, marked rel=\"sponsored\"",
-      "The article is clearly labelled Sponsored",
-      "We read and approve the text before it goes live",
-      "It stays up for good",
-      "You pay after it is published"
-    ]
+   ]
+  },
+  {
+   "slug": "envara",
+   "from": "2026-12-19",
+   "until": "2027-01-18",
+   "package": "month",
+   "buyer": "Kamil Przychodzki",
+   "paypalTx": "6DS00677WM733033C",
+   "paid": "USD 19.00 (Month, Christmas price)",
+   "report": "after the slot ends: draft the numbers report and send it to Marko for review FIRST; only email the buyer after Marko approves",
+   "ads": [
+    {
+     "channel": "youtube_promote",
+     "what": "Short 1 kOb9Xj9fhfY",
+     "id": "24652500872",
+     "budget": 2.0,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-19",
+     "until": "2027-01-18"
+    },
+    {
+     "channel": "youtube_promote",
+     "what": "Short 2 h-u6SHGfVCY",
+     "id": "24653014229",
+     "budget": 2.0,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-19",
+     "until": "2027-01-18",
+     "note": "set up when the Short goes public 19.12 18:00",
+     "status": "submitted 19.12.2026 18:19, under YouTube review"
+    },
+    {
+     "channel": "google_ads_search",
+     "what": "/games/envara/",
+     "id": "24652655273",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (19.12: 0.03 gave 0 impressions)",
+     "from": "2026-12-19",
+     "until": "2027-01-18",
+     "note": "22.12: 17 broader keywords added so the whole 3.50 gets spent; max CPC unchanged 0.08"
+    }
+   ],
+   "adsTotal": "EUR 7.50 (about USD 8)"
+  },
+  {
+   "slug": "vela-mundi",
+   "from": "2026-12-18",
+   "until": "2026-12-25",
+   "buyer": "Jeremy Gaudin",
+   "paypalTx": "6XR41231GG3886620",
+   "short": "https://youtube.com/shorts/fx6jSF5ftaI",
+   "paidPromo": "Marko 18.12: YT Promote EUR 0.85 total (views, 18-21 Dec, ID/PH/IQ/UA) + Google Ads Search campaign 24643907717 EUR 0.85 total, max CPC 0.05, to /games/vela-mundi/; both on Ads account Escape Room Novi Sad",
+   "report": "after the slot ends: draft the numbers report (paid vs organic views/clicks/plays) and send it to Marko for review FIRST; only email Jeremy after Marko approves",
+   "ads": [
+    {
+     "channel": "youtube_promote",
+     "what": "Short fx6jSF5ftaI",
+     "budget": 0.85,
+     "currency": "EUR",
+     "goal": "views",
+     "from": "2026-12-18",
+     "until": "2026-12-21"
+    },
+    {
+     "channel": "google_ads_search",
+     "what": "/games/vela-mundi/",
+     "id": "24643907717",
+     "budget": 0.93,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (Marko: 0.15 too expensive; 0.05 was \"Limited by bid strategy\", 22 impressions, 1 click, EUR 0.01 in 1.5 days)",
+     "from": "2026-12-18",
+     "until": "2026-12-25",
+     "note": "22.12: +0.08 moved from the ended Short promo (spent 0.77 of 0.85). Marko 22.12: the whole ad budget must be spent."
+    }
+   ]
   }
+ ],
+ "promo": {
+  "label": "Christmas offer",
+  "price": "$4.50",
+  "until": "2027-01-06"
+ },
+ "paypal": {
+  "account": "contact@ilovewebgames.com (PayPal Business, Serbia, opened 2026-12-14)",
+  "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA",
+  "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2"
+ },
+ "packages": [
+  {
+   "id": "featured",
+   "name": "Featured",
+   "price": "$9",
+   "promoPrice": "$4.50",
+   "days": 7,
+   "items": [
+    "7 days in the Sponsored row on our homepage",
+    "A YouTube Short of your game on our channel",
+    "A 2×2 tile (the size of 4 games) on page one of All games and your categories",
+    "3 posts about your game on our X account: at the start, the middle and near the end of your week"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/CWBDHASXG2TL2",
+   "promoLink": "https://www.paypal.com/ncp/payment/SFCR25S2CT5VA"
+  },
+  {
+   "id": "boost",
+   "name": "Boost",
+   "price": "$15",
+   "promoPrice": "$9",
+   "days": 7,
+   "tag": "Most reach",
+   "items": [
+    "Everything in Featured",
+    "A 4th X post that shares your YouTube Short",
+    "We promote your Short on YouTube",
+    "A search ad that sends players to your game page",
+    "A report with the numbers when it ends"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/NQAA452ULYYAQ",
+   "promoLink": "https://www.paypal.com/ncp/payment/B4JTCTN75S9L6"
+  },
+  {
+   "id": "month",
+   "name": "Month",
+   "price": "$29",
+   "promoPrice": "$19",
+   "days": 30,
+   "items": [
+    "30 days in the Sponsored row",
+    "30 days as a 2×2 tile (the size of 4 games) in All games and your categories",
+    "2 YouTube Shorts of your game, both promoted",
+    "1 to 2 posts a week on X, each with a different clip or detail from your game",
+    "Reports after 15 and 30 days"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/Y9NQAJVK7VJYU",
+   "promoLink": "https://www.paypal.com/ncp/payment/CSP6J3V2MRQXW"
+  }
+ ],
+ "article": {
+  "note": "Marko 26.12.2026 ('Dodaj na sajt'): sponsored article for any business with a games-related topic. Price agreed by email, paid after publication; no PayPal button. Never write 'dofollow' or 'links for ranking' on the site.",
+  "name": "Sponsored article",
+  "price": "$100",
+  "items": [
+   "One article in our Game guides section, on a topic that fits games",
+   "One link to your site, marked rel=\"sponsored\"",
+   "The article is clearly labelled Sponsored",
+   "We read and approve the text before it goes live",
+   "It stays up for good",
+   "You pay after it is published"
+  ]
+ }
 }
