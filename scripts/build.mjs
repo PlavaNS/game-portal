@@ -1063,6 +1063,7 @@ function emitContent() {
   for (const t of topics) for (const g of t.list) if (!topicOf.has(g.id)) topicOf.set(g.id, t);
   // every collection a game belongs to (not just the first), and tag -> collection, for internal links
   const topicsOf = new Map();
+  const isKid = g => g.cats.all.includes('kids') || (topicsOf.get(g.id) || []).some(t => KID_TOPICS.has(t.slug));
   for (const t of topics) for (const g of t.list) { const a = topicsOf.get(g.id); if (a) { if (a.length < 3) a.push(t); } else topicsOf.set(g.id, [t]); }
   const tagTopics = topics.filter(t => t.match).map(t => ({ t, re: new RegExp('(^|[^a-z0-9])(' + t.match + ')(?=$|[^a-z0-9])', 'i') }));
   // guides may carry one in-text link written as [[collection-slug|natural anchor words]]: a link when that collection page
@@ -1144,7 +1145,7 @@ function emitContent() {
     const longName = LANG !== 'en' && g.title.length > 45;
     const pageTitle = SEO && SEO.title ? `${SEO.title} | ${cfg.name}` : longName ? `${g.title.slice(0, 61 - longTail.length).replace(/\s+\S*$/, '').replace(/[\s:,&–—-]+$/, '')}… — ${longTail}` : GD ? `${g.title} — ${tr('Play Free Online, Tips & FAQ')} | ${cfg.name}` : `${g.title} — ${tr('Play Online for Free')} | ${cfg.name}`;
     const tps = (topicsOf.get(g.id) || []).filter(t => catOK('topic:' + t.slug));
-    const gAds = !g.noAds && !g.cats.all.includes('kids') && !(topicsOf.get(g.id) || []).some(t => KID_TOPICS.has(t.slug));
+    const gAds = !g.noAds && !isKid(g);
     // One chip per page: a topic folded into a category (e.g. "Games for Kids" → /c/kids/) or a tag
     // pointing at a page already linked (tag "3D" → /c/3d/) would repeat that chip, so it is left out.
     const hrefSeen = new Set();
@@ -1155,6 +1156,7 @@ function emitContent() {
       if (tt && catOK('topic:' + tt.slug) && !tagSeen.has(tt.slug)) { tagSeen.add(tt.slug); return chipOnce(tHref(tt.slug), t, 'chip ghost'); }
       return `<span class="chip ghost">${esc(t)}</span>`; }).join('');
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <a href="${cHref(main.slug)}">${esc((catTr(main.slug) || {}).h1 || main.h1)}</a> › <span>${esc(g.title)}</span></nav>
+  ${gAds ? `<div class="ad ad-rail" data-ad="rail"></div><div class="ad ad-top" data-ad="lead" data-dev="d"></div>` : ''}
   <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
     <div class="stage">
       <img class="stage-bg" src="${esc(small(g.thumb))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
@@ -1168,6 +1170,7 @@ function emitContent() {
     <div class="bar">
       <strong>${esc(g.title)}</strong>
       <span class="spacer"></span>
+      <button class="btn rnd-btn" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" title="${esc(tr('Random game'))}"><span aria-hidden="true">\u{1F3B2}</span> <span class="rnd-l">${esc(tr('Random game'))}</span></button>
       <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><span aria-hidden="true">👍</span> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><span aria-hidden="true">👎</span> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
       <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Favorite'))}">♡</button>
       <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}">↗</button>
@@ -1179,7 +1182,7 @@ function emitContent() {
     <div class="rate-ask"><span class="rate-q">${esc(tr('Did you enjoy this game?'))}</span>
       <button class="btn ghost up" type="button" data-up>👍 ${esc(tr('Yes'))} <b>${(VOTES[g.slug] || {}).up || 0}</b></button>
       <button class="btn ghost down" type="button" data-down>👎 ${esc(tr('No'))} <b>${(VOTES[g.slug] || {}).down || 0}</b></button></div>
-  </section>${gAds ? adSlot('lead') : ''}
+  </section>${gAds ? `<div class="ad ad-lead" data-ad="lead" data-dev="m"></div>` : ''}
   <section class="play-next"><h2>▶ ${esc(tr('Play next'))}</h2><div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
   <div class="game-cols">
     <article class="about">
@@ -1261,7 +1264,7 @@ function emitContent() {
   }
 
   // SEARCH
-  if (LANG === 'en') write('search.json', JSON.stringify(all.map(g => [g.slug, g.title, g.thumb, g.cats.main, g.tags.slice(0, 6).join(' '), g.studio || ''])));
+  if (LANG === 'en') write('search.json', JSON.stringify(all.map(g => [g.slug, g.title, g.thumb, g.cats.main, g.tags.slice(0, 6).join(' '), g.studio || '', isKid(g) ? 1 : 0])));
   write('search/index.html', layout({
     title: `${tr('Search Games')} | ${cfg.name}`, desc: `${tr('Search')} ${all.length} ${tr('free online games.')}`, canonical: abs('/search/'), noindex: true,
     body: `<header class="page-h"><h1>${esc(tr('Search games'))}</h1></header><form class="search big" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="Type a game name or genre…" aria-label="Search" data-search-input autofocus></form><p class="muted" data-search-count></p><div class="grid" data-search-results></div>`,

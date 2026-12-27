@@ -1497,3 +1497,9 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 .ad:empty{display:none}
 .ad-side{margin:0 0 16px}
 .ad-native{display:block;margin:22px 0}
+
+.ad-top{margin:0 auto 24px}
+.ad-rail{display:none}
+@media (min-width:1900px){main{position:relative}.ad-rail:not(:empty){display:block;position:absolute;top:56px;right:-180px;width:160px;margin:0}}
+.rnd-btn{padding:7px 12px;font-size:13px;white-space:nowrap}
+@media (max-width:560px){.rnd-btn .rnd-l{display:none}.rnd-btn{padding:7px 10px}}
