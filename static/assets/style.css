@@ -1503,3 +1503,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 @media (min-width:1900px){main{position:relative}.ad-rail:not(:empty){display:block;position:absolute;top:56px;right:-180px;width:160px;margin:0}}
 .rnd-btn{padding:7px 12px;font-size:13px;white-space:nowrap}
 @media (max-width:560px){.rnd-btn .rnd-l{display:none}.rnd-btn{padding:7px 10px}}
+
+.rnd .ad-box{margin:16px auto 0}
+@media (min-width:900px){.rnd:has(.ad-box:not(:empty)){display:flex;gap:20px;align-items:stretch}.rnd:has(.ad-box:not(:empty)) .rnd-in{flex:1;justify-content:center}.rnd .ad-box{margin:0;flex:0 0 300px}}

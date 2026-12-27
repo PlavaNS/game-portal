@@ -946,6 +946,7 @@ function emitContent() {
 
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
+  ${adSlot('lead')}
   ${bnOwn}
   <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
@@ -968,7 +969,7 @@ function emitContent() {
   ${news}
   <section class="rnd" id="rnd"><div class="rnd-in"><b>\u{1F3B2} ${esc(tr('Play a random game'))}</b>
     <p>${esc(tr('Not sure what to play? Let us pick one for you.'))}</p>
-    <button class="btn big" type="button" data-random>\u{1F500} ${esc(tr('Hit the button'))}</button></div></section>
+    <button class="btn big" type="button" data-random>\u{1F500} ${esc(tr('Hit the button'))}</button></div>${adSlot('box')}</section>
   ${duos}
   ${(() => { const indie = all.filter(g => g.community).slice().sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 12);
     return indie.length ? `<section class="row indie-row"><div class="row-h"><h2>🧑‍💻 ${esc(tr('New from indie developers'))}</h2><a class="btn sg-cta" href="${ur('/submit-game/')}">📤 ${esc(tr('Made a game? Submit it free'))}</a></div><p class="indie-note">${esc(tr('Games sent to us by independent developers. Every one is played and checked by a real person.'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))} ›</a></p><div class="grid">${indie.map(g => card(g)).join('')}</div></section>` : ''; })()}

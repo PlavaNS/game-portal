@@ -79,6 +79,8 @@
       if (rail && matchMedia('(min-width: 1900px)').matches) await banner(rail, AD_BANNER.rail);
       const side = $('[data-ad="side"]'); // the empty slot is display:none, so ask whether its sidebar shows
       if (side && matchMedia('(min-width: 1100px)').matches && side.parentElement.offsetParent) await banner(side, AD_BANNER.side);
+      const box = $('[data-ad="box"]'); // homepage: 300x250 beside Play a random game
+      if (box) await banner(box, AD_BANNER.side);
       const nat = $('[data-ad="native"]');
       if (nat) {
         nat.innerHTML = `<div id="container-${AD_NATIVE}"></div>`;
