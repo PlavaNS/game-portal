@@ -20,7 +20,19 @@
    "paid": "USD 19.00 (Month, Christmas price), 26.12.2026 15:31 UTC",
    "report": "reports after 15 days (10.01.2027) and 30 days (25.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
    "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists; embed: Wavedash was age-gated (sign-in); switched 27.12.2026 to their Playgama version (playgama.com/export with our clid) after signed-out + mobile test, buyer emailed; promo kept on its original schedule (buyer asked, 26.12)",
-   "ads": []
+   "ads": [
+    {
+     "channel": "google_ads_search",
+     "what": "/games/demon-realm-revival/",
+     "id": "24669112725",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
+     "from": "2026-12-27",
+     "until": "2027-01-25",
+     "note": "set up by Claude Desktop 27.12 (ENVARA campaign copy: own ad, ENVARA ad paused, RPG keywords); live, Eligible (Learning)"
+    }
+   ]
   },
   {
    "slug": "shanhai-beast-tamer",
@@ -32,7 +44,19 @@
    "start": "paid 26.12 but the Wavedash embed needed a sign-in; full 30 days start 27.12.2026, the day the Playgama embed went live and played for guests (agreed with the buyer)",
    "report": "reports after 15 days (11.01.2027) and 30 days (26.01.2027): draft the numbers and send to Marko for review FIRST; only email the buyer after Marko approves",
    "todo": "2 YouTube Shorts (Marko sees each video before it goes up), YT promote on each Short + Google Ads Search per the Month ad rule, X posts once the X account exists",
-   "ads": []
+   "ads": [
+    {
+     "channel": "google_ads_search",
+     "what": "/games/shanhai-beast-tamer/",
+     "id": "24669139152",
+     "budget": 3.5,
+     "currency": "EUR",
+     "goal": "clicks, max CPC 0.08 (copied from ENVARA)",
+     "from": "2026-12-27",
+     "until": "2027-01-26",
+     "status": "prepared 27.12, PAUSED: own ad (under review) + 15 monster-tamer keywords; ENVARA ad and keywords paused; waits for Marko's yes to enable"
+    }
+   ]
   },
   {
    "slug": "envara",
