@@ -774,7 +774,7 @@ const small = (u, hero = false) => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
-const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill">👍 ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">👍 TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -979,7 +979,7 @@ function emitContent() {
       // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
       ...all.filter(g => !g.own && !isTopRated(g) && VOTES[g.slug] && VOTES[g.slug].up > 0 && !VOTES[g.slug].down).sort((a, b) => VOTES[b.slug].up - VOTES[a.slug].up)
     ].slice(0, 24); // Marko 26.12.2026 ("stavi isto u 3 reda", then "ali ne velike kartice"): small game cards, 3 rows of 8 on a wide screen.
-    return tr8.length >= 4 ? `<section class="row top-rated"><div class="row-h"><h2>${esc('👍 ' + tr('Top rated by players'))}</h2></div><div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
+    return tr8.length >= 4 ? `<section class="row top-rated">${banner('bn-top', u('/popular/'), tr('Top rated by players'), tr('The games our players liked the most'), [])}<div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${news}
