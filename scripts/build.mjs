@@ -1277,7 +1277,7 @@ function emitContent() {
     write(`embed/${g.slug}/index.html`, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(abs(`/games/${g.slug}/`))}"><title>${esc(g.title)} | ${esc(cfg.name)}</title>
 <style>html,body{margin:0;height:100%;background:#0f1020;font-family:system-ui,Arial,sans-serif}body{display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block}.b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1020;color:#c9cbe0;font-size:13px}.b a{color:#fff;text-decoration:none;font-weight:700}.b a span{color:#ff5c8a}.b .m{color:#ffd23f;font-weight:700}</style></head>
-<body><iframe src="${esc(src)}" allow="fullscreen; autoplay; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>
+<body><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation allow-downloads allow-storage-access-by-user-activation" src="${esc(src)}" allow="fullscreen; autoplay; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>
 <div class="b"><a href="${esc(abs(`/games/${g.slug}/`))}?utm_source=embed" target="_blank" rel="noopener">${esc(g.title)}</a><a class="m" href="${esc(abs('/'))}?utm_source=embed" target="_blank" rel="noopener">More free games at <span>♥</span> I Love Web Games ›</a></div></body></html>
 `);
   }

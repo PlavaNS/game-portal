@@ -167,6 +167,8 @@
       // delayed the first paint after Play now.
       afterPaint(() => { f.src = p.dataset.src; });
       f.title = info.title;
+      // a third-party game must not be able to send the whole page somewhere else (no allow-top-navigation)
+      f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation allow-downloads allow-storage-access-by-user-activation');
       f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write';
       f.allowFullscreen = true;
       // indie games are often whole web pages taller than a phone screen: let those scroll (iOS hides buttons otherwise)
