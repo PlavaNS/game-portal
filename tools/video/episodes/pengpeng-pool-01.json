@@ -1,0 +1,138 @@
+{
+ "game": "Pengpeng Pool",
+ "studio": "Pengpeng Pool",
+ "vo": "vo_pengpeng-pool",
+ "sources": {
+  "g": {
+   "file": "pool_a.mp4",
+   "crop": [
+    98,
+    180,
+    820,
+    500
+   ]
+  },
+  "site": {
+   "file": "site_pengpeng-pool.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "One shot, one goal. Can you clear all twelve?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 120.2,
+     "crop": [
+      200,
+      330,
+      330,
+      315
+     ]
+    },
+    {
+     "src": "g",
+     "at": 121.0,
+     "crop": [
+      90,
+      200,
+      560,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Pengpeng Pool is a billiards puzzle in your browser.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 145.5
+    },
+    {
+     "src": "g",
+     "at": 53.0,
+     "crop": [
+      90,
+      200,
+      560,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Set the angle, the power and the spin.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 160.3,
+     "crop": [
+      930,
+      170,
+      390,
+      510
+     ]
+    },
+    {
+     "src": "g",
+     "at": 164.8,
+     "crop": [
+      930,
+      170,
+      390,
+      510
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Bank shots, cuts and combos, each graded up to three stars.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 187.0,
+     "crop": [
+      300,
+      190,
+      560,
+      500
+     ]
+    },
+    {
+     "src": "g",
+     "at": 290.6
+    },
+    {
+     "src": "g",
+     "at": 191.6,
+     "crop": [
+      250,
+      200,
+      520,
+      470
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Pengpeng Pool. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  6.5,
+  8.0
+ ]
+}

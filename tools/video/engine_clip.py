@@ -31,7 +31,9 @@ def base_layer(ep):
     bl = sh.filter(ImageFilter.GaussianBlur(20)); im.paste(bl, (0, 0), bl.split()[3].point(lambda v: int(v * .35)))
     d.rounded_rectangle([FX - 5, FY - 5, FX + FW + 4, FY + FH + 4], radius=50, fill=GOLD)
     # game name + studio under the card, sponsored tag like on the site
-    d.text((W / 2, FY + FH + 250), ep["game"].upper(), font=font(64), fill=WHITE, anchor="ma")
+    nf = 64
+    while d.textlength(ep["game"].upper(), font=font(nf)) > W - 80 and nf > 36: nf -= 2   # long names stay inside the frame
+    d.text((W / 2, FY + FH + 250 + (64 - nf) // 2), ep["game"].upper(), font=font(nf), fill=WHITE, anchor="ma")
     d.text((W / 2, FY + FH + 330), "by " + ep["studio"], font=font(34), fill=(200, 205, 220), anchor="ma")
     if ep.get("sponsored"):
         t = "SPONSORED"; ff = font(26); tw = d.textlength(t, font=ff)

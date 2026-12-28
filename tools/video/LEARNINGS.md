@@ -20,6 +20,10 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-28 · Shanhai: Dragon of the Wilds / Pengpeng Pool / Belfry of Echoes (indie, clip style, 17-19 s)
+https://youtube.com/shorts/3-sAf2UKY3c (play), https://youtube.com/shorts/8PkndW4-vfs (play), https://youtube.com/shorts/63Zajv3EANU (submit). VHA skipped (Marko 27.12: save credits).
+Capture notes: Shanhai follows the real clock, so at night (Belgrade) the world turns dark after a few minutes: shoot the daylight first, in the first 2 minutes. Its Track button opens a paused bestiary menu (canvas freezes). Pengpeng Pool: the DOM shows the angle ("Fine aim") and Hint returns angle/power/spin; a hidden second context reads the hint, the recorded one plays it by clicking +/- and the power bar, so every table goes in one shot without the hint star penalty. Belfry of Echoes is all DOM: plain page recording (record_video) at 1000x1000 is smooth.
+
 ## 2026-12-25 · Full Tide (indie, play, clip style, 20 s) · https://youtube.com/shorts/BFxXJ13ISo4
 - Viral IQ 67 (niche avg 64), curiosity 83, retention 74, emotion 64, CTR potential 21 (weakest again).
 - Simulation with all 6 presets: retention +23%, Viral IQ +14, reach +26%; pattern interrupt at 6 s ~24% of the gain. Strategist: open on a crash/collision at 0:02, cut calm riding mid-clip.

@@ -1,0 +1,119 @@
+{
+ "game": "Belfry of Echoes",
+ "studio": "nhalves",
+ "vo": "vo_belfry-of-echoes",
+ "cta": "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM",
+ "sources": {
+  "g": {
+   "file": "be_a.mp4",
+   "crop": [
+    0,
+    40,
+    620,
+    620
+   ]
+  },
+  "site": {
+   "file": "site_belfry-of-echoes.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  },
+  "sub": {
+   "file": "site_submit.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    1000
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "The village bell cracked. Who climbs the tower?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 12.5,
+     "crop": [
+      230,
+      40,
+      520,
+      500
+     ]
+    },
+    {
+     "src": "g",
+     "at": 28.5,
+     "crop": [
+      0,
+      0,
+      1000,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Belfry of Echoes is an idle RPG by indie developer nhalves.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 66
+    },
+    {
+     "src": "g",
+     "at": 100
+    }
+   ]
+  },
+  {
+   "t": "Your heroes fight on their own. You tap to help.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 150
+    },
+    {
+     "src": "g",
+     "at": 189
+    }
+   ]
+  },
+  {
+   "t": "Floor ten. The Toad King.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 218.5
+    }
+   ]
+  },
+  {
+   "t": "nhalves sent it to us, and now anyone can play it.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "t": "Made a game too? Submit it free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "sub",
+     "at": 3.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  16,
+  17.5
+ ]
+}
