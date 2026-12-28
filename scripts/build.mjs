@@ -1798,7 +1798,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <h2>How a game gets on this site</h2>
 <div class="dev-hub">
 <div class="dev-tile" data-ico="\u{1F501}"><b>From our partners, every day</b><span>Most of the catalogue comes from Playgama, GameMonetize and GamePix. The list refreshes daily, family filters run on every game, and we write our own tips and FAQ for each page.</span></div>
-<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/submit-game/')}"><b>From developers, played by a person</b><span>Games sent through the submit form are checked to see that they run, embed and are family-friendly, and a person plays every one we publish. Copies of other people's characters, empty games and non-English games are turned down.</span></a>
+<a class="dev-tile" data-ico="\u{1F50E}" href="${ur('/submit-game/')}"><b>From developers, played by a person</b><span>Games sent through the submit form are checked to see that they run, embed and are family-friendly, and a person plays every one we publish. Copies of other people's characters, empty games, non-English games and games without a cover we may show on their card are turned down.</span></a>
 <div class="dev-tile" data-ico="\u{1F3C5}"><b>Credit where it belongs</b><span>Every accepted indie game gets its own page that names the developer and links back to them. We take no share of what the developer earns.</span></div>
 </div>
 <h2>What makes us different</h2>
@@ -1846,7 +1846,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-desc">Short description <b>*</b></label><textarea id="sg-desc" name="description" rows="4" maxlength="3000" required></textarea><small>2&ndash;3 sentences in English, as you would like them to appear on the game page.</small></div>
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
-<div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best.</small></div>
+<div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
 <div class="cc-mini" id="cc-mini" hidden></div>
 <script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
 function show(html){box.hidden=false;box.innerHTML=html;}
