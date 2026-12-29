@@ -1611,3 +1611,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .trio-item:not(.trio-spon):not(.trio-own) .trio-text .btn{background:#ffffff26!important;color:#fff!important;border:1px solid #ffffff55;backdrop-filter:blur(8px);text-shadow:none}
 .home .trio-item:not(.trio-spon):not(.trio-own) .trio-text .btn:hover{background:#ffffff40!important;border-color:#ffffff8c}
 .home .trio-item.trio-own .btn{background:linear-gradient(110deg,#c99328,#ffd872)!important;color:#231a02!important;border:0;text-shadow:none}
+/* the label stays on one line; on narrower screens the date is left out */
+.home .trio-item .trio-text .eyebrow{white-space:nowrap!important;flex-wrap:nowrap!important;border-radius:999px!important;overflow:hidden}
+@media (min-width:700px) and (max-width:1299px){.home .trio-item .trio-text .eyebrow time{display:none}}
