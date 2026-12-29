@@ -20,6 +20,10 @@ were re-tagged this way on 18.12.2026.
 
 Length: different every time; clip-style Shorts (approved 18.12.2026) up to 30 s, compose.py quick clips 8-12 s. Never the same template twice.
 
+## 2026-12-29 · Feral Pit / Sky Paws / Gem Getaway! (indie, clip style, 18-20 s)
+https://youtube.com/shorts/6T859bmkx4o (play), https://youtube.com/shorts/GsMJudao5sI (play), https://youtube.com/shorts/3pxMcdT19nM (submit). VHA skipped (Marko 27.12: save credits).
+Capture notes: ADAQ games (avadaq.com) draw on a transparent WebGL canvas. Sky Paws: the sky is CSS behind the canvas, so canvas capture gives a black sky; fixed with ffmpeg colorkey=0x000000:0.06:0.04 over a blue gradient (tools: sky.png in the episode dir). Gem Getaway: the gems/guard markers are on a second "overlay" canvas; record a composite canvas (drawImage scene + overlay each rAF) and inject getContext preserveDrawingBuffer:true with add_init_script, else the scene copies black. ADAQ Meridian (open world) is too heavy for Marko's PC: the GPU process crashed and Playwright hung on screenshot/close, skipped after 3 tries; an orphan headless Chrome keeps the GPU busy, kill its tree (only the --disable-field-trial-config parent we started). Feral Pit: Quick Fight canvas 1050x750 at ~25 real fps; fighters are small, crop ~420x400 around them.
+
 ## 2026-12-28 · Shanhai: Dragon of the Wilds / Pengpeng Pool / Belfry of Echoes (indie, clip style, 17-19 s)
 https://youtube.com/shorts/3-sAf2UKY3c (play), https://youtube.com/shorts/8PkndW4-vfs (play), https://youtube.com/shorts/63Zajv3EANU (submit). VHA skipped (Marko 27.12: save credits).
 Capture notes: Shanhai follows the real clock, so at night (Belgrade) the world turns dark after a few minutes: shoot the daylight first, in the first 2 minutes. Its Track button opens a paused bestiary menu (canvas freezes). Pengpeng Pool: the DOM shows the angle ("Fine aim") and Hint returns angle/power/spin; a hidden second context reads the hint, the recorded one plays it by clicking +/- and the power bar, so every table goes in one shot without the hint star penalty. Belfry of Echoes is all DOM: plain page recording (record_video) at 1000x1000 is smooth.

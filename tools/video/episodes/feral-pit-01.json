@@ -1,0 +1,143 @@
+{
+ "game": "Feral Pit",
+ "studio": "Black Wire Interactive",
+ "vo": "vo_feral-pit",
+ "sources": {
+  "g": {
+   "file": "fp_a.mp4",
+   "crop": [
+    330,
+    150,
+    450,
+    427
+   ]
+  },
+  "site": {
+   "file": "site_feral-pit.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "A raccoon against a rabbit. Who gets knocked out first?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 66.8,
+     "crop": [
+      400,
+      230,
+      300,
+      285
+     ]
+    },
+    {
+     "src": "g",
+     "at": 4.6,
+     "crop": [
+      300,
+      180,
+      500,
+      475
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Feral Pit is a beast fighting game by Black Wire Interactive.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 22.0
+    },
+    {
+     "src": "g",
+     "at": 93.8,
+     "crop": [
+      290,
+      100,
+      460,
+      437
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Chain your hits into combos.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 40.2,
+     "crop": [
+      330,
+      150,
+      430,
+      408
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Guard, kick, and save your Feral move for the right moment.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 103.0,
+     "crop": [
+      300,
+      200,
+      420,
+      400
+     ]
+    },
+    {
+     "src": "g",
+     "at": 136.6,
+     "crop": [
+      280,
+      190,
+      420,
+      400
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Fifteen beasts, eighteen arenas, one clock.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 160.0,
+     "crop": [
+      330,
+      160,
+      420,
+      400
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Feral Pit. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  18
+ ]
+}

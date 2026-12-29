@@ -1,0 +1,118 @@
+{
+ "game": "Gem Getaway!",
+ "studio": "ADAQ Games",
+ "vo": "vo_gem-getaway",
+ "cta": "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM",
+ "sources": {
+  "g": {
+   "file": "gg_c.mp4",
+   "crop": [
+    400,
+    196,
+    640,
+    607
+   ]
+  },
+  "site": {
+   "file": "site_gem-getaway.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  },
+  "sub": {
+   "file": "site_submit.mp4",
+   "crop": [
+    0,
+    0,
+    1054,
+    1000
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Six gems. One guard. Ninety seconds.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 50.0,
+     "crop": [
+      520,
+      320,
+      380,
+      360
+     ]
+    },
+    {
+     "src": "g",
+     "at": 12.0
+    }
+   ]
+  },
+  {
+   "t": "In Gem Getaway, you play a raccoon thief on Sunny Pier.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 26.0
+    },
+    {
+     "src": "g",
+     "at": 58.0,
+     "crop": [
+      200,
+      0,
+      1054,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Grab the gems, and hide as an object when the guard comes close.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 72.0
+    },
+    {
+     "src": "g",
+     "at": 85.0
+    },
+    {
+     "src": "g",
+     "at": 36.5
+    }
+   ]
+  },
+  {
+   "t": "ADAQ Games sent it to us, and now anyone can play it.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "t": "Made a game too? Submit it free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "sub",
+     "at": 3.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  18
+ ]
+}

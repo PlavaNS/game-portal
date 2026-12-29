@@ -1,0 +1,129 @@
+{
+ "game": "Sky Paws",
+ "studio": "ADAQ Games",
+ "vo": "vo_sky-paws",
+ "sources": {
+  "g": {
+   "file": "sp_sky.mp4",
+   "crop": [
+    250,
+    150,
+    900,
+    854
+   ]
+  },
+  "site": {
+   "file": "site_sky-paws.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "A fox in goggles. Can it run all 501 metres?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 61.0,
+     "crop": [
+      480,
+      400,
+      460,
+      436
+     ]
+    },
+    {
+     "src": "g",
+     "at": 53.0
+    }
+   ]
+  },
+  {
+   "t": "Sky Paws is a 3D runner across floating sky islands.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 4.0,
+     "crop": [
+      0,
+      0,
+      1054,
+      1000
+     ]
+    },
+    {
+     "src": "g",
+     "at": 36.0
+    }
+   ]
+  },
+  {
+   "t": "Steer, jump and duck past the crates.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 72.0
+    },
+    {
+     "src": "g",
+     "at": 124.5
+    }
+   ]
+  },
+  {
+   "t": "Grab the coins on the way.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 78.0
+    }
+   ]
+  },
+  {
+   "t": "Hot-air balloons, windmills and a lighthouse on every side.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 114.0,
+     "crop": [
+      0,
+      0,
+      1054,
+      1000
+     ]
+    },
+    {
+     "src": "g",
+     "at": 128.0,
+     "crop": [
+      346,
+      0,
+      1054,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sky Paws. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  18
+ ]
+}
