@@ -132,16 +132,20 @@
   const posters = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; posters.unobserve(e.target); } }), { rootMargin: '800px' });
   $$('video[data-poster]').forEach(v => posters.observe(v));
 
-  // Home cover: slides take turns; dots, swipe, pause while the pointer is on the buttons (Marko 29.12.2026).
-  const dots = $('.hh-dots');
-  const picks = $$('.hh-pick').filter(p => !(p.classList.contains('hh-desk') && matchMedia('(pointer: coarse)').matches));
-  if (picks.length) {
+  // Home top row, Prime Video layout: large cards, dots page through them (Marko 29.12.2026).
+  const track = $('.pv-track');
+  if (track) {
+    const dots = $('.pv-dots');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
     const wide = matchMedia('(min-width: 981px) and (hover: hover)').matches;
-    let at = 0, timer;
-    // a developer's YouTube video plays muted over the cover: desktop only, created when its slide first shows
+    const cards = () => $$('.pv-card', track).filter(c => c.offsetParent);
+    const per = () => Math.max(1, Math.round(track.clientWidth / cards()[0].offsetWidth));
+    const pages = () => Math.ceil(cards().length / per());
+    const page = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4 ? pages() - 1 : Math.round(track.scrollLeft / track.clientWidth);
+    const go = i => { const c = cards()[((i + pages()) % pages()) * per()]; track.scrollTo({ left: c.offsetLeft - cards()[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); };
+    // a developer's YouTube video plays muted over the cover: desktop only, created when its card is first seen
     const youtube = box => {
-      if (!box || box.querySelector('iframe') || calm || !wide) return;
+      if (box.querySelector('iframe') || calm || !wide) return;
       const from = +box.dataset.from, to = +box.dataset.to;
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from}`;
@@ -154,29 +158,29 @@
       });
       box.appendChild(f);
     };
-    const show = i => {
-      at = (i + picks.length) % picks.length;
-      $$('.hh-pick').forEach(p => p.classList.toggle('on', p === picks[at]));
-      $$('.hh-pick video').forEach(v => { if (picks[at].contains(v) && !calm) v.play().catch(() => {}); else v.pause(); });
-      youtube(picks[at].querySelector('.hh-media[data-yt]'));
-      if (dots) [...dots.children].forEach((d, n) => d.classList.toggle('on', n === at));
-      clearTimeout(timer);
-      if (!calm && picks.length > 1) timer = setTimeout(() => show(at + 1), 10000);
+    const seen = new IntersectionObserver(es => es.forEach(e => {
+      const v = $('video', e.target);
+      if (!e.isIntersecting) { if (v) v.pause(); return; }
+      if (v && !calm) v.play().catch(() => {});
+      if (e.target.dataset.yt) youtube(e.target);
+    }), { threshold: .6 });
+    $$('.pv-media', track).forEach(m => seen.observe(m));
+    const mark = () => [...dots.children].forEach((d, n) => d.classList.toggle('on', n === page()));
+    const build = () => {
+      dots.textContent = '';
+      if (pages() > 1) for (let n = 0; n < pages(); n++) {
+        const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `${n + 1} / ${pages()}`);
+        d.addEventListener('click', () => go(n)); dots.appendChild(d);
+      }
+      mark();
     };
-    if (dots && picks.length > 1) picks.forEach((p, n) => {
-      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', p.querySelector('h2').textContent);
-      d.addEventListener('click', () => show(n)); dots.appendChild(d);
-    });
-    picks.forEach(p => {
-      let x = null;
-      p.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
-      p.addEventListener('touchend', e => { const d = x === null ? 0 : e.changedTouches[0].clientX - x; x = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); }, { passive: true });
-      const meta = p.querySelector('.hh-meta');
-      meta.addEventListener('mouseenter', () => clearTimeout(timer));
-      meta.addEventListener('mouseleave', () => show(at));
-    });
-    const start = () => show(0);
-    if (document.readyState === 'complete') setTimeout(start, 500); else addEventListener('load', () => setTimeout(start, 500));
+    track.addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', build);
+    build();
+    let over = false;
+    track.addEventListener('mouseenter', () => { over = true; });
+    track.addEventListener('mouseleave', () => { over = false; });
+    if (!calm) setInterval(() => { if (!over && pages() > 1 && document.visibilityState === 'visible' && scrollY < 200) go(page() + 1); }, 8000);
   }
 
   // home: every section is one row of same-size cards, moved left and right (Marko 29.12.2026)
