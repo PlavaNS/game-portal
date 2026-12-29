@@ -1537,9 +1537,7 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .trio-text .eyebrow{letter-spacing:.03em;gap:6px}
 
 /* ---- home: big pick, cards with the name under the picture, New Year lights (Marko 29.12.2026, try) ---- */
-.home-hero.has-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:center;padding:20px 20px 20px 32px;isolation:isolate}
-.home-hero.has-pick::before{content:"";position:absolute;inset:-30px;z-index:0;background:var(--t) center/cover no-repeat;filter:blur(36px) brightness(.34) saturate(1.3)}
-.home-hero.has-pick::after{display:none}
+.home-hero.has-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:center;padding:20px 20px 20px 32px}
 .hh-pick{border-radius:16px;overflow:hidden;background:#0b0f16;box-shadow:0 24px 60px -18px #000c;border:1px solid #ffffff22}
 .hh-media{display:block;aspect-ratio:16/9;overflow:hidden}
 .hh-media img,.hh-media video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
