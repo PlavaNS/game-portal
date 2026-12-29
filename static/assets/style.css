@@ -2002,3 +2002,11 @@ body.home,body.home main{background:var(--bg)!important}
 body.home main .row>h2,body.home main .row h2{text-transform:none!important}
 body.home .trio-spon .trio-text .eyebrow{display:none!important}
 @media(max-width:700px){body.home section.trio-spon .car-track.car-track>.trio-item .trio-text{justify-content:flex-start;text-align:left;align-content:center}body.home section.trio-spon .car-track.car-track>.trio-item .trio-text h2{text-align:left}body.home section.trio-spon .car-track.car-track>.trio-item .trio-by{width:100%}}
+/* capital-letter menu back (Marko 29.12.2026) */
+.top .top-nav a,html:not([lang=en]) .top .top-nav a{font-family:var(--head)!important;font-weight:900!important;text-transform:uppercase!important;letter-spacing:.02em!important;font-size:13.5px!important}
+.top .top-nav{gap:0 18px!important}
+@media(min-width:1200px) and (max-width:1699px){.top .top-nav{gap:0 11px!important}.top .top-nav a,html:not([lang=en]) .top .top-nav a{font-size:12px!important;letter-spacing:0!important}body.home .top-nav a:first-child{padding:6px 6px!important}}
+@media(min-width:1200px) and (max-width:1499px){.top .top-nav{gap:0 8px!important}.top .top-nav a,html:not([lang=en]) .top .top-nav a{font-size:11px!important;padding-left:2px!important;padding-right:2px!important}.top .logo{font-size:15px!important}.top .sg-btn{padding-left:12px!important;padding-right:12px!important;font-size:11px!important}}@media(min-width:1200px) and (max-width:1399px){.top .sg-btn span{display:none!important}}
+.xmas-hat .top .logo::before{content:none!important}
+.logo svg{shape-rendering:geometricPrecision}
+.top .logo svg{width:38px;height:38px}
