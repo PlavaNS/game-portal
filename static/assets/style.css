@@ -1924,3 +1924,16 @@ body.home .car-wrap>.car-track.car-track>.card>video{position:absolute!important
  body.home .car-wrap>.car-track.car-track>.card:hover>img,body.home .car-wrap>.car-track.car-track>.trio-item:hover .trio-media{box-shadow:0 14px 30px -6px #000d!important}
  body.home .car-track.drag>*{transform:none!important}
 }
+/* home cover without the headline block (Marko 29.12.2026): the h1 stays in the page for search engines and screen readers */
+.home .home-hero.has-pick .hh-text{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:981px){
+ .home main>.home-hero.has-pick .hh-pick .hh-meta{left:max(32px,calc(50vw - 700px))!important;right:auto!important}
+ .home main>.home-hero.has-pick .hh-dots{right:max(32px,calc(50vw - 700px));bottom:168px!important}
+ .home main>.home-hero.has-pick .hh-pick::after,html[data-theme=light] .home main>.home-hero.has-pick .hh-pick::after{background:linear-gradient(90deg,#05060bb3 0%,#05060b00 45%),linear-gradient(transparent 55%,#05060be6 100%)!important}
+ html[data-theme=dark] .home main>.home-hero.has-pick:has(+section.trio-spon) .hh-pick::after,:root:not([data-theme=light]) .home main>.home-hero.has-pick:has(+section.trio-spon) .hh-pick::after{background:linear-gradient(90deg,#05060bb3 0%,#05060b00 45%),linear-gradient(transparent 55%,var(--bg) 100%)!important}
+}
+@media(max-width:980px){.home main>.home-hero.has-pick{padding-bottom:0!important}}
+/* no empty strip between the menu and the cover */
+body.home main{padding-top:0!important}
+body.home main>.home-hero.has-pick{margin-top:0!important}
+@media(min-width:1200px) and (max-width:1439px){.top .top-nav{gap:0!important;margin-left:4px!important}.top .top-nav a{padding-left:4px!important;padding-right:4px!important;font-size:12px!important}.top .search{min-width:0!important;flex:1 1 90px!important}.top .sg-btn span{display:none!important}}
