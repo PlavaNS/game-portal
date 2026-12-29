@@ -449,3 +449,10 @@
     try { localStorage.setItem('theme', t); } catch (err) {}
   });
 })();
+
+/* home cards: blurred copy of the cover fills the tall card behind the whole picture */
+document.querySelectorAll('.home .card, .home .trio-item').forEach(el=>{
+  const m=el.querySelector('img, video'); if(!m) return;
+  const src=m.tagName==='IMG'?m.getAttribute('src'):(m.getAttribute('poster')||m.dataset.poster);
+  if(src) el.style.setProperty('--bg',`url("${src}")`);
+});
