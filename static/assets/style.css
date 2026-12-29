@@ -2037,3 +2037,11 @@ body.home main .tenbox{justify-content:space-between!important}
 body.home main .tenbox>div{flex:0 0 auto!important;width:auto!important;max-width:100%!important;min-width:0}
 body.home main .tenbox>div.tenbox-art{display:flex!important}
 @media(max-width:700px){body.home main .tenbox>div.tenbox-art{align-self:center}}
+/* One whole slide at a time, no cut-off neighbours at the edges (Marko 29.12.2026) */
+.pv-top{padding-left:3%!important;padding-right:3%!important}
+.pv-track{padding:0!important;gap:40px!important;border-radius:16px}
+@media(max-width:700px){.pv-top{padding-left:0!important;padding-right:0!important}}
+/* Light theme numbers: plain black on white (Marko 29.12.2026) */
+html[data-theme=light] .sg-proof div{background:#fff!important;border-color:#d9dee7!important}
+html[data-theme=light] .sg-proof b,html[data-theme=light] .sg-proof span{background:none!important;color:#0b0f18!important;-webkit-text-fill-color:#0b0f18!important}
+html[data-theme=light] .ck li::before{background:none;color:#0b0f18}
