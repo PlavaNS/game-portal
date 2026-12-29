@@ -983,6 +983,9 @@ function emitContent() {
     const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
     const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${B}/popular/">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
+    // Banner for developers above News & Updates (Marko 29.12.2026): three indie games that pop up on hover
+    const devArt = all.filter(g => g.community && gameOK(g) && g.thumb && !t10Spon.includes(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 3);
+    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or feature it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Feature your game'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
   ${top10}
@@ -1005,6 +1008,7 @@ function emitContent() {
     return tr8.length >= 4 ? `<section class="row top-rated">${banner('bn-top', u('/popular/'), tr('Top rated by players'), tr('The games our players liked the most'), [])}<div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
+  ${devBox}
   ${news}
   <section class="rnd" id="rnd"><div class="rnd-in"><b>\u{1F3B2} ${esc(tr('Play a random game'))}</b>
     <p>${esc(tr('Not sure what to play? Let us pick one for you.'))}</p>

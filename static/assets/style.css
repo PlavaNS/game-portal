@@ -2045,3 +2045,12 @@ body.home main .tenbox>div.tenbox-art{display:flex!important}
 html[data-theme=light] .sg-proof div{background:#fff!important;border-color:#d9dee7!important}
 html[data-theme=light] .sg-proof b,html[data-theme=light] .sg-proof span{background:none!important;color:#0b0f18!important;-webkit-text-fill-color:#0b0f18!important}
 html[data-theme=light] .ck li::before{background:none;color:#0b0f18}
+/* Banner pictures pop up under the pointer (Marko 29.12.2026) */
+.tenbox-art img{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){.tenbox-art img:hover{z-index:3;position:relative;box-shadow:0 22px 40px -10px #000d}
+ .tenbox-art img:first-child:hover{transform:rotate(0) translateY(-10px) scale(1.18)}
+ .tenbox-art img+img:hover{transform:translateY(-14px) scale(1.18)}
+ .tenbox-art img+img+img:hover{transform:rotate(0) translateY(-10px) scale(1.18)}}
+body.home main .devbox{background:linear-gradient(105deg,#0b1f3a,#1273c4)}
+.devbox .devbox-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.devbox .btn.ghost{color:#fff!important;border:1px solid #ffffff77!important;background:#ffffff14!important}
