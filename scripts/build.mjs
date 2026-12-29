@@ -603,6 +603,7 @@ const midAd = cards => cards.length > 48 ? [...cards.slice(0, 40), adSlot('lead'
 const afterNth = (html, tag, n, slot) => { let i = -1; for (let k = 0; k < n; k++) { i = html.indexOf(tag, i + 1); if (i < 0) return html; } i += tag.length; return html.slice(0, i) + slot + html.slice(i); };
 // New Year decoration on the home page, from 1 December to 14 January (Serbian Orthodox New Year)
 const XMAS = (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 14))(new Date());
+const noEmoji = h => h.replace(/(?![©®™★♥♡▶☀☾])\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*[ \u00a0]?/gu, '').replace(/<i( aria-hidden="true")?><\/i>/g, '');
 function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '', ads = false }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
   if (title.length > 65) title = title.slice(0, 62).replace(/\s+\S*$/, '') + '…';
@@ -665,39 +666,39 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
-  <div class="top-r"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch light / dark mode" title="Light / dark mode"><span class="t-dark">&#127769;</span><span class="t-light">&#9728;&#65039;</span></button>
-  <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><i>&#128228;</i><span>${esc(tr('Submit your game'))}</span></a>
+  <div class="top-r"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch light / dark mode" title="Light / dark mode"><span class="t-dark">&#9790;</span><span class="t-light">&#9728;&#65038;</span></button>
+  <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>${esc(tr('Submit your game'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
-<nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New games'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a><a href="${u('/all/')}">${esc(tr('All games'))}</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/custom-games/')}">Custom games</a><a href="${ur('/news/')}">${esc(tr('News'))}</a><a href="${ur('/developers/')}">For developers</a><a href="${ur('/game-check/')}">Game check</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
 <div class="drawer-bg" data-menu-close hidden></div>
 <aside class="drawer" id="menu" aria-label="${esc(tr('Menu'))}" hidden>
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
   <form class="drawer-search" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off"></form>
   <nav class="drawer-nav">
-    <a href="${u('/')}"><i aria-hidden="true">&#127968;</i>${esc(tr('Home'))}</a>
-    <a href="${u('/new/')}"><i aria-hidden="true">&#127381;</i>${esc(tr('New games'))}</a>
-    <a href="${u('/popular/')}"><i aria-hidden="true">&#128293;</i>${esc(tr('Most played'))}</a>
-    <a href="${ur('/indie-games/')}"><i aria-hidden="true">&#129489;&#8205;&#128187;</i>${esc(tr('New indie games'))}</a>
-    <a href="${ur('/our-games/')}"><i aria-hidden="true">&#11088;</i>${esc(tr('Our games'))}</a>
-    <a href="${ur('/custom-games/')}"><i aria-hidden="true">&#127873;</i>Custom games</a>
-    <a href="${u('/all/')}"><i aria-hidden="true">&#127918;</i>${esc(tr('All games'))}</a>
-    <a href="${ur('/tags/')}"><i aria-hidden="true">&#127991;&#65039;</i>${esc(tr('All tags'))}</a>
+    <a href="${u('/')}">${esc(tr('Home'))}</a>
+    <a href="${u('/new/')}">${esc(tr('New games'))}</a>
+    <a href="${u('/popular/')}">${esc(tr('Most played'))}</a>
+    <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a>
+    <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
+    <a href="${ur('/custom-games/')}">Custom games</a>
+    <a href="${u('/all/')}">${esc(tr('All games'))}</a>
+    <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a>
     <hr>
-    ${activeCats.map(c => `<a href="${cHref(c.slug)}"><i aria-hidden="true">${CAT_ICON[c.slug] || '🎮'}</i>${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
+    ${activeCats.map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
     <hr>
-    <a href="${ur('/submit-game/')}"><i aria-hidden="true">&#128228;</i>${esc(tr('Submit your game'))}</a>
-    <a href="${ur('/game-check/')}"><i aria-hidden="true">&#128270;</i>Free game check</a>
-    <a href="${ur('/game-review/')}"><i aria-hidden="true">&#127918;</i>Get a game review</a>
-    <a href="${ur('/featured/')}"><i aria-hidden="true">&#128227;</i>Feature your game</a>
-    <a href="${ur('/publish-html5-game/')}"><i aria-hidden="true">&#128218;</i>${esc(tr('Where to publish your HTML5 game'))}</a>
-    <a href="${ur('/news/')}"><i aria-hidden="true">&#128240;</i>${esc(tr('News & Updates'))}</a>
-    <a href="${ur('/faq/')}"><i aria-hidden="true">&#10067;</i>FAQ</a>
-    <a href="${ur('/about/')}"><i aria-hidden="true">&#8505;&#65039;</i>${esc(tr('About'))}</a>
-    <a href="${ur('/contact/')}"><i aria-hidden="true">&#9993;&#65039;</i>${esc(tr('Contact'))}</a>
+    <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
+    <a href="${ur('/game-check/')}">Free game check</a>
+    <a href="${ur('/game-review/')}">Get a game review</a>
+    <a href="${ur('/featured/')}">Feature your game</a>
+    <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))}</a>
+    <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>
+    <a href="${ur('/faq/')}">FAQ</a>
+    <a href="${ur('/about/')}">${esc(tr('About'))}</a>
+    <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a>
   </nav>
 </aside>
 <div class="wrap">
@@ -776,7 +777,7 @@ const small = (u, hero = false) => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
-const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -974,7 +975,7 @@ function emitContent() {
     const pick = topG || recs[0];
     const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
     const pickHtml = pick ? recCard(pick, touchPick ? ' hh-desk' : '') + (touchPick ? recCard(touchPick, ' hh-touch') : '') : '';
-    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div><p class="hh-stats"><a href="${u('/all/')}">\u26A1 ${nfmt(roundedCount)}+ ${esc(tr('games'))}</a><a href="${u('/new/')}">\u{1F525} ${nfmt(newWeek)} ${esc(tr('new this week'))}</a><a href="${ur('/indie-games/')}">\u{1F3C6} ${nfmt(INDIE_N)} ${esc(tr('Indie games'))}</a></p></div>${pickHtml}</header>
+    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${LANG === 'en' ? 'Play instantly on PC, tablet and phone. No downloads, no sign-up.' : esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div><p class="hh-stats"><a href="${u('/new/')}">\u{1F525} ${nfmt(newWeek)} ${esc(tr('new this week'))}</a><a href="${ur('/indie-games/')}">\u{1F3C6} ${nfmt(INDIE_N)} ${esc(tr('Indie games'))}</a></p></div>${pickHtml}</header>
   
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
@@ -1021,7 +1022,7 @@ function emitContent() {
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
       desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
-      canonical: abs('/'), body, bodyClass: XMAS ? 'home xmas' : 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
+      canonical: abs('/'), body: noEmoji(body), bodyClass: XMAS ? 'home xmas' : 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
       preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
