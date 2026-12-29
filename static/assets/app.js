@@ -154,7 +154,7 @@
 
   // home: every section is one row of same-size cards, moved left and right (Marko 29.12.2026)
   if (document.body.classList.contains('home')) {
-    $$('.home section.trio-spon, .home section.trio-indie, .home section.trio-ours, .home .grid, .home .cat-games').forEach(el => {
+    $$('.home section.trio-spon, .home section.trio-indie, .home section.trio-ours, .home .grid, .home .cat-games, .home .t10').forEach(el => {
       el.classList.add('car');
       const head = el.querySelector(':scope > .trio-head');
       const wrap = document.createElement('div'); wrap.className = 'car-wrap';

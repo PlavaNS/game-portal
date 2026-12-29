@@ -1806,3 +1806,40 @@ html[data-theme=light] .home .home-hero .hero-cta a.ghost-cta{color:#151626!impo
 @media(max-width:700px){.home .car-track.car-track>.trio-item .trio-text .eyebrow{font-size:7.5px!important;letter-spacing:0!important;padding:4px 6px!important;max-width:none!important;width:max-content;overflow:visible!important}}
 /* no "game of the day/week/month/new" labels on home cards (Marko 29.12.2026); picks still run and developers still get the results */
 .home .trio-indie .eyebrow{display:none!important}
+
+/* ===== full-width video hero, genre pills, Top 10 (Marko 29.12.2026) ===== */
+.home{overflow-x:clip}
+.g-pills{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:4px 0 26px;padding-bottom:2px}
+.g-pills a{flex:none;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#ffffff0d;color:inherit;font-weight:700;font-size:13px;text-decoration:none}
+.g-pills a:first-child{background:#e8344e;border-color:#e8344e;color:#fff}
+.g-pills a:hover{border-color:#e8344e}
+html[data-theme=light] .g-pills a{background:#fff;border-color:#15162626}
+html[data-theme=light] .g-pills a:first-child{background:#e8344e;color:#fff}
+.top10{margin:6px 0 30px}
+.top10>h2{font:800 20px/1.2 Montserrat,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.t10{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.home .car-wrap>.t10.car-track>.t10-item{height:auto!important;flex:none;display:flex;align-items:flex-end;text-decoration:none;color:inherit;scroll-snap-align:start}
+.t10-item>b{font:900 150px/.74 Montserrat,sans-serif;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px #8a8fb0;margin-right:-14px;flex:none}
+.t10-card{position:relative;z-index:1;width:200px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#11131b;box-shadow:-10px 0 24px -8px #000c}
+.t10-card img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+.t10-card span{display:block;padding:9px 11px;font-weight:800;font-size:12.5px;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t10-item:hover .t10-card{border-color:#ffd34d}
+@media(max-width:700px){.t10-item>b{font-size:100px;-webkit-text-stroke-width:1.5px;margin-right:-10px}.t10-card{width:148px}}
+@media(min-width:981px){
+ .home .home-hero.has-pick{position:relative;display:flex!important;align-items:center;width:100vw;margin-left:calc(50% - 50vw)!important;min-height:min(560px,72vh);padding:40px max(32px,calc(50vw - 700px))!important;border:0!important;border-radius:0!important;overflow:hidden;background:#05060b!important}
+ .home .home-hero.has-pick .hh-text{position:relative;z-index:3;max-width:580px;pointer-events:auto}
+ .home .home-hero .hh-pick{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none}
+ .home .home-hero .hh-pick .hh-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+ .home .home-hero .hh-pick .hh-media img,.home .home-hero .hh-pick .hh-media video{width:100%;height:100%;object-fit:cover;transform:none!important}
+ .home .home-hero .hh-pick::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#05060bf5 0%,#05060bd9 30%,#05060b33 62%,transparent),linear-gradient(transparent 70%,#05060b99)}
+ .home .home-hero .hh-pick .hh-meta{left:auto;right:max(32px,calc(50vw - 700px));bottom:20px;z-index:2;width:max-content;max-width:420px;padding:16px 18px;border-radius:14px;background:#0b0d16d9!important;border:1px solid #ffffff22}
+ .home .home-hero .hh-pick .hh-meta h2{font-size:20px;margin:0 0 10px}
+ html[data-theme=light] .home .home-hero.has-pick .hh-text h1,html[data-theme=light] .home .home-hero.has-pick .hh-text>p{color:#fff!important}
+ html[data-theme=light] .home .home-hero.has-pick .hh-stats a{color:#c9cbe0!important}
+ html[data-theme=light] .home .home-hero.has-pick .hh-stats a+a{border-color:#ffffff22}
+ html[data-theme=light] .home .home-hero.has-pick .hero-cta a.ghost-cta{color:#fff!important;background:#ffffff12!important;border-color:#ffffff55!important}
+}
+@media(max-width:980px){
+ .home .home-hero.has-pick .hh-pick{order:-1;width:100vw!important;max-width:100vw!important;justify-self:center;margin:0!important;border:0;border-radius:0;box-shadow:none}
+ .home .home-hero.has-pick{padding-top:0!important}
+}
