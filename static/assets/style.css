@@ -1733,3 +1733,5 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .dev-hero.home-hero,.home .home-hero.has-pick{background:none!important}
 .home main{background:radial-gradient(520px 380px at 0% 200px,#ff1f4b26,transparent 70%),radial-gradient(620px 420px at 100% 230px,#ff1f4b1f,transparent 70%)}
 @media(max-width:700px){.home .trio-indie .eyebrow{font-size:8.5px!important;letter-spacing:.02em!important;padding:4px 7px!important}.hh-stats{gap:6px 10px}.hh-stats a+a{border-left:0;padding-left:0}}
+/* sponsored cards start on the left and fill up in order (Marko 29.12.2026) */
+.home .trio-spon{justify-content:flex-start!important}
