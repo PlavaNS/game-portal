@@ -1735,3 +1735,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 @media(max-width:700px){.home .trio-indie .eyebrow{font-size:8.5px!important;letter-spacing:.02em!important;padding:4px 7px!important}.hh-stats{gap:6px 10px}.hh-stats a+a{border-left:0;padding-left:0}}
 /* sponsored cards start on the left and fill up in order (Marko 29.12.2026) */
 .home .trio-spon{justify-content:flex-start!important}
+/* play button = our logo mark, no hat (Marko 29.12.2026) */
+.home .trio-spon .trio-text .btn{background:url("play-logo.svg") center/cover no-repeat!important;border:0!important;border-radius:10px!important;box-shadow:0 4px 14px #000a!important}
+.home .trio-spon .trio-text .btn::after{content:none!important}
