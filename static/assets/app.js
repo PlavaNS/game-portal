@@ -144,7 +144,7 @@
       f.setAttribute('aria-hidden', 'true'); f.referrerPolicy = 'strict-origin-when-cross-origin';
       const say = (func, args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
       f.addEventListener('load', () => {
-        setTimeout(() => f.classList.add('on'), 2500);
+        setTimeout(() => f.classList.add('on'), 4000);
         setInterval(() => { say('seekTo', [from, true]); say('playVideo', []); }, (to - from) * 1000);
       });
       clip.appendChild(f);
