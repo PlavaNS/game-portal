@@ -249,8 +249,10 @@
     "The big card beside our homepage headline, labelled Sponsored",
     "Everything in Featured",
     "Desktop-only games get the big card on computers only",
-    "We check your game and confirm the week before you pay"
-   ]
+    "We start within 24 hours of payment; if we can't accept your game, full refund"
+   ],
+   "regularLink": "https://www.paypal.com/ncp/payment/CXCWXJBYSL8ZC",
+   "promoLink": "https://www.paypal.com/ncp/payment/CXCWXJBYSL8ZC"
   }
  ],
  "article": {
@@ -265,5 +267,6 @@
    "It stays up for good",
    "You pay after it is published"
   ]
- }
+ },
+ "topRule": "Paid Top spot ($25): when PayPal reports a payment for it, run the game first; add to 'active' {slug, package:'top', from, until = from+6 days}. from = today if free, otherwise the day after the last booked until. Tell the buyer the start date from contact@. Cannot accept the game -> refund (tell Marko)."
 }
