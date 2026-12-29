@@ -176,6 +176,10 @@
     track.addEventListener('scroll', mark, { passive: true });
     addEventListener('resize', build);
     build();
+    // dragging with the mouse moves one slide in that direction
+    let start = 0;
+    track.addEventListener('pointerdown', () => { start = page(); });
+    track.addEventListener('dragged', e => go(Math.max(0, Math.min(cards().length - 1, start + e.detail))));
     let over = false;
     track.addEventListener('mouseenter', () => { over = true; });
     track.addEventListener('mouseleave', () => { over = false; });
@@ -481,7 +485,7 @@
 })();
 
 // Home rows: hold the mouse button on a picture and drag the row (Marko 29.12.2026). Touch already scrolls by itself.
-document.querySelectorAll('.home .car-track').forEach(track => {
+document.querySelectorAll('.home .car-track, .home .pv-track').forEach(track => {
   let from = null, left = 0, moved = false;
   track.addEventListener('dragstart', e => e.preventDefault());
   track.addEventListener('pointerdown', e => {
@@ -494,7 +498,12 @@ document.querySelectorAll('.home .car-track').forEach(track => {
     if (!moved && Math.abs(d) < 6) return;
     moved = true; track.classList.add('drag'); track.scrollLeft = left - d;
   });
-  addEventListener('pointerup', () => { from = null; track.classList.remove('drag'); });
+  addEventListener('pointerup', e => {
+    if (from === null) return;
+    const dir = Math.sign(from - e.clientX);
+    from = null; track.classList.remove('drag');
+    if (moved && dir) track.dispatchEvent(new CustomEvent('dragged', { detail: dir }));
+  });
   // letting go after a drag must not open the game under the pointer
   track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 });
