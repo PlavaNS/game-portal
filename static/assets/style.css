@@ -1617,3 +1617,24 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .trio-item:not(.trio-spon) .trio-text .btn:hover{background:linear-gradient(110deg,#14d383,#3cffa6)!important;border-color:#b4ffdd}
 .home .trio-item.trio-own .trio-media{aspect-ratio:16/9}
 .xmas-hat .top .logo::before{width:30px;height:25px;left:-9px;top:-12px;filter:drop-shadow(0 1px 1px #000b)}
+
+/* Indie page poster cards (Marko 29.12.2026) */
+.posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 18px;margin:0 0 10px}
+.posters>.ad{grid-column:1/-1}
+@media(max-width:1100px){.posters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.pc{min-width:0}
+.pc-art{position:relative;display:block;aspect-ratio:2/3;border-radius:14px;overflow:hidden;border:1px solid #ffffff1f;background:#0d0e1c;transition:transform .18s,box-shadow .18s}
+.pc-art:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--accent),0 16px 34px -12px #000c}
+.pc-art::before{content:"";position:absolute;inset:-16px;background:var(--t) center/cover no-repeat;filter:blur(18px) brightness(.6) saturate(1.3)}
+.pc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pc-art.full img{object-fit:cover}
+.pc-art b{position:absolute;inset:auto 0 0;padding:52px 10px 18px;text-align:center;font:900 18px/1.15 Montserrat,sans-serif;text-transform:uppercase;color:#fff;background:linear-gradient(transparent,#000e);text-shadow:0 2px 8px #000}
+.pc-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px;background:#090a14e6;color:#fff;font-size:13px;line-height:1.45;opacity:0;transition:opacity .18s}
+.pc-over .tag{display:inline-block;margin:2px 4px 0 0}
+@media(hover:hover){.pc-art:hover .pc-over,.pc-art:focus-visible .pc-over{opacity:1}}
+.pc h3{margin:9px 0 0;font:700 14px/1.3 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.text .pc h3 a{color:var(--text);text-decoration:none}
+.pc .il-by{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.text .pc .il-by a{text-decoration:none}
+@media(max-width:700px){.pc-art b{font-size:15px}}

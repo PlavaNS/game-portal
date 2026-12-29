@@ -1565,6 +1565,7 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
     if (!mon) return 'Unknown';
     try { return new Date(mon + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); } catch { return mon; }
   };
+  const POSTERS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posters.json'), 'utf8')).full);
   const indieRows = Object.keys(byMonth).sort((a,b) => b.localeCompare(a)).map(mon => {
     const games = byMonth[mon];
     const rows = games.map(g => {
@@ -1575,19 +1576,18 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
       const thumbSrc = esc(g.thumb || '');
       const img = esc(small(g.cover || g.thumb || ''));
       const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); } catch { return g.added || ''; } })();
-      return `<article class="il-card">
-<a class="il-media" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
-<div class="il-body"><h3><a href="${gameUrl}">${esc(g.title)}</a></h3>
+      // Poster card (Marko 29.12.2026): the description stays in the page and shows on hover.
+      const shot = POSTERS.has(g.slug) && g.screens && g.screens[0] ? esc(g.screens[0].src || g.screens[0]) : '';
+      return `<article class="pc">
+<a class="pc-art${shot ? ' full' : ''}" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${shot || img}" alt="${esc(g.title)}" width="400" height="600" loading="lazy" decoding="async">${shot ? `<b>${esc(g.title)}</b>` : ''}<span class="pc-over"><span>${esc(g.short || '')}</span><span>${cats}</span></span></a>
+<h3><a href="${gameUrl}">${esc(g.title)}</a></h3>
 ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
-<p class="il-desc">${esc(g.short || '')}</p>
-<p class="il-cats">${cats}</p>
-<div class="il-foot"><span class="il-date">Added ${esc(day)}</span><a class="btn" href="${gameUrl}">\u25B6 Play</a></div></div>
 </article>`;
     }).join('');
-    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length} games)</small></h2><div class="il-grid">${rows}</div>`;
+    return `<h2 class="il-month">${esc(monthLabel(mon))} <small>(${games.length} games)</small></h2><div class="posters">${rows}</div>`;
   }).join('');
   const indieHtml = `<div class="sg-proof"><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${ACCEPT_1_IN ? `<div><b>1 in ${ACCEPT_1_IN}</b><span>submissions accepted</span></div>` : ''}<div><b>${esc(today)}</b><span>last updated</span></div></div>
-${adSlot('lead')}${afterNth(indieRows, '</article>', 8, adSlot('lead'))}`;
+${adSlot('lead')}${afterNth(indieRows, '</article>', 12, adSlot('lead'))}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
     { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
