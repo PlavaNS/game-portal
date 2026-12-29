@@ -1553,8 +1553,8 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .grid .card img,.home .grid .card video{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:14px;box-shadow:0 8px 22px -12px #000c;transition:box-shadow .18s,opacity .25s}
 .home .grid .card video{position:absolute;inset:0 0 auto}
 .home .grid .card:hover{transform:translateY(-5px);box-shadow:none;filter:none}
-.home .grid .card:hover img{box-shadow:0 0 0 2px var(--accent2),0 16px 30px -12px #000e}
-.home .grid .card span{position:static;display:block;opacity:1;transform:none;background:none;padding:9px 4px 0;text-align:center;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home .grid .card:hover img{box-shadow:0 18px 30px -14px #000}
+.home .grid .card span{position:static;display:block;opacity:1;transform:none;background:none;padding:9px 4px 0;text-align:left;font-family:inherit;font-weight:600;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home .grid .card.fit::before{display:none}
 .home .grid .card.fit img{object-fit:cover}
 @media (max-width:700px){.home .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px 10px}}
@@ -1570,17 +1570,19 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 /* recommended game: a phone gets one that plays on a phone */
 .hh-pick.hh-touch{display:none}
 @media (pointer:coarse){.hh-pick.hh-desk{display:none}.hh-pick.hh-touch{display:block}}
-/* big home cards: picture first, no box around it, label on the picture (Marko 29.12.2026) */
-.home .trio-item{position:relative;background:none!important;border:0!important;border-radius:0;border-top:0!important;box-shadow:none!important}
-.home .trio-item:hover{transform:translateY(-5px)}
-.home .trio-media{aspect-ratio:4/3;border-radius:18px!important;box-shadow:0 14px 30px -18px #000}
-.home .trio-media img,.home .trio-media video{object-fit:cover}
-.home .trio-item:hover .trio-media{box-shadow:0 0 0 2px var(--tc),0 20px 40px -16px color-mix(in srgb,var(--tc) 75%,transparent)}
-.home .trio-text{padding:11px 4px 4px}
-.home .trio-text .eyebrow{position:absolute;left:10px;top:10px;z-index:3;margin:0;max-width:calc(100% - 20px);background:#0b0f16d9!important;backdrop-filter:blur(6px);box-shadow:0 0 0 1px color-mix(in srgb,var(--tc) 70%,transparent),0 4px 12px #0007;font-size:10.5px;padding:5px 11px;border-radius:999px}
+/* big home cards: one calm panel, the whole picture on top, nothing drawn over it (Marko 29.12.2026) */
+.home .trio-item{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px;overflow:hidden;box-shadow:none!important}
+.home .trio-item:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--text) 28%,transparent)!important;box-shadow:0 18px 34px -20px #000!important}
+.home .trio-media{aspect-ratio:4/3;border-radius:0}
+.home .trio-item:hover .trio-media img,.home .trio-item:hover .trio-media video{transform:scale(1.03)}
+.home .trio-text{padding:12px 14px 14px}
+.home .trio-text .eyebrow{background:none!important;padding:0!important;margin:0 0 6px;box-shadow:none!important;border-radius:0;font-size:10.5px;letter-spacing:.07em;color:var(--muted)!important}
+.home .trio-text .eyebrow time{color:var(--muted)}
+:root[data-theme=light] .home .trio-text .eyebrow{background:none!important;color:var(--muted)!important}
+:root[data-theme=light] .home .trio-text .eyebrow time{color:var(--muted)}
 .home .trio-text h2{font-size:17px;margin:0 0 2px}
 .home .trio-text h2 a{color:var(--text)}
-.home .trio-by{margin:0 0 4px}
-.home .trio-desc{margin:0 0 10px;font-size:13px}
+.home .trio-by{margin:0}
+.home .trio-desc{margin:8px 0 12px;font-size:13px}
 .home .trio-item:not(.trio-spon) .trio-desc,.home .trio-item:not(.trio-spon) .trio-text .btn{display:none}
 .home .trio-spon .trio-text .btn{padding:8px 16px;font-size:12px}
