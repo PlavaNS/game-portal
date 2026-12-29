@@ -1844,3 +1844,19 @@ html[data-theme=light] .g-pills a:first-child{background:#e8344e;color:#fff}
  .home .home-hero.has-pick{padding-top:0!important}
 }
 @media(max-width:980px){.home .dev-hero.home-hero.has-pick{overflow:visible!important}}
+
+/* room to breathe: wide gaps and plain section titles (Marko 29.12.2026, his reference image) */
+.home main a.banner{display:flex!important;align-items:center;justify-content:flex-start!important;gap:14px!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.home main a.banner .bn-art,.home main a.banner .bn-text small,.home main a.banner::before{display:none!important}
+.home main a.banner .bn-text{flex:none!important;padding:0!important}
+.home main a.banner .bn-text b,.home .top10>h2{font:800 21px/1.2 Montserrat,sans-serif!important;text-transform:none!important;letter-spacing:0!important;margin:0!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--text,inherit);text-shadow:none!important}
+.home main a.banner::after{content:"See all"!important;position:static!important;width:auto!important;height:auto!important;flex:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:600 13.5px/1.4 Inter,system-ui,sans-serif!important;text-decoration:underline;text-underline-offset:4px;opacity:.65}
+.home main>section.trio,.home main>.top10,.home main>section.row{margin:64px 0 0!important;padding-top:0!important}
+.home main>a.banner{margin:64px 0 0!important}
+.home main>a.banner+section.trio,.home main>a.banner+section.row{margin-top:18px!important}
+.home .trio-head{margin:0 0 18px!important}
+.home .top10>h2{margin:0 0 18px!important}
+.home .car-wrap>.car-track{gap:20px!important}
+.home .car-wrap>.t10.car-track{gap:14px!important}
+.home .g-pills{margin:26px 0 0}
+@media(max-width:700px){.home main>section.trio,.home main>.top10,.home main>section.row,.home main>a.banner{margin-top:42px!important}.home .car-wrap>.car-track{gap:12px!important}.home .trio-head,.home .top10>h2{margin-bottom:14px!important}.home main a.banner .bn-text b,.home .top10>h2{font-size:18px!important}.home .g-pills{margin-top:18px}}
