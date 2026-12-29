@@ -621,7 +621,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(trunc(String(desc || ''), 158))}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -973,6 +973,7 @@ function emitContent() {
     const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
     const pickHtml = pick ? recCard(pick, touchPick ? ' hh-desk' : '') + (touchPick ? recCard(touchPick, ' hh-touch') : '') : '';
     const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></div>${pickHtml}</header>
+  <nav class="home-pills" aria-label="${esc(tr('Browse by category'))}">${[['/popular/', '\u{1F525}', 'Most played'], ['/new/', '\u2728', 'New games'], ['/indie-games/', '\u{1F49C}', 'Indie games'], ['/puzzle-games/', '\u{1F9E9}', 'Puzzle'], ['/racing-games/', '\u{1F3CE}\uFE0F', 'Racing'], ['/car-games/', '\u{1F697}', 'Cars'], ['/shooting-games/', '\u{1F3AF}', 'Shooting'], ['/2-player-games/', '\u{1F465}', '2 Player'], ['/multiplayer-games/', '\u{1F310}', 'Multiplayer'], ['/christmas-games/', '\u{1F384}', 'Christmas']].map(([h, e, t]) => `<a href="${ur(h)}">${e} ${esc(tr(t))}</a>`).join('')}</nav>
   <div class="sg-proof home-proof five"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newMonth)}</b><span>${esc(tr('new this month'))}</span></a><a href="${ur('/indie-games/')}"><b>${nfmt(INDIE_N)}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
 
   ${sponHtml}

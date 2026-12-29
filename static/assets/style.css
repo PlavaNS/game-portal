@@ -1617,3 +1617,30 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .trio-item:not(.trio-spon) .trio-text .btn:hover{background:linear-gradient(110deg,#14d383,#3cffa6)!important;border-color:#b4ffdd}
 .home .trio-item.trio-own .trio-media{aspect-ratio:16/9}
 .xmas-hat .top .logo::before{width:30px;height:25px;left:-9px;top:-12px;filter:drop-shadow(0 1px 1px #000b)}
+
+/* Light look, concept 3 combined with our layout (trial, Marko 29.12.2026) */
+.home-pills{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:-10px 0 14px;scrollbar-width:none}
+.home-pills::-webkit-scrollbar{display:none}
+.home-pills a{flex:0 0 auto;padding:10px 17px;border-radius:999px;background:var(--card);color:var(--text);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+:root[data-theme=light]{--bg:#f3f2fb;--bg2:#ffffff;--card:#ffffff;--line:#e4e2f3;--topbg:#f3f2fbee}
+:root[data-theme=light] .home-pills a{box-shadow:0 8px 18px -12px #3b2a7a66}
+:root[data-theme=light] .home-pills a:hover{background:#1a1b2e;color:#fff}
+:root[data-theme=light] .dev-hero.home-hero{background:linear-gradient(115deg,#6d28d9,#c026d3 60%,#fb7185);border:0;border-radius:30px;box-shadow:0 24px 44px -30px #6d28d9}
+:root[data-theme=light] .home-hero .hh-text p{color:#fff}
+:root[data-theme=light] .home-hero h1 .hero-num{-webkit-text-fill-color:#ffe27a}
+:root[data-theme=light] .home .trio-item,:root[data-theme=light] .home .trio-item.trio-spon{background:#fff!important;border:0!important;border-radius:22px;padding:10px;box-shadow:0 18px 38px -24px #3b2a7a80!important}
+:root[data-theme=light] .home .trio-item.trio-spon{box-shadow:0 0 0 2px #e01e5a55,0 18px 38px -24px #e01e5a!important}
+:root[data-theme=light] .home .trio-item::before{display:none}
+:root[data-theme=light] .home .trio-item .trio-media,:root[data-theme=light] .home .trio-item.trio-own .trio-media{border-radius:15px;-webkit-mask-image:none;mask-image:none;background:#14162a!important}
+:root[data-theme=light] .home .trio-item .trio-media::after{display:none}
+:root[data-theme=light] .home .trio-item .trio-text{position:relative;padding:12px 60px 4px 6px;color:var(--text);text-shadow:none}
+:root[data-theme=light] .home .trio-item .trio-text h2 a{color:var(--text)}
+:root[data-theme=light] .home .trio-item .trio-by,:root[data-theme=light] .home .trio-item .trio-by a,:root[data-theme=light] .home .trio-item .trio-desc{color:var(--muted)!important}
+:root[data-theme=light] .home .trio-item .trio-tags span{background:#f1eefc;border-color:#e2ddf7;color:#3d3566}
+:root[data-theme=light] .home .trio-item .trio-text .eyebrow{background:none!important;border:0;padding:0!important;color:#6d28d9!important}
+:root[data-theme=light] .home .trio-item .trio-text .eyebrow time{color:var(--muted)}
+:root[data-theme=light] .home .trio-item .trio-by,:root[data-theme=light] .home .trio-item .trio-desc{margin-bottom:0}
+:root[data-theme=light] .home .trio-item .trio-text .btn,:root[data-theme=light] .home .trio-item:not(.trio-spon) .trio-text .btn{position:absolute;right:4px;bottom:4px;width:46px;height:46px;min-width:0;padding:0!important;border:0!important;border-radius:50%;font-size:0!important;background:linear-gradient(110deg,#e01e5a,#c2185b)!important;box-shadow:0 8px 16px -8px #e01e5a!important;margin:0;backdrop-filter:none}
+:root[data-theme=light] .home .trio-item .trio-text .btn::before{content:"\25B6";font-size:15px;color:#fff;margin-left:3px}
+:root[data-theme=light] .home .trio-item .trio-text .btn:hover{transform:scale(1.08)}
+:root[data-theme=light] .home .trio-item .trio-text .eyebrow{white-space:normal!important;overflow:visible;margin-right:-54px}
