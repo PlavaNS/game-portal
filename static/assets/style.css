@@ -2081,5 +2081,35 @@ html body.home.home main .tenbox h2{text-transform:uppercase!important;font-weig
 /* Stat boxes: white text on dark (Marko 29.12.2026) */
 html:not([data-theme=light]) body .sg-proof.sg-proof *{color:#fff!important;-webkit-text-fill-color:#fff!important;background-image:none!important}
 /* Home cards as big as on Indie Spotlight (Marko 29.12.2026) */
-@media(min-width:701px){body.home.home{--cw:clamp(250px,19.6vw,290px);--ch:calc(var(--cw)*.74 + 62px)}}
+@media(min-width:701px){body.home.home{--cw:clamp(220px,17.2vw,256px);--ch:calc(var(--cw)*.74 + 62px)}}
 @media(min-width:701px){body.home.home .car-wrap>.car-track.car-track>.card>img,body.home.home .car-wrap>.car-track.car-track>.card>video,body.home.home .car-wrap>.car-track.car-track>.trio-item .trio-media{height:calc(var(--cw)*.74)!important}}
+/* Our games: same clean cards as the home page (Marko 29.12.2026) */
+html body .il-grid .il-card.il-own,html[data-theme=light] body .il-grid .il-card.il-own{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible;text-align:center}
+html body .il-grid .il-own .il-media{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:2px solid transparent;transition:transform .2s ease,border-color .2s}
+html body .il-grid .il-own .il-media img{width:100%;height:100%;object-fit:cover}
+@media(hover:hover){html body .il-grid .il-own:hover{transform:none}html body .il-grid .il-own:hover .il-media{transform:scale(1.07);border-color:#1a98ff;box-shadow:0 16px 34px -12px #000a}}
+html body .il-grid .il-own .il-body{padding:10px 6px 0;display:block}
+html body .il-grid .il-own h3{margin:0 0 2px;font-size:17px}
+html body .il-grid .il-own .il-by{margin:0 0 6px}
+html body .il-grid .il-own .il-desc{-webkit-line-clamp:2;margin:0 auto 4px;max-width:36ch}
+html body .il-grid .il-own .il-cats,html body .il-grid .il-own .il-foot{display:none!important}
+html body .il-grid{row-gap:30px;column-gap:22px}
+/* Price list (Marko 29.12.2026) */
+html body .ft-buy .ft-pkg .ft-pkg-in{align-items:stretch;gap:0;padding:22px 18px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0f1726,#080c14);box-shadow:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+html[data-theme=light] body .ft-buy .ft-pkg .ft-pkg-in{background:#fff;border-color:#d9dee7}
+html body .ft-buy .ft-pkg .ft-pkg-n{display:block;text-align:center;font-size:15px;letter-spacing:.08em;color:#5ab8ff}
+html[data-theme=light] body .ft-buy .ft-pkg .ft-pkg-n{color:#0b6fc2}
+html body .ft-buy .ft-pkg .ft-pkg-p{display:block;text-align:center;margin:8px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+html body .ft-buy .ft-pkg .ft-pkg-p s{font-size:16px;margin-right:4px}
+html body .ft-buy .ft-pkg .ft-pkg-p strong{font-size:40px;line-height:1.1}
+html body .ft-buy .ft-pkg .ft-pkg-p small{display:block;font-size:12px;color:var(--muted)}
+html body .ft-buy .ft-pkg ul{list-style:none;padding:0;margin:0 0 16px;text-align:left}
+html body .ft-buy .ft-pkg li{position:relative;padding:0 0 0 22px;margin:0 0 9px;font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:13.5px;line-height:1.45}
+html body .ft-buy .ft-pkg li::before{content:"✓";position:absolute;left:0;top:0;color:#1a98ff;font-weight:800}
+html body .ft-buy .ft-pkg .ft-pkg-in::after{content:"Choose";margin-top:auto;display:block;text-align:center;padding:11px;border-radius:10px;border:1px solid #1a98ff;color:#1a98ff;font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:13px}
+html body .ft-buy .ft-pkg input:checked+.ft-pkg-in,html[data-theme=light] body .ft-buy .ft-pkg input:checked+.ft-pkg-in{border-color:#1a98ff;box-shadow:0 0 0 2px #1a98ff,0 18px 40px -18px #1a98ffaa}
+html body .ft-buy .ft-pkg input:checked+.ft-pkg-in::after{content:"✓ Selected";background:#1a98ff;color:#fff}
+html body .ft-buy .ft-pkg .ft-pkg-tag{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+@media(hover:hover){html body .ft-buy .ft-pkg:hover .ft-pkg-in{transform:translateY(-4px);border-color:#1a98ff}}
+html body .ft-promo{background:linear-gradient(90deg,#0b2b52,#0d3a6e)!important;border:1px solid #1a98ff66!important;color:#fff!important}
+html body .ft-promo *{color:#fff!important}
