@@ -209,7 +209,7 @@
       const a = v.closest('.trio-media');
       if (!a) return;
       a.addEventListener('mouseenter', () => { v.preload = 'auto'; v.play().catch(() => {}); });
-      a.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+      a.addEventListener('mouseleave', () => { v.pause(); v.preload = 'none'; v.load(); }); // load() brings the cover back
     });
   }
 
