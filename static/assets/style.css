@@ -1741,9 +1741,27 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .car-track>.trio-item .trio-text{position:static!important;flex:none;background:none!important;padding:9px 10px 11px!important;pointer-events:auto}
 .home .car-track>.trio-item h2{margin:2px 0 0!important;font-size:13.5px!important;line-height:1.2!important;text-transform:uppercase}
 .home .car-track>.trio-item h2 a{color:var(--text)!important;text-decoration:none}
-.home .car-track>.trio-own .trio-tags,.home .car-track>.trio-own .trio-desc,.home .car-track>.trio-own .trio-by,.home .car-track>.trio-own .eyebrow,.home .car-track>.trio-own .btn{display:none!important}
+.home .car-track>.trio-own .trio-tags,.home .car-track>.trio-own .trio-desc,.home .car-track>.trio-own .trio-by,.home .car-track>.trio-own .eyebrow{display:none!important}
 .home section.trio-spon .car-track .trio-text{padding-right:52px!important}
 .pc-art{aspect-ratio:4/3!important}
 .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .home .car-wrap>.car-track{align-items:stretch}
+
+/* ===== every home card = the sponsored card: same size, whole cover, same play button (Marko 29.12.2026) ===== */
+.home{--ch:calc(var(--cw)*.75 + 142px)}
+.home .car-wrap>.car-track>*{height:var(--ch)!important}
+.home .car-wrap>.car-track>.card{position:relative;display:block;aspect-ratio:auto!important;overflow:hidden!important;border-radius:14px!important;background:var(--card)!important;border:1px solid #ffffff1f!important;box-shadow:none!important;text-decoration:none}
+.home .car-wrap>.car-track>.card img,.home .car-wrap>.car-track>.card video{position:absolute!important;inset:0 0 auto!important;width:100%!important;height:calc(var(--cw)*.75)!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
+.home .car-wrap>.car-track>.card>span:not([class]){position:absolute!important;left:0;right:0;top:calc(var(--cw)*.75);bottom:auto!important;display:block;padding:12px 11px 0!important;background:none!important;opacity:1!important;transform:none!important;text-align:left;font:800 13.5px/1.2 Montserrat,sans-serif!important;text-transform:uppercase!important;color:var(--text)!important;text-shadow:none!important;white-space:normal!important}
+.home .car-wrap>.car-track>.card::after{content:"\25B6\00a0\00a0" attr(data-p);position:absolute;left:10px;right:10px;bottom:10px}
+.home .car-track.car-track>.trio-item .trio-text{flex:1!important;display:flex;flex-direction:column;align-items:flex-start;padding:9px 10px 10px!important}
+.home .car-track.car-track>.trio-item .trio-tags,.home .car-track.car-track>.trio-item .trio-desc{display:none!important}
+.home .car-track.car-track>.trio-item .trio-text .btn{position:static!important;display:flex!important;align-items:center;justify-content:center;align-self:stretch;margin:auto 0 0!important;width:auto!important;height:auto!important;font-size:12px!important}
+.home .car-track.car-track>.trio-item .trio-text .btn::after{content:none!important}
+.home .car-wrap>.car-track>.card::after,.home .car-track.car-track>.trio-item .trio-text .btn{box-sizing:border-box;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:999px!important;border:0!important;background:linear-gradient(135deg,#ff5c8a,#e11d48)!important;color:#fff!important;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 16px -6px #ff2d55!important;transition:filter .15s,transform .15s}
+.home .car-wrap>.car-track>.card:hover::after,.home .car-track.car-track>.trio-item:hover .trio-text .btn{filter:brightness(1.15)}
+.home .car-wrap>.car-track>.trio-item{flex-wrap:nowrap!important}
+.home .car-track.car-track>.trio-item .trio-text{width:100%!important;min-width:0;box-sizing:border-box}
+.home .car-track.car-track>.trio-item .trio-text h2,.home .car-track.car-track>.trio-item .trio-by{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.home .car-track>.trio-item .eyebrow{font-size:8.5px!important;padding:4px 7px!important}}
