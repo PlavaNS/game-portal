@@ -971,17 +971,15 @@ function emitContent() {
     const pvCard = g => { const clip = (recData.clips || {})[g.slug]; const img = esc((clip && clip.image) || g.cover || g.thumb);
       const paid = topGames.includes(g) || sponGames.includes(g);
       const by = g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="${paid ? 'sponsored ' : ''}noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
-      return `<article class="pv-card${g.mobile ? '' : ' pv-desk'}"><a class="pv-media"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
+      const video = clip && (clip.youtube || clip.file);
+      return `<article class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
       <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
     const slides = [...new Set([...paidGames, ...recs])].slice(0, Math.max(6, paidGames.length));
-    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-head"><b>${esc(tr('Sponsored'))} &amp; ${esc(tr('recommended'))}</b><a href="${ur('/featured/')}">Feature your game \u203a</a></div><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
-    const pills = [['All', '/all/'], ['Racing', '/racing-games/'], ['Shooting', '/shooting-games/'], ['Puzzle', '/puzzle-games/'], ['.io', '/io-games/'], ['Horror', '/horror-games/'], ['Soccer', '/soccer-games/'], ['Tower defense', '/tower-defense-games/'], ['Multiplayer', '/multiplayer-games/'], ['Indie', '/indie-games/']];
-    const pillsHtml = `<nav class="g-pills" aria-label="${esc(tr('Categories'))}">${pills.map(([n, h]) => `<a href="${ur(h)}">${esc(tr(n))}</a>`).join('')}</nav>`;
-    const top10 = `<section class="top10"><h2>${esc(tr('Top 10'))} \u00b7 ${esc(tr('Most played'))}</h2><div class="t10">${mostPlayed(10).map((g, i) => `<a class="t10-item" href="${gHref(g)}"><b aria-hidden="true">${i + 1}</b><span class="t10-card"><img src="${esc(g.cover || g.thumb)}" alt="" width="400" height="300" loading="lazy" decoding="async"><span>${esc(g.title)}</span></span></a>`).join('')}</div></section>`;
+    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
+    const top10 = `<section class="row"><h2>${esc(tr('Top 10'))} \u00b7 ${esc(tr('Most played'))}</h2><div class="grid">${mostPlayed(10).map(g => card(g)).join('')}</div></section>`;
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
-  
-  ${pillsHtml}
+  ${sponHtml}
   ${top10}
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
   ${adSlot('lead')}

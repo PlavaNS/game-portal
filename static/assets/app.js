@@ -139,10 +139,9 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
     const wide = matchMedia('(min-width: 981px) and (hover: hover)').matches;
     const cards = () => $$('.pv-card', track).filter(c => c.offsetParent);
-    const per = () => Math.max(1, Math.round(track.clientWidth / cards()[0].offsetWidth));
-    const pages = () => Math.ceil(cards().length / per());
-    const page = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4 ? pages() - 1 : Math.round(track.scrollLeft / track.clientWidth);
-    const go = i => { const c = cards()[((i + pages()) % pages()) * per()]; track.scrollTo({ left: c.offsetLeft - cards()[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); };
+    const left = c => c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2;
+    const page = () => cards().reduce((best, c, i) => Math.abs(left(c) - track.scrollLeft) < Math.abs(left(cards()[best]) - track.scrollLeft) ? i : best, 0);
+    const go = i => track.scrollTo({ left: left(cards()[(i + cards().length) % cards().length]), behavior: calm ? 'auto' : 'smooth' });
     // a developer's YouTube video plays muted over the cover: desktop only, created when its card is first seen
     const youtube = box => {
       if (box.querySelector('iframe') || calm || !wide) return;
@@ -168,8 +167,8 @@
     const mark = () => [...dots.children].forEach((d, n) => d.classList.toggle('on', n === page()));
     const build = () => {
       dots.textContent = '';
-      if (pages() > 1) for (let n = 0; n < pages(); n++) {
-        const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `${n + 1} / ${pages()}`);
+      if (cards().length > 1) for (let n = 0; n < cards().length; n++) {
+        const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `${n + 1} / ${cards().length}`);
         d.addEventListener('click', () => go(n)); dots.appendChild(d);
       }
       mark();
@@ -180,7 +179,7 @@
     let over = false;
     track.addEventListener('mouseenter', () => { over = true; });
     track.addEventListener('mouseleave', () => { over = false; });
-    if (!calm) setInterval(() => { if (!over && pages() > 1 && document.visibilityState === 'visible' && scrollY < 200) go(page() + 1); }, 8000);
+    if (!calm) setInterval(() => { if (!over && cards().length > 1 && document.visibilityState === 'visible' && scrollY < 200) go(page() + 1); }, 8000);
   }
 
   // home: every section is one row of same-size cards, moved left and right (Marko 29.12.2026)
