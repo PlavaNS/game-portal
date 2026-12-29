@@ -853,6 +853,7 @@ function emitContent() {
     <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(small(g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
+      <p class="trio-tags">${((g.cats || {}).all || []).filter(c => CAT_BY[c]).slice(0, 3).map(c => `<span>${esc((catTr(c) || {}).name || CAT_BY[c].name)}</span>`).join('')}</p>
       <h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>
       ${byHtml ? `<p class="trio-by">${byHtml}</p>` : ''}
       ${d ? `<p class="trio-desc">${esc(d.length > 128 ? d.slice(0, 125).replace(/\s+\S*$/, '') + '\u2026' : d)}</p>` : ''}
