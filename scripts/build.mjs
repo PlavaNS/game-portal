@@ -601,6 +601,8 @@ const adSlot = kind => `<div class="ad ad-${kind}" data-ad="${kind}"></div>`;
 const midAd = cards => cards.length > 48 ? [...cards.slice(0, 40), adSlot('lead'), ...cards.slice(40)] : cards;
 // put a banner after the n-th closing tag of a list of items, when the list is long enough
 const afterNth = (html, tag, n, slot) => { let i = -1; for (let k = 0; k < n; k++) { i = html.indexOf(tag, i + 1); if (i < 0) return html; } i += tag.length; return html.slice(0, i) + slot + html.slice(i); };
+// New Year decoration on the home page, from 1 December to 14 January (Serbian Orthodox New Year)
+const XMAS = (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 14))(new Date());
 function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = false, bodyClass = '', preload = '', altPath = null, altLangs = null, altTags = '', ads = false }) {
   if (title.length > 65) title = title.replace(` | ${cfg.name}`, '');
   if (title.length > 65) title = title.slice(0, 62).replace(/\s+\S*$/, '') + '…';
@@ -882,7 +884,7 @@ function emitContent() {
     const picked = ['game-of-day-badge.json', 'game-of-week.json', 'game-of-month.json'].map(f => (readJSON(path.join(ROOT, 'data', f), null) || {}).slug);
     // Marko 26.12.2026 ("stavi kartice u 2 reda"): the Spotlight fills two rows of four on desktop, so the
     // three picks are followed by the five newest indie games (hidden on phones, like the single newest card was)
-    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 5);
+    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 6);
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr(i === 0 ? 'Newest indie game' : 'New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
@@ -957,11 +959,17 @@ function emitContent() {
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const newSince = days => all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - days * 864e5).toISOString().slice(0, 10)).length;
     const newWeek = newSince(7), newMonth = newSince(30);
-    const body = `<header class="dev-hero home-hero"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></header>
+    // Big pick next to the headline (Marko 29.12.2026, try): the Indie Game of the Day, moved up from the Spotlight
+    const pickCfg = readJSON(path.join(ROOT, 'data/game-of-day-badge.json'), null);
+    const pick = pickCfg && all.find(g => g.slug === pickCfg.slug);
+    const pickImg = pick ? esc(pick.cover || pick.thumb) : '';
+    const pickHtml = pick ? `<article class="hh-pick"><a class="hh-media" href="${gHref(pick)}" aria-label="${esc(pick.title)}">${pick.video ? `<video src="${esc(pick.video)}" poster="${pickImg}" autoplay muted loop playsinline></video>` : `<img src="${pickImg}" alt="${esc(pick.title)}" width="800" height="600" fetchpriority="high" decoding="async">`}</a>
+      <div class="hh-meta"><div><p>\u{1F3AF} ${esc(tr('Indie Game of the Day'))}</p><h2><a href="${gHref(pick)}">${esc(pick.title)}</a></h2></div><a class="btn" href="${gHref(pick)}" aria-label="${esc(tr('Play now'))}: ${esc(pick.title)}">\u25B6 ${esc(tr('Play now'))}</a></div></article>` : '';
+    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"${pick ? ` style="--t:url('${pickImg}')"` : ''}><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></div>${pickHtml}</header>
   <div class="sg-proof home-proof five"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newMonth)}</b><span>${esc(tr('new this month'))}</span></a><a href="${ur('/indie-games/')}"><b>${nfmt(INDIE_N)}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
 
   ${sponHtml}
-  <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
+  <section class="trio trio-indie">${indieHead}${pick ? '' : gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}
   <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
@@ -1005,7 +1013,7 @@ function emitContent() {
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
       desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
-      canonical: abs('/'), body, bodyClass: 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
+      canonical: abs('/'), body, bodyClass: XMAS ? 'home xmas' : 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
       preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
