@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       slug: { description: 'Game slug in data/community-games.json', required: true }
-      urls: { description: 'Screenshot URLs, space-separated: from game_submissions.screenshots (max 3) or official ones on the studio site (max 6)', required: false, default: '' }
-      poster: { description: 'Vertical poster: submission-shots/<submission id>/poster.jpg (optional)', required: false, default: '' }
+      urls: { description: 'Screenshot URLs, space-separated: from game_submissions.screenshots (max 3) or official ones on the studio site (max 6)', required: true }
       alts: { description: 'Alt text per screenshot, separated by | (optional)', required: false, default: '' }
 
 permissions:
@@ -26,12 +25,11 @@ jobs:
           SLUG: ${{ inputs.slug }}
           URLS: ${{ inputs.urls }}
           ALTS: ${{ inputs.alts }}
-          POSTER: ${{ inputs.poster }}
       - name: Commit the screenshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add static/assets/community data/community-games.json
+          git add static/assets/community/screens data/community-games.json
           git commit -m "Screenshots for ${{ inputs.slug }}" || exit 0
           git pull --rebase -X theirs origin main || true
           git push origin HEAD:main

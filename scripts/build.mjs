@@ -776,12 +776,7 @@ const small = (u, hero = false) => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
-// Vertical cards everywhere (Marko 29.12.2026): a hand-made poster, else a screenshot checked by eye, else the cover.
-const POSTER_SHOTS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posters.json'), 'utf8')).full);
-const posterImg = g => fs.existsSync(path.join(ROOT, `static/assets/community/poster/${g.slug}.jpg`)) ? u(`/assets/community/poster/${g.slug}.jpg`)
-  : POSTER_SHOTS.has(g.slug) && g.screens && g.screens[0] ? (g.screens[0].src || g.screens[0]) : (g.cover || g.thumb);
-const cardImg = g => { const p = posterImg(g); return p !== (g.cover || g.thumb) ? p : small(g.thumb).replace(/([?&](?:width|w))=320/, '$1=512'); };
-const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(cardImg(g))}" alt="" width="400" height="600" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -827,7 +822,7 @@ const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], p
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
 // Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
 const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
-const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(cardImg(g))}"`, `src="${esc(posterImg(g))}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
+const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
@@ -855,7 +850,7 @@ function emitContent() {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
     const feat = (kind, eyebrow, g, why, byHtml, eager = false) => { const d = String(why || '').replace(/\s+/g, ' ').trim();
       return `<article class="trio-item trio-${kind}" style="--t:url('${esc(small(g.cover || g.thumb))}')">
-    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(posterImg(g))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(posterImg(g))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
+    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.own ? g.thumb : g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(small(g.own ? g.thumb : g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
       <p class="trio-tags">${((g.cats || {}).all || []).filter(c => CAT_BY[c]).slice(0, 3).map(c => `<span>${esc((catTr(c) || {}).name || CAT_BY[c].name)}</span>`).join('')}</p>
@@ -979,7 +974,7 @@ function emitContent() {
     const pick = topG || recs[0];
     const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
     const pickHtml = pick ? recCard(pick, touchPick ? ' hh-desk' : '') + (touchPick ? recCard(touchPick, ' hh-touch') : '') : '';
-    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text">${LANG === 'en' ? '<p class="hh-pill">\u2B50 No downloads \u00b7 No sign-up \u00b7 100% free</p>' : ''}<h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div><p class="hh-stats"><a href="${u('/all/')}">\u26A1 ${nfmt(roundedCount)}+ ${esc(tr('games'))}</a><a href="${u('/new/')}">\u{1F525} ${nfmt(newWeek)} ${esc(tr('new this week'))}</a><a href="${ur('/indie-games/')}">\u{1F3C6} ${nfmt(INDIE_N)} ${esc(tr('Indie games'))}</a></p></div>${pickHtml}</header>
+    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div><p class="hh-stats"><a href="${u('/all/')}">\u26A1 ${nfmt(roundedCount)}+ ${esc(tr('games'))}</a><a href="${u('/new/')}">\u{1F525} ${nfmt(newWeek)} ${esc(tr('new this week'))}</a><a href="${ur('/indie-games/')}">\u{1F3C6} ${nfmt(INDIE_N)} ${esc(tr('Indie games'))}</a></p></div>${pickHtml}</header>
   
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
@@ -1582,9 +1577,8 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
       const img = esc(small(g.cover || g.thumb || ''));
       const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); } catch { return g.added || ''; } })();
       // Poster card (Marko 29.12.2026): the description stays in the page and shows on hover.
-      const shot = POSTER_SHOTS.has(g.slug) && g.screens && g.screens[0] ? esc(g.screens[0].src || g.screens[0]) : '';
       return `<article class="pc">
-<a class="pc-art${shot ? ' full' : ''}" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${shot || img}" alt="${esc(g.title)}" width="400" height="600" loading="lazy" decoding="async">${shot ? `<b>${esc(g.title)}</b>` : ''}<span class="pc-over"><span>${esc(g.short || '')}</span><span>${cats}</span></span></a>
+<a class="pc-art" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="400" height="300" loading="lazy" decoding="async"><span class="pc-over"><span>${esc(g.short || '')}</span><span>${cats}</span></span></a>
 <h3><a href="${gameUrl}">${esc(g.title)}</a></h3>
 ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
 </article>`;
@@ -1866,15 +1860,14 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-desc">Short description <b>*</b></label><textarea id="sg-desc" name="description" rows="4" maxlength="3000" required></textarea><small>2&ndash;3 sentences in English, as you would like them to appear on the game page.</small></div>
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
-<div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best (game page). Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
+<div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
 <div class="cc-mini" id="cc-mini" hidden></div>
-<div class="sg-row"><label for="sg-poster">Vertical poster 600&times;900 (recommended)</label><input id="sg-poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp"><small>Our game cards are tall (2:3). Send art made for that shape, with nothing important near the bottom edge, and it fills the whole card. JPG, PNG or WebP, 2 MB max.</small></div>
 <script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
 function show(html){box.hidden=false;box.innerHTML=html;}
 function check(){var u=f.value.trim();if(!u||u===last)return;last=u;if(!/^https?:/i.test(u)){box.hidden=true;return;}
 var img=new Image();img.onload=function(){var W=img.naturalWidth,H=img.naturalHeight,ar=W/H,items=[];
 items.push(W>=800&&H>=600?['ok','Size '+W+'x'+H+': sharp on every screen.']:W>=512&&H>=384?['warn','Size '+W+'x'+H+': fine, but 800x600 or more looks sharper.']:['bad','Size '+W+'x'+H+': too small, it will look blurry. Use at least 800x600.']);
-items.push(Math.abs(ar-4/3)<.06?['ok','Shape 4:3: right for the game page. Add a vertical poster below for the card.']:['warn','Shape is not 4:3. A 4:3 image suits the game page best.']);
+items.push(Math.abs(ar-4/3)<.06?['ok','Shape 4:3: fills the card and the game page.']:['warn','Shape is not 4:3. A 4:3 image shows whole on our cards.']);
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 show('<div class="cc-mini-t" style="--bg:url(&quot;'+esc(u)+'&quot;)"><img src="'+esc(u)+'" alt=""></div><div><b>Your cover in our grid</b><ul>'+items.map(function(i){return '<li class="cc-'+i[0]+'">'+(i[0]==='ok'?'\u2705 ':i[0]==='warn'?'\u26A0\uFE0F ':'\u274C ')+esc(i[1])+'</li>';}).join('')+'</ul><a href="${ur('/cover-check/')}" target="_blank" rel="noopener">Full cover check (contrast, borders, Poki and CrazyGames sizes) \u203A</a></div>');};
 img.onerror=function(){show('<div><b>We could not open that image.</b><ul><li>\u26A0\uFE0F Check that the link opens the image itself (it should end in .png, .jpg or .webp).</li></ul></div>');};img.src=u;}
@@ -1952,19 +1945,13 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
       if (!/^image\\/(jpeg|png|webp)$/.test(files[i].type)) return say('Screenshots must be JPG, PNG or WebP.', false);
       if (files[i].size > 2097152) return say('Each screenshot must be under 2 MB.', false);
     }
-    var poster = f.elements['poster'] && f.elements['poster'].files[0];
-    if (poster && !/^image\\/(jpeg|png|webp)$/.test(poster.type)) return say('The poster must be JPG, PNG or WebP.', false);
-    if (poster && poster.size > 2097152) return say('The poster must be under 2 MB.', false);
     btn.disabled = true; say(files.length ? 'Uploading screenshots…' : 'Sending…', true);
     var folder = d.id || String(Date.now());
-    var up = function(file, name){ var path = folder + '/' + name + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
-      return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
-        .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; }); };
-    (poster ? up(poster, 'poster') : Promise.resolve()).then(function(){ return Promise.all(files.map(function(file, i){
+    Promise.all(files.map(function(file, i){
       var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
-    })); }).then(function(urls){ if (urls.length) d.screenshots = urls; say('Sending…', true); return fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) }); })
+    })).then(function(urls){ if (urls.length) d.screenshots = urls; say('Sending…', true); return fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) }); })
       .then(function(r){
         if (!r.ok) throw new Error('http ' + r.status);
         f.hidden = true; document.getElementById('sg-done').hidden = false;

@@ -1683,34 +1683,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 @media(max-width:1100px){.home .trio-spon>.trio-item{width:calc((100% - 28px) / 3)}}
 @media(max-width:700px){.home .trio-spon>.trio-item{width:calc((100% - 10px) / 2)}}
 
-/* ===== Vertical cards everywhere, full picture (Marko 29.12.2026) ===== */
-.card,.home .grid .card,.cat-games .card{aspect-ratio:2/3!important;overflow:hidden!important;border-radius:14px!important;background:#0d0e1c!important}
-.card img,.card video,.home .grid .card img,.home .grid .card video,.card.fit img,.home .grid .card.fit img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:0!important}
-.card.fit::before{display:none!important}
-.card span,.home .grid .card span{position:absolute!important;inset:auto 0 0!important;z-index:1;display:block;opacity:1!important;transform:none!important;padding:40px 10px 11px!important;background:linear-gradient(transparent,#05060cf2)!important;color:#fff!important;font-weight:800!important;font-size:13px!important;line-height:1.2;text-align:left;text-transform:uppercase!important;white-space:normal!important;text-shadow:0 1px 4px #000}
-.home .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-@media(max-width:1100px){.home .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-.il-media{aspect-ratio:2/3!important}
-.il-media img{object-fit:cover!important}
-/* feature rows: the picture fills the whole card */
-.home .trio-spon .trio-item .trio-media::before{display:none!important}
-.home .trio-spon .trio-item .trio-media img,.home .trio-spon .trio-item .trio-media video{object-fit:cover!important;object-position:center!important}
-.home .trio-indie>.trio-item .trio-media{aspect-ratio:2/3}
-.home .trio-ours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:14px}
-.home .trio-ours>.trio-head{grid-column:1/-1}
-.home .trio-ours>.trio-item{display:flex!important;flex-direction:column!important;grid-column:auto!important;min-width:0;border-radius:14px}
-.home .trio-ours>.trio-item .trio-media{flex:none!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:2/3!important;-webkit-mask-image:none!important;mask-image:none!important}
-.home .trio-ours .trio-text{position:absolute!important;left:0;right:0;bottom:0;z-index:2;flex:none;padding:46px 10px 10px!important;background:linear-gradient(transparent,#05060cf2 58%);pointer-events:none}
-.home .trio-ours .trio-text a{pointer-events:auto}
-.home .trio-ours .trio-tags,.home .trio-ours .trio-desc,.home .trio-ours .trio-by,.home .trio-ours .eyebrow,.home .trio-ours .trio-text .btn{display:none!important}
-.home .trio-ours h2{margin:0!important;font-size:14px!important;line-height:1.2!important;text-transform:uppercase}
-.home .trio-ours h2 a{color:#fff!important;text-decoration:none}
-@media(max-width:1100px){.home .trio-ours{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:700px){.home .trio-ours{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}}
-/* play button: white circle, red triangle */
-.home .trio-spon .trio-text .btn{background:#fff!important;color:#e11d48!important;box-shadow:0 4px 14px #000a!important}
-.home .trio-spon .trio-text .btn::after{color:#e11d48;margin-left:2px}
 /* hero like the picture: no box, red glow, big featured card with two buttons */
 .home .dev-hero.home-hero,.home .home-hero.has-pick{background:radial-gradient(60% 90% at 0% 30%,#ff1f4b2e,transparent 70%),radial-gradient(50% 90% at 100% 40%,#ff1f4b24,transparent 70%)!important;border:0!important;box-shadow:none!important;padding:56px 8px 26px!important;margin-bottom:8px}
 .hh-pill{display:inline-block;margin:0 0 14px!important;padding:6px 14px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff0d;font-size:11.5px!important;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff!important}
@@ -1738,3 +1710,40 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 /* play button = our logo mark, no hat (Marko 29.12.2026) */
 .home .trio-spon .trio-text .btn{background:url("play-logo.svg") center/cover no-repeat!important;border:0!important;border-radius:10px!important;box-shadow:0 4px 14px #000a!important}
 .home .trio-spon .trio-text .btn::after{content:none!important}
+
+/* ===== home rows: one row per section, same card size, arrows (Marko 29.12.2026) ===== */
+.home{--cw:236px}
+@media(max-width:700px){.home{--cw:178px}}
+.home section.trio-spon,.home section.trio-indie,.home section.trio-ours{display:block!important}
+.home .car-track>.trio-item{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+.home .car-wrap{position:relative;min-width:0}
+.home .car-wrap>.car-track{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:flex-start;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;padding:6px 3px;margin:0 -3px}
+.home .car-wrap>.car-track::-webkit-scrollbar{display:none}
+.home .car-wrap>.car-track>*{flex:0 0 var(--cw)!important;width:var(--cw)!important;max-width:var(--cw)!important;min-width:0;scroll-snap-align:start;margin:0!important;grid-column:auto!important}
+.home .car-wrap>.car-track>.trio-item .trio-media{width:100%!important;aspect-ratio:4/3!important;height:auto!important}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#0b0d17e6;color:#fff;font-size:26px;line-height:1;padding:0 0 4px;cursor:pointer;box-shadow:0 6px 18px #000a}
+.car-btn:hover{background:#e11d48}
+.car-btn.prev{left:-8px}.car-btn.next{right:-8px}
+.car-btn[hidden]{display:none}
+@media(pointer:coarse){.car-btn{display:none}}
+/* category rows: name as a heading above the row */
+.home .cat-row{display:block!important;content-visibility:auto;contain-intrinsic-size:auto 320px}
+.home .cat-tile{display:inline-flex!important;flex-direction:row;min-height:0;background:none!important;box-shadow:none!important;margin:0 0 4px;border-radius:0;transform:none!important;overflow:visible}
+.home .cat-tile .ct-art,.home .cat-more{display:none!important}
+.home .cat-tile .ct-text{display:flex;align-items:baseline;gap:10px;padding:0!important;background:none}
+.home .cat-tile .ct-text small::after{content:" \203A"}
+
+/* whole cover visible: 4:3 pictures, text under them (Marko 29.12.2026) */
+.home .car-track>.trio-item{display:flex!important;flex-direction:column!important;position:relative;overflow:hidden;border-radius:14px}
+.home .car-track>.trio-item .trio-media{flex:none!important;max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.home .car-track>.trio-item .trio-media img,.home .car-track>.trio-item .trio-media video{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.home .car-track>.trio-item .trio-media::before{display:none!important}
+.home .car-track>.trio-item .trio-text{position:static!important;flex:none;background:none!important;padding:9px 10px 11px!important;pointer-events:auto}
+.home .car-track>.trio-item h2{margin:2px 0 0!important;font-size:13.5px!important;line-height:1.2!important;text-transform:uppercase}
+.home .car-track>.trio-item h2 a{color:var(--text)!important;text-decoration:none}
+.home .car-track>.trio-own .trio-tags,.home .car-track>.trio-own .trio-desc,.home .car-track>.trio-own .trio-by,.home .car-track>.trio-own .eyebrow,.home .car-track>.trio-own .btn{display:none!important}
+.home section.trio-spon .car-track .trio-text{padding-right:52px!important}
+.pc-art{aspect-ratio:4/3!important}
+.posters{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home .car-wrap>.car-track{align-items:stretch}

@@ -152,6 +152,27 @@
     if (document.readyState === 'complete') setTimeout(start, 800); else addEventListener('load', () => setTimeout(start, 800));
   }
 
+  // home: every section is one row of same-size cards, moved left and right (Marko 29.12.2026)
+  if (document.body.classList.contains('home')) {
+    $$('.home section.trio-spon, .home section.trio-indie, .home section.trio-ours, .home .grid, .home .cat-games').forEach(el => {
+      el.classList.add('car');
+      const head = el.querySelector(':scope > .trio-head');
+      const wrap = document.createElement('div'); wrap.className = 'car-wrap';
+      const track = head ? document.createElement('div') : el;
+      if (head) { track.className = 'car-track'; [...el.children].filter(c => c !== head).forEach(c => track.appendChild(c)); el.appendChild(wrap); wrap.appendChild(track); }
+      else { track.classList.add('car-track'); el.parentNode.insertBefore(wrap, el); wrap.appendChild(el); }
+      const btns = [-1, 1].map(dir => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'car-btn ' + (dir < 0 ? 'prev' : 'next');
+        b.setAttribute('aria-label', dir < 0 ? 'Scroll left' : 'Scroll right'); b.textContent = dir < 0 ? '\u2039' : '\u203A';
+        b.addEventListener('click', () => track.scrollBy({ left: dir * track.clientWidth * 0.85, behavior: 'smooth' }));
+        wrap.appendChild(b); return b;
+      });
+      const sync = () => { btns[0].hidden = track.scrollLeft < 8; btns[1].hidden = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+      track.addEventListener('scroll', sync, { passive: true });
+      new ResizeObserver(sync).observe(track);
+    });
+  }
+
   // trio featured cards: play video only on mouse hover, pause and reset on leave
   if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     $$('video[data-trio-hover]').forEach(v => {
