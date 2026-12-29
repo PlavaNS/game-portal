@@ -475,7 +475,7 @@
 // light / dark mode toggle (choice remembered in this browser)
 (function () {
   var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-  function apply(t) { if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme; if (meta) meta.content = t === 'light' ? '#f6f7fc' : '#0f1020'; }
+  function apply(t) { if (t === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme; if (meta) meta.content = t === 'light' ? '#f6f7fc' : '#0f1720'; }
   apply(root.dataset.theme === 'light' ? 'light' : 'dark');
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (!b) return;
@@ -507,3 +507,34 @@ document.querySelectorAll('.home .car-track, .home .pv-track').forEach(track => 
   // letting go after a drag must not open the game under the pointer
   track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 });
+
+// Today's 10 games: the home banner picks a daily set, game pages show "next game"
+const day10 = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const t10 = document.getElementById('tenData');
+if (t10) {
+  const d = JSON.parse(t10.textContent), box = t10.closest('.tenbox');
+  const playable = g => g[3] || !matchMedia('(pointer:coarse)').matches;
+  let seed = day10;
+  const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const list = d.pool.filter(playable).map(g => [rnd(), g]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
+  const spon = d.spon.filter(playable);
+  if (spon.length) list.splice(1, 0, [...spon[day10 % spon.length], 1]), list.length = 10;
+  box.querySelector('.tenbox-art').append(...list.slice(0, 3).map(g => Object.assign(new Image(), { src: g[1], alt: '', loading: 'lazy' })));
+  const start = box.querySelector('.tenbox-start');
+  start.href = list[0][0];
+  start.addEventListener('click', () => sessionStorage.setItem('t10', JSON.stringify({ day: day10, labels: d.labels, list: list.map(g => [g[0], g[4] || 0]) })));
+}
+const run10 = JSON.parse(sessionStorage.getItem('t10') || 'null');
+if (run10 && run10.day === day10) {
+  const i = run10.list.findIndex(x => x[0] === location.pathname);
+  if (i >= 0) {
+    const L = run10.labels, next = run10.list[i + 1];
+    const bar = Object.assign(document.createElement('div'), { className: 'tenbox-bar' });
+    bar.append(Object.assign(document.createElement('span'), { textContent: `${L.title} \u00b7 ${i + 1}/10${run10.list[i][1] ? ' \u00b7 ' + L.spon : ''}` }));
+    bar.append(next ? Object.assign(document.createElement('a'), { className: 'btn', href: next[0], textContent: L.next + ' \u2192' }) : Object.assign(document.createElement('b'), { textContent: L.done }));
+    const x = Object.assign(document.createElement('button'), { textContent: '\u00d7', ariaLabel: 'Close' });
+    x.onclick = () => { sessionStorage.removeItem('t10'); bar.remove(); };
+    bar.append(x);
+    document.body.append(bar);
+  }
+}

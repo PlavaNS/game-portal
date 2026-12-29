@@ -930,7 +930,6 @@ function emitContent() {
     const banner = (cls, href, title, sub, _pics, id = '') => {
       return `<a class="banner ${cls}"${id ? ` id="${id}"` : ''} href="${href}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span></a>`; };
     const bnOwn = banner('bn-own', ur('/our-games/'), tr('Our games'), `${ours.length} ${tr('games made by')} ${cfg.studio}`, ours);
-    const bnTrend = banner('bn-trend', u('/popular/'), tr('Trending now'), tr('The games everyone is opening today'), top('hot', 4));
     // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
     const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
       || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
@@ -978,6 +977,12 @@ function emitContent() {
     const slides = [...new Set([...paidGames, ...recs])].slice(0, Math.max(6, paidGames.length));
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
     const top10 = `<section class="row"><h2>${esc(tr('Top 10'))} \u00b7 ${esc(tr('Most played'))}</h2><div class="grid">${mostPlayed(10).map(g => card(g)).join('')}</div></section>`;
+    // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
+    const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
+    const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
+    const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
+    const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
+    const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${B}/popular/">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
   ${top10}
@@ -988,7 +993,7 @@ function emitContent() {
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
-  ${bnTrend}
+  ${t10Html}
   ${grid(top('hot', 18), true)}
   ${bnNew}
   ${grid(newestOnSite(18))}
@@ -1294,7 +1299,7 @@ function emitContent() {
     const src = g.embed.startsWith('http') ? g.embed : g.embed;
     write(`embed/${g.slug}/index.html`, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(abs(`/games/${g.slug}/`))}"><title>${esc(g.title)} | ${esc(cfg.name)}</title>
-<style>html,body{margin:0;height:100%;background:#0f1020;font-family:system-ui,Arial,sans-serif}body{display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block}.b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1020;color:#c9cbe0;font-size:13px}.b a{color:#fff;text-decoration:none;font-weight:700}.b a span{color:#ff5c8a}.b .m{color:#ffd23f;font-weight:700}</style></head>
+<style>html,body{margin:0;height:100%;background:#0f1720;font-family:system-ui,Arial,sans-serif}body{display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block}.b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1720;color:#c9d4e0;font-size:13px}.b a{color:#fff;text-decoration:none;font-weight:700}.b a span{color:#5ca8ff}.b .m{color:#ffd23f;font-weight:700}</style></head>
 <body><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation allow-downloads allow-storage-access-by-user-activation" src="${esc(src)}" allow="fullscreen; autoplay; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>
 <div class="b"><a href="${esc(abs(`/games/${g.slug}/`))}?utm_source=embed" target="_blank" rel="noopener">${esc(g.title)}</a><a class="m" href="${esc(abs('/'))}?utm_source=embed" target="_blank" rel="noopener">More free games at <span>♥</span> I Love Web Games ›</a></div></body></html>
 `);
@@ -2423,7 +2428,7 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: 27 December 20
 <h2>4. Intellectual property</h2><p>The Site's design, text and our own games (made by ${esc(cfg.studio)}) are protected by copyright. If you believe content on the Site infringes your rights, contact us at <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> and we will respond promptly.</p>
 <h2>5. No warranty</h2><p>The Site and games are provided "as is" without warranties of any kind. Games may be changed or removed at any time.</p>
 <h2>6. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for any damages arising from your use of the Site.</p>
-<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days (30 with Month) in a row marked "Sponsored" on the homepage (with Top spot the game comes first in the row at the top of the homepage), we publish one short gameplay video about it (two with Month) on our YouTube channel, and we post about it on our X account (3 posts with Featured, 4 with Boost, 1 to 2 a week with Month). The Boost and Month packages also include promotion of that video and a search ad pointing to the game page, with a report of the real numbers. The Top spot package also shows the game as one of the slides of the large rotating banner at the top of the homepage, marked "Sponsored", for 7 days; up to 3 paid games at a time, on computers only if the game does not run on phones. No package buys publication, a review or a rating, and we do not promise any number of views, visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
+<h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days (30 with Month) in a row marked "Sponsored" on the homepage (with Top spot the game comes first in the large banner at the top of the homepage), we publish one short gameplay video about it (two with Month) on our YouTube channel, and we post about it on our X account (3 posts with Featured, 4 with Boost, 1 to 2 a week with Month). The Boost and Month packages also include promotion of that video and a search ad pointing to the game page, with a report of the real numbers. The Top spot package also shows the game as one of the slides of the large rotating banner at the top of the homepage, marked "Sponsored", for 7 days; up to 3 paid games at a time, on computers only if the game does not run on phones. No package buys publication, a review or a rating, and we do not promise any number of views, visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
 ${FEATURED.article ? `<p>Businesses can also order a sponsored article in our Game guides section for ${esc(FEATURED.article.price)}. The article is labelled Sponsored, its one link to the buyer's site is marked as sponsored, we approve the text before it is published, and it stays up for good. Payment is due after publication.</p>` : ''}
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
@@ -2491,7 +2496,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const PR = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
   const priceHtml = PR ? `<s>${esc(FEATURED.price)}</s> <strong>${esc(PR.price)}</strong>` : esc(FEATURED.price || '$9');
   const promoNote = PR ? `<p class="ft-promo">\u{1F384} <strong>${esc(PR.label)}:</strong> lower prices on Featured, Boost and Month bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
-  const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the Sponsored row at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
+  const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the large banner at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
   const todayF = new Date().toISOString().slice(0, 10);
   const maxSlots = FEATURED.maxActive || 5;
   const busy = (FEATURED.active || []).filter(x => x.until >= todayF).length;
@@ -2719,7 +2724,7 @@ ${topics.filter(t => !t.into).map(t => `- [${t.h1}](${abs('/' + t.slug + '/')})`
 `);
 }
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: ${B}/search/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
-write('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.shortName, start_url: u('/'), display: 'standalone', background_color: '#0f1020', theme_color: '#0f1020', description: `${cfg.slogan} ${cfg.tagline}`, icons: [{ src: u('/assets/icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: u('/assets/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }, { src: u('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' }] }));
+write('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.shortName, start_url: u('/'), display: 'standalone', background_color: '#0f1720', theme_color: '#0f1720', description: `${cfg.slogan} ${cfg.tagline}`, icons: [{ src: u('/assets/icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: u('/assets/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any maskable' }, { src: u('/favicon.svg'), sizes: 'any', type: 'image/svg+xml' }] }));
 if (process.env.CNAME) write('CNAME', process.env.CNAME + '\n');
 // ads.txt: AdSense line is added automatically once adsenseClient is set; partner lines come from config.adsTxt
 {
