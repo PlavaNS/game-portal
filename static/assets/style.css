@@ -1804,3 +1804,5 @@ html[data-theme=light] .home .home-hero .hero-cta a.ghost-cta{color:#151626!impo
 /* no labels on covers (Marko 29.12.2026) */
 .card .badge,.card .rate-pill{display:none!important}
 @media(max-width:700px){.home .car-track.car-track>.trio-item .trio-text .eyebrow{font-size:7.5px!important;letter-spacing:0!important;padding:4px 6px!important;max-width:none!important;width:max-content;overflow:visible!important}}
+/* no "game of the day/week/month/new" labels on home cards (Marko 29.12.2026); picks still run and developers still get the results */
+.home .trio-indie .eyebrow{display:none!important}
