@@ -1908,3 +1908,19 @@ body.home .card>span{background:none!important}
 body.home .trio-indie .car-track>.trio-item{display:flex!important}
 body.home.home .car-wrap>.car-track>.card>span:not([class]){background:none!important;text-shadow:none!important;padding:8px 2px 0!important}
 @media(min-width:1200px) and (max-width:1439px){.top .top-nav a{padding-left:5px!important;padding-right:5px!important;font-size:12.5px!important}}
+/* rows can be dragged with the mouse */
+.home .car-track{user-select:none}
+.home .car-track.drag{cursor:grabbing!important;scroll-behavior:auto!important;scroll-snap-type:none!important}
+.home .car-track.drag a{cursor:grabbing!important}
+/* light theme made the text block taller than the card, and it jumped beside the picture */
+body.home section.trio .car-track.car-track>.trio-item{flex-wrap:nowrap!important;height:auto!important}
+/* hover video lies over the cover; it was in the flow and pushed the card apart */
+body.home .car-wrap>.car-track.car-track>.card>video{position:absolute!important;top:0!important;left:0!important;bottom:auto!important;z-index:2}
+/* bigger pop-up under the mouse (Marko 29.12.2026) */
+@media(hover:hover) and (min-width:701px){
+ body.home .car-wrap>.car-track.car-track{padding:22px 14px!important;margin:-16px -14px!important;scroll-padding:0 14px}
+ body.home .car-wrap>.car-track.car-track>.card,body.home .car-wrap>.car-track.car-track>.trio-item{transition:transform .2s ease!important}
+ body.home .car-wrap>.car-track.car-track>.card:hover,body.home .car-wrap>.car-track.car-track>.trio-item:hover{transform:scale(1.1)!important;z-index:6;position:relative}
+ body.home .car-wrap>.car-track.car-track>.card:hover>img,body.home .car-wrap>.car-track.car-track>.trio-item:hover .trio-media{box-shadow:0 14px 30px -6px #000d!important}
+ body.home .car-track.drag>*{transform:none!important}
+}

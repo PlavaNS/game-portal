@@ -476,3 +476,22 @@
     try { localStorage.setItem('theme', t); } catch (err) {}
   });
 })();
+
+// Home rows: hold the mouse button on a picture and drag the row (Marko 29.12.2026). Touch already scrolls by itself.
+document.querySelectorAll('.home .car-track').forEach(track => {
+  let from = null, left = 0, moved = false;
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    from = e.clientX; left = track.scrollLeft; moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (from === null) return;
+    const d = e.clientX - from;
+    if (!moved && Math.abs(d) < 6) return;
+    moved = true; track.classList.add('drag'); track.scrollLeft = left - d;
+  });
+  addEventListener('pointerup', () => { from = null; track.classList.remove('drag'); });
+  // letting go after a drag must not open the game under the pointer
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+});
