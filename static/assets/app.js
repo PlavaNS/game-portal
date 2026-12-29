@@ -132,6 +132,26 @@
   const posters = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; posters.unobserve(e.target); } }), { rootMargin: '800px' });
   $$('video[data-poster]').forEach(v => posters.observe(v));
 
+  // Recommended game: a short muted clip from the developer's YouTube video plays over the cover.
+  // Desktop only, after the page has loaded, so phones and first paint are not slowed down.
+  const clip = $('.hh-media[data-yt]');
+  if (clip && matchMedia('(min-width: 981px) and (hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    const start = () => {
+      const from = +clip.dataset.from, to = +clip.dataset.to;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${clip.dataset.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from}`;
+      f.allow = 'autoplay; encrypted-media'; f.tabIndex = -1; f.title = '';
+      f.setAttribute('aria-hidden', 'true'); f.referrerPolicy = 'strict-origin-when-cross-origin';
+      const say = (func, args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
+      f.addEventListener('load', () => {
+        setTimeout(() => f.classList.add('on'), 2500);
+        setInterval(() => { say('seekTo', [from, true]); say('playVideo', []); }, (to - from) * 1000);
+      });
+      clip.appendChild(f);
+    };
+    if (document.readyState === 'complete') setTimeout(start, 800); else addEventListener('load', () => setTimeout(start, 800));
+  }
+
   // trio featured cards: play video only on mouse hover, pause and reset on leave
   if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
     $$('video[data-trio-hover]').forEach(v => {

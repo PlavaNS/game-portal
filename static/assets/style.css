@@ -1638,3 +1638,8 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .pc .il-by{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .text .pc .il-by a{text-decoration:none}
 @media(max-width:700px){.pc-art b{font-size:15px}}
+
+/* recommended game clip (Marko 29.12.2026): fills the card, click goes to the game */
+.hh-media[data-yt]{position:relative}
+.hh-media iframe{position:absolute;left:50%;top:50%;height:128%;aspect-ratio:16/9;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.hh-media iframe.on{opacity:1}

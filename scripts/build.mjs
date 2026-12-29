@@ -961,13 +961,14 @@ function emitContent() {
     const newSince = days => all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - days * 864e5).toISOString().slice(0, 10)).length;
     const newWeek = newSince(7), newMonth = newSince(30);
     // Recommended game beside the headline (Marko 29.12.2026): hand-picked in data/recommended.json
-    const recs = readJSON(path.join(ROOT, 'data/recommended.json'), { games: [] }).games.map(s => all.find(g => g.slug === s)).filter(g => g && gameOK(g));
+    const recData = readJSON(path.join(ROOT, 'data/recommended.json'), { games: [] });
+    const recs = recData.games.map(s => all.find(g => g.slug === s)).filter(g => g && gameOK(g));
     // A sold Top spot (featured.json active, package "top") takes the card and is labelled Sponsored
     const day0 = new Date().toISOString().slice(0, 10);
     const topBuy = (FEATURED.active || []).find(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0);
     const topG = topBuy && all.find(g => g.slug === topBuy.slug && gameOK(g));
-    const recCard = (g, cls) => { const img = esc(g.cover || g.thumb);
-      return `<article class="hh-pick${cls}"><a class="hh-media" href="${gHref(g)}" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="800" height="600" decoding="async"></a>
+    const recCard = (g, cls) => { const img = esc(g.cover || g.thumb); const clip = (recData.clips || {})[g.slug];
+      return `<article class="hh-pick${cls}"><a class="hh-media"${clip ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="800" height="600" decoding="async"></a>
       <div class="hh-meta"><div><p>${g === topG ? `\u{1F4E3} ${esc(tr('Sponsored'))}` : `\u2B50 ${esc(tr('Recommended game'))}`}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2></div><a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a></div></article>`; };
     const pick = topG || recs[0];
     const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
