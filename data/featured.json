@@ -244,11 +244,11 @@
    "name": "Top spot",
    "price": "$25",
    "days": 7,
-   "tag": "One game only",
+   "tag": "3 places",
    "items": [
-    "The full-width banner at the very top of our homepage, labelled Sponsored",
+    "A slide in the full-width banner at the very top of our homepage, labelled Sponsored (up to 3 paid games take turns with our picks)",
     "Everything in Featured",
-    "Send us your trailer or a 1920×1080 picture and it fills that banner",
+    "Send us your trailer or a 1920×1080 picture and it fills your slide",
     "Desktop-only games get the banner on computers only",
     "We start within 24 hours of payment; if we can't accept your game, full refund"
    ],
@@ -269,5 +269,5 @@
    "You pay after it is published"
   ]
  },
- "topRule": "Paid Top spot ($25): when PayPal reports a payment for it, run the game first; add to 'active' {slug, package:'top', from, until = from+6 days}. from = today if free, otherwise the day after the last booked until. Tell the buyer the start date from contact@. Cannot accept the game -> refund (tell Marko)."
+ "topRule": "Paid Top spot ($25): when PayPal reports a payment for it, run the game first; add to 'active' {slug, package:'top', from, until = from+6 days}. 3 places at a time: from = today if fewer than 3 top slots are active or booked, otherwise the day after the earliest of the last 3 until dates. Put the buyer trailer or 1920x1080 picture into data/recommended.json clips[slug] (file, youtube or image). Tell the buyer the start date from contact@. Cannot accept the game -> refund (tell Marko)."
 }

@@ -132,24 +132,51 @@
   const posters = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; posters.unobserve(e.target); } }), { rootMargin: '800px' });
   $$('video[data-poster]').forEach(v => posters.observe(v));
 
-  // Recommended game: a short muted clip from the developer's YouTube video plays over the cover.
-  // Desktop only, after the page has loaded, so phones and first paint are not slowed down.
-  const clip = $('.hh-media[data-yt]');
-  if (clip && matchMedia('(min-width: 981px) and (hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-    const start = () => {
-      const from = +clip.dataset.from, to = +clip.dataset.to;
+  // Home cover: slides take turns; dots, swipe, pause while the pointer is on the buttons (Marko 29.12.2026).
+  const dots = $('.hh-dots');
+  const picks = $$('.hh-pick').filter(p => !(p.classList.contains('hh-desk') && matchMedia('(pointer: coarse)').matches));
+  if (picks.length) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+    const wide = matchMedia('(min-width: 981px) and (hover: hover)').matches;
+    let at = 0, timer;
+    // a developer's YouTube video plays muted over the cover: desktop only, created when its slide first shows
+    const youtube = box => {
+      if (!box || box.querySelector('iframe') || calm || !wide) return;
+      const from = +box.dataset.from, to = +box.dataset.to;
       const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${clip.dataset.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from}`;
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from}`;
       f.allow = 'autoplay; encrypted-media'; f.tabIndex = -1; f.title = '';
       f.setAttribute('aria-hidden', 'true'); f.referrerPolicy = 'strict-origin-when-cross-origin';
       const say = (func, args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube-nocookie.com');
       f.addEventListener('load', () => {
-        setTimeout(() => f.classList.add('on'), 4000);
+        setTimeout(() => f.classList.add('on'), 2500);
         setInterval(() => { say('seekTo', [from, true]); say('playVideo', []); }, (to - from) * 1000);
       });
-      clip.appendChild(f);
+      box.appendChild(f);
     };
-    if (document.readyState === 'complete') setTimeout(start, 800); else addEventListener('load', () => setTimeout(start, 800));
+    const show = i => {
+      at = (i + picks.length) % picks.length;
+      $$('.hh-pick').forEach(p => p.classList.toggle('on', p === picks[at]));
+      $$('.hh-pick video').forEach(v => { if (picks[at].contains(v) && !calm) v.play().catch(() => {}); else v.pause(); });
+      youtube(picks[at].querySelector('.hh-media[data-yt]'));
+      if (dots) [...dots.children].forEach((d, n) => d.classList.toggle('on', n === at));
+      clearTimeout(timer);
+      if (!calm && picks.length > 1) timer = setTimeout(() => show(at + 1), 10000);
+    };
+    if (dots && picks.length > 1) picks.forEach((p, n) => {
+      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', p.querySelector('h2').textContent);
+      d.addEventListener('click', () => show(n)); dots.appendChild(d);
+    });
+    picks.forEach(p => {
+      let x = null;
+      p.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
+      p.addEventListener('touchend', e => { const d = x === null ? 0 : e.changedTouches[0].clientX - x; x = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); }, { passive: true });
+      const meta = p.querySelector('.hh-meta');
+      meta.addEventListener('mouseenter', () => clearTimeout(timer));
+      meta.addEventListener('mouseleave', () => show(at));
+    });
+    const start = () => show(0);
+    if (document.readyState === 'complete') setTimeout(start, 500); else addEventListener('load', () => setTimeout(start, 500));
   }
 
   // home: every section is one row of same-size cards, moved left and right (Marko 29.12.2026)

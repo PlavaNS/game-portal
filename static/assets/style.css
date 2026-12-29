@@ -1536,7 +1536,7 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .rate-pill~.badge.toprated{display:none}
 .trio-text .eyebrow{letter-spacing:.03em;gap:6px}
 
-/* ---- home: big pick, cards with the name under the picture, New Year lights (Marko 29.12.2026, try) ---- */
+/* ---- home: big pick, cards with the name under the picture, New Year touches (Marko 29.12.2026, try) ---- */
 .home-hero.has-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:28px;align-items:center;padding:20px 20px 20px 32px}
 .hh-pick{border-radius:16px;overflow:hidden;background:#0b0f16;box-shadow:0 24px 60px -18px #000c;border:1px solid #ffffff22}
 .hh-media{display:block;aspect-ratio:3/2;overflow:hidden}
@@ -1561,15 +1561,13 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .xmas-hat .top .logo{position:relative}
 .xmas-hat .top .logo::before{content:"";position:absolute;left:-7px;top:-9px;width:24px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3 15C5 6 12 1 19 5l3 9-6-5-1 6z' fill='%23e11d48'/%3E%3Crect x='2' y='13' width='15' height='5' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='21' cy='15' r='3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-24deg);z-index:2;pointer-events:none}
 .xmas main{position:relative}
-.xmas main::before{content:"";position:absolute;left:0;right:0;top:0;height:52px;background:url("xmas-lights.svg") repeat-x;z-index:3;pointer-events:none}
 @keyframes twinkle{50%{opacity:.55}}
 .xmas::after{content:"";position:fixed;left:0;right:0;top:-400px;bottom:0;z-index:25;pointer-events:none;background:radial-gradient(2px 2px at 40px 60px,#fffb3,transparent),radial-gradient(1.5px 1.5px at 180px 220px,#fffb3,transparent),radial-gradient(2.5px 2.5px at 300px 130px,#fffb3,transparent),radial-gradient(1.5px 1.5px at 110px 340px,#fffb3,transparent);background-size:400px 400px;animation:snow 16s linear infinite;opacity:.6}
 @keyframes snow{to{transform:translateY(400px)}}
 @media (prefers-reduced-motion:reduce){.xmas::after{display:none}}
 .home .grid .card .badge{left:auto;right:8px;top:8px;width:auto;transform:none;border-radius:999px;padding:3px 9px;font-size:10px;box-shadow:0 2px 8px #0006}
 /* recommended game: a phone gets one that plays on a phone */
-.hh-pick.hh-touch{display:none}
-@media (pointer:coarse){.hh-pick.hh-desk{display:none}.hh-pick.hh-touch{display:block}}
+@media (pointer:coarse){.hh-pick.hh-desk{display:none!important}}
 /* big home cards (Marko's mockup 29.12.2026): label on the picture, genre chips, title, full-width button */
 .home .trio-item{position:relative;display:flex;flex-direction:column;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px;overflow:hidden;box-shadow:none!important}
 .home .trio-item:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px #000!important}
@@ -1894,3 +1892,19 @@ body.home .car-wrap>.car-track>.card>small.by{position:static;padding:2px 2px 0;
  body.home section.trio-spon .car-track.car-track>.trio-item .trio-text{flex:1;min-width:0;padding:0 0 0 12px!important}
  body.home section.trio-spon .car-btn{display:none!important}
 }
+
+/* ===== home cover slides (Marko 29.12.2026) */
+.home .home-hero .hh-pick:not(.on){display:none!important}
+.hh-dots{display:flex;gap:8px;justify-content:center;z-index:4}
+.hh-dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:#ffffff66;cursor:pointer;transition:width .2s}
+.hh-dots button.on{width:28px;background:#fff}
+@media(min-width:981px){.home .home-hero .hh-dots{position:absolute;right:max(32px,calc(50vw - 700px));bottom:138px}}
+@media(max-width:980px){.home .home-hero .hh-dots{order:-1;margin:10px 0 0}html[data-theme=light] .hh-dots button{background:#15162640}html[data-theme=light] .hh-dots button.on{background:#151626}}
+/* light theme: category titles on the home page were white on white */
+html[data-theme=light] .home .cat-tile .ct-text b,html[data-theme=light] .home .cat-tile .ct-text small{color:#151626!important;text-shadow:none!important;opacity:1}
+/* home card names sit under the picture: no dark strip behind them (it hid the name in the light theme) */
+body.home .card>span{background:none!important}
+/* home: all twelve newest indie games show, on phones too */
+body.home .trio-indie .car-track>.trio-item{display:flex!important}
+body.home.home .car-wrap>.car-track>.card>span:not([class]){background:none!important;text-shadow:none!important;padding:8px 2px 0!important}
+@media(min-width:1200px) and (max-width:1439px){.top .top-nav a{padding-left:5px!important;padding-right:5px!important;font-size:12.5px!important}}
