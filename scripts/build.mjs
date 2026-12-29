@@ -776,7 +776,12 @@ const small = (u, hero = false) => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
-const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+// Vertical cards everywhere (Marko 29.12.2026): a hand-made poster, else a screenshot checked by eye, else the cover.
+const POSTER_SHOTS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posters.json'), 'utf8')).full);
+const posterImg = g => fs.existsSync(path.join(ROOT, `static/assets/community/poster/${g.slug}.jpg`)) ? u(`/assets/community/poster/${g.slug}.jpg`)
+  : POSTER_SHOTS.has(g.slug) && g.screens && g.screens[0] ? (g.screens[0].src || g.screens[0]) : (g.cover || g.thumb);
+const cardImg = g => { const p = posterImg(g); return p !== (g.cover || g.thumb) ? p : small(g.thumb).replace(/([?&](?:width|w))=320/, '$1=512'); };
+const card = (g, eager = false) => `<a class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(cardImg(g))}" alt="" width="400" height="600" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -822,7 +827,7 @@ const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], p
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
 // Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
 const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
-const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
+const cardSpon = g => card(g, true).replace('<a class="card', '<a class="card card-spon').replace(`src="${esc(cardImg(g))}"`, `src="${esc(posterImg(g))}"`).replace(/<\/a>$/, `<em class="spon-tag">\u{1F4E3} ${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
@@ -850,7 +855,7 @@ function emitContent() {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
     const feat = (kind, eyebrow, g, why, byHtml, eager = false) => { const d = String(why || '').replace(/\s+/g, ' ').trim();
       return `<article class="trio-item trio-${kind}" style="--t:url('${esc(small(g.cover || g.thumb))}')">
-    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(small(g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
+    <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(posterImg(g))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(posterImg(g))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
       <p class="trio-tags">${((g.cats || {}).all || []).filter(c => CAT_BY[c]).slice(0, 3).map(c => `<span>${esc((catTr(c) || {}).name || CAT_BY[c].name)}</span>`).join('')}</p>
@@ -968,14 +973,14 @@ function emitContent() {
     const topBuy = (FEATURED.active || []).find(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0);
     const topG = topBuy && all.find(g => g.slug === topBuy.slug && gameOK(g));
     const recCard = (g, cls) => { const img = esc(g.cover || g.thumb); const clip = (recData.clips || {})[g.slug];
+      const cat = ((g.cats || {}).all || []).find(c => CAT_BY[c]); const catName = cat ? ((catTr(cat) || {}).name || CAT_BY[cat].name) : '';
       return `<article class="hh-pick${cls}"><a class="hh-media"${clip ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="800" height="600" decoding="async"></a>
-      <div class="hh-meta"><div><p>${g === topG ? `\u{1F4E3} ${esc(tr('Sponsored'))}` : `\u2B50 ${esc(tr('Recommended game'))}`}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2></div><a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a></div></article>`; };
+      <div class="hh-meta"><p>${g === topG ? `\u{1F4E3} ${esc(tr('Sponsored'))}` : `\u2B50 ${esc(tr('Recommended game'))}`}${catName ? ` \u00b7 ${esc(catName)}` : ''}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2><div class="hh-btns"><a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a><a class="ghost-cta" href="${gHref(g)}" aria-label="${esc(g.title)}">\u24D8 ${esc(tr('More info'))}</a></div></div></article>`; };
     const pick = topG || recs[0];
     const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
     const pickHtml = pick ? recCard(pick, touchPick ? ' hh-desk' : '') + (touchPick ? recCard(touchPick, ' hh-touch') : '') : '';
-    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></div>${pickHtml}</header>
-  <div class="sg-proof home-proof five"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newMonth)}</b><span>${esc(tr('new this month'))}</span></a><a href="${ur('/indie-games/')}"><b>${nfmt(INDIE_N)}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
-
+    const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text">${LANG === 'en' ? '<p class="hh-pill">\u2B50 No downloads \u00b7 No sign-up \u00b7 100% free</p>' : ''}<h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div><p class="hh-stats"><a href="${u('/all/')}">\u26A1 ${nfmt(roundedCount)}+ ${esc(tr('games'))}</a><a href="${u('/new/')}">\u{1F525} ${nfmt(newWeek)} ${esc(tr('new this week'))}</a><a href="${ur('/indie-games/')}">\u{1F3C6} ${nfmt(INDIE_N)} ${esc(tr('Indie games'))}</a></p></div>${pickHtml}</header>
+  
   ${sponHtml}
   <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
   ${adSlot('lead')}
@@ -1566,7 +1571,6 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
     if (!mon) return 'Unknown';
     try { return new Date(mon + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); } catch { return mon; }
   };
-  const POSTERS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/posters.json'), 'utf8')).full);
   const indieRows = Object.keys(byMonth).sort((a,b) => b.localeCompare(a)).map(mon => {
     const games = byMonth[mon];
     const rows = games.map(g => {
@@ -1578,7 +1582,7 @@ ${bdgJs}`, `Free badges for developers whose games are on ${cfg.name}: copy the 
       const img = esc(small(g.cover || g.thumb || ''));
       const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); } catch { return g.added || ''; } })();
       // Poster card (Marko 29.12.2026): the description stays in the page and shows on hover.
-      const shot = POSTERS.has(g.slug) && g.screens && g.screens[0] ? esc(g.screens[0].src || g.screens[0]) : '';
+      const shot = POSTER_SHOTS.has(g.slug) && g.screens && g.screens[0] ? esc(g.screens[0].src || g.screens[0]) : '';
       return `<article class="pc">
 <a class="pc-art${shot ? ' full' : ''}" href="${gameUrl}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${shot || img}" alt="${esc(g.title)}" width="400" height="600" loading="lazy" decoding="async">${shot ? `<b>${esc(g.title)}</b>` : ''}<span class="pc-over"><span>${esc(g.short || '')}</span><span>${cats}</span></span></a>
 <h3><a href="${gameUrl}">${esc(g.title)}</a></h3>
