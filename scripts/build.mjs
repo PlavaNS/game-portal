@@ -884,7 +884,7 @@ function emitContent() {
     const picked = ['game-of-day-badge.json', 'game-of-week.json', 'game-of-month.json'].map(f => (readJSON(path.join(ROOT, 'data', f), null) || {}).slug);
     // Marko 26.12.2026 ("stavi kartice u 2 reda"): the Spotlight fills two rows of four on desktop, so the
     // three picks are followed by the five newest indie games (hidden on phones, like the single newest card was)
-    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 6);
+    const newestI = all.filter(g => g.community && gameOK(g) && !picked.includes(g.slug)).sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 5);
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr(i === 0 ? 'Newest indie game' : 'New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
@@ -959,17 +959,19 @@ function emitContent() {
     const nfmt = n => n.toLocaleString(LANG === 'en' ? 'en-US' : LANG);
     const newSince = days => all.filter(g => g.firstSeen && g.firstSeen > new Date(Date.parse(TODAY) - days * 864e5).toISOString().slice(0, 10)).length;
     const newWeek = newSince(7), newMonth = newSince(30);
-    // Big pick next to the headline (Marko 29.12.2026, try): the Indie Game of the Day, moved up from the Spotlight
-    const pickCfg = readJSON(path.join(ROOT, 'data/game-of-day-badge.json'), null);
-    const pick = pickCfg && all.find(g => g.slug === pickCfg.slug);
-    const pickImg = pick ? esc(pick.cover || pick.thumb) : '';
-    const pickHtml = pick ? `<article class="hh-pick"><a class="hh-media" href="${gHref(pick)}" aria-label="${esc(pick.title)}">${pick.video ? `<video src="${esc(pick.video)}" poster="${pickImg}" autoplay muted loop playsinline></video>` : `<img src="${pickImg}" alt="${esc(pick.title)}" width="800" height="600" fetchpriority="high" decoding="async">`}</a>
-      <div class="hh-meta"><div><p>\u{1F3AF} ${esc(tr('Indie Game of the Day'))}</p><h2><a href="${gHref(pick)}">${esc(pick.title)}</a></h2></div><a class="btn" href="${gHref(pick)}" aria-label="${esc(tr('Play now'))}: ${esc(pick.title)}">\u25B6 ${esc(tr('Play now'))}</a></div></article>` : '';
+    // Recommended game beside the headline (Marko 29.12.2026): hand-picked in data/recommended.json
+    const recs = readJSON(path.join(ROOT, 'data/recommended.json'), { games: [] }).games.map(s => all.find(g => g.slug === s)).filter(g => g && gameOK(g));
+    const recCard = (g, cls) => { const img = esc(g.cover || g.thumb);
+      return `<article class="hh-pick${cls}"><a class="hh-media" href="${gHref(g)}" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="800" height="600" decoding="async"></a>
+      <div class="hh-meta"><div><p>\u2B50 ${esc(tr('Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2></div><a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a></div></article>`; };
+    const pick = recs[0];
+    const touchPick = pick && !pick.mobile ? recs.find(g => g.mobile) : null;
+    const pickHtml = pick ? recCard(pick, touchPick ? ' hh-desk' : '') + (touchPick ? recCard(touchPick, ' hh-touch') : '') : '';
     const body = `<header class="dev-hero home-hero${pick ? ' has-pick' : ''}"><div class="hh-text"><h1>${heroTitle}</h1><p>${nfmt(roundedCount)}+ ${esc(tr('free online games. Play instantly on PC, tablet and phone — no downloads, no sign-up.'))}</p><div class="hero-cta"><a class="btn" href="#rnd" data-random>\u{1F3B2} ${esc(tr('Play a random game'))}</a><a class="ghost-cta" href="#categories">${esc(tr('Browse by category'))}</a></div></div>${pickHtml}</header>
   <div class="sg-proof home-proof five"><a href="${u('/all/')}"><b>${nfmt(roundedCount)}+</b><span>${esc(tr('games'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newWeek)}</b><span>${esc(tr('new this week'))}</span></a><a href="${u('/new/')}"><b>${nfmt(newMonth)}</b><span>${esc(tr('new this month'))}</span></a><a href="${ur('/indie-games/')}"><b>${nfmt(INDIE_N)}</b><span>${esc(tr('Indie games'))}</span></a><a href="${u('/popular/')}"><b>$0</b><span>${esc(tr('No downloads, no sign-up'))}</span></a></div>
 
   ${sponHtml}
-  <section class="trio trio-indie">${indieHead}${pick ? '' : gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
+  <section class="trio trio-indie">${indieHead}${gotdIndie}${gotw}${gotmIndie}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}
   <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `⭐ ${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>

@@ -1537,9 +1537,9 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .trio-text .eyebrow{letter-spacing:.03em;gap:6px}
 
 /* ---- home: big pick, cards with the name under the picture, New Year lights (Marko 29.12.2026, try) ---- */
-.home-hero.has-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:28px;align-items:center;padding:20px 20px 20px 32px}
+.home-hero.has-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:28px;align-items:center;padding:20px 20px 20px 32px}
 .hh-pick{border-radius:16px;overflow:hidden;background:#0b0f16;box-shadow:0 24px 60px -18px #000c;border:1px solid #ffffff22}
-.hh-media{display:block;aspect-ratio:16/9;overflow:hidden}
+.hh-media{display:block;aspect-ratio:3/2;overflow:hidden}
 .hh-media img,.hh-media video{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .hh-pick:hover .hh-media img,.hh-pick:hover .hh-media video{transform:scale(1.04)}
 .hh-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px}
@@ -1567,3 +1567,20 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 @keyframes snow{to{transform:translateY(400px)}}
 @media (prefers-reduced-motion:reduce){.xmas::after{display:none}.xmas main::before{animation:none}}
 .home .grid .card .badge{left:auto;right:8px;top:8px;width:auto;transform:none;border-radius:999px;padding:3px 9px;font-size:10px;box-shadow:0 2px 8px #0006}
+/* recommended game: a phone gets one that plays on a phone */
+.hh-pick.hh-touch{display:none}
+@media (pointer:coarse){.hh-pick.hh-desk{display:none}.hh-pick.hh-touch{display:block}}
+/* big home cards: picture first, no box around it, label on the picture (Marko 29.12.2026) */
+.home .trio-item{position:relative;background:none!important;border:0!important;border-radius:0;border-top:0!important;box-shadow:none!important}
+.home .trio-item:hover{transform:translateY(-5px)}
+.home .trio-media{aspect-ratio:4/3;border-radius:18px!important;box-shadow:0 14px 30px -18px #000}
+.home .trio-media img,.home .trio-media video{object-fit:cover}
+.home .trio-item:hover .trio-media{box-shadow:0 0 0 2px var(--tc),0 20px 40px -16px color-mix(in srgb,var(--tc) 75%,transparent)}
+.home .trio-text{padding:11px 4px 4px}
+.home .trio-text .eyebrow{position:absolute;left:10px;top:10px;z-index:3;margin:0;max-width:calc(100% - 20px);background:#0b0f16d9!important;backdrop-filter:blur(6px);box-shadow:0 0 0 1px color-mix(in srgb,var(--tc) 70%,transparent),0 4px 12px #0007;font-size:10.5px;padding:5px 11px;border-radius:999px}
+.home .trio-text h2{font-size:17px;margin:0 0 2px}
+.home .trio-text h2 a{color:var(--text)}
+.home .trio-by{margin:0 0 4px}
+.home .trio-desc{margin:0 0 10px;font-size:13px}
+.home .trio-item:not(.trio-spon) .trio-desc,.home .trio-item:not(.trio-spon) .trio-text .btn{display:none}
+.home .trio-spon .trio-text .btn{padding:8px 16px;font-size:12px}
