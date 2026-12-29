@@ -2075,3 +2075,6 @@ html:not([data-theme=light]) .text .hero-cta a.ghost-cta{color:#fff}
  .tenbox-art img+img:hover{transform:translateY(-8px) scale(1.34)}
  .tenbox{overflow:visible!important}
 }
+/* Row titles in big bold capitals (Marko 29.12.2026) */
+html body.home.home main a.banner .bn-text b,html body.home.home main .row>h2,html body.home.home main .row .row-h h2,html body.home.home main section h2.bn-like{font-family:var(--head)!important;font-weight:900!important;font-size:clamp(23px,2.3vw,34px)!important;line-height:1.15!important;text-transform:uppercase!important;letter-spacing:.01em!important}
+html body.home.home main .tenbox h2{text-transform:uppercase!important;font-weight:900!important}
