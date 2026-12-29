@@ -1573,7 +1573,7 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 /* big home cards (Marko's mockup 29.12.2026): label on the picture, genre chips, title, full-width button */
 .home .trio-item{position:relative;display:flex;flex-direction:column;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px;overflow:hidden;box-shadow:none!important}
 .home .trio-item:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px #000!important}
-.home .trio-media,.home .trio-item.trio-own .trio-media{aspect-ratio:16/9;border-radius:0}
+.home .trio-media,.home .trio-item.trio-own .trio-media{aspect-ratio:3/2;border-radius:0}
 .home .trio-item .trio-media img,.home .trio-item .trio-media video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important;margin:0!important}
 .home .trio-item .trio-media{position:relative;display:block}
 .home .trio-item:hover .trio-media img,.home .trio-item:hover .trio-media video{transform:scale(1.03)}
@@ -1595,3 +1595,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .trio-item.trio-spon{border-color:color-mix(in srgb,var(--accent) 50%,transparent)!important;box-shadow:0 0 26px -10px var(--accent)!important}
 .home .trio-item.trio-own{border-color:#e0b04a!important;box-shadow:0 0 24px -10px #e0b04a!important}
 .home .trio-item.trio-own .btn{background:linear-gradient(110deg,#c99328,#ffd872);color:#231a02;box-shadow:none}
+/* Marko 29.12.2026: outline Play button on the big cards; only paid (Sponsored) cards keep the filled one */
+.home .trio-item:not(.trio-spon) .trio-text .btn,.home .trio-item.trio-own .btn{background:transparent!important;color:var(--text)!important;border:1px solid color-mix(in srgb,var(--text) 18%,transparent);box-shadow:none!important}
+.home .trio-item:not(.trio-spon) .trio-text .btn:hover{border-color:color-mix(in srgb,var(--text) 45%,transparent);background:color-mix(in srgb,var(--text) 7%,transparent)!important}
