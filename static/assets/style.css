@@ -1616,3 +1616,4 @@ html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);
 .home .trio-item:not(.trio-spon) .trio-text .btn{background:linear-gradient(110deg,#0fbf74,#19f08f)!important;color:#04261a!important;border:1px solid #6dffc0;box-shadow:0 8px 18px -10px #19f08f!important;backdrop-filter:none;text-shadow:none}
 .home .trio-item:not(.trio-spon) .trio-text .btn:hover{background:linear-gradient(110deg,#14d383,#3cffa6)!important;border-color:#b4ffdd}
 .home .trio-item.trio-own .trio-media{aspect-ratio:16/9}
+.xmas-hat .top .logo::before{width:30px;height:25px;left:-9px;top:-12px;filter:drop-shadow(0 1px 1px #000b)}
