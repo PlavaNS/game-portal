@@ -904,7 +904,7 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(255,61,110,.14),tr
 .ft-buy select{flex:1 1 260px;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
 .ft-buy p{flex-basis:100%;margin:0}
 .trio-spon .eyebrow{background:#475569!important;color:#fff!important}
-.ft-promo{margin:10px 0;padding:10px 14px;border-radius:10px;background:#16a34a22;border:1px solid #16a34a55}
+.ft-promo{margin:10px 0;width:100%;max-width:none!important;box-sizing:border-box;text-align:center;padding:10px 14px;border-radius:10px;background:#16a34a22;border:1px solid #16a34a55}
 /* /featured/: slot counter and Sponsored preview card */
 .ft-slots{margin:0 0 10px;font-size:14px}
 .ft-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,360px));gap:16px;margin:10px 0 26px;pointer-events:auto}
