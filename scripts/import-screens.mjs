@@ -20,6 +20,18 @@ let text = fs.readFileSync(FILE, 'utf8');
 const games = JSON.parse(text);
 const game = games.find(g => g.slug === slug);
 if (!game) throw new Error('No community game with slug ' + slug);
+const poster = (process.env.POSTER || '').trim();
+if (poster) {
+  // the vertical card art from the submit form: submission-shots/<submission id>/poster.<ext>
+  if (!poster.startsWith(SHOTS)) throw new Error('POSTER must be a submission-shots URL');
+  const r = await fetch(poster, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } });
+  if (!r.ok) throw new Error(`Download failed (${r.status}): ${poster}`);
+  const pdir = path.join(ROOT, 'static/assets/community/poster');
+  fs.mkdirSync(pdir, { recursive: true });
+  await sharp(Buffer.from(await r.arrayBuffer())).rotate().resize(600, 900, { fit: 'cover' }).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(pdir, slug + '.jpg'));
+  console.log('poster for', slug);
+  if (!urls.length) process.exit(0);
+}
 const devHost = game.studioUrl ? new URL(game.studioUrl).host : null;
 const fromBucket = urls.every(u => u.startsWith(SHOTS));
 const fromDev = !!devHost && urls.every(u => { const x = new URL(u); return x.protocol === 'https:' && x.host === devHost; });

@@ -1863,6 +1863,7 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
 <div class="cc-mini" id="cc-mini" hidden></div>
+<div class="sg-row"><label for="sg-poster">Vertical image 600&times;900 <b>*</b></label><input id="sg-poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" required><small>A tall (2:3) version of your cover art, with the game name in the picture. JPG, PNG or WebP, 2 MB max.</small></div>
 <script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
 function show(html){box.hidden=false;box.innerHTML=html;}
 function check(){var u=f.value.trim();if(!u||u===last)return;last=u;if(!/^https?:/i.test(u)){box.hidden=true;return;}
@@ -1946,13 +1947,20 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
       if (!/^image\\/(jpeg|png|webp)$/.test(files[i].type)) return say('Screenshots must be JPG, PNG or WebP.', false);
       if (files[i].size > 2097152) return say('Each screenshot must be under 2 MB.', false);
     }
-    btn.disabled = true; say(files.length ? 'Uploading screenshots…' : 'Sending…', true);
+    var poster = f.elements['poster'].files[0];
+    if (!poster) return say('Please add a vertical image (600×900).', false);
+    if (!/^image\\/(jpeg|png|webp)$/.test(poster.type)) return say('The vertical image must be JPG, PNG or WebP.', false);
+    if (poster.size > 2097152) return say('The vertical image must be under 2 MB.', false);
+    btn.disabled = true; say('Uploading images…', true);
     var folder = d.id || String(Date.now());
-    Promise.all(files.map(function(file, i){
+    var up = function(file, name){ var path = folder + '/' + name + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
+      return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
+        .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); }); };
+    up(poster, 'poster').then(function(){ return Promise.all(files.map(function(file, i){
       var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
-    })).then(function(urls){ if (urls.length) d.screenshots = urls; say('Sending…', true); return fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) }); })
+    })); }).then(function(urls){ if (urls.length) d.screenshots = urls; say('Sending…', true); return fetch(EP, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(d) }); })
       .then(function(r){
         if (!r.ok) throw new Error('http ' + r.status);
         f.hidden = true; document.getElementById('sg-done').hidden = false;
