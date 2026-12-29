@@ -456,3 +456,6 @@ document.querySelectorAll('.home .card, .home .trio-item').forEach(el=>{
   const src=m.tagName==='IMG'?m.getAttribute('src'):(m.getAttribute('poster')||m.dataset.poster);
   if(src) el.style.setProperty('--bg',`url("${src}")`);
 });
+
+/* preview of the wide-card look for Marko to compare: /?cards=wide (29.12.2026) */
+if (new URLSearchParams(location.search).get('cards') === 'wide') document.body.classList.add('wide');
