@@ -2080,3 +2080,6 @@ html body.home.home main a.banner .bn-text b,html body.home.home main .row>h2,ht
 html body.home.home main .tenbox h2{text-transform:uppercase!important;font-weight:900!important}
 /* Stat boxes: white text on dark (Marko 29.12.2026) */
 html:not([data-theme=light]) body .sg-proof.sg-proof *{color:#fff!important;-webkit-text-fill-color:#fff!important;background-image:none!important}
+/* Home cards as big as on Indie Spotlight (Marko 29.12.2026) */
+@media(min-width:701px){body.home.home{--cw:clamp(250px,19.6vw,290px);--ch:calc(var(--cw)*.74 + 62px)}}
+@media(min-width:701px){body.home.home .car-wrap>.car-track.car-track>.card>img,body.home.home .car-wrap>.car-track.car-track>.card>video,body.home.home .car-wrap>.car-track.car-track>.trio-item .trio-media{height:calc(var(--cw)*.74)!important}}
