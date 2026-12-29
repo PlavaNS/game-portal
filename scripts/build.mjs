@@ -661,7 +661,7 @@ ${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.ad
 <link rel="stylesheet" href="${ur('/assets/style.css')}?v=${BUILD_ID}">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
-<body class="${bodyClass}">
+<body class="${XMAS ? 'xmas-hat ' : ''}${bodyClass}">
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
