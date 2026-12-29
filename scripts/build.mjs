@@ -849,7 +849,7 @@ function emitContent() {
   {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
     const feat = (kind, eyebrow, g, why, byHtml, eager = false) => { const d = String(why || '').replace(/\s+/g, ' ').trim();
-      return `<article class="trio-item trio-${kind}">
+      return `<article class="trio-item trio-${kind}" style="--t:url('${esc(small(g.cover || g.thumb))}')">
     <a class="trio-media" href="${gHref(g)}" aria-label="${esc(g.title)}" style="--t:url('${esc(small(g.cover || g.thumb))}')">${g.video ? `<video src="${esc(g.video)}" ${kind === 'spon' ? 'poster' : 'data-poster'}="${esc(small(g.cover || g.thumb))}" muted loop playsinline preload="none" data-trio-hover></video><span class="sr-only">${esc(g.title)}</span>` : `<img src="${esc(small(g.cover || g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`}</a>
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
