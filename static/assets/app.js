@@ -306,14 +306,14 @@
     });
     const like = $('[data-like]', p);
     const favs = () => store.get('favs', []);
-    const paint = () => { const on = favs().some(g => g.id === info.id); like.classList.toggle('on', on); like.textContent = on ? '♥' : '♡'; };
+    const paint = () => { const on = favs().some(g => g.id === info.id); like.classList.toggle('on', on); $('.ic', like).className = `ic ic-h-heart${on ? '-on' : ''}`; };
     like.addEventListener('click', () => { const f = favs(); store.set('favs', f.some(g => g.id === info.id) ? f.filter(g => g.id !== info.id) : [info, ...f]); paint(); });
     paint();
     // thumbs up / down: one vote per game per browser, counted by the same anonymous counter
     $('[data-share]', p).addEventListener('click', async () => {
       const data = { title: info.title, text: `Play ${info.title} for free`, url: location.href };
       if (navigator.share) { try { await navigator.share(data); } catch {} }
-      else { try { await navigator.clipboard.writeText(location.href); $('[data-share]', p).textContent = '✓'; } catch {} }
+      else { try { await navigator.clipboard.writeText(location.href); $('[data-share]', p).title = 'Link copied'; $('[data-share]', p).classList.add('on'); } catch {} }
     });
   }
 
@@ -322,13 +322,13 @@
   if (voteBlocks.length) {
     const slug = voteBlocks[0].dataset.slug, key = 'vote:' + slug;
     let up = +($('[data-up] b', voteBlocks[0]) || {}).textContent || 0;
-    let down = +($('[data-down] b', voteBlocks[0]) || {}).textContent || 0;
+    let down = +($('[data-down] b') || {}).textContent || 0;
     const paint = () => {
       const n = up + down, pct = n ? Math.round(up / n * 100) : null, mine = store.get(key, null);
       voteBlocks.forEach(v => {
         const ub = $('[data-up]', v), db = $('[data-down]', v), sc = $('[data-pct]', v);
-        if (ub) { $('b', ub).textContent = up; $('b', ub).hidden = !up && !!ub.closest('.bh-icons'); ub.classList.toggle('on', mine === 'up'); }
-        if (db) { $('b', db).textContent = down; $('b', db).hidden = !down && !!db.closest('.bh-icons'); db.classList.toggle('on', mine === 'down'); }
+        if (ub) { $('b', ub).textContent = up; $('b', ub).hidden = !!ub.closest('.bh-icons'); ub.classList.toggle('on', mine === 'up'); }
+        if (db) { $('b', db).textContent = down; db.classList.toggle('on', mine === 'down'); }
         if (sc) {
           if (pct === null) sc.hidden = true;
           else { sc.hidden = false; $('[data-pct-n]', v).textContent = pct + '%'; const c = $('[data-pct-c]', v); c.textContent = n + ' ' + (n === 1 ? (c.dataset.one || 'vote') : (c.dataset.many || 'votes')); }

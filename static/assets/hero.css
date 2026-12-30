@@ -1,0 +1,36 @@
+/* detail page hero, one design for I Love All Books and I Love Web Games. This file is identical in both repos. */
+.hero-player:not(.live){border:0;border-radius:0;margin:10px -20px 22px;background:none}
+.hero-player:not(.live) .stage{height:auto;min-height:460px;background:#111827;border-radius:0}
+.hero-player:not(.live) .stage-bg{filter:blur(34px) brightness(.62) saturate(1.35);transform:scale(1.15)}
+.hero-player:not(.live) .stage-ui{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;height:auto;min-height:460px;padding:0 5% 0 0;gap:2%;background:linear-gradient(90deg,transparent 22%,#00000085 52%,#000000b8)}
+.hero-player:not(.live) .hero-art{align-self:flex-start;flex:none;width:auto;max-width:52%;height:460px;object-fit:cover;border:0;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(90deg,#000 76%,transparent);mask:linear-gradient(90deg,#000 76%,transparent);animation:bh-pop .5s ease-out}
+@keyframes bh-pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.bh-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;max-width:640px;padding:28px 0}
+.hero-player .bh-txt p{margin:0}
+.hero-player .bh-txt h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.05}
+.bh-by{font-size:17px;font-weight:700}.bh-by,.bh-by a{color:#7cc4ff}
+.bh-desc{color:#d5e4f5;line-height:1.55}
+.bh-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html body .hero-player .bh-btns .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+html body .hero-player .bh-btns .bh-alt{background:#0005!important;border:1px solid #ffffff73!important;color:#fff!important;box-shadow:none!important}
+.bh-icons{display:flex;align-items:center;gap:6px}
+.bh-icons .vote{display:inline-flex}
+html body .hero-player .bh-icons .icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;background:transparent;border:0;border-radius:99px;box-shadow:none;color:#ffffffb8;transition:color .15s,background .15s,transform .15s}
+html body .hero-player .bh-icons .icon:hover{color:#fff;background:#ffffff1a;transform:translateY(-2px)}
+html body .hero-player .bh-icons .icon.on{color:#5ca8ff}
+html body .hero-player .bar .bh-icons .icon{color:var(--muted)}
+html body .hero-player .bar .bh-icons .icon.on{color:#5ca8ff}
+.bh-icons .ic{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.bh-icons .ic-h-heart{--ico:url(ico/h-heart.svg)}.bh-icons .ic-h-heart-on{--ico:url(ico/h-heart-on.svg)}.bh-icons .ic-h-like{--ico:url(ico/h-like.svg)}.bh-icons .ic-h-share{--ico:url(ico/h-share.svg)}.bh-icons .ic-h-book{--ico:url(ico/h-book.svg)}
+.hero-player:not(.live):not(:fullscreen) .bar{display:none}
+.hero-player.live .stage-ui{display:none}
+.play-next .muted{margin:-6px 0 10px}
+@media(max-width:700px){
+.hero-player:not(.live){margin:8px -12px 18px}
+.hero-player:not(.live) .stage-ui{flex-direction:column;justify-content:flex-start;text-align:center;gap:0;padding:0 0 18px;background:linear-gradient(180deg,transparent 35%,#000000a6 60%,#000000c4)}
+.hero-player:not(.live) .hero-art{align-self:center;height:320px;max-width:100%;-webkit-mask:linear-gradient(180deg,#000 76%,transparent);mask:linear-gradient(180deg,#000 76%,transparent)}
+.hero-player .bh-txt{align-items:center;gap:10px;padding:0 16px}
+.bh-btns,.bh-icons{justify-content:center}
+.bh-desc{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.hero-player:not(.live) .hero-art{animation:none}}

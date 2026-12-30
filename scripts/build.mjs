@@ -660,6 +660,7 @@ ${cfg.adsenseClient ? `<meta name="google-adsense-account" content="${esc(cfg.ad
 <link rel="dns-prefetch" href="https://static.playgama.com">
 <link rel="dns-prefetch" href="https://img.gamepix.com">
 <link rel="stylesheet" href="${ur('/assets/style.css')}?v=${BUILD_ID}">
+<link rel="stylesheet" href="${ur('/assets/hero.css')}?v=${BUILD_ID}">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${XMAS ? 'xmas-hat ' : ''}${bodyClass}">
@@ -1201,23 +1202,23 @@ function emitContent() {
       return `<span class="chip ghost">${esc(t)}</span>`; }).join('');
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <a href="${cHref(main.slug)}">${esc((catTr(main.slug) || {}).h1 || main.h1)}</a> › <span>${esc(g.title)}</span></nav>
   ${gAds ? `<div class="ad ad-rail" data-ad="rail"></div><div class="ad ad-top" data-ad="lead" data-dev="d"></div>` : ''}
-  <section class="player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
+  <section class="player hero-player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
     <div class="stage">
       <img class="stage-bg" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
-        <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="256" height="192">
+        <img class="stage-thumb hero-art${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="256" height="192">
         <div class="bh-txt">
           <p class="indie-badge">${esc((catTr(main.slug) || {}).name || main.name)} \u2022 ${esc(tr('Play Online for Free'))}</p>
           <h1>${esc(g.title)}</h1>${g.community ? `
           <p class="bh-by">${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
           <p class="bh-desc">${esc(trunc(gdesc, 160))}</p>
-          <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n          <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
+          <div class="bh-btns"><button class="btn big" data-play>${esc(tr('Play now'))} <span aria-hidden="true">\u2192</span></button>${ginstr ? `<a class="btn big ghost bh-alt" href="#about">${esc(tr('How to play'))}</a>` : ''}</div>${g.mobile ? '' : `\n          <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
           <div class="bh-icons">
-            <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Favorite'))}">♡</button>
-            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><i class="ic ic-up" aria-hidden="true"></i> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><i class="ic ic-down" aria-hidden="true"></i> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
-            <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-share" aria-hidden="true"></i></button>
-            <button class="icon" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" aria-label="${esc(tr('Random game'))}" title="${esc(tr('Random game'))}"><i class="ic ic-dice" aria-hidden="true"></i></button>
-          </div>
+          <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-heart" aria-hidden="true"></i></button>
+          <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-like" aria-hidden="true"></i><b hidden>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
+          <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-h-share" aria-hidden="true"></i></button>
+          <a class="icon" href="#about" aria-label="${esc(LANG === 'en' ? 'About' : tr('About (game)'))}" title="${esc(LANG === 'en' ? 'About' : tr('About (game)'))}"><i class="ic ic-h-book" aria-hidden="true"></i></a>
+        </div>
         </div>
       </div>
     </div>
@@ -1227,7 +1228,7 @@ function emitContent() {
       <button class="icon" data-fs aria-label="${esc(tr('Full screen'))}" title="${esc(tr('Full screen'))}">⛶</button>
     </div>
   </section>
-  <section class="play-next"><h2>▶ ${esc(tr('Play next'))}</h2><div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
+  <section class="play-next"><h2>${esc(tr('Play next'))}</h2>${LANG === 'en' ? `<p class="muted">More games you might enjoy</p>` : ''}<div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
   <section class="rate" data-vote data-slug="${esc(g.slug)}">
     <div class="rate-score" data-pct${voteCount(g) ? '' : ' hidden'}><b data-pct-n>${votePct(g) === null ? '' : votePct(g) + '%'}</b><small>${esc(tr('liked it'))} · <span data-pct-c data-one="${esc(tr('vote'))}" data-many="${esc(tr('votes'))}">${voteCount(g)} ${esc(voteCount(g) === 1 ? tr('vote') : tr('votes'))}</span></small></div>
     <div class="rate-ask"><span class="rate-q">${esc(tr('Did you enjoy this game?'))}</span>
@@ -1235,7 +1236,7 @@ function emitContent() {
       <button class="btn ghost down" type="button" data-down>👎 ${esc(tr('No'))} <b>${(VOTES[g.slug] || {}).down || 0}</b></button></div>
   </section>${gAds ? `<div class="ad ad-lead" data-ad="lead" data-dev="m"></div>` : ''}
   <div class="game-cols">
-    <article class="about">
+    <article class="about" id="about">
       <h2>${LANG === 'en' ? 'About' : esc(tr('About (game)'))} ${esc(g.title)}</h2>
       ${(LANG === 'en' && REWRITES[g.slug] ? REWRITES[g.slug] : LANG === 'en' && g.paras && g.paras.length > 1 ? g.paras : [gdesc]).map(p => `<p>${esc(p)}</p>`).join('\n    ')}
       ${ginstr ? `<h2>${esc(tr('How to play'))}</h2><p>${esc(ginstr)}</p>` : ''}
