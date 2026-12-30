@@ -960,12 +960,12 @@ function emitContent() {
     // Recommended game beside the headline (Marko 29.12.2026): hand-picked in data/recommended.json
     const recData = readJSON(path.join(ROOT, 'data/recommended.json'), { games: [] });
     const recs = recData.games.map(s => all.find(g => g.slug === s)).filter(g => g && gameOK(g));
-    // The home cover rotates (Marko 29.12.2026): paid Top spots first, labelled Sponsored, then our picks
+    // The home cover rotates (Marko 29.12.2026): paid games only, labelled Sponsored
     const day0 = new Date().toISOString().slice(0, 10);
     const topGames = (FEATURED.active || []).filter(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0)
       .map(x => all.find(g => g.slug === x.slug && gameOK(g))).filter(Boolean);
     // Top of the home page, Prime Video layout (Marko 29.12.2026): a row of large cards with dots.
-    // Order: paid Top spot, the other sponsored games, then our picks. Three fit on a wide screen.
+    // Order: paid Top spot, then the other sponsored games. Three fit on a wide screen.
     const pvCard = g => { const clip = (recData.clips || {})[g.slug]; const img = esc((clip && clip.image) || g.cover || g.thumb);
       const paid = topGames.includes(g) || sponGames.includes(g);
       const by = g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="${paid ? 'sponsored ' : ''}noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
@@ -973,7 +973,7 @@ function emitContent() {
       return `<article class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
       <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
-    const slides = [...new Set([...paidGames, ...recs])].slice(0, Math.max(6, paidGames.length));
+    const slides = paidGames.length ? paidGames : recs; // Marko 30.12.2026: sponsors only; our picks show while no slot is sold
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
