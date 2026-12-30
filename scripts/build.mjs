@@ -998,7 +998,6 @@ function emitContent() {
   ${t10Html}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
-  ${grid(top('hot', 18), true)}
   ${(() => { const tr8 = [
       ...all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)),
       // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
