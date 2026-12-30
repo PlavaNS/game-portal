@@ -2190,3 +2190,9 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 .bh-icons{justify-content:center}
 .bh-desc{font-size:14px}
 }
+
+/* game hero edge to edge with line icons, like the book pages */
+.player:not(.live){border:0;border-radius:0;margin-left:-20px;margin-right:-20px}
+.player:not(.live) .stage-ui{padding-left:max(6%,calc(50% - 560px));background:radial-gradient(60% 90% at 24% 40%,#2f7fd04d,transparent 70%),linear-gradient(100deg,#0a2342d9,#050c18f2)}
+html body .player:not(.live) .stage-ui .bh-icons .icon{background:none;border:0;box-shadow:none}
+@media(max-width:700px){.player:not(.live){margin-left:-12px;margin-right:-12px}.player:not(.live) .stage-ui{padding:20px 16px}}

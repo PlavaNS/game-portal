@@ -1227,13 +1227,13 @@ function emitContent() {
       <button class="icon" data-fs aria-label="${esc(tr('Full screen'))}" title="${esc(tr('Full screen'))}">⛶</button>
     </div>
   </section>
+  <section class="play-next"><h2>▶ ${esc(tr('Play next'))}</h2><div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
   <section class="rate" data-vote data-slug="${esc(g.slug)}">
     <div class="rate-score" data-pct${voteCount(g) ? '' : ' hidden'}><b data-pct-n>${votePct(g) === null ? '' : votePct(g) + '%'}</b><small>${esc(tr('liked it'))} · <span data-pct-c data-one="${esc(tr('vote'))}" data-many="${esc(tr('votes'))}">${voteCount(g)} ${esc(voteCount(g) === 1 ? tr('vote') : tr('votes'))}</span></small></div>
     <div class="rate-ask"><span class="rate-q">${esc(tr('Did you enjoy this game?'))}</span>
       <button class="btn ghost up" type="button" data-up>👍 ${esc(tr('Yes'))} <b>${(VOTES[g.slug] || {}).up || 0}</b></button>
       <button class="btn ghost down" type="button" data-down>👎 ${esc(tr('No'))} <b>${(VOTES[g.slug] || {}).down || 0}</b></button></div>
   </section>${gAds ? `<div class="ad ad-lead" data-ad="lead" data-dev="m"></div>` : ''}
-  <section class="play-next"><h2>▶ ${esc(tr('Play next'))}</h2><div class="grid next">${sim.slice(0, 6).map(s => card(s)).join('')}</div></section>
   <div class="game-cols">
     <article class="about">
       <h2>${LANG === 'en' ? 'About' : esc(tr('About (game)'))} ${esc(g.title)}</h2>
