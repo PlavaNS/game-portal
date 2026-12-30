@@ -777,6 +777,12 @@ const small = (u, hero = false) => {
   return preferWebp(s.replace(/([?&])width=\d+/, '$1width=320').replace(/([?&])w=\d+/, '$1w=320')
     .replace(/\/assets\/(community|our)\/([^/?]+)\.jpg/, (m, d, n) => SMALL_SET.has(`/assets/${d}/${n}-s.jpg`) ? `/assets/${d}/${n}-s.jpg` : m));
 };
+// The cover on a game's own page is shown large, so it needs the full picture, not the 400px card thumbnail (Marko 30.12.2026: "mutno").
+const big = u => {
+  const s = String(u || '');
+  if (GM_HOST.test(s) || (s.startsWith('https://') && !KNOWN_CDN.test(s))) return `https://wsrv.nl/?url=${encodeURIComponent(s.replace(/^https?:\/\//, ''))}&w=1000&we&output=webp&q=85`;
+  return s.replace(/([?&])(width|w)=\d+/, '$1$2=1000');
+};
 const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
@@ -1207,7 +1213,7 @@ function emitContent() {
       <div class="stage-ui">
         <div class="pc-media game">
           <img class="pc-back" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true">
-          <img class="pc-cover" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="512" height="384" fetchpriority="high">
+          <img class="pc-cover" src="${esc(g.pageCover || big(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" fetchpriority="high">
           <button class="pc-play" type="button" data-play>${esc(tr('Play now'))} <span aria-hidden="true">\u25B6</span></button>
         </div>
         <div class="pc-info">
