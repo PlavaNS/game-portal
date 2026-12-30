@@ -1857,7 +1857,8 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
   const SB_KEY = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
   const form = `<form id="sg" class="sg-form" novalidate>
 <div class="sg-row"><label for="sg-title">Game title <b>*</b></label><input id="sg-title" name="title" maxlength="120" autocomplete="off" required></div>
-<div class="sg-row"><label for="sg-url">Game URL <b>*</b></label><input id="sg-url" name="url" type="url" maxlength="400" placeholder="https://" autocomplete="off" required><small>Direct link to the playable build, embeddable in an iframe. Keep your own ad and analytics tags in it.</small></div>
+<div class="sg-row"><label for="sg-url">Game URL</label><input id="sg-url" name="url" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>Direct link to the playable build, embeddable in an iframe. Keep your own ad and analytics tags in it.</small></div>
+<div class="sg-row"><label for="sg-zip">Or upload your build</label><input id="sg-zip" name="zip" type="file" accept=".zip"><small>No hosted link? A ZIP with index.html, 50 MB max. Only our team can see it, and nothing is published before we check it.</small></div>
 <div class="sg-two">
 <div class="sg-row"><label for="sg-studio">Studio / developer</label><input id="sg-studio" name="studio" maxlength="120" autocomplete="off"><small>The name we credit you under.</small></div>
 <div class="sg-row"><label for="sg-site">Your website or store page</label><input id="sg-site" name="site" type="url" maxlength="300" placeholder="https://" autocomplete="off"><small>We link to it from your game page.</small></div>
@@ -1952,7 +1953,12 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
               found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
-    if (!/^https?:\\/\\/.+\\..+/i.test(d.url)) return say('Please add a full link to the playable game, starting with https://', false);
+    var zip = f.elements['zip'].files[0];
+    if (zip && !/\\.zip$/i.test(zip.name)) return say('The build must be a ZIP file.', false);
+    if (zip && zip.size > 52428800) return say('The ZIP must be under 50 MB.', false);
+    if (zip && !d.id) return say('This browser cannot upload files. Please send us a link instead.', false);
+    if (zip && !d.url) d.url = '${SB_URL}/storage/v1/object/submissions/' + d.id + '/game.zip';
+    if (!/^https?:\\/\\/.+\\..+/i.test(d.url)) return say('Please add a full link to the playable game, starting with https://, or upload a ZIP.', false);
     if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(d.email)) return say('Please add an email address we can reply to.', false);
     if (d.description.length < 30) return say('Please add a short description, at least a sentence or two.', false);
     if (!d.rights) return say('Please confirm you have the rights to publish this game.', false);
@@ -1975,7 +1981,9 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     var up = function(file, name){ var path = folder + '/' + name + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); }); };
-    up(poster, 'poster').then(function(){ return Promise.all(files.map(function(file, i){
+    var build = !zip ? Promise.resolve() : fetch('${SB_URL}/storage/v1/object/submissions/' + d.id + '/game.zip', { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/zip', 'x-upsert': 'false' }, body: zip })
+      .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); });
+    build.then(function(){ return up(poster, 'poster'); }).then(function(){ return Promise.all(files.map(function(file, i){
       var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
