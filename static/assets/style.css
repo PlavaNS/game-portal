@@ -2162,3 +2162,10 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 html body .il-grid .il-own .st-note{margin:6px auto;max-width:36ch}
 html body .il-grid .il-own .st-score{justify-content:center}
 html body .text+.cat-grid-wrap{margin-top:28px}
+
+/* Header submit button: quiet grey "+ Submit" pill, like a Create button (Marko 30.12.2026) */
+html body .top .sg-btn,html[data-theme=light] body .top .sg-btn{display:inline-flex;background:#8080802e!important;box-shadow:none!important;border:0!important;color:var(--text)!important;padding:8px 14px 8px 11px!important;gap:6px}
+html[data-theme=light] body .top .sg-btn{background:#f2f2f2!important}
+html body .top .sg-btn span,html[lang] body .top .sg-btn span{display:inline!important;font-family:inherit!important;font-weight:600!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important}
+html body .top .sg-btn:hover{background:#80808045!important;filter:none}
+@media (max-width:760px){html body .top .sg-btn,html[data-theme=light] body .top .sg-btn{padding:8px 10px!important}html body .top .sg-btn span,html[lang] body .top .sg-btn span{display:none!important}}
