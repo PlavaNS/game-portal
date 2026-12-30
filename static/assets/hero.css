@@ -62,3 +62,14 @@ html body .card-player .stage .pc-acts .icon{flex-direction:column;justify-conte
 html body #ft-pay{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:420px;height:60px;padding:0 22px;border:0;border-radius:14px;background:#1a98ff;box-shadow:0 10px 22px -8px #1b73d8a6;color:#fff;text-transform:none}
 html body #ft-pay:hover{background:#1b73d8}
 #ft-pay svg{width:20px;height:20px;flex:0 0 auto}#ft-pay b{font:900 18px var(--head);text-transform:uppercase;letter-spacing:.02em}#ft-pay i{width:1px;height:26px;background:#ffffff59}#ft-pay small{font-size:13px;font-weight:600;opacity:.92}
+/* Marko 30.12.2026: like, share and bookmark sit on the cover, under the Play / Read button, all on one line */
+html body .card-player .pc-media .pc-acts{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:space-around;gap:0;height:64px;margin:0;padding:8px 6px 0;border:0;background:linear-gradient(#0000,#000b 45%,#000e)}
+html body .card-player .pc-media .pc-acts .icon{display:grid;grid-template-columns:auto auto;grid-template-rows:24px auto;justify-content:center;align-content:start;justify-items:center;column-gap:4px;row-gap:3px;width:auto;min-width:62px;height:auto;padding:0;background:none;border:0;color:#fff;font-size:12px;line-height:1.2;text-shadow:0 1px 3px #000}
+html body .card-player .pc-media .pc-acts .icon .ic{grid-column:1/-1;width:22px;height:22px;align-self:center}
+html body .card-player .pc-media .pc-acts .icon.on{color:#5ab8ff}
+html body .card-player .pc-media .pc-acts .vote{display:contents}
+html body .pc-media .pc-play{bottom:70px}
+.pc-media .pc-cover{height:calc(100% - 140px)}
+.pc-media.wide .pc-cover{height:calc(100% - 56px)}
+html body .card-player .pc-media.wide .pc-acts{height:56px;background:#0b1220}
+@media(max-width:700px){.pc-media.game{aspect-ratio:9/10}.pc-media.wide{aspect-ratio:1/1}.pc-media:not(.game):not(.wide){aspect-ratio:3/4}}
