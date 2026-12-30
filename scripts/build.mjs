@@ -988,6 +988,7 @@ function emitContent() {
   ${sponHtml}
   ${bnNew}
   ${grid(newestOnSite(10))}
+  ${t10Html}
   ${bnPop}
   ${grid(mostPlayed(10))}
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
@@ -995,7 +996,6 @@ function emitContent() {
   ${bnOwn}
   <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
-  ${t10Html}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
   ${(() => { const tr8 = [
