@@ -2521,7 +2521,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const days = FEATURED.days || 7;
   const PR = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
   const priceHtml = PR ? `<s>${esc(FEATURED.price)}</s> <strong>${esc(PR.price)}</strong>` : esc(FEATURED.price || '$9');
-  const promoNote = PR ? `<p class="ft-promo${/christmas/i.test(PR.label) ? ' ft-xmas' : ''}"><strong>${esc(PR.label)}<i>:</i></strong> lower prices on Featured, Boost and Month bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
+  const promoNote = PR ? `<p class="ft-promo${/christmas/i.test(PR.label) ? ' ft-xmas' : ''}"><strong>${esc(PR.label)}<i>:</i></strong> Lower prices on Featured, Boost and Month bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
   const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the large banner at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
   const todayF = new Date().toISOString().slice(0, 10);
   const maxSlots = FEATURED.maxActive || 5;
