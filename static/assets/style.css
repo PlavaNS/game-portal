@@ -2189,3 +2189,10 @@ background:radial-gradient(2px 2px at 30px 40px,#fffc,transparent) 0 0/120px 90p
 .ft-promo.ft-xmas::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='26'%3E%3Cpath d='M0 3Q20 13 40 3T80 3' fill='none' stroke='%231f6b43' stroke-width='2'/%3E%3Cellipse cx='20' cy='15' rx='4' ry='6' fill='%23ffd34d'/%3E%3Cellipse cx='60' cy='9' rx='4' ry='6' fill='%234ade80'/%3E%3Cellipse cx='40' cy='9' rx='4' ry='6' fill='%23ff5d6c'/%3E%3Cellipse cx='1' cy='9' rx='4' ry='6' fill='%2360c8ff'/%3E%3C/svg%3E") repeat-x}
 .ft-promo.ft-xmas strong{display:block;margin-bottom:4px;font-family:"ILWG Head",system-ui,sans-serif;font-size:1.45rem;text-transform:uppercase;color:#ffd97a!important}
 .ft-promo strong i{font-style:normal}.ft-xmas strong i{display:none}
+
+/* translated pages: the "See all" words drawn by CSS (both sites) */
+html:lang(es) .home main a.banner::after,html:lang(es) body.home main a.banner::after{content:"Ver todo \203A"!important}
+html:lang(pt) .home main a.banner::after,html:lang(pt) body.home main a.banner::after{content:"Ver tudo \203A"!important}
+html:lang(de) .home main a.banner::after,html:lang(de) body.home main a.banner::after{content:"Alle ansehen \203A"!important}
+html:lang(fr) .home main a.banner::after,html:lang(fr) body.home main a.banner::after{content:"Tout voir \203A"!important}
+html:lang(zh) .home main a.banner::after,html:lang(zh) body.home main a.banner::after{content:"查看全部 \203A"!important}
