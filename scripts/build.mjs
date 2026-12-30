@@ -933,8 +933,8 @@ function emitContent() {
     const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
       || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
     const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending indie games'), tr('Made by independent developers, picked by our players'), indieHot) : '';
-    const bnPop = banner('bn-pop', u('/popular/'), tr('Popular games'), tr('Played the most on our site'), mostPlayed(4));
-    const bnNew = banner('bn-new', u('/new/'), tr('New games'), tr('Added in the last few days'), newestOnSite(4));
+    const bnPop = banner('bn-pop', ur('/popular/'), tr('Most played'), tr('Played the most on our site'), mostPlayed(4));
+    const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
     const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
     const duoArt = slug => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="" width="200" height="200" loading="lazy" decoding="async">`;
     const duo = (cls, title, a, b) => `<div class="duo ${cls}"><div class="duo-h"><b>${esc(title)}</b></div><div class="duo-opts"><a href="${a[1]}">${duoArt(a[2])}<span>${esc(a[0])}</span><em>${esc(tr('Explore'))}</em></a><a href="${b[1]}">${duoArt(b[2])}<span>${esc(b[0])}</span><em>${esc(tr('Explore'))}</em></a></div></div>`;
@@ -975,7 +975,6 @@ function emitContent() {
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
     const slides = [...new Set([...paidGames, ...recs])].slice(0, Math.max(6, paidGames.length));
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
-    const top10 = `<section class="row"><h2>${esc(tr('Top 10'))} \u00b7 ${esc(tr('Most played'))}</h2><div class="grid">${mostPlayed(10).map(g => card(g)).join('')}</div></section>`;
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
     const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
@@ -987,7 +986,10 @@ function emitContent() {
     const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
-  ${top10}
+  ${bnNew}
+  ${grid(newestOnSite(10))}
+  ${bnPop}
+  ${grid(mostPlayed(10))}
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}
@@ -997,8 +999,6 @@ function emitContent() {
   ${bnIndie ? grid(indieHot) : ''}
   ${t10Html}
   ${grid(top('hot', 18), true)}
-  ${bnNew}
-  ${grid(newestOnSite(18))}
   ${(() => { const tr8 = [
       ...all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)),
       // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
