@@ -666,7 +666,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">Top 10</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -681,7 +681,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <nav class="drawer-nav">
     <a href="${u('/')}">${esc(tr('Home'))}</a>
     <a href="${u('/new/')}">${esc(tr('New games'))}</a>
-    <a href="${u('/popular/')}">${esc(tr('Most played'))}</a>
+    <a href="${u('/popular/')}">Top 10</a>
     <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a>
     <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
     <a href="${ur('/custom-games/')}">Custom games</a>
@@ -933,7 +933,7 @@ function emitContent() {
     const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
       || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
     const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending indie games'), tr('Made by independent developers, picked by our players'), indieHot) : '';
-    const bnPop = banner('bn-pop', ur('/popular/'), tr('Most played'), tr('Played the most on our site'), mostPlayed(4));
+    const bnPop = banner('bn-pop', ur('/popular/'), 'Top 10', tr('Played the most on our site'), mostPlayed(4));
     const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
     const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
     const duoArt = slug => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="" width="200" height="200" loading="lazy" decoding="async">`;
@@ -1022,7 +1022,7 @@ function emitContent() {
     <div class="as-cols">
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/gamepad.svg)"><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))} ${esc(tr('Making games?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit yours for free.'))}</a></p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/compass.svg)"><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
-      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/stopwatch.svg)"><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${u('/popular/')}">${esc(tr('Most played'))}</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/stopwatch.svg)"><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${u('/popular/')}">Top 10</a>.</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/house.svg)"><h3>${esc(tr('Made by a real studio'))}</h3><p>${esc(tr('The site is run by'))} ${esc(cfg.studio)} (<a href="${ur('/about/')}" rel="author">Marko Plav\u0161i\u0107</a>), ${esc(tr('an escape room and game studio from Novi Sad, Serbia. We build our own games too'))} &mdash; <a href="${ur('/our-games/')}">${ours.map(o => esc(o.title)).join(', ')}</a> &mdash; ${esc(tr('and a real person plays every developer game we publish.'))}${LANG === 'en' ? ` <q>I have been designing escape rooms since 2016 and I have been a gamer my whole life, which is the real reason this site exists.</q> &mdash; <a href="${ur('/about/')}">Marko</a>` : ''}</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/lock.svg)"><h3>${esc(tr('Are the games safe?'))}</h3><p>${esc(tr('We only publish family-friendly games: no adult content, no gambling, no hate. Games for younger players sit in'))} <a href="${cHref('kids')}">${esc(tr('Kids'))}</a>. ${esc(tr('Short ads inside the games are what keeps everything free. More answers on the'))} <a href="${ur('/faq/')}">FAQ</a>.</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/upload.svg)"><h3>${esc(tr('Made a game?'))}</h3><p>${esc(tr('Send it to us: free, non-exclusive, your own build stays on your own server, and your page credits you and links back.'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> ${esc(tr('or read our guide on'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('where to publish an HTML5 game'))}</a>.</p></div>
