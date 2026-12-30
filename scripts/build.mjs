@@ -1643,7 +1643,7 @@ if (LANG === 'en') {
       const gone = !all.some(x => x.slug === g.slug);
       const cats = [g.category, ...(g.extraCats || [])].filter(Boolean).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
       const day = (() => { try { return new Date(g.added + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return g.added || ''; } })();
-      return `<article class="il-card">
+      return `<article class="il-card il-own">
 <a class="il-media" href="${href}" style="--t:url('${img}')" aria-label="${esc(g.title)}"><img src="${img}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
 <p class="il-desc">${esc(g.short || '')}</p>${note}${score}
