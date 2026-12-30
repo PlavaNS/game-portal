@@ -1312,7 +1312,7 @@ function emitContent() {
     const src = g.embed.startsWith('http') ? g.embed : g.embed;
     write(`embed/${g.slug}/index.html`, `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(abs(`/games/${g.slug}/`))}"><title>${esc(g.title)} | ${esc(cfg.name)}</title>
-<style>html,body{margin:0;height:100%;background:#0f1720;font-family:system-ui,Arial,sans-serif}body{display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block}.b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1720;color:#c9d4e0;font-size:13px}.b a{color:#fff;text-decoration:none;font-weight:700}.b a span{color:#5ca8ff}.b .m{color:#ffd23f;font-weight:700}</style></head>
+<style>html,body{margin:0;height:100%;background:#0f1720;font-family:system-ui,Arial,sans-serif}body{display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block}.b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;background:#0f1720;color:#c9d4e0;font-size:13px}.b a{color:#fff;text-decoration:none;font-weight:700}.b a span{color:#5ab8ff}.b .m{color:#ffd23f;font-weight:700}</style></head>
 <body><iframe sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation allow-downloads allow-storage-access-by-user-activation" src="${esc(src)}" allow="fullscreen; autoplay; gamepad" allowfullscreen title="${esc(g.title)}"></iframe>
 <div class="b"><a href="${esc(abs(`/games/${g.slug}/`))}?utm_source=embed" target="_blank" rel="noopener">${esc(g.title)}</a><a class="m" href="${esc(abs('/'))}?utm_source=embed" target="_blank" rel="noopener">More free games at <span>♥</span> I Love Web Games ›</a></div></body></html>
 `);
@@ -2602,7 +2602,7 @@ ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>'
   var P=${JSON.stringify(Object.fromEntries(PKGS.map(k => [k.id, { n: k.name, p: k.now, d: k.days, l: k.link }]))).replace(/</g, '\\u003c')}, mail=${JSON.stringify(cfg.contactEmail)};
   if (location.search.indexOf('thanks=1')>-1) { done.hidden=false; box.hidden=true; }
   function pk(){ var r=box.querySelector('input[name=ft-pkg]:checked'); return P[r?r.value:'featured']; }
-  function label(){ var k=pk(); pay.textContent = k.l ? 'Pay '+k.p+' with PayPal or card' : 'Request '+k.n+' for '+k.p; }
+  function label(){ var k=pk(); pay.innerHTML = k.l ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Pay '+k.p+'</b><i></i><small>PayPal or card</small>' : '<b>Request '+k.n+' for '+k.p+'</b>'; }
   [].forEach.call(box.querySelectorAll('input[name=ft-pkg]'), function(r){ r.addEventListener('change', label); });
   label();
   var find=document.getElementById('ft-find'), list=document.getElementById('ft-list'), items=[].slice.call(list.querySelectorAll('li[data-v]')), none=list.querySelector('.ft-none'), act=-1, msg0=msg.textContent;
