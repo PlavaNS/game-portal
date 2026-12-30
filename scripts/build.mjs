@@ -666,7 +666,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -692,7 +692,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <hr>
     <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}">Free game check</a>
-    <a href="${ur('/game-review/')}">Get a game review</a>
     <a href="${ur('/featured/')}">Promote</a>
     <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>
@@ -2619,6 +2618,7 @@ ${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span
 <ul class="dev-nots"><li>Publication, a review or a better rating</li><li>A promised number of views, visits or plays</li><li>Any badge or award</li></ul>
 ${FEATURED.article ? `<section class="dev-hero ft-art-hero" id="sponsored-article"><span class="eyebrow">For businesses</span><h2>${esc(FEATURED.article.name)}</h2><p>Not a game developer? Place one article on a games-related topic in our <a href="${ur('/guides/')}">Game guides</a> section. <strong>${esc(FEATURED.article.price)}</strong>, paid after it is published.</p><ul class="ft-art-list">${FEATURED.article.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="hero-cta"><a class="btn" href="${esc(ART_ORDER)}">Email us to order</a><span class="ft-art-mail">${esc(cfg.contactEmail)}</span></div></section>` : ''}
 ${CATSPON.price ? (() => { const taken = [...CATSPON_NOW.values()].map(x => { const c = activeCats.find(k => k.slug === x.cat); return c ? `<li><a href="${cHref(c.slug)}">${esc(c.h1 || c.name || c.slug)}</a>: Booked until ${esc(dayLabel(x.until))}</li>` : ''; }).join(''); return `<section class="dev-hero ft-art-hero ft-cat-hero" id="category-top"><span class="eyebrow">For businesses</span><h2>${esc(CATSPON.name)}</h2><p>Put your brand at the top of one of our ${activeCats.length} category pages, for example <a href="${cHref('puzzle')}">Puzzle</a>. <strong>${esc(CATSPON.price)}</strong> for ${CATSPON.days} days, paid after we approve your banner.</p><ul class="ft-art-list">${CATSPON.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${taken ? `<p class="ft-cat-booked-h">Taken right now</p><ul class="ft-cat-booked">${taken}</ul><p class="ft-cat-wait">Want a taken category? We put you on its waiting list, and you can take another category in the meantime.</p>` : ''}<div class="hero-cta"><a class="btn" href="${esc(CATSPON_ORDER)}">Email us to order</a><span class="ft-art-mail">${esc(cfg.contactEmail)}</span></div></section>`; })() : ''}
+${(() => { const RV = readJSON(path.join(ROOT, 'data/review.json'), {}); const p = RV.promoUntil && TODAY <= RV.promoUntil && RV.promoPrice ? RV.promoPrice : RV.price; return `<section class="dev-hero ft-art-hero" id="game-review"><span class="eyebrow">For developers</span><h2>Get a game review</h2><p>We play your browser game for at least 30 minutes on computer and phone and send you a written report within ${RV.days || 2} days. <strong>${esc(p)}</strong>, one-time.</p><div class="hero-cta"><a class="btn" href="${ur('/game-review/')}">Get a review</a> <a class="ghost-cta" href="${ur('/game-review/sample/')}">See a sample report</a></div></section>`; })()}
 <h2>Questions</h2>
 <div class="faq-list">${[
   ['Do I need a PayPal account?', 'No. The PayPal page also takes a debit or credit card without an account.'],
