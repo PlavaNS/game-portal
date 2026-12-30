@@ -5,7 +5,7 @@ export function emitArticles({ ART, all, topics, layout, write, addUrl, textPage
   // Optional per article: hero {src, alt}, and per section img {src, alt, cap} (our own 1200x675 webp with a -720 copy)
   // and games [slugs] (shown as the site's game cards). In body text, [words](game:slug) links a game, [words](/path/) a page.
   const fig = (im, eager) => `<figure class="art-fig"><img src="${esc(ur(im.src))}" srcset="${esc(ur(im.src.replace(/\.webp$/, '-720.webp')))} 720w, ${esc(ur(im.src))} 1200w" sizes="(max-width: 820px) 100vw, 780px" alt="${esc(im.alt)}" width="1200" height="675" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">${im.cap ? `<figcaption>${esc(im.cap)}</figcaption>` : ''}</figure>`;
-  const para = t => esc(t).replace(/\[([^\]]+)\]\((game:[a-z0-9-]+|\/[^)\s]*)\)/g, (m, w, h) => `<a href="${h.startsWith('game:') ? gHref({ slug: h.slice(5) }) : ur(h)}">${w}</a>`);
+  const para = t => esc(t).replace(/\[([^\]]+)\]\((game:[a-z0-9-]+|\/[^)\s]*|https:\/\/iloveallbooks\.com\/[^)\s]*)\)/g, (m, w, h) => `<a href="${h.startsWith('game:') ? gHref({ slug: h.slice(5) }) : h.startsWith('https:') ? h : ur(h)}">${w}</a>`);
   const bySlug = new Map(all.map(g => [g.slug, g]));
   const topicBy = new Map(topics.map(t => [t.slug, t]));
   const items = Object.entries(ART)
