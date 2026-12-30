@@ -2151,3 +2151,9 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 .ft-preview .tenbox{margin:0!important;padding:24px;gap:12px;overflow:hidden!important;padding-bottom:30px}
 .ft-preview .tenbox-art img{width:clamp(96px,11vw,150px)}
 @media(max-width:700px){.ft-preview .tenbox-art img{width:30vw}}
+
+.foot-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:900px;margin:18px auto;text-align:left}
+.foot-cols b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.foot-cols a{display:block;padding:5px 0;text-decoration:none}
+.foot-cols a:hover{text-decoration:underline}
+@media(max-width:640px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
