@@ -5,10 +5,10 @@
 function ilwg_html_link($url, $label = null) {
     $u = htmlspecialchars($url, ENT_QUOTES);
     $l = $label === null ? htmlspecialchars(preg_replace('#^https?://#', '', $url), ENT_QUOTES) : $label;
-    return '<a href="' . $u . '" style="color:#ffd34d;text-decoration:underline;">' . $l . '</a>';
+    return '<a href="' . $u . '" style="color:#5ab8ff;text-decoration:underline;">' . $l . '</a>';
 }
 
-function ilwg_html_button($url, $label, $bg = '#d81b4f', $fg = '#ffffff') {
+function ilwg_html_button($url, $label, $bg = '#1a6cff', $fg = '#ffffff') {
     $u = htmlspecialchars($url, ENT_QUOTES);
     return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 18px;"><tr>'
         . '<td style="background:' . $bg . ';border-radius:999px;">'
@@ -68,11 +68,11 @@ function ilwg_html_mail($text) {
             $playDone = true;
         }
         if (!$featDone && preg_match('#https://ilovewebgames\.com/featured/[^\s]*#i', $b, $m)) {
-            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Feature your game', '#ffd34d', '#16182e');
+            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Feature your game', '#22c3ff', '#06101f');
             $featDone = true;
         }
         if (!$playDone && !$featDone && preg_match('#https://ilovewebgames\.com/submit-game/[^\s]*#i', $b, $m)) {
-            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Submit your game', '#ffd34d', '#16182e');
+            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Submit your game', '#22c3ff', '#06101f');
             $featDone = true;
         }
     }
@@ -98,7 +98,7 @@ function ilwg_html_mail($text) {
         . '<span style="vertical-align:middle;margin-left:10px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-weight:900;font-size:17px;letter-spacing:.5px;color:#ffffff;">I LOVE WEB GAMES</span>'
         . '</a></td></tr>'
         // Accent bar + card
-        . '<tr><td style="height:4px;line-height:4px;font-size:0;background:#ff3d6e;background-image:linear-gradient(90deg,#ff3d6e,#a855f7,#ffd34d);border-radius:14px 14px 0 0;">&nbsp;</td></tr>'
+        . '<tr><td style="height:4px;line-height:4px;font-size:0;background:#1a98ff;background-image:linear-gradient(90deg,#22c3ff,#1a98ff,#1a6cff);border-radius:14px 14px 0 0;">&nbsp;</td></tr>'
         . '<tr><td style="background:#161d27;border:1px solid rgba(255,255,255,0.09);border-top:0;border-radius:0 0 14px 14px;padding:28px 28px 24px;">'
         . $body . $signHtml
         . '</td></tr>'
