@@ -294,6 +294,8 @@
         });
       } else if (!$('iframe', stage)) {
         stage.appendChild(frame());
+        // the hero becomes the game window; favorite, votes and share move to the bar under it
+        p.classList.add('live'); $('.bar', p).insertBefore($('.bh-icons', p), $('[data-fs]', p));
       }
     };
     $('[data-play]', p).addEventListener('click', play);

@@ -2164,3 +2164,29 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 .ft-preview .tenbox{margin:0!important;padding:24px;gap:12px;overflow:hidden!important;padding-bottom:30px}
 .ft-preview .tenbox-art img{width:clamp(96px,11vw,150px)}
 @media(max-width:700px){.ft-preview .tenbox-art img{width:30vw}}
+
+/* game page hero: art left, text right (30.12.2026, same layout as I Love All Books) */
+.player:not(.live) .stage{height:auto;min-height:440px;background:#0b1f3a}
+.player:not(.live) .stage-bg{filter:blur(30px) brightness(.35)}
+.player:not(.live) .stage-ui{flex-direction:row;justify-content:flex-start;text-align:left;gap:44px;min-height:440px;padding:40px 6%;background:linear-gradient(100deg,#0b2a50cc,#05101fee)}
+.player:not(.live) .stage-thumb{width:min(400px,38%);height:auto;aspect-ratio:4/3;flex:none;box-shadow:0 24px 50px #000c}
+.player:not(.live) .stage-thumb.wide{width:auto;max-width:38%;height:260px;aspect-ratio:auto}
+.bh-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;max-width:640px}
+.bh-txt p{margin:0}
+.player .bh-txt h1{font-size:clamp(28px,3.6vw,46px);line-height:1.05}
+.bh-by{font-weight:700;color:#7cc4ff}
+.bh-desc{color:#d5e4f5;line-height:1.55}
+.bh-icons{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bh-icons .vote{display:inline-flex;gap:8px}
+.player:not(.live) .bh-icons .icon{background:#ffffff14;border-color:#ffffff33;color:#fff}
+.player:not(.live) .bh-icons .icon.on{color:#5ca8ff}
+.player:not(.live):not(:fullscreen) .bar{display:none}
+.player.live .stage-ui{display:none}
+@media(max-width:700px){
+.player:not(.live) .stage-ui{flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:20px 16px}
+.player:not(.live) .stage-thumb{width:min(260px,78vw)}
+.player:not(.live) .stage-thumb.wide{max-width:88vw;height:150px}
+.bh-txt{align-items:center;gap:10px}
+.bh-icons{justify-content:center}
+.bh-desc{font-size:14px}
+}

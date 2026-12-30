@@ -1206,18 +1206,24 @@ function emitContent() {
       <img class="stage-bg" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
         <img class="stage-thumb${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="256" height="192">
-        <h1>${esc(g.title)}</h1>${g.community ? `
-        <p class="indie-badge">${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
-        <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n      <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
+        <div class="bh-txt">
+          <p class="indie-badge">${esc((catTr(main.slug) || {}).name || main.name)} \u2022 ${esc(tr('Play Online for Free'))}</p>
+          <h1>${esc(g.title)}</h1>${g.community ? `
+          <p class="bh-by">${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
+          <p class="bh-desc">${esc(trunc(gdesc, 160))}</p>
+          <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n          <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
+          <div class="bh-icons">
+            <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Favorite'))}">♡</button>
+            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><span aria-hidden="true">👍</span> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><span aria-hidden="true">👎</span> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
+            <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}">↗</button>
+            <button class="icon" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" aria-label="${esc(tr('Random game'))}" title="${esc(tr('Random game'))}">\u{1F3B2}</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="bar">
       <strong>${esc(g.title)}</strong>
       <span class="spacer"></span>
-      <button class="btn rnd-btn" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" title="${esc(tr('Random game'))}"><span aria-hidden="true">\u{1F3B2}</span> <span class="rnd-l">${esc(tr('Random game'))}</span></button>
-      <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><span aria-hidden="true">👍</span> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><span aria-hidden="true">👎</span> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
-      <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Favorite'))}">♡</button>
-      <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}">↗</button>
       <button class="icon" data-fs aria-label="${esc(tr('Full screen'))}" title="${esc(tr('Full screen'))}">⛶</button>
     </div>
   </section>
