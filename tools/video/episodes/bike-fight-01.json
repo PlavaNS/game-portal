@@ -1,0 +1,121 @@
+{
+ "game": "Bike Fight",
+ "studio": "Jarq Labs",
+ "vo": "vo_bike-fight",
+ "sources": {
+  "g": {
+   "file": "bf_a.mp4",
+   "crop": [
+    100,
+    0,
+    801,
+    760
+   ]
+  },
+  "site": {
+   "file": "site_bike-fight.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Eighty riders. One mountain. Who gets to the bottom first?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 0.5,
+     "crop": [
+      60,
+      230,
+      500,
+      474
+     ]
+    },
+    {
+     "src": "g",
+     "at": 2.5
+    }
+   ]
+  },
+  {
+   "t": "Bike Fight is a downhill race by Jarq Labs.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 20.0
+    },
+    {
+     "src": "g",
+     "at": 36.0
+    }
+   ]
+  },
+  {
+   "t": "Pedal hard off the start line and fight for position.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 5.0
+    },
+    {
+     "src": "g",
+     "at": 84.5
+    }
+   ]
+  },
+  {
+   "t": "Knock down a rider with a weapon, and it's yours.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 88.5,
+     "crop": [
+      200,
+      200,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 92.0
+    }
+   ]
+  },
+  {
+   "t": "Seven mountains, from Green Slope to Black Volcano.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 60.0
+    },
+    {
+     "src": "g",
+     "at": 72.0
+    }
+   ]
+  },
+  {
+   "t": "Bike Fight. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  18
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "game": "Swoop Simulator",
+ "studio": "DV Games Studio",
+ "vo": "vo_swoop-simulator",
+ "sources": {
+  "g": {
+   "file": "sw_a.mp4",
+   "crop": [
+    100,
+    0,
+    801,
+    760
+   ]
+  },
+  "r": {
+   "file": "sw_rep.mp4",
+   "crop": [
+    72,
+    0,
+    577,
+    548
+   ]
+  },
+  "site": {
+   "file": "site_swoop-simulator.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Four hundred feet up. Can you skim the pond without getting wet?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 1.0,
+     "crop": [
+      0,
+      20,
+      460,
+      436
+     ]
+    },
+    {
+     "src": "g",
+     "at": 3.0
+    }
+   ]
+  },
+  {
+   "t": "Swoop Simulator puts you under a fast canopy above the Dubai desert.",
+   "shots": [
+    {
+     "src": "r",
+     "at": 4.0
+    },
+    {
+     "src": "g",
+     "at": 7.0
+    }
+   ]
+  },
+  {
+   "t": "Hold W to dive and build speed.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 11.0
+    }
+   ]
+  },
+  {
+   "t": "Level out just above the water.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 16.0
+    },
+    {
+     "src": "r",
+     "at": 17.5
+    }
+   ]
+  },
+  {
+   "t": "Then touch down soft on the grass.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 19.3
+    }
+   ]
+  },
+  {
+   "t": "Swoop Simulator. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  18
+ ]
+}
