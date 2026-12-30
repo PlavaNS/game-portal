@@ -2113,3 +2113,12 @@ html body .ft-buy .ft-pkg .ft-pkg-tag{left:50%;right:auto;transform:translateX(-
 @media(hover:hover){html body .ft-buy .ft-pkg:hover .ft-pkg-in{transform:translateY(-4px);border-color:#1a98ff}}
 html body .ft-promo{background:linear-gradient(90deg,#0b2b52,#0d3a6e)!important;border:1px solid #1a98ff66!important;color:#fff!important}
 html body .ft-promo *{color:#fff!important}
+/* Phone fixes, Marko's screenshots 30.12: network legend inside its box, styled poster picker, no empty cover box, centred buttons */
+.sg-net legend{float:left;width:100%;padding:0;margin:0 0 10px}
+.sg-net legend+*{clear:both}
+.cc-mini[hidden]{display:none}
+#sg-poster{width:100%;padding:14px;border:1.5px dashed var(--line);border-radius:12px;background:#ffffff06;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+#sg-poster:hover{border-color:var(--hov)}
+#sg-poster::file-selector-button{margin-right:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.04em;cursor:pointer}
+:root[data-theme=light] #sg-poster{background:#00000004}
+.dev-next-b a.btn{justify-content:center;text-align:center}
