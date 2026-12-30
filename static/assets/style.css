@@ -1937,7 +1937,7 @@ body.home .top-nav a:first-child{border-bottom:2px solid #fff!important;border-r
 .pv-card{flex:0 0 100%;min-width:0;scroll-snap-align:center;position:relative;height:var(--h);border-radius:16px;overflow:hidden;background:#111827}
 .pv-media{position:absolute;inset:0;display:block;overflow:hidden}
 .pv-media::before{content:"";position:absolute;inset:-30px;background:var(--t) center/cover;filter:blur(28px) brightness(.3) saturate(1.7)}
-.pv-media img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:72%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)}
+.pv-media img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:72%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 8%);mask:linear-gradient(90deg,transparent,#000 8%)}
 .pv-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pv-media iframe{position:absolute;left:0;top:50%;width:100%;aspect-ratio:16/9;transform:translateY(-50%);border:0;pointer-events:none;opacity:0;transition:opacity .4s}
 .pv-media iframe.on{opacity:1}
