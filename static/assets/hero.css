@@ -47,3 +47,13 @@ html body .card-player .stage .pc-acts{justify-content:space-around;flex-wrap:no
 html body .card-player .stage .pc-acts .icon{flex-direction:column;justify-content:center;height:auto;padding:4px 2px;gap:4px;font-size:12px;text-align:center}
 .pc-media.game{aspect-ratio:1/1}
 }
+
+/* A sponsor whose hero art is light: on wide screens the slide turns cream and its text dark. On phones the text sits under the art, so it stays as is. */
+@media(min-width:701px){
+.pv-top .pv-card.pv-light{background:#f6f2ea!important}
+.pv-top .pv-card.pv-light::after{content:none}
+.pv-top .pv-card.pv-light .pv-media::before{filter:none}
+.pv-top .pv-card.pv-light h2,.pv-top .pv-card.pv-light h2 a{color:#1b2333!important;text-shadow:none!important}
+.pv-top .pv-card.pv-light small{color:#6b5a3c!important;text-shadow:none!important}
+.pv-top .pv-card.pv-light .pv-spon{color:#5b6472!important;text-shadow:none!important}
+}
