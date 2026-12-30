@@ -2172,3 +2172,5 @@ html body .top .sg-btn:hover{background:#80808045!important;filter:none}
 /* Card titles stay dark in the light theme (Marko 30.12.2026) */
 html[data-theme=light] .text .pc h3 a,html[data-theme=light] .text .il-body h3 a{color:var(--text);text-decoration:none}
 html[data-theme=light] .text .pc .il-by a{color:var(--muted)}
+/* The sticky header must not cover what we scroll to: reader, player, game (Marko 30.12.2026) */
+html{scroll-padding-top:68px}
