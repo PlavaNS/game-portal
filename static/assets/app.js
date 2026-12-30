@@ -327,8 +327,8 @@
       const n = up + down, pct = n ? Math.round(up / n * 100) : null, mine = store.get(key, null);
       voteBlocks.forEach(v => {
         const ub = $('[data-up]', v), db = $('[data-down]', v), sc = $('[data-pct]', v);
-        if (ub) { $('b', ub).textContent = up; ub.classList.toggle('on', mine === 'up'); }
-        if (db) { $('b', db).textContent = down; db.classList.toggle('on', mine === 'down'); }
+        if (ub) { $('b', ub).textContent = up; $('b', ub).hidden = !up && !!ub.closest('.bh-icons'); ub.classList.toggle('on', mine === 'up'); }
+        if (db) { $('b', db).textContent = down; $('b', db).hidden = !down && !!db.closest('.bh-icons'); db.classList.toggle('on', mine === 'down'); }
         if (sc) {
           if (pct === null) sc.hidden = true;
           else { sc.hidden = false; $('[data-pct-n]', v).textContent = pct + '%'; const c = $('[data-pct-c]', v); c.textContent = n + ' ' + (n === 1 ? (c.dataset.one || 'vote') : (c.dataset.many || 'votes')); }

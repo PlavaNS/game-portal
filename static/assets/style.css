@@ -2196,3 +2196,22 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 .player:not(.live) .stage-ui{padding-left:max(6%,calc(50% - 560px));background:radial-gradient(60% 90% at 24% 40%,#2f7fd04d,transparent 70%),linear-gradient(100deg,#0a2342d9,#050c18f2)}
 html body .player:not(.live) .stage-ui .bh-icons .icon{background:none;border:0;box-shadow:none}
 @media(max-width:700px){.player:not(.live){margin-left:-12px;margin-right:-12px}.player:not(.live) .stage-ui{padding:20px 16px}}
+
+/* hero like the ILWG home banner (30.12.2026): the cover melts into a blurred copy of itself */
+.player:not(.live) .stage{min-height:460px;background:#111827}
+html body .player:not(.live) .stage-bg{filter:blur(34px) brightness(.62) saturate(1.35);transform:scale(1.15)}
+html body .player:not(.live) .stage-ui{min-height:460px;padding:0 5% 0 0;gap:2%;background:linear-gradient(90deg,transparent 22%,#00000085 52%,#000000b8)}
+html body .player:not(.live) .stage-ui .stage-thumb{height:460px;width:auto;max-width:52%;aspect-ratio:auto;flex:none;object-fit:cover;border:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask:linear-gradient(90deg,#000 76%,transparent);mask:linear-gradient(90deg,#000 76%,transparent);animation:bh-pop .5s ease-out}
+@keyframes bh-pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+html body .player:not(.live) .bh-txt{padding:28px 0}
+html body .player:not(.live) .stage-ui .bh-icons .icon{background:transparent;border:0;box-shadow:none;color:#ffffffd9;transition:transform .15s,color .15s,background .15s;border-radius:99px;min-width:42px;height:42px;font-size:20px}
+html body .player:not(.live) .stage-ui .bh-icons .icon:hover{background:#ffffff1f;color:#fff;transform:translateY(-2px)}
+html body .player:not(.live) .stage-ui .bh-icons .icon.on{color:#5ca8ff}
+@media(max-width:700px){
+html body .player:not(.live) .stage-ui{padding:0 0 18px;gap:0;justify-content:flex-start;background:linear-gradient(180deg,transparent 35%,#000000a6 60%,#000000c4)}
+html body .player:not(.live) .stage-ui .stage-thumb{height:340px;max-width:100%;-webkit-mask:linear-gradient(180deg,#000 76%,transparent);mask:linear-gradient(180deg,#000 76%,transparent)}
+html body .player:not(.live) .bh-txt{padding:0 16px;position:relative}
+}
+@media(prefers-reduced-motion:reduce){html body .player:not(.live) .stage-ui .stage-thumb{animation:none}}
+html body .player:not(.live) .stage-ui .stage-thumb.wide{height:460px;max-width:52%;object-fit:cover}@media(max-width:700px){html body .player:not(.live) .stage-ui .stage-thumb{width:100%;height:240px}html body .player:not(.live) .stage-ui .stage-thumb.wide{height:240px;max-width:100%}}
+.bh-icons .ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}.bh-icons .ic-up{--ico:url(ico/up.svg)}.bh-icons .ic-down{--ico:url(ico/down.svg)}.bh-icons .ic-share{--ico:url(ico/share.svg)}.bh-icons .ic-dice{--ico:url(ico/dice.svg)}

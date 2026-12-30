@@ -1214,9 +1214,9 @@ function emitContent() {
           <button class="btn big" data-play>▶ ${esc(tr('Play now'))}</button>${g.mobile ? '' : `\n          <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
           <div class="bh-icons">
             <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Favorite'))}">♡</button>
-            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><span aria-hidden="true">👍</span> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><span aria-hidden="true">👎</span> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
-            <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}">↗</button>
-            <button class="icon" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" aria-label="${esc(tr('Random game'))}" title="${esc(tr('Random game'))}">\u{1F3B2}</button>
+            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up title="${esc(tr('Like'))}"><i class="ic ic-up" aria-hidden="true"></i> <b>${(VOTES[g.slug] || {}).up || 0}</b><span class="sr">${esc(tr('I like this game'))}</span></button><button class="icon down" data-down title="${esc(tr('Dislike'))}"><i class="ic ic-down" aria-hidden="true"></i> <b>${(VOTES[g.slug] || {}).down || 0}</b><span class="sr">${esc(tr('Not for me'))}</span></button></span>
+            <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-share" aria-hidden="true"></i></button>
+            <button class="icon" type="button" data-random data-rkind="${isKid(g) ? 'kids' : 'nokids'}" data-cur="${esc(g.slug)}" aria-label="${esc(tr('Random game'))}" title="${esc(tr('Random game'))}"><i class="ic ic-dice" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
