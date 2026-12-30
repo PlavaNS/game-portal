@@ -68,7 +68,7 @@ function ilwg_html_mail($text) {
             $playDone = true;
         }
         if (!$featDone && preg_match('#https://ilovewebgames\.com/featured/[^\s]*#i', $b, $m)) {
-            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Feature your game', '#22c3ff', '#06101f');
+            $body .= ilwg_html_button(rtrim($m[0], '.,)'), 'Promote your game', '#22c3ff', '#06101f');
             $featDone = true;
         }
         if (!$playDone && !$featDone && preg_match('#https://ilovewebgames\.com/submit-game/[^\s]*#i', $b, $m)) {

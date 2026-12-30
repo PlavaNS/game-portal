@@ -666,7 +666,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Feature your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">${esc(tr('Most played'))}</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote your game</a><a class="tn-hot" href="${ur('/game-review/')}">Get a review</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -693,7 +693,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}">Free game check</a>
     <a href="${ur('/game-review/')}">Get a game review</a>
-    <a href="${ur('/featured/')}">Feature your game</a>
+    <a href="${ur('/featured/')}">Promote your game</a>
     <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>
     <a href="${ur('/faq/')}">FAQ</a>
@@ -710,7 +710,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/custom-games/')}">Custom games for brands and gifts</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Feature your game</a> · <a href="${ur('/featured/#sponsored-article')}">Advertise</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a> &middot; <a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></p>
+  <p><a href="${ur('/about/')}">${esc(tr('About'))}</a> · <a href="${ur('/contact/')}">${esc(tr('Contact'))}</a> · <a href="${ur('/custom-games/')}">Custom games for brands and gifts</a> · <a href="${ur('/faq/')}">FAQ</a> · <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a> &middot; <a href="${ur('/developers/')}">For developers</a> · <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> · <a href="${ur('/indie-games/')}">Indie games</a> · <a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a> · <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a> · <a href="${ur('/badge/')}">Badges for developers</a> · <a href="${ur('/game-check/')}">Free game check</a> · <a href="${ur('/game-review/')}">Game review</a> · <a href="${ur('/featured/')}">Promote your game</a> · <a href="${ur('/featured/#sponsored-article')}">Advertise</a> · <a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a> · <a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a> · <a href="${ur('/terms/')}">Terms</a> · <a href="${ur('/refund-policy/')}">Refund policy</a> · <a href="${u('/all/')}">All games</a> · <a href="#" data-consent-open>Cookie settings</a> &middot; <a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></p>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   ${Object.keys(ARTICLES).length ? `<p class="foot-guides"><a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a></p>` : ''}
@@ -985,7 +985,7 @@ function emitContent() {
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${B}/popular/">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     // Banner for developers above News & Updates (Marko 29.12.2026): three indie games that pop up on hover
     const devArt = all.filter(g => g.community && gameOK(g) && g.thumb && !t10Spon.includes(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 3);
-    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or feature it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Feature your game'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
+    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote your game'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
   ${top10}
@@ -2118,7 +2118,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
   }
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>
 <div class="sg-proof">${submittedLabel() ? `<div><b>${submittedLabel()}</b><span>games submitted</span></div>` : `<div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>`}<div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>2 days</b><span>typical review time</span></div><div><b>$0</b><span>fees, and no revenue cut</span></div></div>
-<aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the large banner and the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Feature your game</a></aside>
+<aside class="sg-feature"><div><p class="sg-feature-k">Already published here?</p><p class="sg-feature-t">Put your game in the large banner and the <strong>Sponsored</strong> row at the top of the homepage for ${FEATURED.days || 7} days${FEATURED_PROMO ? ` — <s>${esc(FEATURED.price || '$9')}</s> <strong>${esc(FEATURED_PROMO.price)}</strong> until ${esc(new Date(FEATURED_PROMO.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : `, ${esc(FEATURED.price || '$9')}`}. Never required, and never part of the review.</p></div><a class="btn big" href="${ur('/featured/')}">Promote your game</a></aside>
 <div class="dev-next"><p>Not sure portals can embed your build? The free portal check takes a few seconds. Want to hear how players see it? Our team can review it.</p><div class="dev-next-b"><a class="btn" href="${ur('/game-check/')}">Free portal check</a><a class="ghost-cta" href="${ur('/game-review/')}">Get a review</a></div></div>
 <h2>Recently published from developers like you</h2>
 <div class="grid">${sgIndie.slice(0, 6).map(g => card(g)).join('')}</div>
@@ -2159,7 +2159,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="faq-list">${sgFaqHtml}</div>
 <h2>Where else should you publish?</h2>
 <p>We are non-exclusive, so put your game everywhere it fits. Our <a href="${ur('/publish-html5-game/')}">guide to HTML5 game portals</a> compares revenue share, exclusivity and payouts on Poki, CrazyGames, Playgama, GamePix, GameMonetize, itch.io and more.</p>
-<div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Feature your game</a></div>`,
+<div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Promote your game</a></div>`,
     `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. We check it within about two days, and if it fits you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
     { eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Reviewed in 2 Days',
@@ -2597,7 +2597,7 @@ ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>'
   });
 })();
 </script>`;
-  textPage('featured', 'Feature your game', `${promoNote}
+  textPage('featured', 'Promote your game', `${promoNote}
 ${thanks}
 ${slotsNote}
 ${buy}
