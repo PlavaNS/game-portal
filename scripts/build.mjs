@@ -2522,13 +2522,30 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
 <div class="trio-text"><p class="eyebrow">Sponsored${ids && LIVE_EX ? ' <span class="live-dot" id="ft-pv-live">Live</span>' : ''}</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
 </article>`; };
   // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
-  const preview = exG ? `<h2>How your slot looks</h2>
+  // Marko 30.12.2026: it also follows the picked package and shows every place that package really buys.
+  const PV_CLIPS = readJSON(path.join(ROOT, 'data/recommended.json'), {}).clips || {};
+  const pvBig = g => (PV_CLIPS[g.slug] || {}).image || g.cover || g.thumb;
+  const place = (key, title, inner) => `<figure class="ft-place ft-place-${key}" data-place="${key}"><figcaption>${title}</figcaption>${inner}</figure>`;
+  const preview = exG ? `<h2 id="ft-look">How your slot looks</h2>
 <p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
-<div class="ft-preview">${pvCard(exG, true)}</div>
+<div class="ft-preview">
+${place('hero', '<span id="ft-pv-herocap">Large banner at the top of the homepage, 7 days</span>', `<div class="ft-ex-hero"><img data-pv-big src="${esc(pvBig(exG))}" alt="" loading="lazy" decoding="async"><div><small>Sponsored</small><b data-pv-title>${esc(exG.title)}</b><span class="btn">\u25B6 Play</span></div></div>`)}
+${place('row', 'Sponsored row, under the banner', pvCard(exG, true))}
+${place('tile', '2\u00d72 tile on page one of All games and your categories', `<div class="ft-ex-grid"><div class="ft-ex-big"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><em>Sponsored</em></div><i></i><i></i><i></i><i></i></div>`)}
+${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class="ft-ex-ten"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><div><small>Sponsored</small><b data-pv-title>${esc(exG.title)}</b></div><span class="btn">Next game</span></div>`)}
+</div>
 <p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
 <script>
 (function(){
-  var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g), g.video || '']]))).replace(/</g, '\\u003c')};
+  var G=${JSON.stringify(Object.fromEntries(fGames.map(g => [g.slug, [g.title, g.studio || '', small(g.cover || g.thumb), String(g.short || '').slice(0, 125), gHref(g), g.video || '', pvBig(g)]]))).replace(/</g, '\\u003c')};
+  var radios=[].slice.call(document.querySelectorAll('input[name=ft-pkg]'));
+  function places(){
+    var r=radios.filter(function(x){ return x.checked; })[0], id=r?r.value:'featured';
+    document.querySelector('.ft-place-ten').hidden=id==='featured';
+    document.getElementById('ft-pv-herocap').textContent=(id==='top'?'First slide in the large banner at the top of the homepage':'A slide in the large banner at the top of the homepage')+', '+(id==='month'?30:7)+' days';
+  }
+  radios.forEach(function(r){ r.addEventListener('change', places); });
+  places();
   var sel=document.getElementById('ft-game');
   sel.addEventListener('change', function(){
     var d=G[sel.value]; if(!d) return;
@@ -2539,8 +2556,11 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
     t.textContent=d[0]; t.href=d[4];
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
     document.getElementById('ft-pv-desc').textContent=d[3];
-    document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look in the Sponsored row.';
+    document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look with the package you picked.';
     var lv=document.getElementById('ft-pv-live'); if(lv) lv.hidden=true;
+    [].forEach.call(document.querySelectorAll('[data-pv-big]'), function(e){ e.src=d[6]; });
+    [].forEach.call(document.querySelectorAll('.ft-preview [data-pv-img]'), function(e){ e.src=d[2]; });
+    [].forEach.call(document.querySelectorAll('[data-pv-title]'), function(e){ e.textContent=d[0]; });
   });
 })();
 </script>` : '';
@@ -2563,6 +2583,7 @@ const topTaken = topEnds.length >= TOP_PLACES ? topEnds[topEnds.length - TOP_PLA
 ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>', '')}
 <button class="btn big" id="ft-pay" type="button">Pay with PayPal or card</button>
 <p class="muted small" id="ft-msg">One-time payment, no subscription. Secure checkout by PayPal, card accepted without an account.</p>
+<p class="small"><a href="#ft-look">See where your game appears with this package</a></p>
 </div>
 <script>
 (function(){

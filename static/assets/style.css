@@ -2130,3 +2130,25 @@ html[data-theme=light] .top .top-nav a.tn-hot{color:#0b6fd0!important}
 html[data-theme=light] body.home .top .top-nav a:first-child{border-bottom-color:#16212e!important}
 html[data-theme=light] .top .theme-btn{background:#fff!important;border-color:#d8e1ec!important;color:#16212e!important}
 html[data-theme=light] .top .search input{background-color:#f2f5fa;color:#16212e;border-color:#d8e1ec}
+
+/* /featured/ preview: one block for every place a package buys (30.12.2026) */
+.ft-preview{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin-left:auto;margin-right:auto;align-items:start}
+.ft-place{margin:0;min-width:0}.ft-place figcaption{font-weight:800;font-size:14px;margin:0 0 8px}
+.ft-place-hero{grid-column:1/-1}
+.ft-ex-hero{position:relative;aspect-ratio:16/8;border-radius:16px;overflow:hidden;background:#111827}
+.ft-ex-hero img{width:100%;height:100%;object-fit:cover}
+.ft-ex-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d,#0008 40%,transparent 70%)}
+.ft-ex-hero>div{position:absolute;left:18px;bottom:16px;z-index:1;max-width:60%;text-align:left}
+.ft-ex-hero small,.ft-ex-ten small{display:block;font-weight:800;color:#5ab8ff}
+.ft-ex-hero b{display:block;color:#fff;font-size:clamp(20px,3.4vw,32px);line-height:1.15;margin:4px 0 10px}
+.ft-ex-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px}
+.ft-ex-grid i{background:#64748b33;border-radius:10px;aspect-ratio:4/3}
+.ft-ex-big{grid-column:span 2;grid-row:span 2;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #475569}
+.ft-ex-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft-ex-big em{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:99px;background:#0b5fa8;color:#fff;font-style:normal;font-weight:900;font-size:10px;text-transform:uppercase}
+.ft-ex-ten{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#111c2e;color:#fff;text-align:left}
+.ft-ex-ten img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.ft-ex-ten div{flex:1;min-width:0}.ft-ex-ten b{color:#fff}
+
+/* the line under the menu item is blue in both themes (Marko 30.12.2026) */
+html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[data-theme=light] body .top .top-nav a:hover,html[data-theme=light] body.home .top .top-nav a:first-child{border-bottom-color:#1a98ff!important}
