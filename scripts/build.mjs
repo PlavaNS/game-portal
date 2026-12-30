@@ -561,6 +561,11 @@ const mostPlayed = n => { const seen = new Set(); const out = [];
   for (const g of games.filter(g => !g.own && (SITE_COUNTS.play[g.slug] || 0) >= 2).sort((a, b) => SITE_COUNTS.play[b.slug] - SITE_COUNTS.play[a.slug])) { seen.add(g.slug); out.push(g); }
   for (const g of top('most', n + out.length + 40)) if (!g.community && !g.own && !seen.has(g.slug)) { seen.add(g.slug); out.push(g); }
   return out.slice(0, n); };
+// covers fanned on the Promote and Submit heroes (Marko 30.12.2026: the best games, not only our own):
+// the editorial picks first, then what is played most here
+const fanArt = () => { const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/recommended.json'), 'utf8')).games;
+  const best = [...new Set([...rec.map(s => games.find(g => g.slug === s)).filter(Boolean), ...mostPlayed(12)])].filter(g => g.cover || g.thumb).slice(0, 5);
+  return [3, 1, 0, 2, 4].map(i => best[i]).filter(Boolean).map(g => small(g.cover || g.thumb)); };
 // newest on OUR site first (first-seen date), then the network's own 'newest' order
 const fin = x => Number.isFinite(x) ? x : 1e9;
 const newestOnSite = n => games.filter(g => !g.own && g.firstSeen).sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || fin(a.r.newest) - fin(b.r.newest) || fin(a.r.most) - fin(b.r.most)).slice(0, n);
@@ -2179,7 +2184,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Promote</a></div>`,
     `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. We check it within about two days, and if it fits you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
-    { art: all.filter(g => g.own && (g.cover || g.thumb)).slice(0, 5).map(g => small(g.cover || g.thumb)), eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Reviewed in 2 Days',
+    { art: fanArt(), eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Reviewed in 2 Days',
       lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free, non-exclusive, and you keep every cent it earns. We check every game that comes in, usually within two days, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="#sg">Submit your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
@@ -2673,7 +2678,7 @@ ${(() => { const RV = readJSON(path.join(ROOT, 'data/review.json'), {}); const p
   ['What about refunds?', 'Each package is a one-time payment through PayPal, by PayPal account or card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase.']
 ].map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <p class="muted small">Details: <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>
-<div class="dev-end"><p>Pick a package and your game. It takes a minute.</p><a class="btn" href="#ft-buy">Choose a package</a></div>`, `Promote your HTML5 browser game: put your published indie game at the top of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { art: all.filter(g => g.own && (g.cover || g.thumb)).slice(0, 5).map(g => small(g.cover || g.thumb)), eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
+<div class="dev-end"><p>Pick a package and your game. It takes a minute.</p><a class="btn" href="#ft-buy">Choose a package</a></div>`, `Promote your HTML5 browser game: put your published indie game at the top of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { art: fanArt(), eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
       lead: `Already published on ${esc(cfg.name)}? Put your game in the large banner and the <strong>Sponsored</strong> row at the top of our homepage. Four packages, from ${priceHtml}.`,
       cta: `<a class="btn" href="#ft-buy">Choose a package</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
