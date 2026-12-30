@@ -1202,23 +1202,26 @@ function emitContent() {
       return `<span class="chip ghost">${esc(t)}</span>`; }).join('');
     const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <a href="${cHref(main.slug)}">${esc((catTr(main.slug) || {}).h1 || main.h1)}</a> › <span>${esc(g.title)}</span></nav>
   ${gAds ? `<div class="ad ad-rail" data-ad="rail"></div><div class="ad ad-top" data-ad="lead" data-dev="d"></div>` : ''}
-  <section class="player hero-player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
+  <section class="player card-player${portrait ? ' portrait' : ''}" data-player data-orient="${g.own || g.orient === 'any' ? 'any' : portrait ? 'portrait' : 'landscape'}"${g.community ? ' data-scroll="1"' : ''} data-src="${esc(g.embed)}" data-id="${esc(g.slug)}" data-title="${esc(g.title)}" data-thumb="${esc(g.thumb)}" style="--ar:${g.w}/${g.h}">
     <div class="stage">
-      <img class="stage-bg" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true" width="512" height="384" fetchpriority="high">
       <div class="stage-ui">
-        <img class="stage-thumb hero-art${g.community ? ' wide' : ''}" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="256" height="192">
-        <div class="bh-txt">
-          <p class="indie-badge">${esc((catTr(main.slug) || {}).name || main.name)} \u2022 ${esc(tr('Play Online for Free'))}</p>
-          <h1>${esc(g.title)}</h1>${g.community ? `
-          <p class="bh-by">${esc(tr('Indie game by'))} ${esc(g.studio)}</p>` : ''}
-          <p class="bh-desc">${esc(trunc(gdesc, 160))}</p>
-          <div class="bh-btns"><button class="btn big" data-play>${esc(tr('Play now'))} <span aria-hidden="true">\u2192</span></button>${ginstr ? `<a class="btn big ghost bh-alt" href="#about">${esc(tr('How to play'))}</a>` : ''}</div>${g.mobile ? '' : `\n          <p class="desk-note">💻 ${esc(tr('Best played on a computer with a keyboard'))}</p>`}
-          <div class="bh-icons">
-          <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-heart" aria-hidden="true"></i></button>
-          <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-like" aria-hidden="true"></i><b hidden>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
-          <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-h-share" aria-hidden="true"></i></button>
-          <a class="icon" href="#about" aria-label="${esc(LANG === 'en' ? 'About' : tr('About (game)'))}" title="${esc(LANG === 'en' ? 'About' : tr('About (game)'))}"><i class="ic ic-h-book" aria-hidden="true"></i></a>
+        <div class="pc-media game">
+          <img class="pc-back" src="${esc(small(g.thumb, true))}" alt="" aria-hidden="true">
+          <img class="pc-cover" src="${esc(g.pageCover || small(g.thumb, true))}" alt="${esc(g.title)}" width="512" height="384" fetchpriority="high">
+          <button class="pc-play" type="button" data-play>${esc(tr('Play now'))} <span aria-hidden="true">\u25B6</span></button>
         </div>
+        <div class="pc-info">
+          <p class="pc-chips"><span>${esc((catTr(main.slug) || {}).name || main.name)}</span><span>${esc(g.mobile ? tr('Phone and computer') : tr('Best on computer'))}</span><span>${esc(tr('Free'))}</span></p>
+          <h1>${esc(g.title)}</h1>${g.studio ? `
+          <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
+          <p class="pc-desc">${esc(trunc(gdesc, 220))}</p>
+          <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
+          <div class="bh-icons pc-acts">
+            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-heart" aria-hidden="true"></i><em>${esc(tr('Like'))}</em><b${(VOTES[g.slug] || {}).up ? '' : ' hidden'}>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
+            <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-h-share" aria-hidden="true"></i><em>${esc(tr('Share'))}</em></button>${ginstr ? `
+            <a class="icon" href="#about"><i class="ic ic-h-book" aria-hidden="true"></i><em>${esc(tr('How to play'))}</em></a>` : ''}
+            <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-mark" aria-hidden="true"></i><em>${esc(tr('Bookmark'))}</em></button>
+          </div>
         </div>
       </div>
     </div>

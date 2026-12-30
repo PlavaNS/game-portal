@@ -1,36 +1,49 @@
 /* detail page hero, one design for I Love All Books and I Love Web Games. This file is identical in both repos. */
-.hero-player:not(.live){border:0;border-radius:0;margin:10px -20px 22px;background:none}
-.hero-player:not(.live) .stage{height:auto;min-height:460px;background:#111827;border-radius:0}
-.hero-player:not(.live) .stage-bg{filter:blur(34px) brightness(.3) saturate(1.7);transform:scale(1.15)}
-.hero-player:not(.live) .stage-ui{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;height:auto;min-height:460px;padding:0 5% 0 0;gap:2%;background:linear-gradient(90deg,transparent 22%,#00000085 52%,#000000b8)}
-.hero-player:not(.live) .hero-art{align-self:flex-start;flex:none;width:52%;max-width:52%;height:460px;object-fit:contain;border:0;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent);animation:bh-pop .5s ease-out}
-@keyframes bh-pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-.bh-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;max-width:640px;padding:28px 0}
-.hero-player .bh-txt p{margin:0}
-.hero-player .bh-txt h1{margin:0;font-size:clamp(28px,3.6vw,46px);line-height:1.05}
-.bh-by{font-size:17px;font-weight:700}.bh-by,.bh-by a{color:#7cc4ff}
-.bh-desc{color:#d5e4f5;line-height:1.55}
-.bh-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-html body .hero-player .bh-btns .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-html body .hero-player .bh-btns .bh-alt{background:#0005!important;border:1px solid #ffffff73!important;color:#fff!important;box-shadow:none!important}
 .bh-icons{display:flex;align-items:center;gap:6px}
 .bh-icons .vote{display:inline-flex}
-html body .hero-player .bh-icons .icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;background:transparent;border:0;border-radius:99px;box-shadow:none;color:#ffffffb8;transition:color .15s,background .15s,transform .15s}
-html body .hero-player .bh-icons .icon:hover{color:#fff;background:#ffffff1a;transform:translateY(-2px)}
-html body .hero-player .bh-icons .icon.on{color:#5ca8ff}
-html body .hero-player .bar .bh-icons .icon{color:var(--muted)}
-html body .hero-player .bar .bh-icons .icon.on{color:#5ca8ff}
 .bh-icons .ic{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
-.bh-icons .ic-h-heart{--ico:url(ico/h-heart.svg)}.bh-icons .ic-h-heart-on{--ico:url(ico/h-heart-on.svg)}.bh-icons .ic-h-like{--ico:url(ico/h-like.svg)}.bh-icons .ic-h-share{--ico:url(ico/h-share.svg)}.bh-icons .ic-h-book{--ico:url(ico/h-book.svg)}
-.hero-player:not(.live):not(:fullscreen) .bar{display:none}
-.hero-player.live .stage-ui{display:none}
+.bh-icons .ic-h-heart{--ico:url(ico/h-heart.svg)}.bh-icons .ic-h-heart-on{--ico:url(ico/h-heart-on.svg)}.bh-icons .ic-h-share{--ico:url(ico/h-share.svg)}.bh-icons .ic-h-book{--ico:url(ico/h-book.svg)}
 .play-next .muted{margin:-6px 0 10px}
+/* light card: cover on the left with the main button on it, facts and actions on the right */
+.card-player:not(.live){background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 34px #0000001a;overflow:hidden;margin:6px 0 24px}
+html body .card-player:not(.live) .stage{height:auto;min-height:0;background:none;overflow:visible}
+html body .card-player:not(.live) .stage-ui{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:28px;align-items:center;justify-content:stretch;height:auto;min-height:0;padding:18px;text-align:left;color:var(--text)}
+.pc-media{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#111827;box-shadow:0 8px 22px #00000033}
+.pc-media .pc-back{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.4)}
+.pc-media .pc-cover{position:absolute;left:0;right:0;top:14px;margin:auto;height:calc(100% - 82px);width:auto;max-width:90%;object-fit:contain;border-radius:8px;filter:drop-shadow(0 10px 18px #0009)}
+.pc-media.wide .pc-cover{top:0;height:100%;width:100%;max-width:none;object-fit:cover;border-radius:0;filter:none}
+html body .pc-media .pc-play{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px;height:46px;border:0;border-radius:10px;background:#1463e6;color:#fff;font-family:var(--head);font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px #0007}
+html body .pc-media .pc-play:hover{background:#1a98ff}
+:root[data-theme=light] .card-player:not(.live){background:#fff}
+.pc-media.wide .pc-play{left:22%;right:22%}
+.pc-info{display:flex;flex-direction:column;gap:12px;min-width:0;padding-right:8px}
+.pc-info p{margin:0}
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pc-chips span{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:#1a98ff24;color:var(--text)}
+.pc-chips span:last-child{background:#10b98126}
+html body .card-player .pc-info h1{margin:0;color:var(--text)!important;text-shadow:none;font-size:clamp(24px,2.8vw,36px);line-height:1.08}
+.pc-by{font-weight:700}.pc-by a{color:#1a98ff}
+.pc-desc{line-height:1.55}
+.pc-meta{font-size:13px;color:var(--muted)}.pc-meta i{font-style:normal;padding:0 4px}
+.pc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+html body .card-player .pc-acts .icon{display:inline-flex;align-items:center;gap:8px;width:auto;height:40px;padding:0 12px 0 4px;background:none;border:0;border-radius:10px;box-shadow:none;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+html body .card-player .pc-acts .icon:hover{color:var(--text)}
+html body .card-player .pc-acts .icon.on{color:#1a98ff}
+.pc-acts em{font-style:normal}.pc-acts b{font-size:12px}
+.bh-icons .ic-h-mark{--ico:url(ico/h-mark.svg)}.bh-icons .ic-h-mark-on{--ico:url(ico/h-mark-on.svg)}.bh-icons .ic-h-listen{--ico:url(ico/h-listen.svg)}.bh-icons .ic-h-down{--ico:url(ico/h-down.svg)}
+.card-player .bar .pc-acts{border:0;padding:0;flex-wrap:nowrap}
+.card-player .bar .pc-acts em{display:none}
+html body .card-player .bar .pc-acts .icon{padding:0 8px}
+.card-player:not(.live):not(:fullscreen) .bar{display:none}
+.card-player.live .stage-ui{display:none}
+.pc-media.game{aspect-ratio:4/3}.pc-media.game .pc-cover{width:calc(100% - 28px);max-width:none}
 @media(max-width:700px){
-.hero-player:not(.live){margin:8px -12px 18px}
-.hero-player:not(.live) .stage-ui{flex-direction:column;justify-content:flex-start;text-align:center;gap:0;padding:0 0 18px;background:linear-gradient(180deg,transparent 35%,#000000a6 60%,#000000c4)}
-.hero-player:not(.live) .hero-art{align-self:center;width:100%;height:auto;max-height:420px;max-width:100%;-webkit-mask:linear-gradient(180deg,#000 92%,transparent);mask:linear-gradient(180deg,#000 92%,transparent)}
-.hero-player .bh-txt{align-items:center;gap:10px;padding:0 16px}
-.bh-btns,.bh-icons{justify-content:center}
-.bh-desc{font-size:14px}
+html body .card-player:not(.live) .stage-ui{grid-template-columns:minmax(0,1fr);gap:16px;padding:10px 10px 6px}
+.pc-media{aspect-ratio:4/5}
+.pc-media.wide{aspect-ratio:16/12}
+.pc-media.wide .pc-play{left:16px;right:16px}
+.pc-info{padding:0 4px 4px}
+html body .card-player .stage .pc-acts{justify-content:space-around;flex-wrap:nowrap;gap:0}
+html body .card-player .stage .pc-acts .icon{flex-direction:column;justify-content:center;height:auto;padding:4px 2px;gap:4px;font-size:12px;text-align:center}
+.pc-media.game{aspect-ratio:1/1}
 }
-@media(prefers-reduced-motion:reduce){.hero-player:not(.live) .hero-art{animation:none}}

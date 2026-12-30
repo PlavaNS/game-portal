@@ -306,7 +306,7 @@
     });
     const like = $('[data-like]', p);
     const favs = () => store.get('favs', []);
-    const paint = () => { const on = favs().some(g => g.id === info.id); like.classList.toggle('on', on); $('.ic', like).className = `ic ic-h-heart${on ? '-on' : ''}`; };
+    const paint = () => { const on = favs().some(g => g.id === info.id); like.classList.toggle('on', on); $('.ic', like).className = `ic ic-h-mark${on ? '-on' : ''}`; };
     like.addEventListener('click', () => { const f = favs(); store.set('favs', f.some(g => g.id === info.id) ? f.filter(g => g.id !== info.id) : [info, ...f]); paint(); });
     paint();
     // share button
