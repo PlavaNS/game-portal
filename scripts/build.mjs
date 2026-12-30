@@ -1031,7 +1031,7 @@ function emitContent() {
   </section>`;
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
-      desc: `${tr(cfg.slogan)} ${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free online games: action, puzzle, racing, 2 player, clicker and more. No downloads, works on PC & mobile.')}`,
+      desc: `${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free web games instantly: action, puzzle, racing, 2 player and more. No download, no sign-up. Made a game? Submit it free.')}`,
       canonical: abs('/'), body: noEmoji(body), bodyClass: XMAS ? 'home xmas' : 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
       preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
