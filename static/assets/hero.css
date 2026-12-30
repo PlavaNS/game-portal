@@ -3,7 +3,7 @@
 .hero-player:not(.live) .stage{height:auto;min-height:460px;background:#111827;border-radius:0}
 .hero-player:not(.live) .stage-bg{filter:blur(34px) brightness(.3) saturate(1.7);transform:scale(1.15)}
 .hero-player:not(.live) .stage-ui{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;height:auto;min-height:460px;padding:0 5% 0 0;gap:2%;background:linear-gradient(90deg,transparent 22%,#00000085 52%,#000000b8)}
-.hero-player:not(.live) .hero-art{align-self:flex-start;flex:none;width:auto;max-width:52%;height:460px;object-fit:cover;border:0;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(90deg,#000 76%,transparent);mask:linear-gradient(90deg,#000 76%,transparent);animation:bh-pop .5s ease-out}
+.hero-player:not(.live) .hero-art{align-self:flex-start;flex:none;width:52%;max-width:52%;height:460px;object-fit:contain;border:0;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent);animation:bh-pop .5s ease-out}
 @keyframes bh-pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 .bh-txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;max-width:640px;padding:28px 0}
 .hero-player .bh-txt p{margin:0}
@@ -28,7 +28,7 @@ html body .hero-player .bar .bh-icons .icon.on{color:#5ca8ff}
 @media(max-width:700px){
 .hero-player:not(.live){margin:8px -12px 18px}
 .hero-player:not(.live) .stage-ui{flex-direction:column;justify-content:flex-start;text-align:center;gap:0;padding:0 0 18px;background:linear-gradient(180deg,transparent 35%,#000000a6 60%,#000000c4)}
-.hero-player:not(.live) .hero-art{align-self:center;height:320px;max-width:100%;-webkit-mask:linear-gradient(180deg,#000 76%,transparent);mask:linear-gradient(180deg,#000 76%,transparent)}
+.hero-player:not(.live) .hero-art{align-self:center;width:100%;height:auto;max-height:420px;max-width:100%;-webkit-mask:linear-gradient(180deg,#000 92%,transparent);mask:linear-gradient(180deg,#000 92%,transparent)}
 .hero-player .bh-txt{align-items:center;gap:10px;padding:0 16px}
 .bh-btns,.bh-icons{justify-content:center}
 .bh-desc{font-size:14px}
