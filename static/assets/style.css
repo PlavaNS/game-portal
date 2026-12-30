@@ -2122,3 +2122,11 @@ html body .ft-promo *{color:#fff!important}
 #sg-poster::file-selector-button{margin-right:14px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.04em;cursor:pointer}
 :root[data-theme=light] #sg-poster{background:#00000004}
 .dev-next-b a.btn{justify-content:center;text-align:center}
+/* menu follows the theme: white on light, black on dark (Marko 30.12.2026) */
+html[data-theme=light] .top{background:#fff!important;color:#16212e;border-bottom:1px solid #d8e1ec}
+html[data-theme=light] .top .logo,html[data-theme=light] .top .top-nav a,html[data-theme=light] .top .top-nav a:hover{color:#16212e!important}
+html[data-theme=light] .top .top-nav a:hover{border-bottom-color:#16212e}
+html[data-theme=light] .top .top-nav a.tn-hot{color:#0b6fd0!important}
+html[data-theme=light] body.home .top .top-nav a:first-child{border-bottom-color:#16212e!important}
+html[data-theme=light] .top .theme-btn{background:#fff!important;border-color:#d8e1ec!important;color:#16212e!important}
+html[data-theme=light] .top .search input{background-color:#f2f5fa;color:#16212e;border-color:#d8e1ec}
