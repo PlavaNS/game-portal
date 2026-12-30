@@ -787,6 +787,12 @@ const small = (u, hero = false) => {
 const big = u => {
   const s = String(u || '');
   if (GM_HOST.test(s) || (s.startsWith('https://') && !KNOWN_CDN.test(s))) return `https://wsrv.nl/?url=${encodeURIComponent(s.replace(/^https?:\/\//, ''))}&w=1000&we&output=webp&q=85`;
+  // Playgama serves this cover as a raw JPEG (300+ KB) and it is the page's LCP image.
+  // Same 1000px picture, webp q=85, through the proxy the other covers already use (30.12.2026).
+  if (PG_PROXY && PG_HOST.test(s)) {
+    const wide = /[?&]width=\d+/.test(s) ? s.replace(/([?&])width=\d+/, '$1width=1000') : s + (s.includes('?') ? '&' : '?') + 'width=1000';
+    return `https://wsrv.nl/?url=${encodeURIComponent(wide.replace(/^https?:\/\//, ''))}&w=1000&we&output=webp&q=85`;
+  }
   return s.replace(/([?&])(width|w)=\d+/, '$1$2=1000');
 };
 const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
@@ -1225,7 +1231,7 @@ function emitContent() {
             <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-heart" aria-hidden="true"></i><em>${esc(tr('Like'))}</em><b${(VOTES[g.slug] || {}).up ? '' : ' hidden'}>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
             <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-h-share" aria-hidden="true"></i><em>${esc(tr('Share'))}</em></button>${ginstr ? `
             <a class="icon" href="#about"><i class="ic ic-h-book" aria-hidden="true"></i><em>${esc(tr('How to play'))}</em></a>` : ''}
-            <button class="icon" data-like aria-label="${esc(tr('Add to favorites'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-mark" aria-hidden="true"></i><em>${esc(tr('Bookmark'))}</em></button>
+            <button class="icon" data-like aria-label="${esc(tr('Bookmark'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-mark" aria-hidden="true"></i><em>${esc(tr('Bookmark'))}</em></button>
           </div>
         </div>
         <div class="pc-info">
@@ -1305,7 +1311,7 @@ function emitContent() {
     // keep it for players, but noindex it and leave it out of the sitemap until its guide exists, so Google only sees our own pages
     const thin = !g.own && !g.community && !GD;
     write(`games/${g.slug}/index.html`, layout({
-      title: pageTitle, desc, canonical: pageUrl, body, bodyClass: 'game-page', preload: small(g.thumb, true), noindex: thin,
+      title: pageTitle, desc, canonical: pageUrl, body, bodyClass: 'game-page', preload: g.pageCover || big(g.thumb), noindex: thin,
       altPath: `/games/${g.slug}/`, altLangs: langsFor(g).map(l => l.code),
       ogImage: g.thumb.startsWith('http') ? g.thumb : abs(g.thumb.slice(B.length)),
       jsonld: [ld, crumbs([['Home', abs('/')], [main.h1, abs(`/c/${main.slug}/`)], [g.title, pageUrl]])],
