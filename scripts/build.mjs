@@ -888,7 +888,14 @@ function emitContent() {
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
     const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5);
-    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
+    // Marko 30.12.2026: his own book sits in the Sponsored row and in the large banner (English home only).
+    // It is not a game and takes no paid slot, so both places say "Our book".
+    const book = LANG === 'en' ? { url: 'https://godmanandwoman.com', title: 'God, Man, and Woman', row: `${B}/assets/our/god-man-and-woman.jpg`, wide: `${B}/assets/our/god-man-and-woman-wide.jpg` } : null;
+    const bookLink = book ? `href="${book.url}" target="_blank" rel="noopener"` : '';
+    const bookCard = book ? `<article class="trio-item trio-spon trio-book" style="--t:url('${book.row}')"><a class="trio-media" ${bookLink} aria-label="${book.title}" style="--t:url('${book.row}')"><img src="${book.row}" alt="${book.title} by Mark Faithborne" width="800" height="600" loading="lazy" decoding="async"></a>
+    <div class="trio-text"><p class="eyebrow">Our book</p><h2><a ${bookLink}>${book.title}</a></h2><p class="trio-by">by Mark Faithborne</p><p class="trio-desc">A practical Christian guide to dating, marriage and family.</p><a class="btn" ${bookLink}>See the book</a></div></article>` : '';
+    const sponCount = sponGames.length + (bookCard ? 1 : 0);
+    const sponHtml = sponCount ? `<section class="trio trio-spon trio-s${sponCount}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}${bookCard}</section>` : '';
     const indieHead = newestIndie ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
@@ -974,7 +981,12 @@ function emitContent() {
       <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
     const slides = [...new Set([...paidGames, ...recs])].slice(0, Math.max(6, paidGames.length));
-    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
+    // the book's slide comes right after the paid games, so no sponsor loses a place
+    const bookSlide = book ? `<article class="pv-card"><a class="pv-media" style="--t:url('${book.wide}')" ${bookLink} aria-label="${book.title}"><img src="${book.wide}" alt="${book.title} by Mark Faithborne" width="800" height="450" decoding="async"></a>
+      <div class="pv-meta"><div class="pv-txt"><p>Our book</p><h2><a ${bookLink}>${book.title}</a></h2><small>by Mark Faithborne</small></div><a class="btn pv-play" ${bookLink}>See the book</a></div></article>` : '';
+    const pvSlides = slides.map(pvCard);
+    if (bookSlide) pvSlides.splice(paidGames.length, 0, bookSlide);
+    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${pvSlides.join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
     const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
