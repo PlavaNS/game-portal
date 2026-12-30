@@ -34,6 +34,8 @@ const STUDIO_SLUGS = new Map();
 const slugify = s => decode(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'game';
 const titleCase = s => s.replace(/\s+/g, ' ').trim();
+// hero text: only whole sentences, as many as fit; a first sentence longer than that is cut by trunc
+const lead = (s, n) => s.split(/(?<=[.!?])\s+|(?<=[\u3002\uff01\uff1f])/).reduce((t, x) => (t.done || (t.text + x).length > n ? { ...t, done: true } : { text: `${t.text}${x} ` }), { text: '' }).text.trim() || trunc(s, n);
 const trunc = (s, n) => {
   if (s.length <= n) return s;
   const cut = s.slice(0, n - 1);
@@ -1220,7 +1222,7 @@ function emitContent() {
           <p class="pc-chips"><span>${esc((catTr(main.slug) || {}).name || main.name)}</span><span>${esc(g.mobile ? tr('Phone and computer') : tr('Best on computer'))}</span><span>${esc(tr('Free'))}</span></p>
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
-          <p class="pc-desc">${esc(trunc(gdesc, 220))}</p>
+          <p class="pc-desc">${esc(lead(gdesc, 220))}</p>
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
           <div class="bh-icons pc-acts">
             <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-heart" aria-hidden="true"></i><em>${esc(tr('Like'))}</em><b${(VOTES[g.slug] || {}).up ? '' : ' hidden'}>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
@@ -1246,7 +1248,7 @@ function emitContent() {
       ${(g.screens || []).length ? `<h2>${esc(tr('Screenshots'))}</h2><div class="g-shots${g.approvedOnly ? ' whole' : ''}">${g.screens.slice(0, 6).map((s, i) => [s.src || s, s.alt || `${g.title} screenshot ${i + 1}`]).map(([src, alt]) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
       ${PLAY_NOTES[g.slug] && !g.approvedOnly ? `<div class="g-note"><h2>${esc(tr('From playing it'))}</h2><p>${esc(PLAY_NOTES[g.slug])}</p><p class="g-note-by">&mdash; ${esc(cfg.name)}</p></div>` : ''}
       ${g.devNote ? `<div class="g-note g-dev"><h2>${esc(tr('From the developer'))}</h2><p>&ldquo;${esc(g.devNote)}&rdquo;</p><p class="g-note-by">&mdash; ${esc(g.studio || tr('the developer'))}</p></div>` : ''}
-      ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
+      ${GD ? `<h2>${esc(tr('Tips and tricks for'))} ${esc(g.title)}</h2>${GD.intro && GD.intro.includes('[[') ? `<p>${linkMarks(GD.intro)}</p>` : ''}<ul class="tips">${(GD.tips || []).map(t => `<li>${linkMarks(t)}</li>`).join('')}</ul>` : ''}
       <p class="chips">${catLinks}${tagText}</p>
       <h2>${esc(tr('Game info'))}</h2>
       <dl class="info">
@@ -1258,6 +1260,8 @@ function emitContent() {
         ${g.studio ? `<dt>${esc(tr('Developer'))}</dt><dd>${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>${g.studioUrl ? ` &middot; <a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(tr('their site'))}</a>` : ''}` : (g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio))}</dd>` : ''}
         ${g.pgSlug ? `<dt>${esc(tr('Also on'))}</dt><dd><a href="https://playgama.com/game/${encodeURIComponent(g.pgSlug)}?clid=${encodeURIComponent(cfg.playgamaClid)}" rel="sponsored noopener" target="_blank">Playgama ↗</a></dd>` : ''}
       </dl>
+      <p class="dev-cta">${esc(tr('Made a game like this?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your HTML5 game'))}</a> ${esc(tr('— free, non-exclusive, and we link back to your site.'))}</p>
+      ${g.community && LANG === 'en' ? `<p class="dev-own">Are you the developer of ${esc(g.title)}? <a href="${u('/badge/')}?game=${esc(g.slug)}" rel="nofollow">Get the badge for your own site</a> &mdash; the code is ready to paste and links to this page.</p>` : ''}
       ${g.own ? (() => { const code = `<iframe src="${abs(`/embed/${g.slug}/`)}" width="960" height="600" style="width:100%;max-width:960px;aspect-ratio:${portrait ? '9/16' : '16/10'};height:auto;border:0;border-radius:12px" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="lazy" title="${esc(g.title)}"></iframe>\n<p><a href="${pageUrl}">Play ${esc(g.title)}</a> and more free games at <a href="${abs('/')}">I Love Web Games</a></p>`;
         return `<h2>${esc(tr('Embed this game'))}</h2><p>${esc(tr('Put this game on your own website or blog for free. Copy the code below and paste it into your page.'))}</p>
       <textarea class="embed-code" aria-label="${esc(tr('Embed code'))}" readonly rows="4" onclick="this.select()">${esc(code)}</textarea>
@@ -1281,14 +1285,12 @@ function emitContent() {
         ${cs.length ? `<ol class="talk-list">${cs.map(c => `<li><div class="talk-h"><b>${esc(c.name)}</b><time datetime="${esc(String(c.created_at).slice(0, 10))}">${esc(String(c.created_at).slice(0, 10))}</time></div><p>${esc(c.body)}</p></li>`).join('')}</ol>`
           : `<p class="muted talk-empty">${esc(tr('No comments yet. Be the first to say something about this game.'))}</p>`}
       </section>`; })()}
-      <p class="dev-cta">${esc(tr('Made a game like this?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your HTML5 game'))}</a> ${esc(tr('— free, non-exclusive, and we link back to your site.'))}</p>
-      ${g.community && LANG === 'en' ? `<p class="dev-own">Are you the developer of ${esc(g.title)}? <a href="${u('/badge/')}?game=${esc(g.slug)}" rel="nofollow">Get the badge for your own site</a> &mdash; the code is ready to paste and links to this page.</p>` : ''}
     </article>
     <aside class="similar">${gAds ? adSlot('side') : ''}<h2>${esc(tr('Similar games'))}</h2><div class="grid small">${sim.map(s => card(s)).join('')}</div></aside>
   </div>`;
     const ld = {
       '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: pageUrl, image: g.thumb.startsWith('http') ? g.thumb : abs(g.thumb.slice(B.length)),
-      description: trunc(gdesc, 300), genre: g.cats.all.filter(c => CAT_BY[c]).map(c => CAT_BY[c].name), gamePlatform: ['Web browser', 'PC', 'Mobile'],
+      description: trunc(gdesc, 300), ...((g.screens || []).length ? { screenshot: g.screens.slice(0, 6).map(x => x.src || x) } : {}), genre: g.cats.all.filter(c => CAT_BY[c]).map(c => CAT_BY[c].name), gamePlatform: ['Web browser', 'PC', 'Mobile'],
       applicationCategory: 'Game', operatingSystem: 'Any', ...(g.cats.all.includes('two-player') || g.cats.all.includes('multiplayer') ? { playMode: 'MultiPlayer' } : {}),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
       ...(g.studio ? { author: { '@type': 'Organization', name: g.studio } } : {}),
@@ -1900,7 +1902,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
 <p class="sg-msg" id="sg-msg" role="status" aria-live="polite"></p>
 </form>
-<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We check every submission, usually within two days, and a real person plays every game we publish. If we publish it, you get one email that already contains the link to the live game page.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
+<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We check every submission, usually within two days, and a real person plays every game we publish. If we publish it, you get one email that already contains the link to the live game page.</p><p>Want players to see it first? <a href="${ur('/featured/')}">Put it in a Sponsored place</a>, or <a href="${ur('/game-review/')}">get a review from our team</a> before you launch it elsewhere.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
 <script>
 (function(){
   var f = document.getElementById('sg'); if (!f) return;
