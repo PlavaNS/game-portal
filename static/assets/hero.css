@@ -1,7 +1,7 @@
 /* detail page hero, one design for I Love All Books and I Love Web Games. This file is identical in both repos. */
 .hero-player:not(.live){border:0;border-radius:0;margin:10px -20px 22px;background:none}
 .hero-player:not(.live) .stage{height:auto;min-height:460px;background:#111827;border-radius:0}
-.hero-player:not(.live) .stage-bg{filter:blur(34px) brightness(.4) saturate(1.4);transform:scale(1.15)}
+.hero-player:not(.live) .stage-bg{filter:blur(34px) brightness(.3) saturate(1.7);transform:scale(1.15)}
 .hero-player:not(.live) .stage-ui{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;height:auto;min-height:460px;padding:0 5% 0 0;gap:2%;background:linear-gradient(90deg,transparent 22%,#00000085 52%,#000000b8)}
 .hero-player:not(.live) .hero-art{align-self:flex-start;flex:none;width:auto;max-width:52%;height:460px;object-fit:cover;border:0;border-radius:0;box-shadow:none;-webkit-mask:linear-gradient(90deg,#000 76%,transparent);mask:linear-gradient(90deg,#000 76%,transparent);animation:bh-pop .5s ease-out}
 @keyframes bh-pop{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
