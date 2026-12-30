@@ -9,7 +9,7 @@ from music import pick as pick_music
 W, H, FPS, SR = 1080, 1920, 30, 48000
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 HEAD = os.path.join(REPO, "tools", "video", "fonts", "Montserrat-Black.ttf")
-GOLD = (255, 211, 77); PINK = (255, 61, 113); PURP = (168, 85, 247); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
+GOLD = (255, 211, 77); CYAN = (34, 195, 255); BLUE = (26, 108, 255); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
 LOGO = Image.open(os.path.join(REPO, "static", "assets", "icon-192.png")).convert("RGBA").resize((86, 86), Image.LANCZOS)
 FW, FH, FX, FY = 980, 930, 50, 330          # game card on screen
 def font(sz): return ImageFont.truetype(HEAD, sz)
@@ -17,7 +17,7 @@ def font(sz): return ImageFont.truetype(HEAD, sz)
 def glow_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     a = np.zeros((H, W, 3), np.float32) + np.array(NAVY, np.float32)
-    for (cx, cy, r, col, k) in [(W * 0.85, H * 0.12, 900, PINK, .55), (W * 0.1, H * 0.95, 1000, PURP, .5)]:
+    for (cx, cy, r, col, k) in [(W * 0.85, H * 0.12, 900, CYAN, .55), (W * 0.1, H * 0.95, 1000, BLUE, .5)]:
         g = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (r * r)) * 2.2)[..., None] * k
         a = a * (1 - g) + np.array(col, np.float32) * 0.45 * g
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
@@ -46,7 +46,7 @@ def base_layer(ep):
         fs -= 2
     x0 = (W - tw) / 2 - 44; y0 = 1745; pw = int(tw + 88)
     pill = Image.new("RGBA", (pw, 96)); pd = ImageDraw.Draw(pill)
-    for i in range(pw): pd.line([(i, 0), (i, 95)], fill=tuple(int(PINK[j] + (PURP[j] - PINK[j]) * i / pw) for j in range(3)) + (255,))
+    for i in range(pw): pd.line([(i, 0), (i, 95)], fill=tuple(int(CYAN[j] + (BLUE[j] - CYAN[j]) * i / pw) for j in range(3)) + (255,))
     m = Image.new("L", pill.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pw - 1, 95], radius=48, fill=255)
     im.paste(pill, (int(x0), y0), m); tx = x0 + 44
     d.polygon([(tx, y0 + 30), (tx, y0 + 66), (tx + 30, y0 + 48)], fill=WHITE)

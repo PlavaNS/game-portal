@@ -8,7 +8,7 @@ D = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(D, "src")
 W, H, FPS, SR = 1080, 1920, 30, 48000
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 HEAD = os.path.join(REPO, "tools", "video", "fonts", "Montserrat-Black.ttf")            # Montserrat 900 = the site's heading font
-GOLD = (255, 211, 77); PINK = (255, 61, 113); PURP = (168, 85, 247); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
+GOLD = (255, 211, 77); CYAN = (34, 195, 255); BLUE = (26, 108, 255); NAVY = (11, 13, 20); WHITE = (255, 255, 255)
 LINE_GAP = 0.22
 LOGO = Image.open(os.path.join(REPO, "static", "assets", "icon-192.png")).convert("RGBA").resize((86, 86), Image.LANCZOS)
 
@@ -33,7 +33,7 @@ def word_times(text, start, dur):
 def glow_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     a = np.zeros((H, W, 3), np.float32) + np.array(NAVY, np.float32)
-    for (cx, cy, r, col, k) in [(W * 0.85, H * 0.12, 900, PINK, .55), (W * 0.1, H * 0.95, 1000, PURP, .5)]:
+    for (cx, cy, r, col, k) in [(W * 0.85, H * 0.12, 900, CYAN, .55), (W * 0.1, H * 0.95, 1000, BLUE, .5)]:
         g = np.exp(-(((xx - cx) ** 2 + (yy - cy) ** 2) / (r * r)) * 2.2)[..., None] * k
         a = a * (1 - g) + np.array(col, np.float32) * 0.45 * g
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
@@ -112,7 +112,7 @@ def draw_caption(im, group, t):
         y += 112
 
 def draw_label(im):
-    """Top bar like the site header: heart logo + I LOVE WEB GAMES, and a pink pill."""
+    """Top bar like the site header: heart logo + I LOVE WEB GAMES, and a blue pill."""
     d = ImageDraw.Draw(im); f = font(46)
     tw = d.textlength("I LOVE WEB GAMES", font=f); x = (W - (86 + 20 + tw)) / 2
     im.paste(LOGO, (int(x), 150), LOGO); d.text((x + 106, 193), "I LOVE WEB GAMES", font=f, fill=WHITE, anchor="lm")
@@ -123,7 +123,7 @@ def draw_cta(im, k):
     tw = d.textlength(t, font=f) + 46; x0, x1 = (W - tw) / 2 - 44, (W + tw) / 2 + 44; y0 = 1745
     pill = Image.new("RGBA", (int(x1 - x0), 96)); pd = ImageDraw.Draw(pill)
     for i in range(pill.width):
-        c = tuple(int(PINK[j] + (PURP[j] - PINK[j]) * i / pill.width) for j in range(3)); pd.line([(i, 0), (i, 95)], fill=c + (255,))
+        c = tuple(int(CYAN[j] + (BLUE[j] - CYAN[j]) * i / pill.width) for j in range(3)); pd.line([(i, 0), (i, 95)], fill=c + (255,))
     m = Image.new("L", pill.size, 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, pill.width - 1, 95], radius=48, fill=255)
     im.paste(pill, (int(x0), y0), m); tx = x0 + 44
     d.polygon([(tx, y0 + 30), (tx, y0 + 66), (tx + 30, y0 + 48)], fill=WHITE)

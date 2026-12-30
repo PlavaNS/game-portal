@@ -53,7 +53,7 @@ pages = {
  'over': f"""<style>{css}
  .hook{{position:absolute;top:150px;left:60px;right:60px;text-align:center;font-size:84px;line-height:1.05}}
  .cta{{position:absolute;top:1385px;left:0;right:0;text-align:center}}
- .pill{{display:inline-block;max-width:940px;background:linear-gradient(90deg,#ff3d8b,#8a3dff);border-radius:999px;padding:22px 48px;font-size:58px;box-shadow:0 10px 40px rgba(138,61,255,.55)}}
+ .pill{{display:inline-block;max-width:940px;background:linear-gradient(90deg,#22c3ff,#1a6cff);border-radius:999px;padding:22px 48px;font-size:58px;box-shadow:0 10px 40px rgba(26,108,255,.55)}}
  .sub{{margin-top:22px;font-size:40px;opacity:.95}}</style>
  <div class="hook o">{hook}</div>
  <div class="cta"><div class="pill o">{CTA['pill']}</div><div class="sub o">{CTA['sub']}</div></div>""",
