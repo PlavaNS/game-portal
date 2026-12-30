@@ -520,6 +520,7 @@ if (t10) {
   const spon = d.spon.filter(playable);
   if (spon.length) list.splice(1, 0, [...spon[day10 % spon.length], 1]), list.length = 10;
   box.querySelector('.tenbox-art').append(...list.slice(0, 3).map(g => Object.assign(new Image(), { src: g[1], alt: '', loading: 'lazy' })));
+  if (spon.length) box.append(Object.assign(document.createElement('small'), { className: 'tenbox-spon', textContent: `${d.labels.spon}: ${list[1][2]}` }));
   const start = box.querySelector('.tenbox-start');
   start.href = list[0][0];
   start.addEventListener('click', () => sessionStorage.setItem('t10', JSON.stringify({ day: day10, labels: d.labels, list: list.map(g => [g[0], g[4] || 0]) })));

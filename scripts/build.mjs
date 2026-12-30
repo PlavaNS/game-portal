@@ -2512,22 +2512,23 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const LIVE_EX = !!lastSpon && (FEATURED.active || []).some(x => x.slug === lastSpon.slug && (x.from || '') <= today && x.until >= today);
   const exG = lastSpon || (gwF && all.find(g => g.slug === gwF.slug && g.community)) || fGames[0];
   const exImg = exG ? small(exG.cover || exG.thumb) : '';
-  const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<article class="trio-item trio-spon-ex"${ids ? ' id="ft-pv"' : ''}>
-<a class="trio-media"${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"${g.video ? ' hidden' : ''}><video${ids ? ' id="ft-pv-vid"' : ''} ${g.video ? `src="${esc(g.video)}" ` : 'hidden '}poster="${esc(im)}" muted loop playsinline autoplay preload="metadata"></video></a>
-<div class="trio-text"><p class="eyebrow">Sponsored${ids && LIVE_EX ? ' <span class="live-dot" id="ft-pv-live">Live</span>' : ''}</p><h2><a${ids ? ' id="ft-pv-title"' : ''} href="${gHref(g)}">${esc(g.title)}</a></h2><p class="trio-by"${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</p><p class="trio-desc"${ids ? ' id="ft-pv-desc"' : ''}>${esc(String(g.short || '').slice(0, 125))}</p><span class="btn">\u25B6 Play now</span></div>
-</article>`; };
+  const pvCard = (g, ids) => { const im = small(g.cover || g.thumb); return `<div class="ft-ex-row"><h3>Sponsored</h3><article${ids ? ' id="ft-pv"' : ''}>
+<a class="ft-ex-media" data-pv-thumb${ids ? ' id="ft-pv-media"' : ''} href="${gHref(g)}" style="--t:url('${esc(im)}')"><img${ids ? ' id="ft-pv-img"' : ''} src="${esc(im)}" alt="${esc(g.title)}" width="512" height="384" loading="lazy" decoding="async"${g.video ? ' hidden' : ''}><video${ids ? ' id="ft-pv-vid"' : ''} ${g.video ? `src="${esc(g.video)}" ` : 'hidden '}poster="${esc(im)}" muted loop playsinline autoplay preload="metadata"></video></a>
+<b${ids ? ' id="ft-pv-title"' : ''}>${esc(g.title)}</b><small${ids ? ' id="ft-pv-by"' : ''}>${g.studio ? `by ${esc(g.studio)}` : ''}</small>
+</article></div>`; };
   // Preview (Marko 18.12.2026): shows the latest paying sponsor until the buyer picks a game, then only the chosen game.
   // Marko 30.12.2026: it also follows the picked package and shows every place that package really buys.
   const PV_CLIPS = readJSON(path.join(ROOT, 'data/recommended.json'), {}).clips || {};
   const pvBig = g => (PV_CLIPS[g.slug] || {}).image || g.cover || g.thumb;
   const place = (key, title, inner) => `<figure class="ft-place ft-place-${key}" data-place="${key}"><figcaption>${title}</figcaption>${inner}</figure>`;
+  const tenArt = fGames.filter(g => g !== exG && g.thumb).slice(0, 2);
   const preview = exG ? `<h2 id="ft-look">How your slot looks</h2>
 <p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
 <div class="ft-preview">
 ${place('hero', '<span id="ft-pv-herocap">Large banner at the top of the homepage, 7 days</span>', `<div class="ft-ex-hero"><article class="pv-card"><span class="pv-media" data-pv-bg style="--t:url('${esc(pvBig(exG))}')"><img data-pv-big src="${esc(pvBig(exG))}" alt="" loading="lazy" decoding="async"></span><div class="pv-meta"><div class="pv-txt"><p class="pv-spon">Sponsored</p><h2 data-pv-title>${esc(exG.title)}</h2><small data-pv-by>${exG.studio ? `by ${esc(exG.studio)}` : ''}</small></div><span class="btn pv-play">\u25B6 Play</span></div></article></div><div class="ft-ex-slides" hidden><span>Top spot<small>1st</small></span><span class="you"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><small>Your slide</small></span><span>Other games</span><span>Our picks</span></div>`)}
 ${place('row', 'Sponsored row, under the banner', pvCard(exG, true))}
-${place('tile', '2\u00d72 tile on page one of All games and your categories', `<div class="ft-ex-grid"><div class="ft-ex-big"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><em>Sponsored</em></div><i></i><i></i><i></i><i></i></div>`)}
-${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class="ft-ex-ten"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><div><small>Sponsored</small><b data-pv-title>${esc(exG.title)}</b></div><span class="btn">Next game</span></div>`)}
+${place('tile', '2\u00d72 tile on page one of All games and your categories', `<div class="grid ft-ex-grid"><a class="card card-spon fit" data-pv-thumb href="${gHref(exG)}" style="--t:url('${esc(exImg)}')"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><span data-pv-title>${esc(exG.title)}</span><em class="spon-tag">Sponsored</em></a><i></i><i></i><i></i><i></i></div>`)}
+${place('ten', "Today's 10 games on the homepage, a Sponsored place shared in turn", `<div class="tenbox"><div><h2>Today's 10 games</h2><p>Ten picks, one after another. A new set every day.</p><span class="btn">\u25B6 Start</span></div><div class="tenbox-art">${[tenArt[0], exG, tenArt[1]].map((g, i) => g ? `<img${i === 1 ? ' data-pv-img' : ''} src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">` : '').join('')}</div><small class="tenbox-spon">Sponsored: <span data-pv-title>${esc(exG.title)}</span></small></div>`)}
 </div>
 <p class="muted small">The cover, the title and the play button take players to your game page on ${esc(cfg.name)}. The studio name links to your own website.</p>
 <script>
@@ -2550,9 +2551,8 @@ ${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class
     img.src=d[2]; img.alt=d[0]; m.href=d[4]; m.style.setProperty('--t',"url('"+d[2]+"')");
     var v=document.getElementById('ft-pv-vid'); v.poster=d[2];
     if(d[5]){ v.src=d[5]; v.hidden=false; img.hidden=true; v.play().catch(function(){}); } else { v.pause(); v.removeAttribute('src'); v.load(); v.hidden=true; img.hidden=false; }
-    t.textContent=d[0]; t.href=d[4];
+    t.textContent=d[0];
     document.getElementById('ft-pv-by').textContent=d[1]?'by '+d[1]:'';
-    document.getElementById('ft-pv-desc').textContent=d[3];
     document.getElementById('ft-pv-note').textContent='This is how '+d[0]+' would look with the package you picked.';
     var lv=document.getElementById('ft-pv-live'); if(lv) lv.hidden=true;
     [].forEach.call(document.querySelectorAll('[data-pv-big]'), function(e){ e.src=d[6]; });
@@ -2560,6 +2560,7 @@ ${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class
     [].forEach.call(document.querySelectorAll('[data-pv-by]'), function(e){ e.textContent=d[1]?'by '+d[1]:''; });
     [].forEach.call(document.querySelectorAll('.ft-preview [data-pv-img]'), function(e){ e.src=d[2]; });
     [].forEach.call(document.querySelectorAll('[data-pv-title]'), function(e){ e.textContent=d[0]; });
+    [].forEach.call(document.querySelectorAll('[data-pv-thumb]'), function(e){ e.style.setProperty('--t',"url('"+d[2]+"')"); e.href=d[4]; });
   });
 })();
 </script>` : '';

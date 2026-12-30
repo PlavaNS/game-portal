@@ -909,9 +909,6 @@ body{background:radial-gradient(900px 480px at 10% -90px,rgba(26,152,255,.14),tr
 .ft-slots{margin:0 0 10px;font-size:14px}
 .ft-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,360px));gap:16px;margin:10px 0 26px;pointer-events:auto}
 .ft-preview [hidden]{display:none}
-.ft-preview .trio-item{border-radius:16px;overflow:hidden}
-.ft-preview .trio-item:hover{transform:none}
-.ft-preview .eyebrow{background:#475569!important;color:#fff!important}
 .ft-buy input[type=search]{flex-basis:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
 /* Developer pages share one look (14.12.2026): hero band, tiles, check lists, accordion FAQ */
 .text.wide>p,.text.wide>ul:not([class]),.text.wide>ol:not([class]){max-width:80ch}
@@ -2140,15 +2137,6 @@ html[data-theme=light] .top .search input{background-color:#f2f5fa;color:#16212e
 .ft-ex-hero .pv-meta{left:28px;bottom:24px;max-width:46%;text-align:left}
 .ft-ex-hero .pv-txt h2{margin:6px 0!important;font-size:clamp(24px,3vw,40px)!important;text-transform:uppercase}
 @media(max-width:700px){.ft-ex-hero .pv-meta{max-width:none}.ft-ex-hero .pv-txt h2{font-size:17px!important}}
-.ft-ex-ten small{display:block;font-weight:800;color:#5ab8ff}
-.ft-ex-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:8px}
-.ft-ex-grid i{background:#64748b33;border-radius:10px;aspect-ratio:4/3}
-.ft-ex-big{grid-column:span 2;grid-row:span 2;position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #475569}
-.ft-ex-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ft-ex-big em{position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:99px;background:#0b5fa8;color:#fff;font-style:normal;font-weight:900;font-size:10px;text-transform:uppercase}
-.ft-ex-ten{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#111c2e;color:#fff;text-align:left}
-.ft-ex-ten img{width:64px;height:48px;object-fit:cover;border-radius:8px}
-.ft-ex-ten div{flex:1;min-width:0}.ft-ex-ten b{color:#fff}
 
 /* the line under the menu item is blue in both themes (Marko 30.12.2026) */
 html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[data-theme=light] body .top .top-nav a:hover,html[data-theme=light] body.home .top .top-nav a:first-child{border-bottom-color:#1a98ff!important}
@@ -2160,3 +2148,19 @@ html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[
 .ft-ex-slides .you img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ft-ex-slides .you small{position:absolute;left:0;right:0;bottom:0;background:#0b5fa8;color:#fff;padding:2px}
 .ft-ex-hero[hidden],.ft-ex-slides[hidden]{display:none}
+.tenbox{position:relative}.tenbox-spon{position:absolute;right:16px;bottom:8px;font-size:12px;font-weight:700;color:#d5e6f7}
+/* /featured/ previews, built to look like the real places (Marko 30.12.2026) */
+.ft-place-ten{grid-column:1/-1}
+.ft-ex-row h3{margin:0 0 8px;font-family:var(--head);font-weight:900;font-size:22px;text-transform:uppercase;text-align:left}
+.ft-ex-row article{max-width:340px;text-align:center}
+.ft-ex-media{display:block;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#111827}
+.ft-ex-media::before{content:"";position:absolute;inset:-20px;background:var(--t) center/cover;filter:blur(18px) brightness(.55)}
+.ft-ex-media img,.ft-ex-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ft-ex-row b{display:block;margin-top:10px;font-family:var(--head);font-weight:900;font-size:15px}
+.ft-ex-row small{display:block;color:var(--muted);font-size:12.5px}
+.ft-preview .grid.ft-ex-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.ft-preview .grid.ft-ex-grid i{display:block;aspect-ratio:4/3;border-radius:8px;background:#64748b26}
+.ft-preview .grid.ft-ex-grid .card-spon:hover{transform:none!important}
+.ft-preview .tenbox{margin:0!important;padding:24px;gap:12px;overflow:hidden!important;padding-bottom:30px}
+.ft-preview .tenbox-art img{width:clamp(96px,11vw,150px)}
+@media(max-width:700px){.ft-preview .tenbox-art img{width:30vw}}
