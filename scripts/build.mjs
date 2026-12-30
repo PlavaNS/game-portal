@@ -1333,7 +1333,7 @@ LANG = 'en';
 const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null) => {
   // hero = { eyebrow, lead, cta } renders a coloured band carrying the h1 instead of a bare heading
   const head = hero && hero.lead
-    ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}</header>`
+    ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}${hero.art ? `<div class="hx-fan sq" aria-hidden="true">${hero.art.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
   write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text${hero && hero.lead ? ' wide' : ''}">${head}${html}</article>`, jsonld, altTags: (hero && hero.altTags) || '' }));
   addUrl(`/${slug}/`, prio);
@@ -2508,7 +2508,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const days = FEATURED.days || 7;
   const PR = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
   const priceHtml = PR ? `<s>${esc(FEATURED.price)}</s> <strong>${esc(PR.price)}</strong>` : esc(FEATURED.price || '$9');
-  const promoNote = PR ? `<p class="ft-promo"><strong>${esc(PR.label)}:</strong> lower prices on Featured, Boost and Month bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
+  const promoNote = PR ? `<p class="ft-promo${/christmas/i.test(PR.label) ? ' ft-xmas' : ''}"><strong>${esc(PR.label)}<i>:</i></strong> lower prices on Featured, Boost and Month bought until ${esc(new Date(PR.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }))}. The price on the button already includes it.</p>` : '';
   const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the large banner at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
   const todayF = new Date().toISOString().slice(0, 10);
   const maxSlots = FEATURED.maxActive || 5;
@@ -2665,7 +2665,7 @@ ${(() => { const RV = readJSON(path.join(ROOT, 'data/review.json'), {}); const p
   ['What about refunds?', 'Each package is a one-time payment through PayPal, by PayPal account or card. If we cannot run your slot, you get a full refund, and you can ask for a refund within 14 days of purchase.']
 ].map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <p class="muted small">Details: <a href="${ur('/refund-policy/')}">Refund policy</a> and <a href="${ur('/terms/')}">Terms</a>, section 7.</p>
-<div class="dev-end"><p>Pick a package and your game. It takes a minute.</p><a class="btn" href="#ft-buy">Choose a package</a></div>`, `Promote your HTML5 browser game: put your published indie game at the top of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
+<div class="dev-end"><p>Pick a package and your game. It takes a minute.</p><a class="btn" href="#ft-buy">Choose a package</a></div>`, `Promote your HTML5 browser game: put your published indie game at the top of the ${cfg.name} homepage for ${days} days, with a YouTube Short. One-time ${FEATURED_PRICE_NOW}.`, [], 0.3, { art: all.filter(g => g.own && (g.cover || g.thumb)).slice(0, 5).map(g => small(g.cover || g.thumb)), eyebrow: 'For game developers', seoTitle: 'Feature your HTML5 game: promote a browser game on our homepage',
       lead: `Already published on ${esc(cfg.name)}? Put your game in the large banner and the <strong>Sponsored</strong> row at the top of our homepage. Four packages, from ${priceHtml}.`,
       cta: `<a class="btn" href="#ft-buy">Choose a package</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
