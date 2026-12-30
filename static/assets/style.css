@@ -2152,3 +2152,11 @@ html[data-theme=light] .top .search input{background-color:#f2f5fa;color:#16212e
 
 /* the line under the menu item is blue in both themes (Marko 30.12.2026) */
 html body .top .top-nav a:hover,html body.home .top .top-nav a:first-child,html[data-theme=light] body .top .top-nav a:hover,html[data-theme=light] body.home .top .top-nav a:first-child{border-bottom-color:#1a98ff!important}
+
+/* /featured/: the big banner picture belongs to Top spot; other packages see their place in the slide order (Marko 30.12.2026) */
+.ft-ex-slides{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ft-ex-slides>span{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;background:#64748b26;font-size:12px;font-weight:800;text-align:center;position:relative;overflow:hidden}
+.ft-ex-slides>span.you{box-shadow:0 0 0 2px #1a98ff}
+.ft-ex-slides .you img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft-ex-slides .you small{position:absolute;left:0;right:0;bottom:0;background:#0b5fa8;color:#fff;padding:2px}
+.ft-ex-hero[hidden],.ft-ex-slides[hidden]{display:none}

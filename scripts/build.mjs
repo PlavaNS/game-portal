@@ -2524,7 +2524,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const preview = exG ? `<h2 id="ft-look">How your slot looks</h2>
 <p class="muted small" id="ft-pv-note">${lastSpon ? `Live on the homepage right now: ${esc(lastSpon.title)}, our latest sponsor.` : 'Example with a game already published here.'} Choose your game above to see it in this place.</p>
 <div class="ft-preview">
-${place('hero', '<span id="ft-pv-herocap">Large banner at the top of the homepage, 7 days</span>', `<div class="ft-ex-hero"><article class="pv-card"><span class="pv-media" data-pv-bg style="--t:url('${esc(pvBig(exG))}')"><img data-pv-big src="${esc(pvBig(exG))}" alt="" loading="lazy" decoding="async"></span><div class="pv-meta"><div class="pv-txt"><p class="pv-spon">Sponsored</p><h2 data-pv-title>${esc(exG.title)}</h2><small data-pv-by>${exG.studio ? `by ${esc(exG.studio)}` : ''}</small></div><span class="btn pv-play">\u25B6 Play</span></div></article></div>`)}
+${place('hero', '<span id="ft-pv-herocap">Large banner at the top of the homepage, 7 days</span>', `<div class="ft-ex-hero"><article class="pv-card"><span class="pv-media" data-pv-bg style="--t:url('${esc(pvBig(exG))}')"><img data-pv-big src="${esc(pvBig(exG))}" alt="" loading="lazy" decoding="async"></span><div class="pv-meta"><div class="pv-txt"><p class="pv-spon">Sponsored</p><h2 data-pv-title>${esc(exG.title)}</h2><small data-pv-by>${exG.studio ? `by ${esc(exG.studio)}` : ''}</small></div><span class="btn pv-play">\u25B6 Play</span></div></article></div><div class="ft-ex-slides" hidden><span>Top spot<small>1st</small></span><span class="you"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><small>Your slide</small></span><span>Other games</span><span>Our picks</span></div>`)}
 ${place('row', 'Sponsored row, under the banner', pvCard(exG, true))}
 ${place('tile', '2\u00d72 tile on page one of All games and your categories', `<div class="ft-ex-grid"><div class="ft-ex-big"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><em>Sponsored</em></div><i></i><i></i><i></i><i></i></div>`)}
 ${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class="ft-ex-ten"><img data-pv-img src="${esc(exImg)}" alt="" loading="lazy" decoding="async"><div><small>Sponsored</small><b data-pv-title>${esc(exG.title)}</b></div><span class="btn">Next game</span></div>`)}
@@ -2537,7 +2537,9 @@ ${place('ten', "Today's 10 games, a Sponsored place shared in turn", `<div class
   function places(){
     var r=radios.filter(function(x){ return x.checked; })[0], id=r?r.value:'featured';
     document.querySelector('.ft-place-ten').hidden=id==='featured';
-    document.getElementById('ft-pv-herocap').textContent=(id==='top'?'First slide in the large banner at the top of the homepage':'A slide in the large banner at the top of the homepage')+', '+(id==='month'?30:7)+' days';
+    document.getElementById('ft-pv-herocap').textContent=(id==='top'?'First slide in the large banner at the top of the homepage':'Your slide in the large banner, after the Top spot games')+', '+(id==='month'?30:7)+' days';
+    document.querySelector('.ft-ex-hero').hidden=id!=='top';
+    document.querySelector('.ft-ex-slides').hidden=id==='top';
   }
   radios.forEach(function(r){ r.addEventListener('change', places); });
   places();
