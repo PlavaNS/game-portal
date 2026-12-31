@@ -117,7 +117,19 @@ function linkDoor404(html) {
 function write(rel, content) {
   const f = path.join(DIST, LANG === 'en' ? rel : path.join(LANG, rel));
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, rel.endsWith('.html') ? linkDoor404(content) : content);
+  fs.writeFileSync(f, rel.endsWith('.html') ? linkDoor404(heroFans(content, rel)) : content);
+}
+// every blue hero with room carries fanned covers that pop up on hover (Marko 31.12.2026)
+let fanPool;
+function heroFans(html, key) {
+  if (!html.includes('class="dev-hero')) return html;
+  let n = [...key].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return html.replace(/<(header|section) class="(dev-hero[^"]*)"([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, cls, attrs, inner) => {
+    if (inner.includes('hx-fan') || cls.includes('home-hero')) return m;
+    fanPool ||= fanGames(30).map(g => small(g.cover || g.thumb));
+    const fan = [0, 1, 2, 3, 4].map(i => `<img src="${esc(fanPool[(n + i * 7) % fanPool.length])}" alt="" loading="lazy" decoding="async">`).join(''); n += 29;
+    return `<${tag} class="${cls}"${attrs}>${inner}<div class="hx-fan sq" aria-hidden="true">${fan}</div></${tag}>`;
+  });
 }
 function readJSON(f, def) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } }
 
@@ -563,8 +575,9 @@ const mostPlayed = n => { const seen = new Set(); const out = [];
   return out.slice(0, n); };
 // covers fanned on the Promote and Submit heroes (Marko 30.12.2026: the best games, not only our own):
 // the editorial picks first, then what is played most here
-const fanArt = () => { const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/recommended.json'), 'utf8')).games;
-  const best = [...new Set([...rec.map(s => games.find(g => g.slug === s)).filter(Boolean), ...mostPlayed(12)])].filter(g => g.cover || g.thumb).slice(0, 5);
+const fanGames = n => { const rec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/recommended.json'), 'utf8')).games;
+  return [...new Set([...rec.map(s => games.find(g => g.slug === s)).filter(Boolean), ...mostPlayed(n)])].filter(g => g.cover || g.thumb); };
+const fanArt = () => { const best = fanGames(12).slice(0, 5);
   return [3, 1, 0, 2, 4].map(i => best[i]).filter(Boolean).map(g => small(g.cover || g.thumb)); };
 // newest on OUR site first (first-seen date), then the network's own 'newest' order
 const fin = x => Number.isFinite(x) ? x : 1e9;
