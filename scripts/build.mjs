@@ -1014,7 +1014,7 @@ function emitContent() {
   ${grid(newestOnSite(10))}
   ${t10Html}
   ${bnTop}
-  ${grid(top100)}
+  <section class="row ranked"><div class="grid">${top100.map((g, i) => card(g).replace(/<\/a>$/, `<i class="bignum" aria-hidden="true">${i + 1}</i></a>`)).join('')}</div></section>
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}

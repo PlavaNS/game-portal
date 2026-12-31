@@ -2237,3 +2237,14 @@ html body .cat-grid .cat-tile{min-height:112px;flex-direction:column;justify-con
 html body .cat-grid .ct-art{right:6px;top:6px;transform:none;width:48px}
 html body .cat-grid .ct-text{padding:56px 10px 10px;text-align:left}
 html body .cat-grid .ct-text b{font-size:13px;letter-spacing:.02em}}
+
+/* icons in our own line style, feature cards, big rank numbers (Marko 31.12.2026) */
+html body .dev-tile,html body .about-site .as-c{position:relative;background:linear-gradient(150deg,#141c3d,#1c1430);border:1px solid #2a3358;border-radius:18px;padding:22px 20px 84px}
+html[data-theme=light] body .dev-tile,html[data-theme=light] body .about-site .as-c{background:linear-gradient(150deg,#ffffff,#e6f1fd);border-color:#d3e4f7}
+html body .dev-tile::before,html body .about-site .as-c::before{content:"";position:absolute;right:16px;bottom:14px;width:58px;height:58px;margin:0;border-radius:0;box-shadow:none;background:var(--ico) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(56,160,255,.55))}
+html body .ranked .card{position:relative}
+html body .ranked .grid a>.bignum,html body .ranked a>.bignum{position:absolute;left:8px;top:0;width:100%;aspect-ratio:var(--rank-ar,4/3);display:flex;align-items:flex-end;pointer-events:none;z-index:3;font:900 68px/.8 Montserrat,system-ui,sans-serif;color:#0d1726;-webkit-text-stroke:4px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+html body .ranked .bk{position:relative;--rank-ar:2/3}
+html body .ranked a>.bignum{font-style:normal}
+html body .about-site .as-c a{color:var(--text);border-bottom-color:#5ab8ff}
+html[data-theme=light] body .about-site .as-c a{color:#1b73d8}
