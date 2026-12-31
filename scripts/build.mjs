@@ -808,7 +808,7 @@ const big = u => {
   }
   return s.replace(/([?&])(width|w)=\d+/, '$1$2=1000');
 };
-const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<i class="rate-pill"><em>★</em> ${votePct(g)}%</i>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -886,7 +886,7 @@ function emitContent() {
     <div class="trio-text">
       <p class="eyebrow">${eyebrow}</p>
       <p class="trio-tags">${((g.cats || {}).all || []).filter(c => CAT_BY[c]).slice(0, 3).map(c => `<span>${esc((catTr(c) || {}).name || CAT_BY[c].name)}</span>`).join('')}</p>
-      <h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>
+      <p class="trio-h"><a href="${gHref(g)}">${esc(g.title)}</a></p>
       ${byHtml ? `<p class="trio-by">${byHtml}</p>` : ''}
       ${d ? `<p class="trio-desc">${esc(d.length > 128 ? d.slice(0, 125).replace(/\s+\S*$/, '') + '\u2026' : d)}</p>` : ''}
       <a class="btn" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play now'))}</a>
@@ -977,8 +977,7 @@ function emitContent() {
     const news = newsItems.length ? `${bnNews}<section class="row news">
     ${newsItems.map(g => `<article class="news-item"><a class="news-thumb" href="${gHref(g)}" style="--t:url('${esc(small(g.thumb))}')"><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="200" height="150" loading="lazy" decoding="async"></a>
       <div class="news-text"><p class="news-h">${isNew(g) ? `<i class="news-tag">${esc(tr('NEW'))}</i>` : ''} <strong>${g.community ? esc(tr('New indie game')) : esc(tr('New game'))}: ${esc(g.title)}</strong></p>
-      <p class="news-date">${esc(dfmt(g.firstSeen))}${g.community && g.studio ? ` · ${esc(tr('by'))} ${esc(g.studio)}` : ''}</p>
-      ${(() => { const d = (g.short || g.description || '').replace(/\s+/g, ' ').trim(); return d ? `<p class="news-desc">${esc(d.length > 160 ? d.slice(0, 157) + '…' : d)}</p>` : ''; })()}</div>
+      <p class="news-date">${esc(dfmt(g.firstSeen))}${g.community && g.studio ? ` · ${esc(tr('by'))} ${esc(g.studio)}` : ''}</p></div>
       <a class="btn ghost news-cta" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">${esc(tr('Play now'))}</a></article>`).join('')}
   </section>` : '';
     const duos = `<div class="duos">
@@ -1049,7 +1048,7 @@ function emitContent() {
   <section class="row tagbox"><div class="tagbox-in"><b class="tagbox-h">${esc(tr('Top tags'))}</b>${topics.filter(t => catOK('topic:' + t.slug)).slice(0, 44).map(t => `<a class="tag" href="${tHref(t.slug)}"><i>${tagIcon(t.slug)}</i>${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join('')}<a class="tag tag-all" href="${ur('/tags/')}">${esc(tr('All tags'))}</a></div></section>
   ${SEARCHES.length >= 8 ? `<section class="row tagbox searchbox"><div class="tagbox-in"><b class="tagbox-h">🔍 ${esc(tr('Top searches'))}</b>${SEARCHES.slice(0, 22).map(x => `<a class="tag" href="${u('/search/')}?q=${encodeURIComponent(x.q)}"><i>🔎</i>${esc(x.q)}</a>`).join('')}</div></section>` : ''}
   <section class="seo-text about-site">
-    <div class="as-head">${ICON_SVG_INTRO}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games, playable the second you click. No downloads, no sign-up.'))}</p></div></div>
+    <div class="as-head">${ICON_SVG_INTRO}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games you can play instantly. No downloads, no sign-up.'))}</p></div></div>
     <div class="as-cols">
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/gamepad.svg)"><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))} ${esc(tr('Making games?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit yours for free.'))}</a></p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/compass.svg)"><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
@@ -1058,6 +1057,7 @@ function emitContent() {
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/lock.svg)"><h3>${esc(tr('Are the games safe?'))}</h3><p>${esc(tr('We only publish family-friendly games: no adult content, no gambling, no hate. Games for younger players sit in'))} <a href="${cHref('kids')}">${esc(tr('Kids'))}</a>. ${esc(tr('Short ads inside the games are what keeps everything free. More answers on the'))} <a href="${ur('/faq/')}">FAQ</a>.</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/upload.svg)"><h3>${esc(tr('Made a game?'))}</h3><p>${esc(tr('Send it to us: free, non-exclusive, your own build stays on your own server, and your page credits you and links back.'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> ${esc(tr('or read our guide on'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('where to publish an HTML5 game'))}</a>.</p></div>
     </div>
+    <p class="share-row"><a href="https://x.com/intent/tweet?url=https%3A%2F%2Filovewebgames.com%2F" target="_blank" rel="noopener">Share on X</a> <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Filovewebgames.com%2F" target="_blank" rel="noopener">Share on Facebook</a> <a href="https://www.reddit.com/submit?url=https%3A%2F%2Filovewebgames.com%2F" target="_blank" rel="noopener">Share on Reddit</a> <a href="https://wa.me/?text=https%3A%2F%2Filovewebgames.com%2F" target="_blank" rel="noopener">Share on WhatsApp</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Filovewebgames.com%2F" target="_blank" rel="noopener">Share on LinkedIn</a></p>
   </section>`;
     write('index.html', layout({
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
@@ -2879,3 +2879,17 @@ try {
 }
 
 console.log(`Built ${all.length} games (${ours.length} ours), ${activeCats.length} categories, ${sitemap.length} URLs built, ${SITEMAP_OFFERED} in sitemap -> dist/`);
+
+// Home page SEO guard (Marko 31.12.2026: keep the score up): the build fails if one of these slips
+{
+  const h = (await import('node:fs')).readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const title = h.match(/<title>(.*?)<\/title>/s)[1], desc = h.match(/name="description" content="([^"]*)"/)[1];
+  const bad = [
+    (h.match(/<h1[ >]/g) || []).length !== 1 && 'exactly one h1',
+    (title.length < 30 || title.length > 65) && `title length ${title.length}`,
+    (desc.length < 70 || desc.length > 160) && `description length ${desc.length}`,
+    (h.match(/<(b|strong)[ >]/g) || []).length > 49 && 'more than 49 bold tags',
+    (h.match(/<img [^>]*>/g) || []).some(i => !i.includes(' alt=')) && 'image without alt'
+  ].filter(Boolean);
+  if (bad.length) throw new Error(`Home SEO check failed: ${bad.join(', ')}`);
+}
