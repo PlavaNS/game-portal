@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Top 100 indie games (Marko 31.12.2026: our opinion and the players', arrows show the movement).
-// Score = half our rating (studioRating, given after playing: gameplay, controls, visuals) and half the players
-// (starts on our site, the last 7 days counted extra, plus thumbs). Ranked once a day; the file keeps
-// each game's previous position. A game we have not scored, or that was in the paid Sponsored row, is left out.
+// Top 100 indie games. Marko 31.12.2026: no ratings (ours or the players'), one score worked out the same
+// way for every game from how often it is really played here; arrows show the movement. Score 0-100 =
+// square root of (starts in 28 days + 2 x starts in 7 days), the most played game being 100.
+// A game that was in the paid Sponsored row is left out.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const OUT = 'data/top100.json';
 
-// counts: { slug: [starts in 28 days, starts in 7 days, thumbs up, thumbs down] }
+// counts: { slug: [starts in 28 days, starts in 7 days] }
 export function rank(day, counts, previous) {
   const from = new Date(Date.parse(day) - 28 * 864e5).toISOString().slice(0, 10);
   const paid = new Set(read('data/featured.json').active.filter(x => x.from < day && x.until >= from).map(x => x.slug));
@@ -20,32 +20,21 @@ export function rank(day, counts, previous) {
   const embed = read('data/embed-status.json');
   const gone = x => x?.status === 'blocked' || (x?.status === 'error' && !/429/.test(x.reason) && (/HTTP 40[4]|HTTP 410/.test(x.reason) || x.since < x.checked));
   const rows = read('data/community-games.json')
-    .filter(g => g.studioRating && !g.hidden && !g.external && !gone(embed[g.slug]) && !paid.has(g.slug))
+    .filter(g => !g.hidden && !g.external && !gone(embed[g.slug]) && !paid.has(g.slug))
     .map(g => {
-      const [p28 = 0, p7 = 0, up = 0, down = 0] = counts[g.slug] || [];
-      const r = g.studioRating;
-      return { slug: g.slug, our: (r.gameplay + r.controls + r.visuals) / 3, points: Math.max(0, p28 + 2 * p7 + 5 * (up - down)) };
+      const [p28 = 0, p7 = 0] = counts[g.slug] || [];
+      return { slug: g.slug, points: p28 + 2 * p7 };
     })
     .filter(x => x.points > 0);
   const max = Math.max(...rows.map(x => x.points));
-  const round = n => Math.round(n * 10) / 10;
-  for (const x of rows) { x.players = 10 * Math.sqrt(x.points / max); x.score = (x.our + x.players) / 2; }
   const before = new Map((previous || []).map((x, i) => [x.slug, i + 1]));
-  return rows.sort((a, b) => b.score - a.score || b.points - a.points || a.slug.localeCompare(b.slug)).slice(0, 100)
-    .map(x => ({ slug: x.slug, prev: before.get(x.slug) || null, our: round(x.our), players: round(x.players) }));
+  return rows.sort((a, b) => b.points - a.points || a.slug.localeCompare(b.slug)).slice(0, 100)
+    .map(x => ({ slug: x.slug, prev: before.get(x.slug) || null, score: Math.round(100 * Math.sqrt(x.points / max)) }));
 }
 
 async function counts() {
-  const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-  const rpc = async (name, body) => {
-    const r = await fetch(`https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-    return r.json();
-  };
   const out = {};
-  const row = s => out[s] ||= [0, 0, 0, 0];
-  for (const [days, i] of [[28, 0], [7, 1]]) for (const x of await siteCounts(days)) if (x.kind === 'play') row(x.slug)[i] = Number(x.n);
-  for (const x of await rpc('game_votes', {})) { row(x.slug)[2] = Number(x.up); row(x.slug)[3] = Number(x.down); }
+  for (const [days, i] of [[28, 0], [7, 1]]) for (const x of await siteCounts(days)) if (x.kind === 'play') (out[x.slug] ||= [0, 0])[i] = Number(x.n);
   if (!Object.values(out).some(v => v[0])) throw new Error('no plays returned');
   return out;
 }

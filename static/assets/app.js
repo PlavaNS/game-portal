@@ -317,25 +317,6 @@
     });
   }
 
-  // the like button in the hero
-  const voteBlock = $('[data-vote]');
-  if (voteBlock) {
-    const slug = voteBlock.dataset.slug, key = 'vote:' + slug, ub = $('[data-up]', voteBlock);
-    let up = +$('b', ub).textContent || 0;
-    const paint = () => { $('b', ub).textContent = up; ub.classList.toggle('on', store.get(key, null) === 'up'); };
-    ub.addEventListener('click', () => {
-      if (store.get(key, null)) return; // one vote per browser
-      store.set(key, 'up'); count('up', slug); up++;
-      paint();
-    });
-    try { // live counts, because the page itself is rebuilt only once a day
-      const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-      fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/game_vote_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ s: slug }) })
-        .then(r => r.json()).then(rows => { const r = rows && rows[0]; if (!r) return; up = +r.up || 0; paint(); }).catch(() => {});
-    } catch {}
-    paint();
-  }
-
   // comments under a game (Marko 19.12.2026: they show right away, like on social networks).
   // A simple filter stops links and abuse before posting; the nightly moderation can still hide one later.
   // Keep COMMENT_BLOCK in step with the same regex in scripts/build.mjs.

@@ -10,6 +10,6 @@ Marko 30.12.2026: always use the best images, videos and quotes we can get. We o
 
 The submit forms upload to the private bucket `submissions` (Supabase of the Lovable project Balls of Glory Showcase, bfa3fbfb-346f-4b51-84e6-3358c462cac3): `<uuid>/book.epub|pdf` (noted as `file:` in custom_game_inquiries.budget_note) and `<submission id>/game.zip`. To read or delete a file send the header `x-review-key` (value: `select key from private.upload_review_key`) with the publishable key. Never put that value in the repo. Uploads are untrusted: check them in an empty folder and publish nothing without review. The bucket takes at most 100 files, so delete each one after it is handled.
 
-# Top 100 (31.12.2026)
+# No ratings, Top 100 (31.12.2026)
 
-/top-100/ ranks indie games by our `studioRating` and the players (scripts/rank-top100.mjs, once a day, run by deploy.yml). A game without `studioRating` cannot be on it. Every night play up to 5 unrated games from data/community-games.json, most played first, and add their `studioRating` (only after really playing them).
+Marko: our scores were not accurate. Never show a rating anywhere: not ours, not the players' (no stars, percentages, "Top rated" or like buttons), and do not add `studioRating` to games. /top-100/ has one score (0-100) worked out the same way for every indie game from real starts on the site (scripts/rank-top100.mjs, once a day, run by deploy.yml); arrows show the movement.
