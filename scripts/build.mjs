@@ -721,7 +721,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <main id="main">
 ${body}
 ${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
-${bodyClass.includes('home') || bodyClass.includes('cats-page') ? '' : `<section class="row cat-grid-wrap"><div class="row-h"><h2>${esc(tr('Browse by category'))}</h2><a href="${u('/all/')}">${esc(tr('All games'))} ›</a></div><div class="cat-grid">${activeCats.map(c => catTile(c)).join('')}</div></section>`}
 </main>
 </div>
 <footer class="foot">
@@ -1026,12 +1025,6 @@ function emitContent() {
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
-  ${(() => { const tr8 = [
-      ...all.filter(g => !g.own && isTopRated(g)).sort((a, b) => voteScore(b) - voteScore(a) || (VOTES[b.slug].up - VOTES[a.slug].up)),
-      // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
-      ...all.filter(g => !g.own && !isTopRated(g) && VOTES[g.slug] && VOTES[g.slug].up > 0 && !VOTES[g.slug].down).sort((a, b) => VOTES[b.slug].up - VOTES[a.slug].up)
-    ].slice(0, 24); // Marko 26.12.2026 ("stavi isto u 3 reda", then "ali ne velike kartice"): small game cards, 3 rows of 8 on a wide screen.
-    return tr8.length >= 4 ? `<section class="row top-rated">${banner('bn-top', ur('/top-100/'), tr('Top rated by players'), tr('The games our players liked the most'), [])}<div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${devBox}

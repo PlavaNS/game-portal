@@ -1448,7 +1448,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 .sg-proof.five{grid-template-columns:repeat(5,1fr)}
 @media(max-width:680px){.sg-proof.five{grid-template-columns:repeat(2,1fr)}.sg-proof.five>a:last-child{grid-column:1/-1}}
 /* Top rated by players: small cards, 3 rows on desktop, 12 on phones (26.12.2026) */
-@media (max-width:860px){.home .top-rated .grid>:nth-child(n+13){display:none}}
 /* Sponsored article package on /featured/ and the label on a paid guide (26.12.2026) */
 .spon-label{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 /* Sponsored article block on /featured/: same purple card as the page head (Marko 26.12.2026) */
@@ -1513,7 +1512,6 @@ html:not([lang=en]) .top-nav{font-size:clamp(11px,calc((100vw - 64px)/114),15px)
 html:not([lang=en]) .top-nav{font-size:clamp(9px,calc((100vw - 24px)/116),13px);gap:0 .6em}}
 /* Marko 28.12.2026: Top rated gets the same section heading as the others; star instead of the thumbs-up emoji */
 .bn-top{--art:url(sec/top.svg);--bn:linear-gradient(180deg,#5ab8ff,#f59e0b);--bg1:#f59e0b}
-.top-rated .banner{margin-top:0}
 .rate-pill{font-style:normal}
 .rate-pill em{font-style:normal;color:#5ab8ff}
 .rate-pill~.badge.toprated{display:none}
@@ -2229,3 +2227,13 @@ html:lang(zh) .home main a.banner::after,html:lang(zh) body.home main a.banner::
 /* phone menu: Promote stays blue */
 .drawer-nav a.tn-hot,.drawer-nav a.tn-hot:hover{color:#1b73d8}
 html:not([data-theme=light]) .drawer-nav a.tn-hot{color:#5ab8ff}
+
+/* category tiles in the site blue, two in a row on phones (Marko 31.12.2026) */
+html body .cat-grid .cat-tile{background:linear-gradient(120deg,#0b4f8f,#1b73d8)!important;border:0}
+html body .cat-grid .cat-tile:hover{box-shadow:0 12px 30px rgba(27,115,216,.45)}
+html body .cat-grid .ct-text,html body .cat-grid .ct-text b,html body .cat-grid .ct-text small{color:#fff!important}
+@media (max-width:560px){html body .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body .cat-grid .cat-tile{min-height:112px;flex-direction:column;justify-content:flex-end;align-items:stretch}
+html body .cat-grid .ct-art{right:6px;top:6px;transform:none;width:48px}
+html body .cat-grid .ct-text{padding:56px 10px 10px;text-align:left}
+html body .cat-grid .ct-text b{font-size:13px;letter-spacing:.02em}}
