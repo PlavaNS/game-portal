@@ -73,3 +73,7 @@ html body .pc-media .pc-play{bottom:70px}
 .pc-media.wide .pc-cover{height:calc(100% - 56px)}
 html body .card-player .pc-media.wide .pc-acts{height:56px;background:#0b1220}
 @media(max-width:700px){.pc-media.game{aspect-ratio:9/10}.pc-media.wide{aspect-ratio:1/1}.pc-media:not(.game):not(.wide){aspect-ratio:3/4}}
+/* Marko 31.12.2026: a cover pops up under the mouse, also in the fanned hero */
+@media(hover:hover){html .dev-hero .hx-fan{pointer-events:auto}
+html .dev-hero .hx-fan img{transition:transform .18s ease,box-shadow .18s ease}
+html .dev-hero .hx-fan img:hover{transform:translateY(-10px) scale(1.3);z-index:5;box-shadow:0 22px 40px -8px #000d,0 0 0 2px #1a98ff}}
