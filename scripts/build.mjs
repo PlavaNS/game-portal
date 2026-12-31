@@ -2053,6 +2053,9 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     const rtPrice = RT ? (promo && RT.promoPrice ? RT.promoPrice : RT.price) : '';
     const rtLink = RT ? ((promo && RT.promoPrice ? RT.promoLink : RT.regularLink) || '') : '';
     const rtBox = RT && rtLink ? `<div class="rv-pkg"><div><span class="eyebrow">Review + Retest</span><h3>Fix it, then let us check it again</h3><p>Everything in the review, plus a second round after you update the game: we play the new version the same way, check every fix one by one, give you a new score and a before/after video. Send the update within ${RT.days || 7} days of your report.</p><p class="gc-price">${promo && RT.promoPrice ? `<s>${esc(RT.price)}</s> ` : ''}<strong>${esc(rtPrice)}</strong> \u00b7 review + one retest${promo && RT.promoPrice ? ' \u00b7 Christmas price' : ''} \u00b7 <a href="${ur('/game-review/sample/retest/')}">see a sample retest</a></p></div><a class="btn big" href="${esc(rtLink)}" target="_blank" rel="noopener">Order review + retest \u2014 ${esc(rtPrice)}</a></div>` : '';
+    // Launch Help (Marko 31.12.2026, $99): review + retest, portal kit and the Month promotion. Without a PayPal link the order goes by email.
+    const LH = RV.launch;
+    const lhBox = `<div class="rv-pkg" id="launch-help"><div><span class="eyebrow">Launch Help</span><h3>Get your game ready, then get it seen</h3><p>Review + Retest, a portal kit for up to three portals you choose (covers cut to the sizes they ask for from your art or screenshots, a title and description written for each, and a list of what each one still needs) and the <a href="${ur('/featured/')}">Month promotion</a> on ${esc(cfg.name)}. No portal or publication here is guaranteed. The promotion starts once your game is published here; if we do not publish it, we refund $29.</p><p class="gc-price"><strong>${esc(LH.price)}</strong> \u00b7 one-time</p></div><a class="btn big" href="${LH.link ? esc(LH.link) + '" target="_blank" rel="noopener' : `mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('Launch Help order')}&body=${encodeURIComponent('Game link:\nPortals you are aiming for:\n\nPlease send me a payment link.\n')}`}">Order Launch Help \u2014 ${esc(LH.price)}</a></div>`;
     const buyBtn = payLink
       ? `<a class="btn big" href="${esc(payLink)}" target="_blank" rel="noopener">Order a review \u2014 ${esc(price)}</a>`
       : `<a class="btn big" href="mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent('Game review order')}&body=${encodeURIComponent('Game link:\n')}">Order a review \u2014 ${esc(price)}</a>`;
@@ -2078,6 +2081,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 <p class="gc-price">${promo ? `<s>${esc(RV.price)}</s> ` : ''}<strong>${esc(price)}</strong> \u00b7 report by email within ${RV.days || 2} days${promo ? ` \u00b7 Christmas price until ${esc(new Date(RV.promoUntil + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }))}` : ''}</p>
 ${buyBtn}
 ${rtBox}
+${lhBox}
 <p class="gc-note">A review is a separate service. Buying one has no effect on whether we publish your game on ${esc(cfg.name)}: <a href="${ur('/submit-game/')}">submitting a game</a> stays free and every game is judged the same way.</p>
 </section>
 <h2>What a report looks like</h2>
@@ -2478,10 +2482,10 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: 27 December 20
 ${FEATURED.article ? `<p>Businesses can also order a sponsored article in our Game guides section for ${esc(FEATURED.article.price)}. The article is labelled Sponsored, its one link to the buyer's site is marked as sponsored, we approve the text before it is published, and it stays up for good. Payment is due after publication.</p>` : ''}
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
-textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: 23 December 2026</p>
+textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: 31 December 2026</p>
 <p>Everything on ${esc(cfg.name)} is free to play. We sell two things to game developers: a <a href="${ur('/featured/')}">featured slot</a> for a game that is already published here, and a <a href="${ur('/game-review/')}">game review</a> by our team. Payments are processed by PayPal.</p>
 <h2>Full refund, no questions asked</h2>
-<p><strong>Featured slot:</strong> you can ask for a full refund within 14 days of your purchase. <strong>Game review:</strong> you can ask for a full refund any time before we send you the report.</p>
+<p><strong>Featured slot:</strong> you can ask for a full refund within 14 days of your purchase. <strong>Game review:</strong> you can ask for a full refund any time before we send you the report. <strong>Launch Help:</strong> a full refund any time before we send you the report; after that, if we do not publish your game here, we refund $29 for the Month promotion we cannot run.</p>
 <p>Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or simply reply to your PayPal receipt.</p>
 <h2>Automatic refund</h2>
 <p>If we cannot run your slot, for example because the game is not published here, stops loading, or breaks our content rules, we refund the full amount without you having to ask. The same goes for a review if your game does not load and you cannot send a working link.</p>
