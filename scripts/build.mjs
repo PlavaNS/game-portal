@@ -639,7 +639,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')!=='dark')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(trunc(String(desc || ''), 158))}">
 <link rel="canonical" href="${esc(canonical)}">
