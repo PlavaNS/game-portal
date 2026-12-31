@@ -294136,20 +294136,20 @@
   }
  },
  "freight-fold": {
-  "description": "Freight Fold est un puzzle de logique qui se déroule sur un quai de chargement de nuit à Port Meridian. Chaque poste affiche une grille de tapis roulants entre des quais d'entrée et de sortie identifiés par une lettre. Vous faites pivoter les tapis contournés pour tracer un chemin, puis vous appuyez sur Dispatch Cargo et regardez les caisses rouler. Le premier poste ne demande qu'un seul tapis à tourner, mais les postes suivants envoient la cargaison A et la cargaison B sur le même croisement : il faut retarder un envoi ou le réacheminer avant que deux caisses se rencontrent. Chaque poste a un nombre de coups cible à battre, les 14 postes sont répartis entre Port Meridian, Brake Yard et Gate Yard, et les postes terminés peuvent être rejoués pour améliorer votre score.",
-  "instructions": "Cliquez sur une case de tapis contournée pour la faire pivoter jusqu'à ce que le chemin relie le quai IN au quai OUT, utilisez les interrupteurs de retard lorsqu'ils apparaissent, puis appuyez sur Dispatch Cargo. Atteignez le nombre de coups cible pour obtenir le meilleur score.",
+  "description": "Freight Fold est un puzzle de logique sur un quai de chargement. Faites pivoter les voies pour tracer un trajet de chaque entrée jusqu'à son quai, et réglez le rythme des livraisons pour éviter les collisions. Le jeu compte 1 000 postes jouables, une carte à part pour les postes débloqués et une Power-Up Academy gratuite.",
+  "instructions": "Cliquez ou touchez un tapis pour le faire pivoter jusqu'à ce que chaque trajet atteigne son quai, puis appuyez sur Dispatch Cargo. Si deux caisses risquent de se heurter, changez le trajet ou retardez-en une.",
   "guide": {
-   "intro": "Freight Fold est un puzzle de routage sur un quai de chargement de nuit. Chaque poste est une grille de tapis roulants entre un quai IN identifié par une lettre et son quai OUT. Faites pivoter les tapis contournés pour terminer le trajet, puis appuyez sur Dispatch Cargo et regardez la caisse rouler. Le poste 1 ne demande qu'une seule rotation d'un tapis et a un objectif de 1 coup ; les postes suivants ajoutent une deuxième cargaison qui croise le chemin de la première.",
+   "intro": "Freight Fold est un puzzle de routage sur un quai de chargement. Faites pivoter les tapis pour terminer chaque trajet, appuyez sur Dispatch Cargo et réglez les envois pour que chaque caisse atteigne son quai.",
    "tips": [
     "Seules les cases contournées peuvent être pivotées. Repérez d'abord les deux extrémités du trajet, puis avancez vers l'espace vide.",
     "Chaque poste a un nombre de coups cible. L'atteindre permet d'obtenir le meilleur score, alors évitez de faire pivoter une case que vous devrez ensuite remettre dans l'autre sens.",
     "Lorsque la cargaison A et la cargaison B partagent un croisement, utilisez l'interrupteur de retard sur l'une des deux pour que les caisses n'arrivent pas au carrefour en même temps.",
-    "La carte des postes à droite regroupe les 14 postes en Port Meridian (1 à 9), Brake Yard (10 à 12) et Gate Yard (13 et 14). Vous pouvez rejouer n'importe quel poste terminé pour améliorer votre nombre de coups."
+    "Le jeu compte 1 000 postes. La carte des niveaux montre ceux débloqués, et la Power-Up Academy est gratuite."
    ],
    "faq": [
     [
      "Combien y a-t-il de niveaux ?",
-     "14 postes, débloqués les uns après les autres."
+     "1 000 postes jouables."
     ],
     [
      "Que se passe-t-il si deux caisses entrent en collision ?",
@@ -294157,7 +294157,7 @@
     ],
     [
      "Est-ce gratuit ?",
-     "Oui, les 14 postes sont gratuits dans le navigateur."
+     "Oui, gratuit dans le navigateur."
     ]
    ]
   }

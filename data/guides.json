@@ -246967,17 +246967,17 @@
     ]
   },
   "freight-fold": {
-    "intro": "Freight Fold is a routing puzzle on a night-shift loading dock. Each shift is a grid of conveyor belts between a lettered IN dock and its OUT dock. You rotate the outlined belts to finish the route, then press Dispatch Cargo and watch the crate roll. Shift 1 needs a single turn of one belt and has a target of 1 move; later shifts add a second cargo that crosses the first one's path.",
+    "intro": "Freight Fold is a routing puzzle on a cargo dock. You rotate conveyor belts to finish each route, then press Dispatch Cargo and time your deliveries so every crate reaches its matching dock.",
     "tips": [
       "Only outlined tiles can be rotated. Look at both ends of the route first and work inwards towards the gap.",
       "Every shift has a target move count. Hitting it is what earns the best score, so avoid rotating a tile you will need to turn back.",
       "When cargo A and cargo B share a crossing, use the delay toggle on one of them so the crates do not reach the junction at the same time.",
-      "The shift map on the right groups the 14 shifts into Port Meridian (1 to 9), Brake Yard (10 to 12) and Gate Yard (13 and 14). You can replay any cleared shift to improve your moves."
+      "The game has 1,000 shifts. The level map shows the ones you have unlocked, and the Power-Up Academy is free."
     ],
     "faq": [
       [
         "How many levels are there?",
-        "14 shifts, unlocked one after another."
+        "1,000 playable shifts."
       ],
       [
         "What happens if two crates collide?",
@@ -246985,7 +246985,7 @@
       ],
       [
         "Is it free?",
-        "Yes, all 14 shifts are free in the browser."
+        "Yes, it is free to play in the browser."
       ]
     ]
   },

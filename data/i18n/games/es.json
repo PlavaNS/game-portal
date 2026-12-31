@@ -294610,20 +294610,20 @@
   }
  },
  "freight-fold": {
-  "description": "Freight Fold es un puzle de lógica ambientado en un muelle de carga nocturno en Port Meridian. Cada turno muestra una cuadrícula de cintas transportadoras entre muelles de entrada y salida marcados con letras. Gira las piezas de cinta con contorno para construir un camino, luego pulsa Dispatch Cargo y observa cómo ruedan las cajas. El primer turno solo necesita girar una cinta, pero los turnos posteriores envían la carga A y la carga B por el mismo cruce, así que tendrás que retrasar un envío o cambiar su ruta antes de que dos cajas se encuentren. Cada turno tiene un número objetivo de movimientos que superar, los 14 turnos se reparten entre Port Meridian, Brake Yard y Gate Yard, y los turnos superados se pueden repetir para mejorar la puntuación.",
-  "instructions": "Haz clic en una casilla de cinta con contorno para girarla hasta que el camino conecte el muelle IN con el muelle OUT, usa los interruptores de retraso donde aparezcan y luego pulsa Dispatch Cargo. Iguala el número objetivo de movimientos para conseguir la mejor puntuación.",
+  "description": "Freight Fold es un puzle de lógica en un muelle de carga. Gira las vías para trazar una ruta desde cada entrada hasta su muelle y calcula los tiempos para que las cajas no choquen. Tiene 1.000 turnos jugables, un mapa de niveles aparte para los turnos desbloqueados y una Power-Up Academy gratuita.",
+  "instructions": "Haz clic o toca una cinta para girarla hasta que cada ruta llegue a su muelle y pulsa Dispatch Cargo. Si dos cajas van a chocar, cambia la ruta o retrasa una.",
   "guide": {
-   "intro": "Freight Fold es un puzle de rutas en un muelle de carga nocturno. Cada turno es una cuadrícula de cintas transportadoras entre un muelle IN marcado con una letra y su muelle OUT. Gira las cintas con contorno para completar la ruta, luego pulsa Dispatch Cargo y observa cómo rueda la caja. El turno 1 necesita girar una sola cinta y tiene un objetivo de 1 movimiento; los turnos posteriores añaden una segunda carga que cruza el camino de la primera.",
+   "intro": "Freight Fold es un puzle de rutas en un muelle de carga. Gira las cintas para completar cada ruta, pulsa Dispatch Cargo y calcula los tiempos para que cada caja llegue a su muelle.",
    "tips": [
     "Solo se pueden girar las casillas con contorno. Mira primero ambos extremos de la ruta y avanza hacia el hueco.",
     "Cada turno tiene un número objetivo de movimientos. Alcanzarlo es lo que da la mejor puntuación, así que evita girar una casilla que tendrás que volver a girar.",
     "Cuando la carga A y la carga B comparten un cruce, usa el interruptor de retraso en una de ellas para que las cajas no lleguen a la intersección al mismo tiempo.",
-    "El mapa de turnos de la derecha agrupa los 14 turnos en Port Meridian (1 a 9), Brake Yard (10 a 12) y Gate Yard (13 y 14). Puedes repetir cualquier turno superado para mejorar tus movimientos."
+    "El juego tiene 1.000 turnos. El mapa de niveles muestra los desbloqueados y la Power-Up Academy es gratuita."
    ],
    "faq": [
     [
      "¿Cuántos niveles hay?",
-     "14 turnos, que se desbloquean uno tras otro."
+     "1.000 turnos jugables."
     ],
     [
      "¿Qué pasa si dos cajas chocan?",
@@ -294631,7 +294631,7 @@
     ],
     [
      "¿Es gratis?",
-     "Sí, los 14 turnos son gratuitos en el navegador."
+     "Sí, se juega gratis en el navegador."
     ]
    ]
   }

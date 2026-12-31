@@ -2807,9 +2807,9 @@
     "studio": "Freight Fold",
     "studioUrl": "https://freight-fold.glossycream21.chatgpt.site/",
     "added": "2026-12-12",
-    "short": "Rotate conveyor belts and time your dispatches so crates cross the dock without colliding, across 14 night shifts.",
-    "description": "Freight Fold is a logic puzzle set on a night-shift loading dock at Port Meridian. Each shift shows a grid of conveyor belts between lettered input and output docks. You rotate the outlined belt pieces to build a path, then press Dispatch Cargo and watch the crates roll. The first shift only needs one belt turned, but later shifts send cargo A and cargo B across the same crossing, so you have to delay one dispatch or reroute it before two crates meet. Every shift has a target move count to beat, the 14 shifts are split across Port Meridian, Brake Yard and Gate Yard, and cleared shifts can be replayed for a better score.",
-    "instructions": "Click an outlined belt tile to rotate it until the path connects the IN dock to the OUT dock, use the delay toggles where they appear, then press Dispatch Cargo. Match the target move count to earn the best score.",
+    "short": "Rotate conveyor belts and time your deliveries so every crate reaches its matching dock, across 1,000 shifts.",
+    "description": "Freight Fold is a logic puzzle about a cargo dock. Rotate the tracks to build a route from each input to its matching dock, then time your deliveries so the crates do not collide. The game has 1,000 playable shifts, a separate level map for the shifts you have unlocked and a free Power-Up Academy.",
+    "instructions": "Click or tap a belt to rotate it until each route reaches its matching dock, then press Dispatch Cargo. If two crates would collide, change the route or delay one of them.",
     "category": "puzzle",
     "extraCats": [
       "strategy"

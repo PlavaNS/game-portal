@@ -294723,20 +294723,20 @@
   }
  },
  "freight-fold": {
-  "description": "Freight Fold é um quebra-cabeça de lógica ambientado em uma doca de carga do turno da noite em Port Meridian. Cada turno mostra uma grade de esteiras transportadoras entre docas de entrada e saída identificadas por letras. Você gira as peças de esteira destacadas para montar um caminho, depois pressiona Dispatch Cargo e vê as caixas rolarem. O primeiro turno precisa de apenas uma esteira girada, mas os turnos seguintes enviam a carga A e a carga B pelo mesmo cruzamento, então você precisa atrasar um envio ou mudar a rota antes que duas caixas se encontrem. Cada turno tem uma meta de movimentos a ser batida, os 14 turnos são divididos entre Port Meridian, Brake Yard e Gate Yard, e os turnos concluídos podem ser repetidos para obter uma pontuação melhor.",
-  "instructions": "Clique em uma peça de esteira destacada para girá-la até que o caminho conecte a doca IN à doca OUT, use os botões de atraso onde eles aparecerem e depois pressione Dispatch Cargo. Atinja a meta de movimentos para conquistar a melhor pontuação.",
+  "description": "Freight Fold é um quebra-cabeça de lógica em uma doca de carga. Gire os trilhos para criar uma rota de cada entrada até a sua doca e calcule o tempo das entregas para as caixas não colidirem. São 1.000 turnos jogáveis, um mapa separado dos turnos desbloqueados e uma Power-Up Academy gratuita.",
+  "instructions": "Clique ou toque em uma esteira para girá-la até cada rota chegar à sua doca e pressione Dispatch Cargo. Se duas caixas forem colidir, mude a rota ou atrase uma delas.",
   "guide": {
-   "intro": "Freight Fold é um quebra-cabeça de roteamento em uma doca de carga do turno da noite. Cada turno é uma grade de esteiras transportadoras entre uma doca IN identificada por letra e sua doca OUT. Você gira as esteiras destacadas para completar a rota, depois pressiona Dispatch Cargo e vê a caixa rolar. O turno 1 precisa de um único giro de uma esteira e tem meta de 1 movimento; os turnos seguintes acrescentam uma segunda carga que cruza o caminho da primeira.",
+   "intro": "Freight Fold é um quebra-cabeça de rotas em uma doca de carga. Gire as esteiras para completar cada rota, pressione Dispatch Cargo e calcule o tempo para cada caixa chegar à sua doca.",
    "tips": [
     "Apenas as peças destacadas podem ser giradas. Observe primeiro as duas extremidades da rota e trabalhe em direção à lacuna.",
     "Cada turno tem uma meta de movimentos. Atingi-la é o que garante a melhor pontuação, então evite girar uma peça que você precisará desfazer depois.",
     "Quando a carga A e a carga B compartilharem um cruzamento, use o botão de atraso em uma delas para que as caixas não cheguem à junção ao mesmo tempo.",
-    "O mapa de turnos à direita agrupa os 14 turnos em Port Meridian (1 a 9), Brake Yard (10 a 12) e Gate Yard (13 e 14). Você pode repetir qualquer turno concluído para melhorar seus movimentos."
+    "O jogo tem 1.000 turnos. O mapa de fases mostra os desbloqueados e a Power-Up Academy é gratuita."
    ],
    "faq": [
     [
      "Quantas fases existem?",
-     "14 turnos, desbloqueados um após o outro."
+     "1.000 turnos jogáveis."
     ],
     [
      "O que acontece se duas caixas colidirem?",
@@ -294744,7 +294744,7 @@
     ],
     [
      "É grátis?",
-     "Sim, todos os 14 turnos são gratuitos no navegador."
+     "Sim, é grátis no navegador."
     ]
    ]
   }

@@ -293144,20 +293144,20 @@
   }
  },
  "freight-fold": {
-  "description": "Freight Fold ist ein Logikrätsel, das an einer Laderampe in Port Meridian während der Nachtschicht spielt. Jede Schicht zeigt ein Raster aus Förderbändern zwischen beschrifteten IN- und OUT-Docks. Du drehst die markierten Bandteile, um einen Weg zu bauen, und drückst dann auf Dispatch Cargo, während die Kisten losrollen. Die erste Schicht braucht nur eine gedrehte Bandkachel, doch spätere Schichten schicken Fracht A und Fracht B über dieselbe Kreuzung, sodass du einen Versand verzögern oder umleiten musst, bevor sich zwei Kisten treffen. Jede Schicht hat eine Ziel-Zuganzahl, die es zu unterbieten gilt. Die 14 Schichten verteilen sich auf Port Meridian, Brake Yard und Gate Yard, und abgeschlossene Schichten lassen sich für eine bessere Wertung wiederholen.",
-  "instructions": "Klicke auf eine markierte Bandkachel, um sie zu drehen, bis der Weg das IN-Dock mit dem OUT-Dock verbindet. Nutze die Verzögerungsschalter, wo sie erscheinen, und drücke dann auf Dispatch Cargo. Triff die Ziel-Zuganzahl, um die beste Wertung zu erreichen.",
+  "description": "Freight Fold ist ein Logikrätsel an einem Frachtdock. Drehe die Gleise, um von jedem Eingang eine Route zum passenden Dock zu bauen, und plane die Lieferungen so, dass die Kisten nicht zusammenstoßen. Es gibt 1.000 spielbare Schichten, eine eigene Levelkarte für freigeschaltete Schichten und eine kostenlose Power-Up Academy.",
+  "instructions": "Klicke oder tippe auf ein Band, um es zu drehen, bis jede Route ihr Dock erreicht, und drücke dann Dispatch Cargo. Würden zwei Kisten zusammenstoßen, ändere die Route oder verzögere eine.",
   "guide": {
-   "intro": "Freight Fold ist ein Wegeplanungsrätsel auf einer Laderampe während der Nachtschicht. Jede Schicht ist ein Raster aus Förderbändern zwischen einem beschrifteten IN-Dock und seinem OUT-Dock. Du drehst die markierten Bänder, um die Route zu vollenden, drückst dann auf Dispatch Cargo und siehst zu, wie die Kiste rollt. Schicht 1 braucht eine einzige Drehung eines Bands und hat ein Ziel von 1 Zug; spätere Schichten fügen eine zweite Fracht hinzu, die den Weg der ersten kreuzt.",
+   "intro": "Freight Fold ist ein Routenrätsel an einem Frachtdock. Drehe die Förderbänder, um jede Route zu vollenden, drücke Dispatch Cargo und plane die Zeiten so, dass jede Kiste ihr Dock erreicht.",
    "tips": [
     "Nur markierte Kacheln lassen sich drehen. Schau dir zuerst beide Enden der Route an und arbeite dich dann zur Lücke vor.",
     "Jede Schicht hat eine Ziel-Zuganzahl. Sie zu treffen bringt die beste Wertung, also vermeide es, eine Kachel zu drehen, die du später wieder zurückdrehen musst.",
     "Wenn Fracht A und Fracht B eine Kreuzung teilen, nutze den Verzögerungsschalter bei einer von beiden, damit die Kisten die Weiche nicht zur selben Zeit erreichen.",
-    "Die Schichtübersicht rechts teilt die 14 Schichten in Port Meridian (1 bis 9), Brake Yard (10 bis 12) und Gate Yard (13 und 14) ein. Du kannst jede abgeschlossene Schicht wiederholen, um deine Zugzahl zu verbessern."
+    "Das Spiel hat 1.000 Schichten. Die Levelkarte zeigt die freigeschalteten, und die Power-Up Academy ist kostenlos."
    ],
    "faq": [
     [
      "Wie viele Level gibt es?",
-     "14 Schichten, die nacheinander freigeschaltet werden."
+     "1.000 spielbare Schichten."
     ],
     [
      "Was passiert, wenn zwei Kisten zusammenstoßen?",
@@ -293165,7 +293165,7 @@
     ],
     [
      "Ist es kostenlos?",
-     "Ja, alle 14 Schichten sind im Browser kostenlos spielbar."
+     "Ja, im Browser kostenlos spielbar."
     ]
    ]
   }
