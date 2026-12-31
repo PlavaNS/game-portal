@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Top 100 indie games (Marko 31.12.2026: our opinion and the players', arrows show the movement).
 // Score = half our rating (studioRating, given after playing: gameplay, controls, visuals) and half the players
-// (starts on our site, the last 7 days counted extra, plus thumbs). Ranked once a week, on Monday; the file keeps
+// (starts on our site, the last 7 days counted extra, plus thumbs). Ranked once a day; the file keeps
 // each game's previous position. A game we have not scored, or that was in the paid Sponsored row, is left out.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,9 +13,9 @@ const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const OUT = 'data/top100.json';
 
 // counts: { slug: [starts in 28 days, starts in 7 days, thumbs up, thumbs down] }
-export function rank(week, counts, previous) {
-  const from = new Date(Date.parse(week) - 28 * 864e5).toISOString().slice(0, 10);
-  const paid = new Set(read('data/featured.json').active.filter(x => x.from < week && x.until >= from).map(x => x.slug));
+export function rank(day, counts, previous) {
+  const from = new Date(Date.parse(day) - 28 * 864e5).toISOString().slice(0, 10);
+  const paid = new Set(read('data/featured.json').active.filter(x => x.from < day && x.until >= from).map(x => x.slug));
   // only games that are on the site: the same ones build.mjs drops (hidden, gone, refusing the frame) stay off the list
   const embed = read('data/embed-status.json');
   const gone = x => x?.status === 'blocked' || (x?.status === 'error' && !/429/.test(x.reason) && (/HTTP 40[4]|HTTP 410/.test(x.reason) || x.since < x.checked));
@@ -35,8 +35,6 @@ export function rank(week, counts, previous) {
     .map(x => ({ slug: x.slug, prev: before.get(x.slug) || null, our: round(x.our), players: round(x.players) }));
 }
 
-const monday = d => { const x = new Date(d); x.setUTCDate(x.getUTCDate() - (x.getUTCDay() + 6) % 7); return x.toISOString().slice(0, 10); };
-
 async function counts() {
   const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
   const rpc = async (name, body) => {
@@ -53,12 +51,12 @@ async function counts() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const week = monday(new Date().toISOString().slice(0, 10));
+  const day = new Date().toISOString().slice(0, 10);
   const last = read(OUT);
-  if (last.week === week) console.log(`top 100: week ${week} already ranked`);
+  if (last.day === day) console.log(`top 100: ${day} already ranked`);
   else {
-    const rows = rank(week, await counts(), last.rows);
-    fs.writeFileSync(path.join(ROOT, OUT), JSON.stringify({ week, rows }, null, 1) + '\n');
-    console.log(`top 100: ranked ${rows.length} games for week ${week}`);
+    const rows = rank(day, await counts(), last.rows);
+    fs.writeFileSync(path.join(ROOT, OUT), JSON.stringify({ day, rows }, null, 1) + '\n');
+    console.log(`top 100: ranked ${rows.length} games for ${day}`);
   }
 }

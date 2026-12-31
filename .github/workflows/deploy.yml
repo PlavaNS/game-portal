@@ -32,7 +32,7 @@ jobs:
         run: node scripts/check-embeds.mjs
       - name: Rotate Indie Game of the Week/Day/Month/Year badges
         run: node scripts/rotate-indie-badges.mjs
-      - name: Rank the Top 100 (Mondays; a failed read keeps last week's list)
+      - name: Rank the Top 100 (once a day; a failed read keeps the last list)
         run: node scripts/rank-top100.mjs
         continue-on-error: true
       - name: Build site

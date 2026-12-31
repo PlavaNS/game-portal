@@ -684,7 +684,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${u('/popular/')}">Top 10</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -699,7 +699,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <nav class="drawer-nav">
     <a href="${u('/')}">${esc(tr('Home'))}</a>
     <a href="${u('/new/')}">${esc(tr('New games'))}</a>
-    <a href="${u('/popular/')}">Top 10</a>
+    <a href="${ur('/top-100/')}">Top 100</a>
     <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a>
     <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
     <a href="${ur('/custom-games/')}">Custom games</a>
@@ -962,7 +962,8 @@ function emitContent() {
     const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
       || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
     const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending'), tr('Made by independent developers, picked by our players'), indieHot) : '';
-    const bnPop = banner('bn-pop', ur('/popular/'), 'Top 10', tr('Played the most on our site'), mostPlayed(4));
+    const bnTop = banner('bn-pop', ur('/top-100/'), 'Top 100', tr('Indie games ranked by us and by the players'), []);
+    const top100 = readJSON(path.join(ROOT, 'data/top100.json'), null).rows.map(r => all.find(g => g.slug === r.slug)).filter(g => g && gameOK(g)).slice(0, 10);
     const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
     const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
     const duoArt = (slug, name) => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="${esc(name)}" width="200" height="200" loading="lazy" decoding="async">`;
@@ -1008,7 +1009,7 @@ function emitContent() {
     const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
     const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
     const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
-    const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${B}/popular/">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
+    const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${ur('/top-100/')}">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     // Banner for developers above News & Updates (Marko 29.12.2026): three indie games that pop up on hover
     const devArt = all.filter(g => g.community && gameOK(g) && g.thumb && !t10Spon.includes(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 3);
     const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
@@ -1017,8 +1018,8 @@ function emitContent() {
   ${bnNew}
   ${grid(newestOnSite(10))}
   ${t10Html}
-  ${bnPop}
-  ${grid(mostPlayed(10))}
+  ${bnTop}
+  ${grid(top100)}
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}
@@ -1031,7 +1032,7 @@ function emitContent() {
       // only a few games have 3+ votes, so the rows are filled with games every voter liked (1-2 votes), most likes first
       ...all.filter(g => !g.own && !isTopRated(g) && VOTES[g.slug] && VOTES[g.slug].up > 0 && !VOTES[g.slug].down).sort((a, b) => VOTES[b.slug].up - VOTES[a.slug].up)
     ].slice(0, 24); // Marko 26.12.2026 ("stavi isto u 3 reda", then "ali ne velike kartice"): small game cards, 3 rows of 8 on a wide screen.
-    return tr8.length >= 4 ? `<section class="row top-rated">${banner('bn-top', u('/popular/'), tr('Top rated by players'), tr('The games our players liked the most'), [])}<div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
+    return tr8.length >= 4 ? `<section class="row top-rated">${banner('bn-top', ur('/top-100/'), tr('Top rated by players'), tr('The games our players liked the most'), [])}<div class="grid">${tr8.map(g => card(g)).join('')}</div></section>` : ''; })()}
   ${bnCats}
   <section class="row"><div class="cat-rows">${activeCats.filter(c => catOK(c.slug)).map(c => catRow(c)).join('\n')}</div></section>
   ${devBox}
@@ -1049,7 +1050,7 @@ function emitContent() {
     <div class="as-cols">
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/gamepad.svg)"><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))} ${esc(tr('Making games?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit yours for free.'))}</a></p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/compass.svg)"><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
-      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/stopwatch.svg)"><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${u('/popular/')}">Top 10</a>.</p></div>
+      <div class="as-c" style="--ico:url(${ur('/assets/')}ico/stopwatch.svg)"><h3>${esc(tr('New games every day'))}</h3><p>${esc(tr('The catalogue refreshes itself daily from our distribution partners, and independent developers send us games directly. Everything new lands on the'))} <a href="${u('/new/')}">${esc(tr('New games'))}</a> ${esc(tr('page, and the busiest titles end up in'))} <a href="${ur('/top-100/')}">Top 100</a>.</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/house.svg)"><h3>${esc(tr('Made by a real studio'))}</h3><p>${esc(tr('The site is run by'))} ${esc(cfg.studio)} (<a href="${ur('/about/')}" rel="author">Marko Plav\u0161i\u0107</a>), ${esc(tr('an escape room and game studio from Novi Sad, Serbia. We build our own games too'))} &mdash; <a href="${ur('/our-games/')}">${ours.map(o => esc(o.title)).join(', ')}</a> &mdash; ${esc(tr('and a real person plays every developer game we publish.'))}${LANG === 'en' ? ` <q>I have been designing escape rooms since 2016 and I have been a gamer my whole life, which is the real reason this site exists.</q> &mdash; <a href="${ur('/about/')}">Marko</a>` : ''}</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/lock.svg)"><h3>${esc(tr('Are the games safe?'))}</h3><p>${esc(tr('We only publish family-friendly games: no adult content, no gambling, no hate. Games for younger players sit in'))} <a href="${cHref('kids')}">${esc(tr('Kids'))}</a>. ${esc(tr('Short ads inside the games are what keeps everything free. More answers on the'))} <a href="${ur('/faq/')}">FAQ</a>.</p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/upload.svg)"><h3>${esc(tr('Made a game?'))}</h3><p>${esc(tr('Send it to us: free, non-exclusive, your own build stays on your own server, and your page credits you and links back.'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a> ${esc(tr('or read our guide on'))} <a href="${ur('/publish-html5-game/')}">${esc(tr('where to publish an HTML5 game'))}</a>.</p></div>
@@ -1124,7 +1125,8 @@ function emitContent() {
         picks: byCat[c.slug].filter(g => !g.own && !g.community && Number.isFinite(g.r?.most)).sort((a, b) => a.r.most - b.r.most).slice(0, 6) } : null,
     });
   }
-  listPages('/popular/', mostPlayed(300), { altPath: '/popular/', altLangs: uiLangs(), title: `${tr('Most Played Free Online Games')} | ${cfg.name}`, h1: tr('Most played games'), intro: tr('The games players love most right now. All free, all instant.'), desc: tr('The most played free online games right now. Play instantly in your browser, no download needed.') });
+  // Marko 31.12.2026: the Most played pages are gone, the Top 100 replaces them
+  for (const p of ['popular', ...[2, 3, 4, 5, 6, 7].map(n => `popular/${n}`)]) write(`${p}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Top 100 | ${esc(cfg.name)}</title><link rel="canonical" href="${abs('/top-100/')}"><meta http-equiv="refresh" content="0;url=${ur('/top-100/')}"></head><body><a href="${ur('/top-100/')}">Top 100 indie web games</a></body></html>`);
   listPages('/new/', newestOnSite(192), { altPath: '/new/', altLangs: uiLangs(), title: `${tr('New Free Online Games')} | ${cfg.name}`, h1: tr('New games'), intro: tr('Fresh games added to the collection. Check back daily.'), introLink: `<p class="new-indie-link">${esc(tr('Only games from independent developers'))} → <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a></p>`, desc: tr('Brand new free online games, added every day. Play instantly on PC and mobile.') });
   listPages('/all/', [...all].sort((a, b) => a.title.localeCompare(b.title)), { altPath: '/all/', altLangs: uiLangs(), title: `${tr('All Games A–Z')} | ${cfg.name}`, h1: tr('All games A–Z'), intro: `${tr('Every game on')} ${cfg.name}, ${tr('sorted alphabetically.')}`, desc: `${tr('Browse all')} ${all.length} ${tr('free online games on')} ${cfg.name} ${tr('from A to Z.')}` });
 
@@ -1290,7 +1292,7 @@ function emitContent() {
       <h3>${esc(tr('Is this game free to play?'))}</h3><p>${esc(tr(g.community && !NETWORK_EMBED.test(g.embed) ? 'Yes. You can play it here for free.' : 'Yes. It is completely free here. The game is supported by short ads.'))}</p>
       <h3>${esc(tr('Can I play this game on my phone?'))}</h3><p>${g.mobile ? tr('Yes. It runs in the browser on Android phones, iPhones and tablets as well as on PC and Mac — tap “Play now” and the game opens full screen.') : `${esc(g.title)} is made for computers and plays best with a keyboard and mouse. For phones, check out our <a href="${u('/c/mobile/')}">mobile games</a>.`}</p>
       <h3>${esc(tr('Do I need to download or sign up?'))}</h3><p>${esc(tr('No. There is nothing to install and no account needed. The game loads instantly in your browser.'))}</p>`}
-      <p class="muted">${g.own ? `Made by ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)} — the team behind ${esc(cfg.name)}.${g.promo && LANG === 'en' ? ` ${g.promo}` : ''}` : `${esc(tr('Like this game? Try more'))} <a href="${cHref(main.slug)}">${esc(((catTr(main.slug) || {}).h1 || main.h1).toLowerCase())}</a> ${esc(tr('or browse the {a}most played games{/a} on {site}.')).replace('{a}', `<a href="${u('/popular/')}">`).replace('{/a}', '</a>').replace('{site}', esc(cfg.name))}`}</p>
+      <p class="muted">${g.own ? `Made by ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)} — the team behind ${esc(cfg.name)}.${g.promo && LANG === 'en' ? ` ${g.promo}` : ''}` : `${esc(tr('Like this game? Try more'))} <a href="${cHref(main.slug)}">${esc(((catTr(main.slug) || {}).h1 || main.h1).toLowerCase())}</a> ${esc(tr('or browse our {a}Top 100 indie games{/a}.')).replace('{a}', `<a href="${ur('/top-100/')}">`).replace('{/a}', '</a>')}`}</p>
       ${gAds ? adSlot('native') : ''}
       ${(() => { const cs = COMMENTS[g.slug] || [];
         return `<section class="talk" id="comments">
@@ -1630,10 +1632,10 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
 ${adSlot('lead')}${afterNth(indieRows, '</article>', 12, adSlot('lead'))}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
     { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
-      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/top-100/')}">Top 100</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
+      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
-// /top-100/ — indie games ranked by our rating and the players' (scripts/rank-top100.mjs, every Monday)
+// /top-100/ — indie games ranked by our rating and the players' (scripts/rank-top100.mjs, once a day)
 if (LANG === 'en') {
   const top = readJSON(path.join(ROOT, 'data/top100.json'), null);
   const bySlug = new Map(COMMUNITY_RAW.map(g => [g.slug, g]));
@@ -1644,10 +1646,10 @@ if (LANG === 'en') {
     const href = u(`/games/${g.slug}/`);
     return `<li class="t1-row"><b class="t1-rank">${i + 1}</b>${move(r, i)}<a class="t1-art" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(small(g.cover || g.thumb))}" alt="" width="112" height="84" loading="lazy" decoding="async"></a><div class="t1-name"><a href="${href}">${esc(g.title)}</a>${g.studio ? `<span>by <a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a></span>` : ''}</div><div class="t1-score"><span>Our score <b>${r.our.toFixed(1)}</b></span><span>Players <b>${r.players.toFixed(1)}</b></span></div></li>`;
   }).join('');
-  const day = new Date(top.week + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  textPage('top-100', 'Top 100 Indie Web Games', `<p class="t1-week">Week of ${day}. The list is ranked again every Monday; arrows show the change from the week before.</p><ol class="t1-list">${rows}</ol><h2>How the ranking works</h2><p>Half of a game's place is our score, given after playing it: gameplay, controls and visuals. The other half is the players: how often the game was started on our site in the last 28 days, with the last 7 days counted extra, and their thumbs up and down. Games we have not scored yet, and games that ran in the paid Sponsored row in that period, are left out. A place on the list cannot be bought.</p>`,
-    'The 100 best indie browser games right now, ranked every week by our own score and by what players play and like. Free, no download.', [], 0.8,
-    { eyebrow: 'Updated every Monday', lead: 'Browser games by independent developers, ranked by us and by the players. Free to play, no download.', cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/indie-games/')}">All indie games</a>` });
+  const day = new Date(top.day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  textPage('top-100', 'Top 100 Indie Web Games', `<p class="t1-week">Ranked on ${day}. The list is ranked again every day; arrows show the change from the ranking before.</p><ol class="t1-list">${rows}</ol><h2>How the ranking works</h2><p>Half of a game's place is our score, given after playing it: gameplay, controls and visuals. The other half is the players: how often the game was started on our site in the last 28 days, with the last 7 days counted extra, and their thumbs up and down. Games we have not scored yet, and games that ran in the paid Sponsored row in that period, are left out. A place on the list cannot be bought.</p>`,
+    'The 100 best indie browser games right now, ranked every day by our own score and by what players play and like. Free, no download.', [], 0.8,
+    { eyebrow: 'Updated every day', lead: 'Browser games by independent developers, ranked by us and by the players. Free to play, no download.', cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/indie-games/')}">All indie games</a>` });
 }
 
 // /studio/<name>/ — one page per developer whose games we host: their games, our notes from playing,
@@ -2769,7 +2771,7 @@ let SITEMAP_OFFERED = 0;
 - [All games](${abs('/all/')}): the full catalogue
 - [New games](${abs('/new/')}): recently added games
 - [News & Updates](${abs('/news/')}): every new indie game the day it goes live, new tools for developers and site news
-- [Most played](${abs('/popular/')}): the most popular games right now
+- [Top 100 indie games](${abs('/top-100/')}): ranked every day by our score and by the players
 ${activeCats.map(c => `- [${c.h1}](${abs(cHref(c.slug).replace(B, ''))})`).join('\n')}
 
 ${Object.keys(ARTICLES).length ? `## Guides\n- [Game guides and tips](${abs('/guides/')}): original articles on how to get better at, start with and tell apart each kind of game on the site\n\n` : ''}## For game developers

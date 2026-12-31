@@ -12,4 +12,4 @@ The submit forms upload to the private bucket `submissions` (Supabase of the Lov
 
 # Top 100 (31.12.2026)
 
-/top-100/ ranks indie games by our `studioRating` and the players (scripts/rank-top100.mjs, Mondays, run by deploy.yml). A game without `studioRating` cannot be on it. Every night play up to 5 unrated games from data/community-games.json, most played first, and add their `studioRating` (only after really playing them).
+/top-100/ ranks indie games by our `studioRating` and the players (scripts/rank-top100.mjs, once a day, run by deploy.yml). A game without `studioRating` cannot be on it. Every night play up to 5 unrated games from data/community-games.json, most played first, and add their `studioRating` (only after really playing them).
