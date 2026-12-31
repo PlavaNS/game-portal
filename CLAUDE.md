@@ -12,4 +12,4 @@ The submit forms upload to the private bucket `submissions` (Supabase of the Lov
 
 # No ratings, Top 100 (31.12.2026)
 
-Marko: our scores were not accurate. Never show a rating anywhere: not ours, not the players' (no stars, percentages, "Top rated" or like buttons), and do not add `studioRating` to games. /top-100/ has one score (0-100) worked out the same way for every indie game from real starts on the site (scripts/rank-top100.mjs, once a day, run by deploy.yml); arrows show the movement.
+Marko: our scores were not accurate. Never show a rating anywhere: not ours, not the players' (no stars, percentages or "Top rated"). The Like heart under a game stays (Marko: do not touch it), and do not add `studioRating` to games. /top-100/ has one score (0-100) worked out the same way for every indie game from real starts on the site (scripts/rank-top100.mjs, once a day, run by deploy.yml); arrows show the movement.

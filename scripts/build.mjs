@@ -1238,6 +1238,7 @@ function emitContent() {
           <img class="pc-cover" src="${esc(g.pageCover || big(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" fetchpriority="high">
           <button class="pc-play" type="button" data-play>${esc(tr('Play now'))} <span aria-hidden="true">\u25B6</span></button>
           <div class="bh-icons pc-acts">
+            <span class="vote" data-vote data-slug="${esc(g.slug)}"><button class="icon up" data-up aria-label="${esc(tr('Like'))}" title="${esc(tr('Like'))}"><i class="ic ic-h-heart" aria-hidden="true"></i><em>${esc(tr('Like'))}</em><b${(VOTES[g.slug] || {}).up ? '' : ' hidden'}>${(VOTES[g.slug] || {}).up || 0}</b></button></span>
             <button class="icon" data-share aria-label="${esc(tr('Share'))}" title="${esc(tr('Share'))}"><i class="ic ic-h-share" aria-hidden="true"></i><em>${esc(tr('Share'))}</em></button>${ginstr ? `
             <a class="icon" href="#about"><i class="ic ic-h-book" aria-hidden="true"></i><em>${esc(tr('How to play'))}</em></a>` : ''}
             <button class="icon" data-like aria-label="${esc(tr('Bookmark'))}" title="${esc(tr('Add to favorites'))}"><i class="ic ic-h-mark" aria-hidden="true"></i><em>${esc(tr('Bookmark'))}</em></button>
