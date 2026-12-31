@@ -1,0 +1,117 @@
+{
+ "game": "Paws Up!",
+ "studio": "Lasagna Pizza",
+ "vo": "vo_paws-up",
+ "sources": {
+  "g": {
+   "file": "pu_v.mp4",
+   "crop": [
+    124,
+    0,
+    752,
+    714
+   ]
+  },
+  "site": {
+   "file": "site_paws-up.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Fifty players. One toy town. Who steals the most before dawn?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 44,
+     "crop": [
+      330,
+      200,
+      420,
+      399
+     ]
+    },
+    {
+     "src": "g",
+     "at": 116
+    }
+   ]
+  },
+  {
+   "t": "Paws Up! is a cats versus dogs heist by Lasagna Pizza.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 22
+    },
+    {
+     "src": "g",
+     "at": 60
+    }
+   ]
+  },
+  {
+   "t": "Cats grab anything that glows and run it to a den.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 100
+    },
+    {
+     "src": "g",
+     "at": 64
+    }
+   ]
+  },
+  {
+   "t": "Dogs follow the paw prints and pounce.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 84,
+     "crop": [
+      200,
+      150,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 108
+    }
+   ]
+  },
+  {
+   "t": "A night lasts about a minute and a half.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 120
+    }
+   ]
+  },
+  {
+   "t": "Paws Up! Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "preview_at": [
+  0.3,
+  3,
+  7,
+  11,
+  15,
+  19
+ ]
+}
