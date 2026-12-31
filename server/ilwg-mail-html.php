@@ -5,7 +5,7 @@
 function ilwg_html_link($url, $label = null) {
     $u = htmlspecialchars($url, ENT_QUOTES);
     $l = $label === null ? htmlspecialchars(preg_replace('#^https?://#', '', $url), ENT_QUOTES) : $label;
-    return '<a href="' . $u . '" style="color:#5ab8ff;text-decoration:underline;">' . $l . '</a>';
+    return '<a href="' . $u . '" style="color:#0b63ce;text-decoration:underline;">' . $l . '</a>';
 }
 
 function ilwg_html_button($url, $label, $bg = '#1a6cff', $fg = '#ffffff') {
@@ -42,8 +42,8 @@ function ilwg_html_mail($text) {
             $w = preg_match('#width="(\d+)"#', $b, $mw) ? $mw[1] : '230';
             $body .= '<p style="margin:0 0 10px;"><a href="' . htmlspecialchars($m[1], ENT_QUOTES) . '"><img src="'
                 . htmlspecialchars($img, ENT_QUOTES) . '" alt="Play it on I Love Web Games" width="' . $w . '" height="56" style="display:block;border:0;"></a></p>'
-                . '<div style="margin:0 0 18px;padding:12px 14px;background:#0d1117;border:1px solid rgba(255,255,255,0.12);border-radius:10px;'
-                . 'font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.5;color:#cbd5e1;word-break:break-all;">'
+                . '<div style="margin:0 0 18px;padding:12px 14px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;'
+                . 'font-family:Consolas,Menlo,monospace;font-size:12px;line-height:1.5;color:#334155;word-break:break-all;">'
                 . htmlspecialchars($b, ENT_QUOTES) . '</div>';
             continue;
         }
@@ -57,9 +57,9 @@ function ilwg_html_mail($text) {
         $html = nl2br($html, false);
 
         // First line becomes a greeting style if it starts with Hi/Hello.
-        $style = 'margin:0 0 16px;font-size:15px;line-height:1.6;color:#e2e8f0;';
+        $style = 'margin:0 0 16px;font-size:15px;line-height:1.6;color:#1e293b;';
         if (preg_match('/^(Hi|Hello|Hey)\b/', $b) && strpos($b, "\n") === false && strlen($b) < 60) {
-            $style = 'margin:0 0 16px;font-size:17px;line-height:1.4;color:#ffffff;font-weight:700;';
+            $style = 'margin:0 0 16px;font-size:17px;line-height:1.4;color:#0f172a;font-weight:700;';
         }
         $body .= '<p style="' . $style . '">' . $html . '</p>';
 
@@ -80,26 +80,26 @@ function ilwg_html_mail($text) {
     $signHtml = '';
     if ($sign !== '') {
         $lines = explode("\n", trim($sign));
-        $signHtml = '<p style="margin:8px 0 0;font-size:15px;line-height:1.5;color:#ffffff;font-weight:700;">' . htmlspecialchars(array_shift($lines), ENT_QUOTES) . '</p>';
+        $signHtml = '<p style="margin:8px 0 0;font-size:15px;line-height:1.5;color:#0f172a;font-weight:700;">' . htmlspecialchars(array_shift($lines), ENT_QUOTES) . '</p>';
         if ($lines) {
-            $signHtml .= '<p style="margin:0;font-size:13px;line-height:1.5;color:#94a3b8;">' . nl2br(htmlspecialchars(implode("\n", $lines), ENT_QUOTES), false) . '</p>';
+            $signHtml .= '<p style="margin:0;font-size:13px;line-height:1.5;color:#64748b;">' . nl2br(htmlspecialchars(implode("\n", $lines), ENT_QUOTES), false) . '</p>';
         }
     }
 
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        . '<meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"></head>'
-        . '<body style="margin:0;padding:0;background:#0d1117;">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0d1117;"><tr><td align="center" style="padding:24px 12px;">'
+        . '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"></head>'
+        . '<body style="margin:0;padding:0;background:#f4f6f9;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6f9;"><tr><td align="center" style="padding:24px 12px;">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;font-family:Arial,Helvetica,sans-serif;">'
         // Header
         . '<tr><td style="padding:0 4px 16px;">'
         . '<a href="https://ilovewebgames.com/" style="text-decoration:none;">'
         . '<img src="https://ilovewebgames.com/assets/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border:0;border-radius:9px;">'
-        . '<span style="vertical-align:middle;margin-left:10px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-weight:900;font-size:17px;letter-spacing:.5px;color:#ffffff;">I LOVE WEB GAMES</span>'
+        . '<span style="vertical-align:middle;margin-left:10px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-weight:900;font-size:17px;letter-spacing:.5px;color:#0f172a;">I LOVE WEB GAMES</span>'
         . '</a></td></tr>'
         // Accent bar + card
         . '<tr><td style="height:4px;line-height:4px;font-size:0;background:#1a98ff;background-image:linear-gradient(90deg,#22c3ff,#1a98ff,#1a6cff);border-radius:14px 14px 0 0;">&nbsp;</td></tr>'
-        . '<tr><td style="background:#161d27;border:1px solid rgba(255,255,255,0.09);border-top:0;border-radius:0 0 14px 14px;padding:28px 28px 24px;">'
+        . '<tr><td style="background:#ffffff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 14px 14px;padding:28px 28px 24px;">'
         . $body . $signHtml
         . '</td></tr>'
         // Footer
