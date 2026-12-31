@@ -2393,7 +2393,7 @@ ${table}
 <li>${ext('https://www.mcvuk.com/development/indie-community-game-jolt-launches-dedicated-marketplace', 'MCV: Game Jolt marketplace revenue split')}</li>
 <li>${ext('https://newgrounds.wiki.gg/wiki/Revenue_Sharing', 'Newgrounds wiki: revenue sharing')}</li>
 </ul></details>
-<p class="muted">Last updated: 24 December 2026 (small indie listing sites added; 20 December: BoomJoy Games added from its own developer pages; 1 December: Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
+<p class="muted">Last updated: 31 December 2026 (100 AI Games added; 24 December: small indie listing sites added; 20 December: BoomJoy Games added from its own developer pages; 1 December: Poki, CrazyGames, GamePix and GameMonetize terms re-checked against their own pages, no changes; 29 November: GameDistribution added from its own developer agreement; 26 November: Y8 upload and revenue share steps added; Armor Games added 25 November; Kongregate, YouTube Playables and Google GameSnacks added 24 November).</p>
 <div class="dev-end"><p>Want your game on ${esc(cfg.name)}? Free, non-exclusive, reviewed within about two days.</p><a class="btn" href="${ur('/submit-game/')}">Submit your game</a></div>`;
   // Portal-by-portal: each h3 + paragraph becomes a card with an exclusivity chip taken from the table rows.
   const exOf = name => { const r = rows.find(x => x[0] === name); if (!r) return ''; return r[2] === 'No' || r[2].startsWith('No ') ? '<span class="pub-chip ok">Non-exclusive</span>' : r[2].startsWith('Yes') ? '<span class="pub-chip ex">Exclusive</span>' : r[2].startsWith('Optional') ? '<span class="pub-chip">Exclusivity optional</span>' : ''; };
@@ -2408,6 +2408,7 @@ ${table}
 <li><strong>${ext('https://indielisted.com/submit/', 'Indielisted')}.</strong> Free, no account, reviewed by hand. A good fit for daily games, trivia, word games and small web toys.</li>
 <li><strong>${ext('https://foundplay.io/submit', 'Foundplay')}.</strong> A large list of indie and AI-made browser games that links out to where the game lives. You sign in to submit.</li>
 <li><strong>${ext('https://discovergg.com/submit.php', 'Discovergg')}.</strong> New free browser games with upvotes and comments. Needs a free account.</li>
+<li><strong>${ext('https://100aigames.com/', '100 AI Games')}.</strong> A small non-exclusive directory for free browser games built with AI tools.</li>
 <li><strong>${ext('https://slowden.com/submit/', 'SlowDen')}.</strong> Run by one developer. You send a link, the page goes live right away and is checked afterwards.</li>
 <li><strong>${ext('https://browsergames.top/submit/', 'browsergames.top')}.</strong> Only for multiplayer worlds that keep running while you are logged out.</li>
 <li><strong>${ext('https://gogashare.com/en/', 'Gogashare')}.</strong> For games that are not finished yet: makers play each other's builds and leave feedback.</li>
