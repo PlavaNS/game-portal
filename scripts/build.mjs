@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { emitArticles } from './emit-articles.mjs';
 import { coverCheckBody } from './cover-check-page.mjs';
+import { siteCounts } from './site-counts.mjs';
 
 const ROOT = path.resolve('.');
 const DIST = path.join(ROOT, 'dist');
@@ -344,18 +345,14 @@ if (cfg.gamepixSid && gpx.length) {
 // our own counts from the site's anonymous counter (Supabase site_events, last 28 days); the build runs in CI where this is reachable
 const SITE_COUNTS = { cat: {}, play: {} };
 try {
-  const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-  const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/site_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 28 }), signal: AbortSignal.timeout(15000) });
-  if (r.ok) for (const x of await r.json()) if (SITE_COUNTS[x.kind]) SITE_COUNTS[x.kind][x.slug] = Number(x.n) || 0;
+  for (const x of await siteCounts(28)) if (SITE_COUNTS[x.kind]) SITE_COUNTS[x.kind][x.slug] = Number(x.n) || 0;
   console.log(`site counts: ${Object.keys(SITE_COUNTS.cat).length} categories, ${Object.keys(SITE_COUNTS.play).length} games played`);
 } catch (e) { console.log('site counts unavailable:', e.message); }
 // A second, 90-day window used only to decide what stays in the catalogue: the 28-day counts above
 // drive "hot" and ordering, but a game somebody played five weeks ago should not be cut for being quiet since.
 const PLAY_90 = {};
 try {
-  const K = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-  const r = await fetch('https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/site_counts', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 90 }), signal: AbortSignal.timeout(15000) });
-  if (r.ok) for (const x of await r.json()) if (x.kind === 'play') PLAY_90[x.slug] = Number(x.n) || 0;
+  for (const x of await siteCounts(90)) if (x.kind === 'play') PLAY_90[x.slug] = Number(x.n) || 0;
   console.log(`play counts (90 days): ${Object.keys(PLAY_90).length} games`);
 } catch (e) { console.log('90-day play counts unavailable:', e.message); }
 // how many games developers have sent us (Supabase rpc submission_counts); shown rounded down, e.g. "1,350+"
@@ -730,7 +727,7 @@ ${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div cla
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
+  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   <p class="foot-topics">${topics.filter(t => LANG === 'en' || (CATTR[LANG] || {})['topic:' + t.slug]).slice(0, 14).map(t => `<a href="${tHref(t.slug)}">${esc((catTr('topic:' + t.slug) || {}).h1 || t.h1)}</a>`).join(' · ')}</p>
@@ -1633,7 +1630,24 @@ ${studio ? `<p class="il-by">by ${studio}</p>` : ''}
 ${adSlot('lead')}${afterNth(indieRows, '</article>', 12, adSlot('lead'))}`;
   textPage('indie-games', 'Indie Browser Games', indieHtml, `A complete list of indie browser games on ${cfg.name} — submitted by independent developers, free to play, sorted by release date.`, [], 0.6,
     { eyebrow: 'Indie spotlight', lead: `Every browser game submitted by an independent developer and accepted onto <strong>${esc(cfg.name)}</strong>. We check every submission, and a real person plays every game we publish.`,
-      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
+      cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game &mdash; it&rsquo;s free</a><a class="ghost-cta" href="${ur('/top-100/')}">Top 100</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
+}
+
+// /top-100/ — indie games ranked by our rating and the players' (scripts/rank-top100.mjs, every Monday)
+if (LANG === 'en') {
+  const top = readJSON(path.join(ROOT, 'data/top100.json'), null);
+  const bySlug = new Map(COMMUNITY_RAW.map(g => [g.slug, g]));
+  const move = (r, i) => !r.prev ? '<span class="t1-move new">NEW</span>' : r.prev > i + 1 ? `<span class="t1-move up" title="Up ${r.prev - i - 1}">&#9650; ${r.prev - i - 1}</span>` : r.prev < i + 1 ? `<span class="t1-move down" title="Down ${i + 1 - r.prev}">&#9660; ${i + 1 - r.prev}</span>` : '<span class="t1-move" title="No change">&ndash;</span>';
+  // a game taken off the site since Monday drops out and the ones below close the gap
+  const rows = top.rows.filter(r => bySlug.has(r.slug)).map((r, i) => {
+    const g = bySlug.get(r.slug);
+    const href = u(`/games/${g.slug}/`);
+    return `<li class="t1-row"><b class="t1-rank">${i + 1}</b>${move(r, i)}<a class="t1-art" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(small(g.cover || g.thumb))}" alt="" width="112" height="84" loading="lazy" decoding="async"></a><div class="t1-name"><a href="${href}">${esc(g.title)}</a>${g.studio ? `<span>by <a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a></span>` : ''}</div><div class="t1-score"><span>Our score <b>${r.our.toFixed(1)}</b></span><span>Players <b>${r.players.toFixed(1)}</b></span></div></li>`;
+  }).join('');
+  const day = new Date(top.week + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  textPage('top-100', 'Top 100 Indie Web Games', `<p class="t1-week">Week of ${day}. The list is ranked again every Monday; arrows show the change from the week before.</p><ol class="t1-list">${rows}</ol><h2>How the ranking works</h2><p>Half of a game's place is our score, given after playing it: gameplay, controls and visuals. The other half is the players: how often the game was started on our site in the last 28 days, with the last 7 days counted extra, and their thumbs up and down. Games we have not scored yet, and games that ran in the paid Sponsored row in that period, are left out. A place on the list cannot be bought.</p>`,
+    'The 100 best indie browser games right now, ranked every week by our own score and by what players play and like. Free, no download.', [], 0.8,
+    { eyebrow: 'Updated every Monday', lead: 'Browser games by independent developers, ranked by us and by the players. Free to play, no download.', cta: `<a class="btn" href="${ur('/submit-game/')}">Submit your game</a><a class="ghost-cta" href="${ur('/indie-games/')}">All indie games</a>` });
 }
 
 // /studio/<name>/ — one page per developer whose games we host: their games, our notes from playing,

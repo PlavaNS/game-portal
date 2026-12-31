@@ -2209,3 +2209,19 @@ html:lang(zh) .home main a.banner::after,html:lang(zh) body.home main a.banner::
 /* Marko 31.12.2026: the see-through second button read as grey on the blue hero */
 .dev-hero .hero-cta a.ghost-cta,.text .hero-cta a.ghost-cta,:root[data-theme=light] .dev-hero .hero-cta a.ghost-cta,:root[data-theme=light] .text .hero-cta a.ghost-cta{background:#fff!important;border-color:#fff!important;color:#0b4f8f!important}
 .dev-hero .hero-cta a.ghost-cta:hover,.text .hero-cta a.ghost-cta:hover{background:#dbeeff!important;border-color:#dbeeff!important}
+
+/* /top-100/ */
+.t1-week{color:var(--muted)}
+.text ol.t1-list{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:8px}
+.t1-row{display:grid;grid-template-columns:44px 56px 112px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;margin:0}
+.t1-rank{font-size:22px;text-align:center}
+.t1-move{font-size:12px;font-weight:800;color:var(--muted);text-align:center;white-space:nowrap}
+.t1-move.up{color:#22b35e}.t1-move.down{color:#e5484d}.t1-move.new{color:var(--accent,#1a98ff)}
+.t1-art img{display:block;width:112px;height:84px;object-fit:cover;border-radius:8px}
+.t1-name a{color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.t1-name>a{display:block;font-weight:800;font-size:17px}
+.t1-name span{display:block;color:var(--muted);font-size:13px}
+.text .t1-name span a{color:var(--muted)}
+.t1-score{display:flex;gap:16px;font-size:13px;color:var(--muted);white-space:nowrap}
+.t1-score b{color:var(--text);font-size:16px;margin-left:4px}
+@media(max-width:680px){.t1-row{grid-template-columns:30px 42px 72px minmax(0,1fr);gap:8px;padding:8px}.t1-rank{font-size:17px}.t1-art img{width:72px;height:54px}.t1-name>a{font-size:14px}.t1-score{grid-column:4;gap:10px;font-size:12px}.t1-score b{font-size:13px}}
