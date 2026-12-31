@@ -1386,7 +1386,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
 <div class="dev-end"><p>Want more? ${roundedCount.toLocaleString('en-US')}+ free browser games from around the web.</p><a class="btn" href="${u('/all/')}">Browse all games</a></div>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`, [], 0.5, { eyebrow: `Made by ${cfg.studio}`, lead: `Every game on this page is ours, built by our own team in Novi Sad, Serbia. Free to play, with no download and no sign-up.`, cta: `<a class="btn" href="${u('/all/')}">All games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
 
 // /custom-games/: custom browser games made to order, for businesses and as personal gifts (Marko 26.12.2026).
-// No prices on the page until Marko sets them; enquiries go by email to contact@.
+// One public price: branded mini games from $299 (Marko 31.12.2026); everything else is quoted. Enquiries go by email to contact@.
 {
   const mail = (subject, body) => `mailto:${esc(cfg.contactEmail)}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(body)}`;
   const bizMail = mail('Custom game for our brand', 'Hi,\n\nCompany / brand:\nWhat the game is for (campaign, event, giveaway, website...):\nWho will play it:\nWhen it should go live:\nAnything you already have in mind:\n\nThanks,\n');
@@ -1404,7 +1404,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
     ['Can the game run on our own website?', 'Yes. We can host it for you on its own link, or give you a version to embed on your site or landing page.'],
     ['Will the game show up on I Love Web Games?', 'Only if you want it to. A brand game or a gift stays on its own private link unless you ask us to publish it here.'],
     ['How long does it take?', 'Most games are ready in 2–3 weeks. You get the exact date before we start, and you see the game at each step on the way.'],
-    ['How much does it cost?', 'Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
+    ['How much does it cost?', 'Branded mini games for businesses start at $299. Every game is different, so we send a fixed quote once we know what you need. Write to us and tell us about your idea.'],
     ['Which languages?', 'English and Serbian, or any language you send us the texts in.'],
     ['Can we track how the campaign does?', 'Yes. A campaign game can get its own links with UTM tags for each ad, post or QR code, so you see the visits in your own Google Analytics. Gift games are kept out of search engines with noindex and open only from their private link.'],
     ['Who owns the game, and how long does it stay online?', 'Ownership, how long we host the game and whether you also get the source files to host it yourself are agreed for each project before we start, and written into the quote.'],
@@ -1463,7 +1463,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}
   textPage('custom-games', 'Custom Games for Brands and People', `<div class="sg-proof"><div><b>10</b><span>years experience</span></div><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>in-house games</span></a><div><b>No app</b><span>plays in any browser</span></div><div><b>100%</b><span>your brand &amp; story</span></div></div>
 <p class="cg-ready">Ready in 2–3 weeks</p>
 <h2 id="brands">For businesses</h2>
-<p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal.</p>
+<p>A short game people actually want to play keeps them with your brand for minutes, not seconds. We build it around your product, your colours and your goal. <strong>Branded mini games start at $299.</strong></p>
 <div class="dev-hub">
 <div class="dev-tile" data-ico="\u{1F4E3}"><b>Campaign games</b><span>A branded game for a product launch, a season or a campaign, with your logo, products and message built into the gameplay.</span></div>
 <div class="dev-tile" data-ico="\u{1F3C6}"><b>Prize games and giveaways</b><span>A score to beat, a leaderboard or a reward screen at the end, made for a contest on your website or social media.</span></div>
@@ -1926,7 +1926,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
 <p class="sg-msg" id="sg-msg" role="status" aria-live="polite"></p>
 </form>
-<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We check every submission, usually within two days, and a real person plays every game we publish. If we publish it, you get one email that already contains the link to the live game page. If you do not get an email saying your game is live, it was most likely not selected for one of the reasons listed further down under "What kind of games get rejected?".</p><p>Want players to see it first? <a href="${ur('/featured/')}">Put it in a Sponsored place</a>, or <a href="${ur('/game-review/')}">get a review from our team</a> before you launch it elsewhere.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
+<div class="sg-done" id="sg-done" hidden><h2>Thanks &mdash; got it!</h2><p>Your game is in our review queue. We check every submission, usually within two days, and a real person plays every game we publish. If we publish it, you get one email that already contains the link to the live game page. If you do not get an email saying your game is live, it was most likely not selected for one of the reasons listed further down under "What kind of games get rejected?".</p><p>Once your game is live, you can put it at the top of our homepage for ${FEATURED.days || 7} days.</p><p><a class="btn big" href="${ur('/featured/#ft-buy')}">Promote it: ${esc(FEATURED_PRICE_NOW)} / ${FEATURED.days || 7} days</a></p><p>Or <a href="${ur('/game-review/')}">get a review from our team</a> before you launch it elsewhere.</p><p id="sg-track-p" hidden><strong>Track your submission:</strong> <a id="sg-track-a" href="#"></a><br><small>Bookmark this link. It shows whether the game is in review, published or not selected.</small></p></div>
 <script>
 (function(){
   var f = document.getElementById('sg'); if (!f) return;
