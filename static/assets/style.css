@@ -2228,16 +2228,6 @@ html:lang(zh) .home main a.banner::after,html:lang(zh) body.home main a.banner::
 .drawer-nav a.tn-hot,.drawer-nav a.tn-hot:hover{color:#1b73d8}
 html:not([data-theme=light]) .drawer-nav a.tn-hot{color:#5ab8ff}
 
-/* category tiles in the site blue, two in a row on phones (Marko 31.12.2026) */
-html body .cat-grid .cat-tile{background:linear-gradient(120deg,#0b4f8f,#1b73d8)!important;border:0}
-html body .cat-grid .cat-tile:hover{box-shadow:0 12px 30px rgba(27,115,216,.45)}
-html body .cat-grid .ct-text,html body .cat-grid .ct-text b,html body .cat-grid .ct-text small{color:#fff!important}
-@media (max-width:560px){html body .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-html body .cat-grid .cat-tile{min-height:112px;flex-direction:column;justify-content:flex-end;align-items:stretch}
-html body .cat-grid .ct-art{right:6px;top:6px;transform:none;width:48px}
-html body .cat-grid .ct-text{padding:56px 10px 10px;text-align:left}
-html body .cat-grid .ct-text b{font-size:13px;letter-spacing:.02em}}
-
 /* icons in our own line style, feature cards, big rank numbers (Marko 31.12.2026) */
 html body .dev-tile,html body .about-site .as-c{position:relative;background:linear-gradient(150deg,#141c3d,#1c1430);border:1px solid #2a3358;border-radius:18px;padding:22px 20px 84px}
 html[data-theme=light] body .dev-tile,html[data-theme=light] body .about-site .as-c{background:linear-gradient(150deg,#ffffff,#e6f1fd);border-color:#d3e4f7}
@@ -2248,3 +2238,17 @@ html body .ranked .bk{position:relative;--rank-ar:2/3}
 html body .ranked a>.bignum{font-style:normal}
 html body .about-site .as-c a{color:var(--text);border-bottom-color:#5ab8ff}
 html[data-theme=light] body .about-site .as-c a{color:#1b73d8}
+
+/* small category tiles in the theme colours; one icon blue; rank 1 stays first on phones (Marko 31.12.2026) */
+html body .cat-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+html body .cat-grid .cat-tile{flex-direction:column;justify-content:center;align-items:center;min-height:104px;padding:12px 6px;background:#121821!important;border:1px solid #263041;border-radius:18px}
+html[data-theme=light] body .cat-grid .cat-tile{background:#fff!important;border-color:#dbe6f3}
+html body .cat-grid .cat-tile:hover{border-color:#1b8ef2;box-shadow:0 8px 20px rgba(27,142,242,.22)}
+html body .cat-grid .ct-art{position:static;transform:none;width:38px;height:38px;margin:0 0 8px}
+html body .cat-grid .ct-text{width:auto;padding:0;background:none;text-align:center}
+html body .cat-grid .ct-text b{font-size:12px;letter-spacing:.01em;color:#f2f5fa!important;text-shadow:none}
+html body .cat-grid .ct-text small{font-size:11px;color:#8b97a8!important;opacity:1}
+html[data-theme=light] body .cat-grid .ct-text b{color:#16212e!important}
+html[data-theme=light] body .cat-grid .ct-text small{color:#667488!important}
+@media (max-width:560px){html body .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!important}
