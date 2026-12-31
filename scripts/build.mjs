@@ -684,7 +684,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/all/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -698,19 +698,18 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <form class="drawer-search" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off"></form>
   <nav class="drawer-nav">
     <a href="${u('/')}">${esc(tr('Home'))}</a>
-    <a href="${u('/new/')}">${esc(tr('New games'))}</a>
+    <a href="${u('/new/')}">${esc(tr('New'))}</a>
     <a href="${ur('/top-100/')}">Top 100</a>
-    <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a>
+    <a href="${ur('/indie-games/')}">Indie Spotlight</a>
     <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
-    <a href="${ur('/custom-games/')}">Custom games</a>
-    <a href="${u('/all/')}">${esc(tr('All games'))}</a>
+    <a href="${u('/categories/')}">${esc(tr('Categories'))}</a>
     <a href="${ur('/tags/')}">${esc(tr('All tags'))}</a>
-    <hr>
-    ${activeCats.map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}<small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}</small></a>`).join('\n    ')}
+    <a href="${u('/all/')}">${esc(tr('All games'))}</a>
+    <a class="tn-hot" href="${ur('/featured/')}">Promote</a>
     <hr>
     <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
     <a href="${ur('/game-check/')}">Free game check</a>
-    <a href="${ur('/featured/')}">Promote</a>
+    <a href="${ur('/custom-games/')}">Custom games</a>
     <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))}</a>
     <a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>
     <a href="${ur('/faq/')}">FAQ</a>
@@ -722,7 +721,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <main id="main">
 ${body}
 ${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
-${bodyClass.includes('home') ? '' : `<section class="row cat-grid-wrap"><div class="row-h"><h2>${esc(tr('Browse by category'))}</h2><a href="${u('/all/')}">${esc(tr('All games'))} ›</a></div><div class="cat-grid">${activeCats.map(c => catTile(c)).join('')}</div></section>`}
+${bodyClass.includes('home') || bodyClass.includes('cats-page') ? '' : `<section class="row cat-grid-wrap"><div class="row-h"><h2>${esc(tr('Browse by category'))}</h2><a href="${u('/all/')}">${esc(tr('All games'))} ›</a></div><div class="cat-grid">${activeCats.map(c => catTile(c)).join('')}</div></section>`}
 </main>
 </div>
 <footer class="foot">
@@ -965,7 +964,7 @@ function emitContent() {
     const bnTop = banner('bn-pop', ur('/top-100/'), 'Top 100', tr('Indie games ranked by us and by the players'), []);
     const top100 = readJSON(path.join(ROOT, 'data/top100.json'), null).rows.map(r => all.find(g => g.slug === r.slug)).filter(g => g && gameOK(g)).slice(0, 10);
     const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
-    const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
+    const bnCats = banner('bn-cats', u('/categories/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
     const duoArt = (slug, name) => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="${esc(name)}" width="200" height="200" loading="lazy" decoding="async">`;
     const duo = (cls, title, a, b) => `<div class="duo ${cls}"><div class="duo-h"><b>${esc(title)}</b></div><div class="duo-opts"><a href="${a[1]}">${duoArt(a[2], a[0])}<span>${esc(a[0])}</span><em>${esc(tr('Explore'))}</em></a><a href="${b[1]}">${duoArt(b[2], b[0])}<span>${esc(b[0])}</span><em>${esc(tr('Explore'))}</em></a></div></div>`;
     const newsItems = [...all.filter(g => g.community), ...newestOnSite(12)]
@@ -1129,6 +1128,15 @@ function emitContent() {
   for (const p of ['popular', ...[2, 3, 4, 5, 6, 7].map(n => `popular/${n}`)]) write(`${p}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Top 100 | ${esc(cfg.name)}</title><link rel="canonical" href="${abs('/top-100/')}"><meta http-equiv="refresh" content="0;url=${ur('/top-100/')}"></head><body><a href="${ur('/top-100/')}">Top 100 indie web games</a></body></html>`);
   listPages('/new/', newestOnSite(192), { altPath: '/new/', altLangs: uiLangs(), title: `${tr('New Free Online Games')} | ${cfg.name}`, h1: tr('New games'), intro: tr('Fresh games added to the collection. Check back daily.'), introLink: `<p class="new-indie-link">${esc(tr('Only games from independent developers'))} → <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a></p>`, desc: tr('Brand new free online games, added every day. Play instantly on PC and mobile.') });
   listPages('/all/', [...all].sort((a, b) => a.title.localeCompare(b.title)), { altPath: '/all/', altLangs: uiLangs(), title: `${tr('All Games A–Z')} | ${cfg.name}`, h1: tr('All games A–Z'), intro: `${tr('Every game on')} ${cfg.name}, ${tr('sorted alphabetically.')}`, desc: `${tr('Browse all')} ${all.length} ${tr('free online games on')} ${cfg.name} ${tr('from A to Z.')}` });
+  write('categories/index.html', layout({
+    title: `${tr('Browse by category')} | ${cfg.name}`, desc: `${tr('Browse by category')}: ${activeCats.filter(c => catOK(c.slug)).slice(0, 8).map(c => (catTr(c.slug) || {}).name || c.name).join(', ')}. ${tr('Play Free Online')}.`,
+    canonical: abs('/categories/'), bodyClass: 'cats-page', altPath: '/categories/', altLangs: uiLangs(),
+    body: `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(tr('Categories'))}</span></nav>
+  <header class="page-h"><h1>${esc(tr('Categories'))}</h1></header>
+  <section class="row cat-grid-wrap"><div class="cat-grid">${activeCats.filter(c => catOK(c.slug)).map(c => catTile(c)).join('')}</div></section>`,
+    jsonld: [crumbs([[tr('Home'), abs('/')], [tr('Categories'), abs('/categories/')]])],
+  }));
+  addUrl('/categories/', 0.7);
 
   // TOPIC PAGES
   const slugSet = new Set(all.map(g => g.slug));

@@ -2225,3 +2225,7 @@ html:lang(zh) .home main a.banner::after,html:lang(zh) body.home main a.banner::
 .t1-score{display:flex;gap:16px;font-size:13px;color:var(--muted);white-space:nowrap}
 .t1-score b{color:var(--text);font-size:16px;margin-left:4px}
 @media(max-width:680px){.t1-row{grid-template-columns:30px 42px 72px minmax(0,1fr);gap:8px;padding:8px}.t1-rank{font-size:17px}.t1-art img{width:72px;height:54px}.t1-name>a{font-size:14px}.t1-score{grid-column:4;gap:10px;font-size:12px}.t1-score b{font-size:13px}}
+
+/* phone menu: Promote stays blue */
+.drawer-nav a.tn-hot,.drawer-nav a.tn-hot:hover{color:#1b73d8}
+html:not([data-theme=light]) .drawer-nav a.tn-hot{color:#5ab8ff}
