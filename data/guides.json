@@ -130398,22 +130398,22 @@
     ]
   },
   "paws-up": {
-    "intro": "Paws Up is an arcade jumping game where you guide a cat across moving platforms that slide in from different sides. Timing each jump is the key to climbing higher and beating your best score.",
+    "intro": "Paws Up! is a cats-versus-dogs heist in a toy town at night. Cats grab glowing loot and carry it to green dens, dogs follow paw prints and pounce, and each night is a 90-second tug of war for up to 50 players.",
     "tips": [
-      "Watch how a platform moves for a moment before you jump, so you can predict where it will be when the cat lands.",
-      "Aim to land near the center of each platform, since landing perfectly is what earns bonuses.",
-      "Use a single, steady input for each jump instead of tapping rapidly, which tends to send the cat past its target.",
-      "Keep an eye on platforms coming from other sides of the screen so you are not caught off guard by a change in direction.",
-      "Because the challenge is endless, take short breaks when your timing starts to slip; a fresh start often helps you focus on rhythm."
+      "As a new alley kitten your first goal is shown at the bottom left (Grab 3 things); carry a few items home early instead of piling up a huge stack you can lose in one pounce.",
+      "The more loot on your back, the slower you run, so cash in at the nearest green den when a dog is on your trail.",
+      "Throw loot with Space or the big button when a dog gets close: dogs always stop to fetch it, which buys you time to escape.",
+      "As a dog, follow the glowing paw prints and aim your pounce where the cat is going, because you leap straight ahead.",
+      "Watch the bar at the top: it shows whether the cats or the dogs are ahead, and you can pick Wherever I Am Needed to join the side that is losing."
     ],
     "faq": [
       [
-        "What is the goal of Paws Up?",
-        "The goal is to help the cat jump higher from platform to platform while beating your high score. The challenge has no end, so you keep going as long as you can land your jumps."
+        "How do I play Paws Up! on a phone?",
+        "Drag anywhere to move and tap the big button to throw loot or pounce."
       ],
       [
-        "How do I make the cat jump?",
-        "Press Space, click the left mouse button, or tap the screen. Each press makes the cat jump."
+        "Do I have to wait for other players?",
+        "No. Bots fill every empty place in the town, so a night starts straight away."
       ]
     ]
   },
@@ -251237,6 +251237,86 @@
       [
         "What does the end-of-flight result show?",
         "Each flight ends with a distance readout and a replay, so you can compare attempts and see how close your approach was to the gates."
+      ]
+    ]
+  },
+  "critter-park": {
+    "intro": "Critter Park is a hands-on pixel amusement park: you sell the tickets, seat the critters on each ride and pull the levers yourself, then cook the snacks by hand.",
+    "tips": [
+      "Watch the seat counter on a ride (it shows 2/6, 4/6 and so on) and pull the start lever only when it is close to full, because a ride that runs half empty earns half the coins.",
+      "Pull the unload lever as soon as a ride stops so the next group can board; a ride standing still with finished guests on it is the most common way to lose time.",
+      "Snack stands are mini-games, not timers: dragging the sausage into the bun and tracing the mustard line cleanly is what makes a guest pay full price.",
+      "Read the closing-time summary of coins in and out before you buy anything, then spend the profit on the ride or stand that earned the most that day.",
+      "Stars unlock more ground; the sign near the entrance tells you how far the park expands at 3 stars, so aim missions at the next star first."
+    ],
+    "faq": [
+      [
+        "Can I play Critter Park on a phone?",
+        "Yes. Everything is tap and drag, so it works with touch as well as with a mouse."
+      ],
+      [
+        "How do I start a ride?",
+        "Click the ride, wait until enough guests have boarded, then pull its start lever; pull the unload lever when it stops."
+      ]
+    ]
+  },
+  "doom-hill": {
+    "intro": "DOOM HILL is a 3D lane runner where you run up a road while buses, taxis, pianos, sofas and bowling balls come down it. Go for distance alone, take the Daily Hill, or race up to eight friends in Party mode.",
+    "tips": [
+      "Switch lanes early: objects show up far ahead on the road, and a late dodge into the next lane often puts you straight in front of a taxi.",
+      "Keep an eye on the Nerve bar under the distance sign; near misses flash CLOSE! and the stretch names like Moving Day warn you that a new kind of junk is about to fall.",
+      "Coins sit in short lines on one lane, so grab a line only when the lane next to it is clear for your escape.",
+      "The Daily Hill is the same road for every player that day, which makes it the fairest place to compare distances with friends.",
+      "In Party mode you share one road with up to eight runners, so watch where the others dodge: a crowded lane leaves you no room to switch."
+    ],
+    "faq": [
+      [
+        "What are the controls in DOOM HILL?",
+        "Left and right arrows or A and D switch lanes on a computer; phones get big arrow buttons on screen."
+      ],
+      [
+        "Can I play DOOM HILL with friends?",
+        "Yes. Party puts up to 8 players on the same road, and the Daily Hill gives everyone the same course for the day."
+      ]
+    ]
+  },
+  "castaway-breakwater-island": {
+    "intro": "Castaway: Breakwater Island is a first-person survival and crafting game. You create a survivor, wake up on a beach on Day 1 with empty hands and keep health, water, food and energy up while you gather, craft and build.",
+    "tips": [
+      "Your very first job is the one shown at the top left: gather a beach stone with F. Without it, trees only tell you that the bark needs a stone or an axe.",
+      "Coconuts lie around the palm trees near the start; pick them up early, because the food and water bars drop while you work.",
+      "Open the inventory with E as soon as you have stone and wood: crafting your first tools is what turns gathering from slow to fast.",
+      "Use the build menu (B) to place a shelter close to the beach where you started, then rotate pieces with R and change the rotation axis with Z.",
+      "If you want company, Shared Islands lets friends build in the same world, and local co-op is a tick box on the survivor screen."
+    ],
+    "faq": [
+      [
+        "Does Castaway work on mobile?",
+        "Yes. Phones get on-screen touch controls; on a computer you use WASD, the mouse and keys like F, E and B."
+      ],
+      [
+        "How do I get tree bark?",
+        "Gather a beach stone first; with a stone or an axe in hand you can strip bark from the palm trees."
+      ]
+    ]
+  },
+  "velocity-96": {
+    "intro": "Velocity ’96 is a retro 3D arcade racer. Every race puts you 20th of 20 cars and gives you three laps to reach the front, over six circuits from Buenos Aires to Rio de Janeiro.",
+    "tips": [
+      "Start on Rookie if the handling feels loose: it gives extra grip and more checkpoint time, while Arcade is classic racing against 19 rivals and Expert has faster rivals and less time.",
+      "Save nitro (Shift or Ctrl) for the long straights, like the start-finish straight in Buenos Aires, where it gains you the most places.",
+      "Sit behind a rival for a moment before you pass; the slipstream pulls you close enough to overtake without spending nitro.",
+      "Drift with Space through the tight bends instead of braking hard, so you keep speed for the next straight.",
+      "Try the Short Championship (three random tracks) before the Full Championship with all six, so you learn the circuits one cup at a time."
+    ],
+    "faq": [
+      [
+        "What are the controls in Velocity ’96?",
+        "Arrow keys or WASD to drive, Shift or Ctrl for nitro and Space to drift. Phones get touch controls."
+      ],
+      [
+        "Which tracks are in Velocity ’96?",
+        "Buenos Aires, Tokyo, Nevada, Monaco, the Swiss Alps and Rio de Janeiro."
       ]
     ]
   }
