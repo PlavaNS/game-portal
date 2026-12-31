@@ -795,7 +795,7 @@ const big = u => {
   }
   return s.replace(/([?&])(width|w)=\d+/, '$1$2=1000');
 };
-const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${voteCount(g) >= 5 ? `<b class="rate-pill"><em>★</em> ${votePct(g)}%</b>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isTopRated(g) ? '<i class="badge toprated">★ TOP RATED</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -810,7 +810,7 @@ const catRow = c => {
 };
 const catTile = c => {
   const name = (catTr(c.slug) || {}).name || c.name, h = CAT_HUE[c.slug] ?? 260;
-  return `<a class="cat-tile" href="${cHref(c.slug)}" style="--h:${h}"><img class="ct-art" src="${B}/assets/cat/${c.slug}.svg" alt="" width="200" height="200" loading="lazy" decoding="async"><span class="ct-text"><b>${esc(name)}</b><small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)} ${esc(tr('games'))}</small></span></a>`;
+  return `<a class="cat-tile" href="${cHref(c.slug)}" style="--h:${h}"><img class="ct-art" src="${B}/assets/cat/${c.slug}.svg" alt="${esc(name)}" width="200" height="200" loading="lazy" decoding="async"><span class="ct-text"><b>${esc(name)}</b><small>${byCat[c.slug].length.toLocaleString(LANG === 'en' ? 'en-US' : LANG)} ${esc(tr('games'))}</small></span></a>`;
 };
 const crumbs = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
@@ -955,8 +955,8 @@ function emitContent() {
     const bnPop = banner('bn-pop', ur('/popular/'), 'Top 10', tr('Played the most on our site'), mostPlayed(4));
     const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
     const bnCats = banner('bn-cats', u('/all/'), tr('Browse by category'), `${activeCats.length} ${tr('categories')} · ${roundedCount.toLocaleString(LANG === 'en' ? 'en-US' : LANG)}+ ${tr('games')}`, activeCats.slice(0, 4).map(c => byCat[c.slug][0]).filter(Boolean), 'categories');
-    const duoArt = slug => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="" width="200" height="200" loading="lazy" decoding="async">`;
-    const duo = (cls, title, a, b) => `<div class="duo ${cls}"><div class="duo-h"><b>${esc(title)}</b></div><div class="duo-opts"><a href="${a[1]}">${duoArt(a[2])}<span>${esc(a[0])}</span><em>${esc(tr('Explore'))}</em></a><a href="${b[1]}">${duoArt(b[2])}<span>${esc(b[0])}</span><em>${esc(tr('Explore'))}</em></a></div></div>`;
+    const duoArt = (slug, name) => `<img class="duo-art" src="${B}/assets/cat/${slug}.svg" alt="${esc(name)}" width="200" height="200" loading="lazy" decoding="async">`;
+    const duo = (cls, title, a, b) => `<div class="duo ${cls}"><div class="duo-h"><b>${esc(title)}</b></div><div class="duo-opts"><a href="${a[1]}">${duoArt(a[2], a[0])}<span>${esc(a[0])}</span><em>${esc(tr('Explore'))}</em></a><a href="${b[1]}">${duoArt(b[2], b[0])}<span>${esc(b[0])}</span><em>${esc(tr('Explore'))}</em></a></div></div>`;
     const newsItems = [...all.filter(g => g.community), ...newestOnSite(12)]
       .filter((g, i, a) => a.findIndex(x => x.slug === g.slug) === i)
       .sort((a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '')).slice(0, 5);
@@ -1002,7 +1002,7 @@ function emitContent() {
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${B}/popular/">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     // Banner for developers above News & Updates (Marko 29.12.2026): three indie games that pop up on hover
     const devArt = all.filter(g => g.community && gameOK(g) && g.thumb && !t10Spon.includes(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 3);
-    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
+    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
   ${bnNew}
@@ -2487,7 +2487,7 @@ textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: 23 De
   const SHOW = 40;
   const art = (x, i) => {
     const hide = i >= SHOW ? ' hidden data-more' : '';
-    if (x.k === 'site') { const n = x.n; return `<article class="news-item nw-site" data-k="site"${hide}><a class="news-thumb nw-ico" href="${esc(href(n.link))}"${ext(n.link)} aria-hidden="true" tabindex="-1"><img src="${ur('/favicon.svg')}" alt="" width="64" height="64" loading="lazy" decoding="async"></a>
+    if (x.k === 'site') { const n = x.n; return `<article class="news-item nw-site" data-k="site"${hide}><a class="news-thumb nw-ico" href="${esc(href(n.link))}"${ext(n.link)} aria-hidden="true" tabindex="-1"><img src="${ur('/favicon.svg')}" alt="${esc(cfg.name)}" width="64" height="64" loading="lazy" decoding="async"></a>
 <div class="news-text"><p class="news-h"><i class="news-tag nw-tag-site">SITE NEWS</i> <strong>${esc(n.title)}</strong></p><p class="news-date">${esc(dl(n.date))}</p><p class="news-desc nw-full">${esc(n.text)}</p></div>
 <a class="btn ghost news-cta" href="${esc(href(n.link))}"${ext(n.link)}>${esc(n.cta || 'Read more')}</a></article>`; }
     const g = x.g, sl = g.studio && STUDIO_SLUGS.get(String(g.studio).trim());
