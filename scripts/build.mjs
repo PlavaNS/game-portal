@@ -2720,13 +2720,11 @@ let SITEMAP_OFFERED = 0;
 {
   const urlXml = s => `<url><loc>${esc(s.loc)}</loc><lastmod>${s.lastmod || today}</lastmod>${s.image ? `<image:image><image:loc>${esc(s.image.img)}</image:loc></image:image>` : ''}</url>`;
   const langOf = loc => { const m = loc.slice(ABS.length).match(/^\/([a-z]{2})\//); return m && m[1] !== 'en' && LANGS.some(l => (l.code || l) === m[1]) ? m[1] : 'en'; };
-  // Search Console, 13.11.2026: 3.4k pages indexed against 37.3k "Discovered - currently not indexed",
-  // and the indexed count falling. We were offering Google ~44,000 translated game pages next to
-  // ~9,900 English ones, so the crawl budget went to translations instead of the pages that rank.
-  // The translated pages stay live and keep their hreflang links from the English page - only the
-  // sitemap invitation is rationed, and it widens again as the site earns more crawling.
-  // ramps by itself: 5,000 translated games per language on 26.11.2026, +1,500 every day after, until every translated game is offered (~5 days)
-  const TR_GAMES = Number(process.env.SITEMAP_TR_GAMES || (5000 + 1500 * Math.max(0, Math.floor((Date.now() - Date.UTC(2026, 10, 26)) / 864e5))));
+  // Search Console 31.12.2026: 3,140 pages indexed, 13,347 "Discovered - currently not indexed", 10 clicks in 28 days,
+  // none of them on a translated game page. Those pages (about 12,000) stay live with their hreflang links but are
+  // left out of the sitemap, so the crawl budget goes to the English games, guides and the translated main pages.
+  // SITEMAP_TR_GAMES=<n> offers n translated games per language again once the English pages are indexed.
+  const TR_GAMES = Number(process.env.SITEMAP_TR_GAMES || 0);
   const trGame = s => s.loc.slice(ABS.length).match(/^\/([a-z]{2})\/games\//);
   const keep = new Set(sitemap.filter(s => !trGame(s)));
   const byLang = {};
