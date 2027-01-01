@@ -681,7 +681,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a><a href="${ur('/jam/')}">Game jam</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${Object.keys(SHOP.items).length ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -701,7 +701,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
     <a href="${u('/categories/')}">${esc(tr('Categories'))}</a>
     <a href="${u('/all/')}">${esc(tr('All games'))}</a>
-    <a class="tn-hot" href="${ur('/featured/')}">Promote</a>
+    <a class="tn-hot" href="${ur('/featured/')}">Promote</a>${Object.keys(SHOP.items).length ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a>
     <hr>
     <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
     <a href="${ur('/jam/')}">Game jam</a>
@@ -722,7 +722,7 @@ ${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/jam/')}">Game jam</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
+  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/jam/')}">Game jam</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   <p class="foot-topics">${topics.filter(t => LANG === 'en' || (CATTR[LANG] || {})['topic:' + t.slug]).slice(0, 14).map(t => `<a href="${tHref(t.slug)}">${esc((catTr('topic:' + t.slug) || {}).h1 || t.h1)}</a>`).join(' · ')}</p>
@@ -800,7 +800,11 @@ const big = u => {
   }
   return s.replace(/([?&])(width|w)=\d+/, '$1$2=1000');
 };
-const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+// Games/books for sale (Marko 1.1.2027): price per slug in data/shop.json. The buyer pays our PayPal,
+// we email the download within 24 hours, the maker gets 80% of what is left after PayPal's fee.
+const SHOP = JSON.parse(fs.readFileSync('data/shop.json', 'utf8'));
+const buyLink = (slug, title) => `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=contact%40ilovewebgames.com&item_name=${encodeURIComponent(`${title} [${slug}]`)}&amount=${SHOP.items[slug].price.toFixed(2)}&currency_code=USD&no_shipping=1`;
+const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${SHOP.items[g.slug] ? `<i class="badge price">$${SHOP.items[g.slug].price.toFixed(2)}</i>` : g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -1017,7 +1021,9 @@ function emitContent() {
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${ur('/top-100/')}">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     // Banner for developers above News & Updates (Marko 29.12.2026): three indie games that pop up on hover
     const devArt = all.filter(g => g.community && gameOK(g) && g.thumb && !t10Spon.includes(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 3);
-    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a></p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
+    const forSale = all.filter(g => SHOP.items[g.slug]);
+    const shopRow = forSale.length ? `<section><h2><a href="${ur('/shop/')}">Games for sale</a></h2><div class="grid">${forSale.slice(0, 6).map(g => card(g)).join('')}</div></section>` : '';
+    const devBox = devArt.length === 3 ? `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2><p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p><p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a>${LANG === 'en' ? ` <a class="btn ghost" href="${B}/sell/">Sell your game</a>` : ''}</p></div><div class="tenbox-art" aria-hidden="true">${devArt.map(g => `<img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" loading="lazy" decoding="async">`).join('')}</div></section>` : '';
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
   ${bnNew}
@@ -1258,7 +1264,8 @@ function emitContent() {
           <p class="pc-chips"><span>${esc((catTr(main.slug) || {}).name || main.name)}</span><span>${esc(g.mobile ? tr('Phone and computer') : tr('Best on computer'))}</span><span>${esc(tr('Free'))}</span></p>
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
-          <p class="pc-desc">${esc(lead(gdesc, 220))}</p>
+          <p class="pc-desc">${esc(lead(gdesc, 220))}</p>${SHOP.items[g.slug] ? `
+          <p class="pc-buy"><a class="btn big" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; $${SHOP.items[g.slug].price.toFixed(2)}</a><small>PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
         </div>
       </div>
@@ -1375,9 +1382,9 @@ textPage('jam', `Game Jam: ${JAM.theme}`, `<h2>Theme: ${esc(JAM.theme)}</h2>
 <h2>Dates</h2>
 <ul><li>Entries: ${jamDay(JAM.from)} to ${jamDay(JAM.until)}</li><li>Winner announced by ${jamDay(JAM.winnerBy)}</li></ul>
 <h2>Prize</h2>
-<p>The winning game gets a slide in the large banner at the top of our homepage for 7 days, labelled Jam winner, and a post in our <a href="${ur('/news/')}">news</a>.</p>
+<p>The winning jam entry gets a slide in the large banner at the top of our homepage for 7 days, labelled Jam winner, and a post in our <a href="${ur('/news/')}">news</a>. The prize is for that game only, not for your other games.</p>
 <h2>Rules</h2>
-<ul><li>Entry is free.</li><li>The game is made for this jam, during the entry dates.</li><li>One entry per developer or team.</li><li>It runs in the browser: send a link or a ZIP through the <a href="${ur('/submit-game/')}">submit form</a>, opened from the button on this page.</li><li>The same standards as for every game on the site: we check it before it goes live, and not every game is accepted.</li><li>You keep all rights.</li><li>Our team plays every accepted entry and picks the winner.</li></ul>
+<ul><li>Entry is free.</li><li>The game is made for this jam, during the entry dates.</li><li>One entry per developer or team.</li><li>It runs in the browser: send a link or a ZIP through the <a href="${ur('/submit-game/')}">submit form</a>, opened from the button on this page. Only games sent that way count as entries.</li><li>The same standards as for every game on the site: we check it before it goes live, and not every game is accepted.</li><li>You keep all rights.</li><li>Our team plays every accepted entry and picks the winner.</li></ul>
 <div class="dev-end"><p>Questions? Write to <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>.</p>${jamCta}</div>`,
   'A free monthly browser game jam: make a one-button game in February 2027 and win a week at the top of our homepage.', [], 0.6,
   { eyebrow: 'Monthly game jam', lead: `One month, one theme: <strong>${esc(JAM.theme)}</strong>. Free to enter.`, cta: jamCta, seoTitle: `${JAM.theme} Game Jam, February 2027` });
@@ -1917,7 +1924,10 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
   const body = encodeURIComponent('Game title:\nGame URL (HTML5, playable in an iframe):\nStudio / developer name:\nYour website or store page:\nGenre:\nWorks on mobile? (yes/no):\nShort description (2-3 sentences):\nHow to play:\nThumbnail / cover image link (512x384 or larger):\n\nI confirm I made this game or have the rights to publish it: yes\n');
   const SB_URL = 'https://pxjlcbjwdalctlyeljql.supabase.co';
   const SB_KEY = 'sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k';
-  const form = `<form id="sg" class="sg-form" novalidate>
+  const JAM_FORM = readJSON(path.join(ROOT, 'data/jam.json'), null);
+  const form = `<p class="sg-jam" id="sg-jam" hidden><b>Game Jam entry: ${esc((JAM_FORM || {}).theme || '')}</b> This game is entered in the jam.</p>
+<script>(function(){var m=/[?&]jam=([0-9-]+)/.exec(location.search),d=new Date().toISOString().slice(0,10);if(m&&m[1]===${JSON.stringify((JAM_FORM || {}).from || '').replace(/</g, '')}.slice(0,7)&&d>=${JSON.stringify((JAM_FORM || {}).from || '')}&&d<=${JSON.stringify((JAM_FORM || {}).until || '')})document.getElementById('sg-jam').hidden=false;})();</script>
+<form id="sg" class="sg-form" novalidate>
 <div class="sg-row"><label for="sg-title">Game title <b>*</b></label><input id="sg-title" name="title" maxlength="120" autocomplete="off" required></div>
 <div class="sg-row"><label for="sg-url">Game URL</label><input id="sg-url" name="url" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>Direct link to the playable build, embeddable in an iframe. Keep your own ad and analytics tags in it.</small></div>
 <div class="sg-row"><label for="sg-zip">Or upload your build</label><input id="sg-zip" name="zip" type="file" accept=".zip"><small>No hosted link? A ZIP with index.html, 50 MB max. Only our team can see it, and nothing is published before we check it.</small></div>
@@ -1960,6 +1970,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 <div class="sg-row"><label for="sg-shots">Screenshots (optional)</label><input id="sg-shots" name="shots" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Up to 3 images from the game, JPG, PNG or WebP, 2 MB each. We use them on your game page and for the cover.</small></div>
 <div class="sg-row"><label for="sg-studioabout">About your studio (optional)</label><textarea id="sg-studioabout" name="studio_about" rows="3" maxlength="600" placeholder="Who you are, where you are based, what else you have made&hellip;"></textarea><small>A few lines for your studio page on our site.</small></div>
 <label class="sg-check"><input type="checkbox" id="sg-rights" name="rights" required> <span>I made this game or I have the rights to publish it, and it contains no adult content, gambling or hate. <b>*</b></span></label>
+<div class="sg-row"><label for="sg-price">Sell it here? Your price in US dollars (optional)</label><input id="sg-price" name="price" type="number" min="2" max="200" step="0.01" placeholder="4.99"><small>Leave empty to keep it free. You get 80% after PayPal's fee. <a href="${ur('/sell/')}" target="_blank">How selling works</a></small></div>
 <p class="sg-hp"><label>Leave this field empty <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
 <p><button class="btn big" type="submit" id="sg-send">Submit my game</button></p>
 <p class="sg-msg" id="sg-msg" role="status" aria-live="polite"></p>
@@ -2013,7 +2024,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
-              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((v('price') ? 'sell=' + v('price') + ' | ' : '') + (document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     var zip = f.elements['zip'].files[0];
     if (zip && !/\\.zip$/i.test(zip.name)) return say('The build must be a ZIP file.', false);
@@ -2065,7 +2076,8 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
 })();
 <\/script>`;
   const sgFaq = [
-    ['Does it cost anything to submit a game?', `No. Submitting is free, we do not charge a listing or review fee, and we do not take a share of your revenue.`],
+    ['Can I sell my game here?', `Yes. Set a price in US dollars and we add a Buy button to your game page. The buyer pays with PayPal or a card, we email the download, and you get 80% of what we receive after PayPal's fee. See the Sell your game page.`],
+    ['Does it cost anything to submit a game?', `No. Submitting is free, we do not charge a listing or review fee, and we do not take a share of what your game earns elsewhere. If you choose to sell it here, we keep 20% of those sales.`],
     ['Do I have to give you exclusivity?', `No. Your game can stay on your own site, on itch.io and on any other portal. Nothing you sign here stops you publishing it anywhere else.`],
     ['Do I get paid for the plays my game gets on your site?', `If your game is distributed through Playgama, GameMonetize or GamePix, yes: we take the network version, and the network pays you your developer share for every play here, the same way it does on any other portal. If you send us a direct link instead, we embed your own build from your own URL, so your own ad tags keep running and that revenue stays entirely yours.`],
     ['I am not on any network. Can you help me get on one?', `Yes, and it costs you nothing. Tick the box in the form and we will walk you through signing up and uploading your build. It usually takes an afternoon, and for most small games it is revenue that is simply not being collected today.`],
@@ -2208,7 +2220,8 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <p><a href="${ur('/indie-games/')}">See all indie games</a></p>
 <h2>What you get</h2>
 <div class="dev-hub sg-get">
-<div class="dev-tile" data-ico="\u{1F4B8}"><b>It costs nothing</b><span>No listing fee, no review fee, and we take no share of what your game earns.</span></div>
+<div class="dev-tile" data-ico="\u{1F4B8}"><b>It costs nothing</b><span>No listing fee and no review fee. We take no share of what your game earns elsewhere.</span></div>
+<div class="dev-tile" data-ico="\u{1F6D2}"><b>Sell it here, if you want</b><span>Set your price and get 80% of every sale after PayPal's fee. <a href="${ur('/sell/')}">How selling works</a></span></div>
 <div class="dev-tile" data-ico="\u{1F512}"><b>Your build stays yours, untouched</b><span>We never repackage a game, never re-host it and never strip anyone's ads. If you send us a direct link instead, it is embedded from your own URL and your own ad tags keep running exactly as they do on your site.</span></div>
 <div class="dev-tile" data-ico="\u{1F501}"><b>Non-exclusive, and reversible</b><span>Publish the same game anywhere else you like, and one email is enough to have it removed.</span></div>
 <div class="dev-tile" data-ico="\u{1F4B0}"><b>You get paid for the plays you get here</b><span>If your game is on Playgama, GameMonetize or GamePix, we take that version, and the network pays you your developer share for every play on our site &mdash; on top of whatever the game already earns you elsewhere. Not on a network yet? Tick the box in the form and we will walk you through it for free.</span></div>
@@ -2243,10 +2256,10 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <h2>Where else should you publish?</h2>
 <p>We are non-exclusive, so put your game everywhere it fits. Our <a href="${ur('/publish-html5-game/')}">guide to HTML5 game portals</a> compares revenue share, exclusivity and payouts on Poki, CrazyGames, Playgama, GamePix, GameMonetize, itch.io and more.</p>
 <div class="dev-end"><p>Already published here? Pin your game at the top of the homepage for a week, with a YouTube Short and 3 posts on X.</p><a class="btn" href="${ur('/featured/')}">Promote</a></div>`,
-    `Free place to publish your HTML5 or WebGL browser game: non-exclusive, no revenue cut, your ads untouched. We check it within about two days, and if it fits you get your own game page with a dofollow link back.`,
+    `Free place to publish your HTML5 or WebGL browser game: non-exclusive, your ads untouched, and you can sell it here. We check it within about two days, and if it fits you get your own game page with a dofollow link back.`,
     [sgLd], 0.9,
     { art: fanArt(), eyebrow: 'For game developers', seoTitle: 'Submit Your HTML5 Game Free: Reviewed in 2 Days',
-      lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free, non-exclusive, and you keep every cent it earns. We check every game that comes in, usually within two days, and a real person plays every game we publish.`,
+      lead: `Made a browser game? Put it in front of the players on <strong>${esc(cfg.name)}</strong> &mdash; free and non-exclusive, and you can sell it here too. We check every game that comes in, usually within two days, and a real person plays every game we publish.`,
       cta: `<a class="btn" href="#sg">Submit your game</a><a class="ghost-cta" href="${ur('/developers/')}">Everything for developers</a>` });
 }
 
@@ -2518,10 +2531,20 @@ textPage('terms', 'Terms of Use', `<p class="muted">Last updated: 27 December 20
 <h2>6. Limitation of liability</h2><p>To the extent permitted by law, we are not liable for any damages arising from your use of the Site.</p>
 <h2>7. Paid featured slots</h2><p>Developers whose game is already published on the Site can buy a featured slot: the game is shown for ${FEATURED.days || 7} days (30 with Month) in a row marked "Sponsored" on the homepage as well as a slide in the large banner at the top of the homepage (first with Top spot), we publish one short gameplay video about it (two with Month) on our YouTube channel, and we post about it on our X account (3 posts with Featured, 4 with Boost, 1 to 2 a week with Month). The Boost and Month packages also include promotion of that video and a search ad pointing to the game page, with a report of the real numbers. The Top spot package also shows the game as one of the slides of the large rotating banner at the top of the homepage, marked "Sponsored", for 7 days; up to 3 paid games at a time, on computers only if the game does not run on phones. No package buys publication or a review, and we do not promise any number of views, visits or plays. Payment is processed by PayPal, which sends the receipt. The slot starts within 24 hours of payment. If we cannot run the slot (for example the game is not published here, stops loading, or breaks our content rules), you get a full refund. You can also ask for a full refund within 14 days of purchase by writing to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>. Details: <a href="${ur('/featured/')}">Featured slots</a>.</p>
 ${FEATURED.article ? `<p>Businesses can also order a sponsored article in our Game guides section for ${esc(FEATURED.article.price)}. The article is labelled Sponsored, its one link to the buyer's site is marked as sponsored, we approve the text before it is published, and it stays up for good. Payment is due after publication.</p>` : ''}
+<h2>Games for sale</h2><p>Some games have a Buy button. We take the payment and deliver the download, and the developer gets the share set out on <a href="${ur('/sell/')}">Sell your game</a>.</p>
 <h2>8. Changes</h2><p>We may update these Terms at any time. Continued use of the Site means you accept the updated Terms.</p>`, `Terms of Use of ${cfg.name}.`);
 
+if (Object.keys(SHOP.items).length) textPage('shop', 'Games for sale', `<div class="grid">${all.filter(g => SHOP.items[g.slug]).map(g => card(g)).join('')}</div><p><a href="${ur('/sell/')}">Sell your game here</a></p>`, `Indie games you can buy on ${cfg.name}.`);
+
+textPage('sell', 'Sell your game', `<p class="lead">Put a price on your game. We sell it on the game page, you get 80%.</p>
+<h2>How it works</h2><ol><li>You send us the game name, your price in US dollars (from $2), the download link or keys, and the PayPal address for your money.</li><li>We add a Buy button to your game page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li></ol>
+<h2>Your money</h2><p>You get 80% of what we receive after PayPal's fee. We keep 20%. We pay you by PayPal once a month, when your balance is $10 or more. Refunds are taken out of that balance.</p>
+<h2>Your rights</h2><p>The game stays yours. This is not exclusive: sell it anywhere else too, and ask us to stop at any time. Sell only what you made or have the right to sell.</p>
+<h2>Buyers</h2><p>If the download does not arrive or does not work, write to us within 14 days for a full refund.</p>
+<p><a class="btn big" href="mailto:${esc(cfg.contactEmail)}?subject=Sell%20my%20game">Email us your game</a></p>`, `Sell your indie game on ${cfg.name}: you set the price and get 80%.`);
+
 textPage('refund-policy', 'Refund Policy', `<p class="muted">Last updated: 31 December 2026</p>
-<p>Everything on ${esc(cfg.name)} is free to play. We sell two things to game developers: a <a href="${ur('/featured/')}">featured slot</a> for a game that is already published here, and a <a href="${ur('/game-review/')}">game review</a> by our team. Payments are processed by PayPal.</p>
+<p>Everything on ${esc(cfg.name)} is free to play. Developers can also sell games here (see <a href="${ur('/sell/')}">Sell your game</a>; refunds for those are described there). We sell two things to game developers: a <a href="${ur('/featured/')}">featured slot</a> for a game that is already published here, and a <a href="${ur('/game-review/')}">game review</a> by our team. Payments are processed by PayPal.</p>
 <h2>Full refund, no questions asked</h2>
 <p><strong>Featured slot:</strong> you can ask for a full refund within 14 days of your purchase. <strong>Game review:</strong> you can ask for a full refund any time before we send you the report. <strong>Launch Help:</strong> a full refund any time before we send you the report; after that, if we do not publish your game here, we refund $29 for the Month promotion we cannot run.</p>
 <p>Write to <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a> with the email address you paid with, or simply reply to your PayPal receipt.</p>

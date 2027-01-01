@@ -21,3 +21,7 @@ Marko: every page load starts the Sponsored places at a random one, so each spon
 # Monthly game jam (1.1.2027)
 
 /jam/ is built from data/jam.json (first: One button, February 2027). Jam entries are the rows of game_submissions whose referrer contains `jam=`; review them like any submission. After the dates close, play every accepted entry, send Marko the pick, and after his yes set `winner` {slug, from, until (7 days)} and add a news item. I Love All Books has no jam.
+
+# Selling games and books (1.1.2027)
+
+Marko: both sites sell what developers and authors send, paid to our PayPal (contact@ilovewebgames.com). data/shop.json {"items": {slug: {"price": 4.99}}} adds the Buy button, the card price, /shop/ and the Shop menu link. The maker gets 80% after PayPal's fee, monthly from $10 (/sell/). List an item only after the maker sent price, download link or keys and PayPal address, and confirmed the rights. Keep download links and addresses out of the repo. After a payment, email the download within 24 hours. Payouts and refunds need Marko's yes. Submissions with a price have `sell=` in referrer. Before the first sale Marko checks VAT and bookkeeping with an accountant.

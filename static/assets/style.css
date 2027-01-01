@@ -2252,3 +2252,5 @@ html[data-theme=light] body .cat-grid .ct-text b{color:#16212e!important}
 html[data-theme=light] body .cat-grid .ct-text small{color:#667488!important}
 @media (max-width:560px){html body .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!important}
+.pc-buy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0}.pc-buy small{opacity:.8}.badge.price{background:#1a98ff;color:#fff}
+.sg-jam{border:2px solid var(--accent2);border-radius:12px;padding:12px 16px;margin:0 0 14px}.sg-jam b{display:block}
