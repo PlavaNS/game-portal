@@ -1056,7 +1056,7 @@ function emitContent() {
   <section class="trio trio-indie">${indieHead}${newestIndie}</section>
   ${adSlot('lead')}
   ${bnOwn}
-  <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length, 4)}">${ours.map((g, i) => feat('own', `${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
+  <section class="trio trio-ours" style="--own-cols:${Math.min(ours.length + (LANG === 'en' ? OWN_SALE.length : 0), 4)}">${[...(LANG === 'en' ? saleGames() : []), ...ours].map((g, i) => feat('own', `${esc(tr('Our game'))}`, g, LANG === 'en' ? (g.short || '') : (g.short || ''), `<a href="${ur('/our-games/')}">${esc(cfg.studio)}</a>`, i === 0)).join('')}</section>
   ${'' /* Our picks row (catalog game of day/week/month) removed from the homepage 19.12.2026, Marko: not needed next to Indie Spotlight */}
   ${bnIndie}
   ${bnIndie ? grid(indieHot) : ''}
@@ -1391,7 +1391,7 @@ LANG = 'en';
 const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null) => {
   // hero = { eyebrow, lead, cta } renders a coloured band carrying the h1 instead of a bare heading
   const head = hero && hero.lead
-    ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}${hero.art ? `<div class="hx-fan sq" aria-hidden="true">${hero.art.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}</header>`
+    ? `<header class="dev-hero">${hero.eyebrow ? `<span class="eyebrow">${esc(hero.eyebrow)}</span>` : ''}<h1>${esc(title)}</h1><p>${hero.lead}</p>${hero.cta ? `<div class="hero-cta">${hero.cta}</div>` : ''}${hero.art ? `<div class="hx-fan sq" aria-hidden="true">${hero.art.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}${hero.ours ? `<div class="hx-fan ours">${hero.ours.map(([href, src, alt]) => `<a href="${href}"><img src="${esc(src)}" alt="${esc(alt)}" width="400" height="300"></a>`).join('')}</div>` : ''}</header>`
     : `<h1>${esc(title)}</h1>`;
   write(`${slug}/index.html`, layout({ title: `${(hero && hero.seoTitle) || title} | ${cfg.name}`, desc, canonical: abs(`/${slug}/`), body: `<article class="text${hero && hero.lead ? ' wide' : ''}">${head}${html}</article>`, jsonld, altTags: (hero && hero.altTags) || '' }));
   addUrl(`/${slug}/`, prio);
@@ -1437,7 +1437,7 @@ textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length 
 </div>
 <h2>About our games</h2>
 <div class="faq-list">${ours.map(o => `<details class="faq-item"><summary>${esc(o.title)}</summary><p>${esc(o.description || o.short || '')}</p>${o.instructions ? `<p><strong>How to play:</strong> ${esc(o.instructions)}</p>` : ''}<p><a class="btn" href="${u(`/games/${o.slug}/`)}">\u25B6 Play</a></p></details>`).join('')}</div>
-<div class="dev-end"><p>Want more? ${roundedCount.toLocaleString('en-US')}+ free browser games from around the web.</p><a class="btn" href="${u('/all/')}">Browse all games</a></div>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`, [], 0.5, { eyebrow: `Made by ${cfg.studio}`, lead: `Every game on this page is ours, built by our own team in Novi Sad, Serbia. Nothing to download.`, cta: `<a class="btn" href="${u('/all/')}">All games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
+<div class="dev-end"><p>Want more? ${roundedCount.toLocaleString('en-US')}+ free browser games from around the web.</p><a class="btn" href="${u('/all/')}">Browse all games</a></div>`, `Free browser games by ${cfg.studio} — the team behind ${cfg.name}: ${ours.map(o => o.title).join(', ')}. Play free, no download.`, [], 0.5, { ours: [...saleGames(), ...ours].map(g => [u(`/games/${g.slug}/`), small(g.cover || g.thumb), g.title]), eyebrow: `Made by ${cfg.studio}`, lead: `Every game on this page is ours, built by our own team in Novi Sad, Serbia. Nothing to download.`, cta: `<a class="btn" href="${u('/all/')}">All games</a><a class="ghost-cta" href="${ur('/indie-games/')}">Indie games</a>` });
 
 // /custom-games/: custom browser games made to order, for businesses and as personal gifts (Marko 26.12.2026).
 // One public price: branded mini games from $299 (Marko 31.12.2026); everything else is quoted. Enquiries go by email to contact@.

@@ -2274,3 +2274,10 @@ html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!im
 /* Marko 1.1.2027: covers are never cut */
 html body .card img,html body .card video,html body .t10-card img,html body .car-wrap>.car-track>.card img,html body .car-wrap>.car-track>.card video,html body.home .car-track>.trio-item .trio-media img,html body.home .car-track>.trio-item .trio-media video{object-fit:contain!important}
 html body.home .car-track.car-track.car-track>.card>img,html body.home .car-track.car-track.car-track>.card>video,html body.home .car-track.car-track.car-track>.trio-item .trio-media img,html body.home .car-track.car-track.car-track>.trio-item .trio-media video{object-fit:contain!important}
+
+/* Marko 1.1.2027: all of our games in the Our games banner, each cover whole */
+html body .dev-hero .hx-fan.ours{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:center;pointer-events:auto}
+html body .dev-hero .hx-fan.ours a{display:block}
+html body .dev-hero .hx-fan.ours img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:4/3;object-fit:contain;margin:0;border-radius:8px}
+html body .dev-hero .hx-fan.ours img:not(:hover){transform:none}
+html body .dev-hero .hx-fan.ours img:hover{transform:scale(1.12)}
