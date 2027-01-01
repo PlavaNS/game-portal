@@ -740,6 +740,7 @@ ${body}
 ${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
 </main>
 </div>
+${HAS_SHOP ? '<i hidden data-prices="https://pxjlcbjwdalctlyeljql.supabase.co/rest/v1/rpc/public_prices" data-key="sb_publishable_bl8XkH55cD8R7M0cdpe6Xw_5osxFI1k"></i>' : ''}
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
   <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/jam/')}">Game jam</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
@@ -834,13 +835,14 @@ const saleUntil = slug => { const d = deal(slug); return d.until ? `Discount unt
 const buyLink = (slug, title) => payLink(slug, title, deal(slug).now);
 // our own games that are sold (data/shop.json "own"): "checkout" is a site that delivers by itself, otherwise PayPal and we email by hand
 const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
-const buyOwn = o => `<a class="btn big" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${money(o)}</a>`;
+const priceTag = (slug, html) => `<span data-price="${esc(slug)}">${html}</span>`;
+const buyOwn = o => `<a class="btn big" data-buy="${esc(o.slug)}" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${priceTag(o.slug, money(o))}</a>`;
 const saleCard = o => `<article class="il-card il-own">
 <a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(u(o.cover))}')" aria-label="${esc(o.title)}"><img src="${esc(u(o.cover))}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
 <p class="il-by">by ${esc(cfg.studio)}</p>
 <p class="il-desc">${esc(o.short)}</p>
-<div class="il-foot"><span class="il-date">${money(o)} per team</span><a class="btn" href="${u(`/games/${o.slug}/`)}">Buy</a></div></div>
+<div class="il-foot"><span class="il-date">${priceTag(o.slug, money(o))} per team</span><a class="btn" href="${u(`/games/${o.slug}/`)}">Buy</a></div></div>
 </article>`;
 const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${SHOP.items[g.slug] ? `<i class="badge price">${priceHtml(g.slug)}</i>` : g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
@@ -1309,7 +1311,7 @@ function emitContent() {
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
           <p class="pc-desc">${esc(lead(gdesc, 220))}</p>${SHOP.items[g.slug] ? `
-          <p class="pc-buy"><a class="btn big" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceHtml(g.slug)}</a><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
+          <p class="pc-buy"><a class="btn big" data-buy="${esc(g.slug)}" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceTag(g.slug, priceHtml(g.slug))}</a><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
         </div>
       </div>

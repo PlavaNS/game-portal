@@ -619,3 +619,36 @@ document.querySelectorAll('.hx-fan:not(.ours) img, .tenbox-art img').forEach(i =
 
 // sponsored covers in the hero fans open the game
 document.addEventListener('click', e => { const i = e.target.closest && e.target.closest('.hx-fan img[data-href]'); if (i) location.href = i.dataset.href; });
+
+// Live prices (Marko 1.1.2027): sellers change them in their dashboard. Every cover of a game or book for sale
+// gets a price tag, and its Buy button follows the same price.
+(() => {
+  const box = document.querySelector('[data-prices]');
+  if (!box) return;
+  const { prices: url, key } = box.dataset;
+  const fmt = (n, cur) => (cur === 'EUR' ? '€' : '$') + Number(n).toFixed(2);
+  fetch(url, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: '{}' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(all => {
+      const show = p => (p.sale ? `<s>${fmt(p.price, p.currency)}</s> ` : '') + fmt(p.sale || p.price, p.currency);
+      document.querySelectorAll('[data-price]').forEach(e => { const p = all[e.dataset.price]; if (p) e.innerHTML = show(p); });
+      document.querySelectorAll('a[data-buy]').forEach(a => {
+        const p = all[a.dataset.buy]; if (!p || !a.href.includes('paypal.com')) return;
+        const u = new URL(a.href); u.searchParams.set('amount', Number(p.sale || p.price).toFixed(2)); a.href = u.href;
+      });
+      const tag = () => document.querySelectorAll('a[href*="/games/"] img, a[href*="/books/"] img, img[data-href]').forEach(img => {
+        const href = img.dataset.href || img.closest('a').getAttribute('href');
+        const p = all[(href.match(/\/(?:games|books)\/([^/?#]+)/) || [])[1]];
+        if (!p || img.offsetWidth < 150 || img.dataset.priced || img.closest('.hx-fan')) return;
+        img.dataset.priced = '1';
+        const b = document.createElement('em'); b.className = 'price-tag'; b.innerHTML = show(p);
+        const host = img.parentElement;
+        if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        img.after(b);
+        b.style.left = (img.offsetLeft + img.offsetWidth - b.offsetWidth - 8) + 'px';
+        b.style.top = (img.offsetTop + 8) + 'px';
+      });
+      tag(); addEventListener('load', tag);
+    })
+    .catch(err => console.error('prices', err));
+})();

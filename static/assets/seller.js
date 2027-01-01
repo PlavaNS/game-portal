@@ -41,17 +41,30 @@
     }), ''));
     out.append(el('h2', 'Sales'), table(['Date', 'Title', 'Paid by buyer', 'PayPal fee', 'Your share'], d.sales.map(s => [day(s.sold_at), title[s.slug] || s.slug, money(s.gross, curOf[s.slug]), money(s.paypal_fee, curOf[s.slug]), money(s.share, curOf[s.slug])]), 'No sales yet.'));
     out.append(el('h2', 'Payouts'), table(['Date', 'Amount'], d.payouts.map(p => [day(p.paid_at), money(p.amount)]), 'No payouts yet. We pay once a month when your balance is $10 or more.'));
-    out.append(el('h2', 'Change a price or a discount'));
-    const form = el('form', null, 'sg-form'), area = el('textarea'); area.required = true; area.minLength = 3; area.maxLength = 1000; area.rows = 3; area.placeholder = 'Which title, the new price or discount, and the last day of the discount.'; area.setAttribute('aria-label', 'Your request');
-    const send = el('button', 'Send request', 'btn'), note = el('p'); note.setAttribute('role', 'status');
-    form.append(area, send, note);
-    form.onsubmit = async e => {
-      e.preventDefault(); send.disabled = true;
-      try { note.textContent = await rpc(token, 'seller_request', { p_message: area.value.trim() }) ? 'Sent. We reply by e-mail.' : 'That could not be saved. Please e-mail us.'; form.reset(); }
-      catch (err) { console.error('seller request', err); note.textContent = 'That did not go through. Please try again.'; }
-      send.disabled = false;
-    };
-    out.append(form, table(['Sent', 'Request', 'Status'], d.requests.map(r => [day(r.created_at), r.message, r.status === 'done' ? 'done' : 'waiting']), ''));
+    out.append(el('h2', 'Your prices and discounts'));
+    d.items.forEach(item => {
+      const form = el('form', null, 'sg-form sl-price');
+      const field = (label, type, value, attrs) => { const l = el('label', label), i = el('input'); i.type = type; i.value = value ?? ''; Object.assign(i, attrs); l.append(i); form.append(l); return i; };
+      const cur = item.currency === 'EUR' ? '€' : '$';
+      form.append(el('b', item.title));
+      const price = field(`Price (${cur})`, 'number', item.price, { min: 1, max: 500, step: '0.01', required: true });
+      const sale = field(`Discount price (${cur}), empty for none`, 'number', item.sale_price, { min: 1, max: 500, step: '0.01' });
+      const until = field('Last day of the discount', 'date', item.sale_until, { min: new Date().toISOString().slice(0, 10) });
+      const save = el('button', 'Save', 'btn'), note = el('p'); note.setAttribute('role', 'status'); form.append(save, note);
+      form.onsubmit = async e => {
+        e.preventDefault();
+        const sp = sale.value ? Number(sale.value) : null;
+        if (sp != null && !(sp < Number(price.value) && until.value)) { note.textContent = 'A discount needs a price lower than your price, and a last day.'; return; }
+        save.disabled = true;
+        try {
+          const ok = await rpc(token, 'seller_set_price', { p_slug: item.slug, p_price: Number(price.value), p_sale_price: sp, p_sale_until: sp == null ? null : until.value });
+          if (ok) return open(token);
+          note.textContent = 'That price was not accepted. Please check the numbers.';
+        } catch (err) { console.error('seller price', err); note.textContent = 'That did not go through. Please try again.'; }
+        save.disabled = false;
+      };
+      out.append(form);
+    });
   };
   const open = async token => {
     try { show(token, await rpc(token, 'seller_dashboard')); }
