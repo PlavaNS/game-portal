@@ -2271,8 +2271,6 @@ html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!im
 .pv-price{position:absolute;top:14px;right:14px;z-index:3;background:#0f2a1cdd;color:#3dff8a;border:1px solid #3dff8a66;border-radius:999px;padding:6px 16px;font-size:16px}.pv-tag{display:block;margin-top:8px;font-style:normal;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#b9d4ee}
 @media(max-width:700px){.pv-tag{color:var(--muted);font-size:11px}}
 
-/* Marko 1.1.2027: covers are never cut, and the rank number sits under the cover, not on it */
+/* Marko 1.1.2027: covers are never cut */
 html body .card img,html body .card video,html body .t10-card img,html body .car-wrap>.car-track>.card img,html body .car-wrap>.car-track>.card video,html body.home .car-track>.trio-item .trio-media img,html body.home .car-track>.trio-item .trio-media video{object-fit:contain!important}
-html body .ranked .grid a>.bignum,html body .ranked a>.bignum{transform:translateY(40px);left:2px;font-size:40px;-webkit-text-stroke-width:3px;filter:none}
-html body .ranked .card>span,html body .ranked .card>.by{padding-left:34px;padding-right:34px}
 html body.home .car-track.car-track.car-track>.card>img,html body.home .car-track.car-track.car-track>.card>video,html body.home .car-track.car-track.car-track>.trio-item .trio-media img,html body.home .car-track.car-track.car-track>.trio-item .trio-media video{object-fit:contain!important}
