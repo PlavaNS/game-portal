@@ -1960,6 +1960,20 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-title">Game title <b>*</b></label><input id="sg-title" name="title" maxlength="120" autocomplete="off" required></div>
 <div class="sg-row"><label for="sg-url">Game URL</label><input id="sg-url" name="url" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>Direct link to the playable build, embeddable in an iframe. Keep your own ad and analytics tags in it.</small></div>
 <div class="sg-row"><label for="sg-zip">Or upload your build</label><input id="sg-zip" name="zip" type="file" accept=".zip"><small>No hosted link? A ZIP with index.html, 50 MB max. Only our team can see it, and nothing is published before we check it.</small></div>
+<div class="sg-row"><label for="sg-cover">Cover image</label><input id="sg-cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP, 2 MB max. 1280&times;800 (16:10) works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
+<div class="sg-row"><label for="sg-thumb">Or a link to the cover image</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"></div>
+<div class="cc-mini" id="cc-mini" hidden></div>
+<script>(function(){var f=document.getElementById('sg-thumb'),file=document.getElementById('sg-cover'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
+function show(html){box.hidden=false;box.innerHTML=html;}
+function check(){var u=file.files[0]?URL.createObjectURL(file.files[0]):f.value.trim();if(!u||u===last)return;last=u;if(!/^(https?|blob):/i.test(u)){box.hidden=true;return;}
+var img=new Image();img.onload=function(){var W=img.naturalWidth,H=img.naturalHeight,ar=W/H,items=[];
+items.push(W>=1280&&H>=800?['ok','Size '+W+'x'+H+': sharp on every screen.']:W>=640&&H>=400?['warn','Size '+W+'x'+H+': fine, but 1280x800 or more looks sharper.']:['bad','Size '+W+'x'+H+': too small, it will look blurry. Use at least 640x400.']);
+items.push(Math.abs(ar-1.6)<.08?['ok','Shape 16:10: fills the card.']:['warn','Shape is not 16:10. The whole image still shows, with a darker fill around it.']);
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+show('<div class="cc-mini-t" style="--bg:url(&quot;'+esc(u)+'&quot;)"><img src="'+esc(u)+'" alt=""></div><div><b>Your cover in our grid</b><ul>'+items.map(function(i){return '<li class="cc-'+i[0]+'">'+(i[0]==='ok'?'\u2705 ':i[0]==='warn'?'\u26A0\uFE0F ':'\u274C ')+esc(i[1])+'</li>';}).join('')+'</ul><a href="${ur('/cover-check/')}" target="_blank" rel="noopener">Full cover check (contrast, borders, Poki and CrazyGames sizes) \u203A</a></div>');};
+img.onerror=function(){show('<div><b>We could not open that image.</b><ul><li>\u26A0\uFE0F Check that the link opens the image itself (it should end in .png, .jpg or .webp).</li></ul></div>');};img.src=u;}
+f.addEventListener('change',check);file.addEventListener('change',check);f.addEventListener('blur',check);})();</script>
+<!--price-->
 <div class="sg-two">
 <div class="sg-row"><label for="sg-studio">Studio / developer</label><input id="sg-studio" name="studio" maxlength="120" autocomplete="off"><small>The name we credit you under.</small></div>
 <div class="sg-row"><label for="sg-site">Your website or store page</label><input id="sg-site" name="site" type="url" maxlength="300" placeholder="https://" autocomplete="off"><small>We link to it from your game page.</small></div>
@@ -1982,18 +1996,6 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-desc">Short description <b>*</b></label><textarea id="sg-desc" name="description" rows="4" maxlength="3000" required></textarea><small>2&ndash;3 sentences in English, as you would like them to appear on the game page.</small></div>
 <div class="sg-row"><label for="sg-instr">How to play</label><textarea id="sg-instr" name="instructions" rows="3" maxlength="2000"></textarea><small>Controls, goal, anything a new player should know.</small></div>
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
-<div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
-<div class="cc-mini" id="cc-mini" hidden></div>
-<script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
-function show(html){box.hidden=false;box.innerHTML=html;}
-function check(){var u=f.value.trim();if(!u||u===last)return;last=u;if(!/^https?:/i.test(u)){box.hidden=true;return;}
-var img=new Image();img.onload=function(){var W=img.naturalWidth,H=img.naturalHeight,ar=W/H,items=[];
-items.push(W>=800&&H>=600?['ok','Size '+W+'x'+H+': sharp on every screen.']:W>=512&&H>=384?['warn','Size '+W+'x'+H+': fine, but 800x600 or more looks sharper.']:['bad','Size '+W+'x'+H+': too small, it will look blurry. Use at least 800x600.']);
-items.push(Math.abs(ar-4/3)<.06?['ok','Shape 4:3: fills the card and the game page.']:['warn','Shape is not 4:3. A 4:3 image shows whole on our cards.']);
-var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-show('<div class="cc-mini-t" style="--bg:url(&quot;'+esc(u)+'&quot;)"><img src="'+esc(u)+'" alt=""></div><div><b>Your cover in our grid</b><ul>'+items.map(function(i){return '<li class="cc-'+i[0]+'">'+(i[0]==='ok'?'\u2705 ':i[0]==='warn'?'\u26A0\uFE0F ':'\u274C ')+esc(i[1])+'</li>';}).join('')+'</ul><a href="${ur('/cover-check/')}" target="_blank" rel="noopener">Full cover check (contrast, borders, Poki and CrazyGames sizes) \u203A</a></div>');};
-img.onerror=function(){show('<div><b>We could not open that image.</b><ul><li>\u26A0\uFE0F Check that the link opens the image itself (it should end in .png, .jpg or .webp).</li></ul></div>');};img.src=u;}
-f.addEventListener('change',check);f.addEventListener('blur',check);})();</script>
 <div class="sg-row"><label for="sg-trailer">Trailer link (optional)</label><input id="sg-trailer" name="trailer_url" type="url" maxlength="400" placeholder="https://youtube.com/&hellip;" autocomplete="off"><small>YouTube, itch, a video file, anything. If your game gets a YouTube Short on our channel, we cut it from your trailer in our style.</small></div>
 <div class="sg-row"><label for="sg-shots">Screenshots (optional)</label><input id="sg-shots" name="shots" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>Up to 3 images from the game, JPG, PNG or WebP, 2 MB each. We use them on your game page and for the cover.</small></div>
 <div class="sg-row"><label for="sg-studioabout">About your studio (optional)</label><textarea id="sg-studioabout" name="studio_about" rows="3" maxlength="600" placeholder="Who you are, where you are based, what else you have made&hellip;"></textarea><small>A few lines for your studio page on our site.</small></div>
@@ -2069,6 +2071,10 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     if (d.network_url && !/^https?:\\/\\//i.test(d.network_url)) return say('The network link should start with https://', false);
     if (d.thumb && !/^https?:\\/\\//i.test(d.thumb)) return say('The thumbnail link should start with https://', false);
     if (d.trailer_url && !/^https?:\\/\\//i.test(d.trailer_url)) return say('The trailer link should start with https://', false);
+    var cover = f.elements['cover'].files[0];
+    if (cover && !/^image\\/(jpeg|png|webp)$/.test(cover.type)) return say('The cover must be JPG, PNG or WebP.', false);
+    if (cover && cover.size > 2097152) return say('The cover must be under 2 MB.', false);
+    if (f.elements['paypal'] && !cover && !d.thumb) return say('Please add a cover image: upload it or paste a link.', false);
     var files = Array.prototype.slice.call((f.elements['shots'] && f.elements['shots'].files) || []);
     if (files.length > 3) return say('Please choose up to 3 screenshots.', false);
     for (var i = 0; i < files.length; i++) {
@@ -2079,7 +2085,10 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     var folder = d.id || String(Date.now());
     var build = !zip ? Promise.resolve() : fetch('${SB_URL}/storage/v1/object/submissions/' + d.id + '/game.zip', { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/zip', 'x-upsert': 'false' }, body: zip })
       .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); });
-    build.then(function(){ return Promise.all(files.map(function(file, i){
+    var art = !cover ? Promise.resolve() : build.then(function(){ var p = folder + '/cover.' + cover.type.split('/')[1].replace('jpeg', 'jpg');
+      return fetch('${SB_URL}/storage/v1/object/submission-shots/' + p, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': cover.type, 'x-upsert': 'false' }, body: cover })
+        .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); d.thumb = '${SB_URL}/storage/v1/object/submission-shots/' + p; }); });
+    (cover ? art : build).then(function(){ return Promise.all(files.map(function(file, i){
       var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
@@ -2239,15 +2248,15 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="sg-row"><label for="sg-paypal">Your PayPal email <b>*</b></label><input id="sg-paypal" name="paypal" type="email" maxlength="120" required><small>We pay you here.</small></div></div>
 <div class="sg-two"><div class="sg-row"><label for="sg-sale">Discount price</label><input id="sg-sale" name="sale" type="number" min="1" max="200" step="0.01" placeholder="2.99"><small>Optional. It needs both the price and the last day.</small></div>
 <div class="sg-row"><label for="sg-sale-until">Discount until</label><input id="sg-sale-until" name="sale_until" type="date"></div></div>
-<p class="sg-row"><small>Upload the full game as a ZIP below, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
+<p class="sg-row"><small>The ZIP above is the full game, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
   // /seller/ exists only once the Google client ID is in site.config.json (no dead sign-in button).
   if (cfg.googleClientId) textPage('seller', 'Seller dashboard', `<div id="seller" data-sb="${SB_URL}" data-key="${SB_KEY}" data-client="${esc(cfg.googleClientId)}"><p>For developers who sell here. Sign in with the Google account that uses the e-mail from your sell form.</p><div class="sl-login"></div><p class="sl-msg" role="status"></p><div class="sl-dash"></div></div><script src="${u('/assets/seller.js')}" defer></script>`, 'Your sales, earnings and payouts.');
-  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
+  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace('<!--price-->', () => sellRows).replace('>Cover image</label>', '>Cover image <b>*</b></label>').replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
   if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
   textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$1+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
 <div class="sg-send" id="sell-form"><div class="sg-card">${sellForm}</div>
 <aside><h3>How it works</h3>
-<ol class="dev-steps"><li>Upload your game, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
+<ol class="dev-steps"><li>Upload your game and its cover, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
 ${cfg.googleClientId ? `<h3>Already selling?</h3><p><a href="${ur('/seller/')}">Open your seller dashboard</a>: sales, earnings and payouts.</p>` : ''}
 <h3>What you get</h3>
 <ul><li>Your game page with your name, a Buy button and your price.</li><li>Your own studio page that lists all your games, with a link to your site and a badge you can use.</li><li>A place for your game in our Shop, with the price on its card.</li><li>A link to follow your submission.</li></ul>

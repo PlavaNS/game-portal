@@ -29,3 +29,7 @@ Marko: both sites sell what developers and authors send, paid to our PayPal (con
 # Covers (1.1.2027)
 
 Marko: every cover is always seen whole, never cut. Change only what he asked for: the rank numbers of the Top list stay where they are (he did not ask to move them). Cards use object-fit contain; static/assets/app.js fills the rest with a darkened copy. Check this after any layout change, wide and phone.
+
+# Cover uploads (1.1.2027)
+
+The sell and submit forms on both sites take a cover file into the `submission-shots` bucket (`<uuid>/cover.jpg|png|webp`): game_submissions.thumb, or `cover:` in custom_game_inquiries.budget_note for books. The bucket is not public: download with the publishable key as `apikey` and Bearer header. The two /sell/ pages keep the same field order.
