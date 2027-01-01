@@ -1879,13 +1879,17 @@ ${countChart('How did you find us?', fv.rows, fv.answered, `Share of the ${fmt(f
 }
 
 textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/all/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>games</span></a><a href="${u('/all/')}"><b>${activeCats.length}</b><span>categories</span></a><a href="${ur('/indie-games/')}"><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games</span></a><a href="${ur('/our-games/')}"><b>${ours.length}</b><span>made by us</span></a></div>
-<h2>Who runs this site</h2>
+<h2>Our team</h2>
 <div class="ab-who"><div class="ab-badge" aria-hidden="true">MP</div><div class="ab-who-t">
 <p class="ab-name">Marko Plav\u0161i\u0107 <span>Founder, ${esc(cfg.studio)} \u00b7 Novi Sad, Serbia</span></p>
 <p>Graduate engineer in entrepreneurial management. Since 2016 I have owned and run <a href="https://www.escaperoom.co.rs/" rel="noopener" target="_blank">Door 404</a>, an escape room in Novi Sad.</p>
 <p>Designing an escape room is the same work as designing a game: you build puzzles, watch real people try them, and rewrite whatever does not work. That is why every developer game we publish gets played by a person.</p>
 <p>I also design escape games and outdoor adventures, have published Android and web games, wrote a book, and have run SEO and Google Ads for my own businesses since 2016 (Google Ads certified). Before that, six years in banking. And a gamer my whole life, which is the real reason this site exists.</p>
 <p class="ab-links"><a class="ghost-cta" href="https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/" rel="noopener" target="_blank">LinkedIn</a><a class="ghost-cta" href="${u('/contact/')}">contact@ilovewebgames.com</a></p>
+</div></div>
+<div class="ab-who"><div class="ab-badge" aria-hidden="true">I</div><div class="ab-who-t">
+<p class="ab-name">Ivana <span>Games and books reviewer</span></p>
+<p>Ivana reviews the games sent to us here and the books on <a href="https://iloveallbooks.com/" rel="noopener" target="_blank">I Love All Books</a>.</p>
 </div></div>
 <h2>How a game gets on this site</h2>
 <div class="dev-hub">
