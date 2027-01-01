@@ -191,7 +191,7 @@ body.noscroll{overflow:hidden}
 .sg-row{margin:0 0 14px}
 .sg-row label,.sg-check span{display:block;font-weight:700;margin:0 0 5px;font-size:.95rem}
 .sg-row label b,.sg-check b{color:var(--accent);font-weight:700}
-.sg-form input[type=text],.sg-form input[type=url],.sg-form input[type=email],.sg-form input:not([type]),.sg-form select,.sg-form textarea{
+.sg-form input[type=text],.sg-form input[type=url],.sg-form input[type=email],.sg-form input[type=number],.sg-form input:not([type]),.sg-form select,.sg-form textarea{
   width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;
   padding:10px 12px;font:inherit;line-height:1.45}
 .sg-form textarea{resize:vertical;min-height:80px}
@@ -2254,3 +2254,9 @@ html[data-theme=light] body .cat-grid .ct-text small{color:#667488!important}
 html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!important}
 .pc-buy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0}.pc-buy small{opacity:.8}.badge.price{background:#1a98ff;color:#fff}
 .sg-jam{border:2px solid var(--accent2);border-radius:12px;padding:12px 16px;margin:0 0 14px}.sg-jam b{display:block}
+
+.sale-video{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000;margin:0 0 24px}
+.sale-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.sale-shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.sale-note{color:#dfe7f0;font-size:.85rem;max-width:40ch}
+@media(max-width:700px){.sale-shots{grid-template-columns:repeat(2,1fr)}}
