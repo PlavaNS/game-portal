@@ -155,6 +155,9 @@
     paint(false); host.appendChild(b); return api;
   };
   const videoSound = (v, host) => {
+    // our own recorded clips have no sound track, so no button on them
+    const src = v.getAttribute('src') || (v.querySelector('source') || {}).src || '';
+    if (src && !/^https?:/.test(src)) return;
     const s = soundButton(host, on => { v.muted = !on; });
     v.addEventListener('playing', () => s.show(true));
     v.addEventListener('pause', () => s.show(false));

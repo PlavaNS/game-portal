@@ -2290,3 +2290,18 @@ html body .dev-hero .hx-fan.ours img:hover{transform:scale(1.12)}
 .snd .w,.snd.on .x{display:none}
 .snd.on .w{display:inline}
 @media(max-width:700px){.snd{width:32px;height:32px}.snd svg{width:17px;height:17px}}
+
+/* owl mascot (Marko 1.1.2027): heroes, home boxes, page titles, empty results, thank-you and 404 */
+.hx-owl{display:block;width:132px;height:132px;object-fit:contain;object-position:left bottom;margin:0 0 6px;filter:drop-shadow(0 10px 14px #0006)}
+.tenbox::before,.rnd-in::before{content:"";flex:none;background:center/contain no-repeat;filter:drop-shadow(0 10px 14px #0006)}
+.tenbox::before{width:150px;height:150px;background-image:url(owl/play.webp)}
+.tenbox.devbox::before{background-image:url(owl/submit.webp)}
+.tenbox>div:first-of-type{margin-right:auto}
+.rnd-in::before{width:130px;height:130px;background-image:url(owl/dice.webp)}
+.page-h h1{display:flex;align-items:center;gap:12px}
+.page-h h1::before{content:"";flex:none;width:72px;height:72px;background:url(owl/play.webp) center/contain no-repeat}
+body:has([data-search-input]) .page-h h1::before{background-image:url(owl/search.webp)}
+[data-search-results]:empty::before{content:"";grid-column:1/-1;height:180px;background:url(owl/question.webp) center/contain no-repeat}
+.sg-done::before{content:"";display:block;width:150px;height:150px;margin:0 auto 8px;background:url(owl/approved.webp) center/contain no-repeat}
+.owl-404{display:block;width:200px;height:200px;object-fit:contain;margin:0 auto 8px}
+@media(max-width:700px){.hx-owl{width:96px;height:96px}.tenbox::before{width:110px;height:110px;align-self:center}.rnd-in::before{width:100px;height:100px}.page-h h1::before{width:52px;height:52px}}

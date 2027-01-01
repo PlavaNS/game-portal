@@ -121,12 +121,19 @@ function write(rel, content) {
   fs.writeFileSync(f, rel.endsWith('.html') ? linkDoor404(heroFans(content, rel)) : content);
 }
 // every blue hero with room carries fanned covers that pop up on hover (Marko 31.12.2026)
+// the owl mascot at the top of every blue hero, posed for the page (Marko 1.1.2027)
+const OWL_POSE = [['sponsored-article', 'read'], ['category-top', 'chart'], ['game-review', 'search'], ['game-check', 'search'], ['submit', 'submit'], ['sell', 'sell'], ['shop', 'sell'],
+  ['seller', 'dashboard'], ['featured', 'promote'], ['jam', 'trophy'], ['top-', 'trophy'], ['developers', 'idea'], ['publish', 'send'], ['badge', 'badge'], ['about', 'chat'], ['contact', 'send'],
+  ['faq', 'question'], ['custom', 'settings'], ['news', 'chat'], ['guides', 'read'], ['state-of', 'stats'], ['mystery', 'mystery'], ['horror', 'horror'], ['children', 'kids'], ['adventure', 'adventure'], ['author', 'read']];
+const owlImg = (base, key) => `<img class="hx-owl" src="${base}/assets/owl/${(OWL_POSE.find(([k]) => key.includes(k)) || [0, 'play'])[1]}.webp" alt="" width="360" height="360">`;
 let fanPool;
 function heroFans(html, key) {
   if (!html.includes('class="dev-hero')) return html;
   let n = [...key].reduce((a, c) => a + c.charCodeAt(0), 0);
   return html.replace(/<(header|section) class="(dev-hero[^"]*)"([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, cls, attrs, inner) => {
-    if (inner.includes('hx-fan') || cls.includes('home-hero')) return m;
+    if (cls.includes('home-hero') || inner.includes('hx-owl')) return m;
+    inner = owlImg(B, (attrs.match(/id="([^"]+)"/) || [])[1] || key) + inner;
+    if (inner.includes('hx-fan')) return `<${tag} class="${cls}"${attrs}>${inner}</${tag}>`;
     fanPool ||= fanGames(30).map(g => small(g.cover || g.thumb));
     const fan = [0, 1, 2, 3, 4].map(i => `<img src="${esc(fanPool[(n + i * 7) % fanPool.length])}" alt="" loading="lazy" decoding="async">`).join(''); n += 29;
     return `<${tag} class="${cls}"${attrs}>${inner}<div class="hx-fan sq" aria-hidden="true">${fan}</div></${tag}>`;
@@ -2817,7 +2824,7 @@ ${(() => { const RV = readJSON(path.join(ROOT, 'data/review.json'), {}); const p
 }
 
 write('404.html', layout({ title: `Page not found | ${cfg.name}`, desc: 'Page not found.', canonical: abs('/404.html'), noindex: true,
-  body: `<article class="text center"><h1>404 — Game over?</h1><p>This page doesn't exist (anymore). But there are ${all.length} games that do.</p><p><a class="btn big" href="${u('/')}">Back to games</a></p></article>${row('Try one of these', null, top('hot', 12))}` }));
+  body: `<article class="text center"><img class="owl-404" src="${B}/assets/owl/question.webp" alt="" width="360" height="360"><h1>404 — Game over?</h1><p>This page doesn't exist (anymore). But there are ${all.length} games that do.</p><p><a class="btn big" href="${u('/')}">Back to games</a></p></article>${row('Try one of these', null, top('hot', 12))}` }));
 
 // /sponsored-article/ was its own page for one hour (26.12.2026); Marko wanted it only on /featured/, so the old address forwards there
 if (FEATURED.article) { const to = ur('/featured/#sponsored-article'); write('sponsored-article/index.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Sponsored article | ${esc(cfg.name)}</title><link rel="canonical" href="${esc(abs('/featured/'))}"><meta http-equiv="refresh" content="0; url=${esc(to)}"></head><body><p><a href="${esc(to)}">Sponsored article</a></p></body></html>`); }
