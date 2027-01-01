@@ -598,7 +598,7 @@ if (run10 && run10.day === day10) {
 // Marko 1.1.2027: every cover is shown whole. Where its shape differs from the card, a darkened
 // copy of the same cover fills the rest. Video cards show their cover as the poster, so they get it too.
 {
-  const BOX = '.card,.t10-card,.trio-media';
+  const BOX = '.card,.t10-card,.trio-media,.t1-art,.il-media,.ft-ex-slides .you';
   const paint = (el, ratio, src) => {
     if (!el.offsetWidth || Math.abs(ratio / (el.offsetWidth / el.offsetHeight) - 1) <= 0.04) return;
     el.style.background = `linear-gradient(#000000a6,#000000a6),url("${src}") center/cover`;

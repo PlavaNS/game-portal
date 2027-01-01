@@ -2347,3 +2347,12 @@ html body .dev-tile[data-owl="chart"]::before{background:url(owl/chart.webp) cen
 html body .dev-tile[data-owl="trophy"]::before{background:url(owl/trophy.webp) center/contain no-repeat}
 html body .dev-tile[data-owl]::before{width:92px;height:92px;right:8px;bottom:6px;-webkit-mask:none;mask:none;filter:none}
 html body .dev-tile[data-owl]{padding-bottom:104px}
+
+/* every cover is seen whole, everywhere (Marko 1.1.2027) */
+html body .t1-art{display:block;overflow:hidden;border-radius:8px}
+html body .t1-art img,html body .il-grid .il-own .il-media img,html body .ft-ex-slides .you img,html body .pv-media img{object-fit:contain!important}
+html body .sale-shots img{object-fit:contain;background:#0b1220}
+/* the big banner shows its whole picture on the right, over a darkened copy of itself */
+html body .pv-top .pv-card .pv-media{background:linear-gradient(#000000a6,#000000a6),var(--t) center/cover}
+html body .pv-top .pv-card .pv-media img,html body .pv-top .pv-card .pv-media video{object-fit:contain!important;object-position:right center;-webkit-mask:none;mask:none;background:transparent}
+@media(max-width:700px){html body .pv-top .pv-card .pv-media img,html body .pv-top .pv-card .pv-media video{object-position:center}}
