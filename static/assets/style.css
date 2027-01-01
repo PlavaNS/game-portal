@@ -2334,8 +2334,8 @@ html body .tenbox-art img{object-fit:contain;background-size:cover;background-po
 @media(min-width:900px){.dev-hero .hx-spon{position:absolute;right:0;bottom:16px}}
 @media(min-width:1101px){html body .dev-hero:has(>.hx-owl):has(>.hx-fan){padding-right:42%}html body .dev-hero:has(>.hx-owl)>.hx-fan{width:38%;right:2%}}
 @media(min-width:701px){html body .dev-hero>.hx-owl~.eyebrow{letter-spacing:.06em}}
-@media(min-width:1101px) and (max-width:1439px){html body .top .top-nav{gap:2px}html body .top .top-nav a{padding-left:6px;padding-right:6px}html body .top form.search{width:104px;min-width:0;flex:0 0 104px}}
-@media(min-width:1101px) and (max-width:1439px){html body .top{column-gap:10px}html body .top .top-nav a{font-size:10.5px;letter-spacing:0;padding-left:4px;padding-right:4px}html body .top form.search{width:76px!important;min-width:0!important;max-width:76px!important;flex:0 0 76px!important}html body .top form.search input{width:100%;min-width:0}html body .top .top-r{gap:6px}}
+@media(min-width:1101px) and (max-width:1599px){html body .top .top-nav{gap:2px}html body .top .top-nav a{padding-left:6px;padding-right:6px}html body .top form.search{width:104px;min-width:0;flex:0 0 104px}}
+@media(min-width:1101px) and (max-width:1599px){html body .top{column-gap:10px}html body .top .top-nav a{font-size:10.5px;letter-spacing:0;padding-left:4px;padding-right:4px}html body .top form.search{width:76px!important;min-width:0!important;max-width:76px!important;flex:0 0 76px!important}html body .top form.search input{width:100%;min-width:0}html body .top .top-r{gap:6px}}
 
 .price-tag{position:absolute;z-index:3;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;background:#0b1f17e6;border:1px solid #3ee08f80;color:#3ee08f;pointer-events:none;white-space:nowrap}
 .price-tag s{opacity:.6;margin-right:4px}
