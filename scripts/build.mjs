@@ -2046,7 +2046,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
               found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((v('price') ? 'sell=' + v('price') + ' | ' : '') + (v('paypal') ? 'paypal=' + v('paypal') + ' | ' : '') + (document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
-    if (f.elements['paypal'] && !(Number(v('price')) >= 2 && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v('paypal')))) return say('Please add your price (from $2) and your PayPal email.', false);
+    if (f.elements['paypal'] && !(Number(v('price')) >= 1 && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v('paypal')))) return say('Please add your price (from $1) and your PayPal email.', false);
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     var zip = f.elements['zip'].files[0];
     if (zip && !/\\.zip$/i.test(zip.name)) return say('The build must be a ZIP file.', false);
@@ -2227,12 +2227,12 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 </script>`, 'Free check: can portals embed your HTML5 game? X-Frame-Options, HTTPS, mobile, speed. Plus a paid review where our team plays your game and tells you what to fix.', [], 0.6, { eyebrow: 'Free tool for game developers', seoTitle: 'HTML5 Game Portal Checker: Is Your Game Ready to Embed?', lead: 'Paste your game link and see in seconds whether Poki, CrazyGames, Playgama and other portals can embed it, and what to fix if they can\u2019t.', cta: `<a class="btn" href="#gc-url">Check my game</a><a class="ghost-cta" href="${ur('/game-review/')}">Get a review</a>` });
   }
   // /sell/: the submit form itself (one form, one script), with the price and the PayPal address on top
-  const sellRows = `<div class="sg-two"><div class="sg-row"><label for="sg-price">Your price in US dollars <b>*</b></label><input id="sg-price" name="price" type="number" min="2" max="200" step="0.01" placeholder="4.99" required></div>
+  const sellRows = `<div class="sg-two"><div class="sg-row"><label for="sg-price">Your price in US dollars <b>*</b></label><input id="sg-price" name="price" type="number" min="1" max="200" step="0.01" placeholder="4.99" required></div>
 <div class="sg-row"><label for="sg-paypal">Your PayPal email <b>*</b></label><input id="sg-paypal" name="paypal" type="email" maxlength="120" required><small>We pay you here.</small></div></div>
 <p class="sg-row"><small>Upload the full game as a ZIP below, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
   const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
   if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
-  textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$2+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
+  textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$1+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
 <div class="sg-send" id="sell-form"><div class="sg-card">${sellForm}</div>
 <aside><h3>How it works</h3>
 <ol class="dev-steps"><li>Upload your game, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
