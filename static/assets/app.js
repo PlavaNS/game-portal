@@ -503,7 +503,7 @@ if (t10) {
   const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const list = d.pool.filter(playable).map(g => [rnd(), g]).sort((a, b) => a[0] - b[0]).slice(0, 10).map(x => x[1]);
   const spon = d.spon.filter(playable);
-  if (spon.length) list.splice(1, 0, [...spon[day10 % spon.length], 1]), list.length = 10;
+  if (spon.length) list.splice(1, 0, [...spon[Math.floor(Math.random() * spon.length)], 1]), list.length = 10;
   box.querySelector('.tenbox-art').append(...list.slice(0, 3).map(g => Object.assign(new Image(), { src: g[1], alt: '', loading: 'lazy' })));
   if (spon.length) box.append(Object.assign(document.createElement('small'), { className: 'tenbox-spon', textContent: `${d.labels.spon}: ${list[1][2]}` }));
   const start = box.querySelector('.tenbox-start');

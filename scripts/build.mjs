@@ -845,7 +845,11 @@ const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], p
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
 // Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
 const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
-const cardSpon = g => card(g, true).replace('class="card', 'class="card card-spon').replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.community ? small(g.thumb) : g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">${esc(tr('Sponsored'))}</em></a>`);
+// Marko 1.1.2027: sponsors take turns. Every page load starts the Sponsored places at a random one (the same one in
+// the banner and in the rows below), so each is first equally often. Paid Top spot games stay ahead of the others.
+const ROTATE = `<script>(function(c){var r=window.spR=window.spR||Math.random();['top','on'].forEach(function(k){var a=[].slice.call(c.querySelectorAll('[data-sp="'+k+'"]'));if(a.length<2)return;var m=a.map(function(e){var x=document.createTextNode('');e.replaceWith(x);return x}),n=Math.floor(r*a.length);m.forEach(function(x,i){x.replaceWith(a[(i+n)%a.length])})})})(document.currentScript.previousElementSibling)</script>`;
+const spKey = g => (FEATURED.active || []).some(x => x.slug === g.slug && x.package === 'top') ? 'top' : 'on';
+const cardSpon = g => card(g, true).replace('class="card', () => `data-sp="${spKey(g)}" class="card card-spon`).replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.community ? small(g.thumb) : g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">${esc(tr('Sponsored'))}</em></a>`);
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
@@ -910,8 +914,8 @@ function emitContent() {
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr('New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
-    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5);
-    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '')).join('')}</section>` : '';
+    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5).sort((a, b) => (spKey(b) === 'top') - (spKey(a) === 'top'));
+    const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '').replace('<article ', () => `<article data-sp="${spKey(g)}" `)).join('')}</section>${ROTATE}` : '';
     const indieHead = newestIndie ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
     // and never lands on the same game twice in a row through the list.
@@ -993,11 +997,11 @@ function emitContent() {
       const paid = topGames.includes(g) || sponGames.includes(g);
       const by = g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="${paid ? 'sponsored ' : ''}noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
       const video = clip && (clip.youtube || clip.file);
-      return `<article class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
+      return `<article${paid ? ` data-sp="${topGames.includes(g) ? 'top' : 'on'}"` : ''} class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
       <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
     const slides = paidGames.length ? paidGames : recs; // Marko 30.12.2026: sponsors only; our picks show while no slot is sold
-    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>` : '';
+    const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>${ROTATE}` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
     const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
@@ -1049,7 +1053,7 @@ function emitContent() {
       title: `${cfg.name} — ${tr('Free Online Games, Play Instantly')}`,
       desc: `${tr('Play {n}+').replace('{n}', roundedCount.toLocaleString({ de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' }[LANG] || 'en'))} ${tr('free web games instantly: action, puzzle, racing, 2 player and more. No download, no sign-up. Made a game? Submit it free.')}`,
       canonical: abs('/'), body: noEmoji(body), bodyClass: XMAS ? 'home xmas' : 'home', ads: true, // the first pictures on screen: the sponsored games, or our own top game while no slot is sold
-      preload: (sponGames.length ? sponGames.slice(0, 2) : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
+      preload: (sponGames.length ? [] : ours.slice(0, 1)).map(g => small(g.cover || g.thumb)), altPath: '/', altLangs: LANGS.filter(l => Object.keys(UI[l.code] || {}).length >= 20).map(l => l.code),
       jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://ilovewebgames.com/about/#marko', name: 'Marko Plav\u0161i\u0107', url: abs('/about/'), jobTitle: 'Founder of I Love Web Games and Door 404',
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.name.replace(/\s+/g, ''), url: abs('/'), potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
@@ -1078,7 +1082,7 @@ function emitContent() {
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
       const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(h1)}</span></nav>
   <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>${ads ? adSlot('lead') : ''}${p === 1 && sponsorCat ? catSponBanner(sponsorCat) : ''}
-  <div class="grid">${(ads ? midAd : x => x)(slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8))).join('')}</div>
+  <div class="grid">${(ads ? midAd : x => x)(slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8))).join('')}</div>${spon.length ? ROTATE : ''}
   ${pager(u(basePath), p, pages)}${p === 1 && guide ? `
   <section class="topic-guide">
     <h2>${esc(tr('Most played'))}: ${esc(h1)}</h2>
