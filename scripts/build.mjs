@@ -811,7 +811,7 @@ const buyLink = (slug, title) => payLink(slug, title, SHOP.items[slug].price);
 const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
 const buyOwn = o => `<a class="btn big" href="${esc(payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${money(o)}</a>`;
 const saleCard = o => `<article class="il-card il-own">
-<a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(o.hero)}')" aria-label="${esc(o.title)}"><img src="${esc(o.hero)}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
+<a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(u(o.cover))}')" aria-label="${esc(o.title)}"><img src="${esc(u(o.cover))}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
 <p class="il-by">by ${esc(cfg.studio)}</p>
 <p class="il-desc">${esc(o.short)}</p>
@@ -872,6 +872,7 @@ const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date
 const ROTATE = `<script>(function(c){var r=window.spR=window.spR||Math.random();['top','on'].forEach(function(k){var a=[].slice.call(c.querySelectorAll('[data-sp="'+k+'"]'));if(a.length<2)return;var m=a.map(function(e){var x=document.createTextNode('');e.replaceWith(x);return x}),n=Math.floor(r*a.length);m.forEach(function(x,i){x.replaceWith(a[(i+n)%a.length])})})})(document.currentScript.previousElementSibling)</script>`;
 const spKey = g => (FEATURED.active || []).some(x => x.slug === g.slug && x.package === 'top') ? 'top' : 'on';
 const cardSpon = g => card(g, true).replace('class="card', () => `data-sp="${spKey(g)}" class="card card-spon`).replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.community ? small(g.thumb) : g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">${esc(tr('Sponsored'))}</em></a>`);
+const saleGames = () => OWN_SALE.map(o => ({ slug: o.slug, title: o.title, studio: cfg.studio, short: o.short, thumb: u(o.cover), cover: u(o.cover), own: true, approvedOnly: true, mobile: true, tags: [], cats: { main: 'puzzle', all: ['puzzle'] } }));
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
@@ -894,6 +895,7 @@ function emitContent() {
   if (LANG !== 'en' && Object.keys(UI[LANG] || {}).length < 20) return;
   const catOK = c => LANG === 'en' || !!catTr(c);
   const gameOK = g => LANG === 'en' || (!g.approvedOnly && !!tgame(g));
+  const findPromoted = slug => all.find(g => g.slug === slug) || saleGames().find(g => g.slug === slug);
   // HOME
   {
     const o = ours.find(g => g.slug === cfg.heroGame) || ours[0];
@@ -936,7 +938,7 @@ function emitContent() {
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr('New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
-    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5).sort((a, b) => (spKey(b) === 'top') - (spKey(a) === 'top'));
+    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5).sort((a, b) => (spKey(b) === 'top') - (spKey(a) === 'top'));
     const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '').replace('<article ', () => `<article data-sp="${spKey(g)}" `)).join('')}</section>${ROTATE}` : '';
     const indieHead = newestIndie ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
@@ -1012,7 +1014,7 @@ function emitContent() {
     // The home cover rotates (Marko 29.12.2026): paid games only, labelled Sponsored
     const day0 = new Date().toISOString().slice(0, 10);
     const topGames = (FEATURED.active || []).filter(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0)
-      .map(x => all.find(g => g.slug === x.slug && gameOK(g))).filter(Boolean);
+      .map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
     // Top of the home page, Prime Video layout (Marko 29.12.2026): a row of large cards with dots.
     // Order: paid Top spot, then the other sponsored games. Three fit on a wide screen.
     const pvCard = g => { const clip = (recData.clips || {})[g.slug]; const img = esc((clip && clip.image) || g.cover || g.thumb);
@@ -1028,7 +1030,7 @@ function emitContent() {
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>${ROTATE}` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
-    const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => all.find(g => g.slug === x.slug)).filter(g => g && gameOK(g));
+    const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
     const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
     const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${ur('/top-100/')}">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
@@ -1733,7 +1735,7 @@ if (LANG === 'en') {
 <div class="il-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
 <p class="il-desc">${esc(g.short || '')}</p>${note}
 <p class="il-cats">${cats}</p>
-<div class="il-foot"><span class="il-date">Added ${esc(day)}</span>${gone ? '' : `<a class="btn" href="${href}">\u25B6 Play</a>`}</div></div>
+<div class="il-foot"><span class="il-date">Added ${esc(day)}</span>${gone ? '' : `<a class="btn" href="${href}">\u25B6 Play</a>`}${!gone && SHOP.items[g.slug] ? `<a class="btn" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy \u2014 $${SHOP.items[g.slug].price.toFixed(2)}</a>` : ''}</div></div>
 </article>`;
     }).join('');
     const siteHost = site ? esc(site.replace(/^https?:\/\//, '').replace(/\/$/, '')) : '';
@@ -1975,7 +1977,6 @@ textPage('about', 'About us', `<div class="sg-proof home-proof"><a href="${u('/a
 <div class="sg-row"><label for="sg-devnote">A note from you (optional)</label><textarea id="sg-devnote" name="dev_note" rows="3" maxlength="600" placeholder="How the game started, what you are proud of, what to try first&hellip;"></textarea><small>One to three sentences in your own words. We show it on your game page as a quote from the developer.</small></div>
 <div class="sg-row"><label for="sg-thumb">Thumbnail / cover image URL</label><input id="sg-thumb" name="thumb" type="url" maxlength="400" placeholder="https://" autocomplete="off"><small>512&times;384 or larger, 4:3 works best. Every game needs a cover we may show on its card (or screenshots we can make one from). Without it we do not list the game.</small></div>
 <div class="cc-mini" id="cc-mini" hidden></div>
-<div class="sg-row"><label for="sg-poster">Vertical image 600&times;900 <b>*</b></label><input id="sg-poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" required><small>A tall (2:3) version of your cover art, with the game name in the picture. JPG, PNG or WebP, 2 MB max.</small></div>
 <script>(function(){var f=document.getElementById('sg-thumb'),box=document.getElementById('cc-mini');if(!f||!box)return;var last='';
 function show(html){box.hidden=false;box.innerHTML=html;}
 function check(){var u=f.value.trim();if(!u||u===last)return;last=u;if(!/^https?:/i.test(u)){box.hidden=true;return;}
@@ -2040,7 +2041,7 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
     e.preventDefault();
     if (v('nickname')) return;
     var d = { title: v('title'), url: v('url'), studio: v('studio'), site: v('site'), genre: v('genre'), mobile: v('mobile'),
-              network: v('network'), network_url: v('network_url'), help_network: !!f.elements['help_network'].checked,
+              network: v('network'), network_url: v('network_url'), help_network: !!(f.elements['help_network'] && f.elements['help_network'].checked),
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
@@ -2066,18 +2067,11 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
       if (!/^image\\/(jpeg|png|webp)$/.test(files[i].type)) return say('Screenshots must be JPG, PNG or WebP.', false);
       if (files[i].size > 2097152) return say('Each screenshot must be under 2 MB.', false);
     }
-    var poster = f.elements['poster'].files[0];
-    if (!poster) return say('Please add a vertical image (600×900).', false);
-    if (!/^image\\/(jpeg|png|webp)$/.test(poster.type)) return say('The vertical image must be JPG, PNG or WebP.', false);
-    if (poster.size > 2097152) return say('The vertical image must be under 2 MB.', false);
     btn.disabled = true; say('Uploading images…', true);
     var folder = d.id || String(Date.now());
-    var up = function(file, name){ var path = folder + '/' + name + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
-      return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
-        .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); }); };
     var build = !zip ? Promise.resolve() : fetch('${SB_URL}/storage/v1/object/submissions/' + d.id + '/game.zip', { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/zip', 'x-upsert': 'false' }, body: zip })
       .then(function(r){ if (!r.ok && r.status !== 409) throw new Error('upload ' + r.status); });
-    build.then(function(){ return up(poster, 'poster'); }).then(function(){ return Promise.all(files.map(function(file, i){
+    build.then(function(){ return Promise.all(files.map(function(file, i){
       var path = folder + '/' + (i + 1) + '.' + file.type.split('/')[1].replace('jpeg', 'jpg');
       return fetch('${SB_URL}/storage/v1/object/submission-shots/' + path, { method: 'POST', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': file.type, 'x-upsert': 'false' }, body: file })
         .then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); return '${SB_URL}/storage/v1/object/submission-shots/' + path; });
@@ -2236,12 +2230,15 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
   const sellRows = `<div class="sg-two"><div class="sg-row"><label for="sg-price">Your price in US dollars <b>*</b></label><input id="sg-price" name="price" type="number" min="2" max="200" step="0.01" placeholder="4.99" required></div>
 <div class="sg-row"><label for="sg-paypal">Your PayPal email <b>*</b></label><input id="sg-paypal" name="paypal" type="email" maxlength="120" required><small>We pay you here.</small></div></div>
 <p class="sg-row"><small>Upload the full game as a ZIP below, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
-  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game');
-  if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2) throw new Error('sell form: price or PayPal field missing');
+  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
+  if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
   textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$2+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
 <div class="sg-send" id="sell-form"><div class="sg-card">${sellForm}</div>
 <aside><h3>How it works</h3>
 <ol class="dev-steps"><li>Upload your game, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
+<h3>What you get</h3>
+<ul><li>Your game page with your name, a Buy button and your price.</li><li>Your own studio page that lists all your games, with a link to your site and a badge you can use.</li><li>A place for your game in our Shop, with the price on its card.</li><li>A link to follow your submission.</li></ul>
+<p>The game page needs a version that plays in the browser: a free demo is enough.</p>
 <h3>Good to know</h3>
 <p>You get 80% of what we receive after PayPal's fee, and refunds are taken out of that balance. The game stays yours: sell it anywhere else too, and ask us to stop at any time. Sell only what you made or have the right to sell.</p>
 <p>If a download does not arrive or does not work, the buyer gets a full refund within 14 days.</p>
@@ -2639,7 +2636,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the large banner at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
   const todayF = new Date().toISOString().slice(0, 10);
   const maxSlots = FEATURED.maxActive || 5;
-  const busy = (FEATURED.active || []).filter(x => x.until >= todayF).length;
+  const busy = (FEATURED.active || []).filter(x => !x.own && x.until >= todayF).length;
   const freeSlots = Math.max(0, maxSlots - busy);
   const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? ' No waiting: your slot starts within 24 hours, or on the date you pick.' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
   // Preview uses a real published indie game, clearly marked as an example.
