@@ -2294,7 +2294,7 @@ html body .dev-hero .hx-fan.ours img:hover{transform:scale(1.12)}
 /* owl mascot (Marko 1.1.2027): heroes, home boxes, page titles, empty results, thank-you and 404 */
 .hx-owl{display:block;width:132px;height:132px;object-fit:contain;object-position:left bottom;margin:0 0 6px;filter:drop-shadow(0 10px 14px #0006)}
 .tenbox::before,.rnd-in::before{content:"";flex:none;background:center/contain no-repeat;filter:drop-shadow(0 10px 14px #0006)}
-.tenbox::before{width:150px;height:150px;background-image:url(owl/play.webp)}
+.tenbox::before{width:clamp(96px,8.4vw,150px);height:clamp(96px,8.4vw,150px);background-image:url(owl/play.webp)}
 .tenbox.devbox::before{background-image:url(owl/submit.webp)}
 .tenbox>div:first-of-type{margin-right:auto}
 .rnd-in::before{width:130px;height:130px;background-image:url(owl/dice.webp)}
