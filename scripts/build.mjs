@@ -806,7 +806,12 @@ const SHOP = JSON.parse(fs.readFileSync('data/shop.json', 'utf8'));
 const OWN_SALE = SHOP.own || [];
 const HAS_SHOP = OWN_SALE.length > 0 || Object.keys(SHOP.items).length > 0;
 const payLink = (slug, title, price, currency = 'USD') => `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=contact%40ilovewebgames.com&item_name=${encodeURIComponent(`${title} [${slug}]`)}&amount=${price.toFixed(2)}&currency_code=${currency}&no_shipping=1`;
-const buyLink = (slug, title) => payLink(slug, title, SHOP.items[slug].price);
+// A developer's discount: items.<slug>.sale = { "price": 2.99, "until": "2027-01-15" } (the last day counts; the daily build ends it).
+const deal = slug => { const it = SHOP.items[slug], s = it.sale; if (s && !(s.price >= 1 && s.price < it.price && /^\d{4}-\d\d-\d\d$/.test(s.until))) throw new Error('shop.json: bad sale for ' + slug);
+  const on = s && s.until >= new Date().toISOString().slice(0, 10); return { now: on ? s.price : it.price, was: on ? it.price : null, until: on ? s.until : null }; };
+const priceHtml = slug => { const d = deal(slug); return `${d.was ? `<s>$${d.was.toFixed(2)}</s> ` : ''}$${d.now.toFixed(2)}`; };
+const saleUntil = slug => { const d = deal(slug); return d.until ? `Discount until ${new Date(d.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. ` : ''; };
+const buyLink = (slug, title) => payLink(slug, title, deal(slug).now);
 // our own games that are sold (data/shop.json "own"): bought with PayPal, we email the access by hand
 const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
 const buyOwn = o => `<a class="btn big" href="${esc(payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${money(o)}</a>`;
@@ -817,7 +822,7 @@ const saleCard = o => `<article class="il-card il-own">
 <p class="il-desc">${esc(o.short)}</p>
 <div class="il-foot"><span class="il-date">${money(o)} per team</span><a class="btn" href="${u(`/games/${o.slug}/`)}">Buy</a></div></div>
 </article>`;
-const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${SHOP.items[g.slug] ? `<i class="badge price">$${SHOP.items[g.slug].price.toFixed(2)}</i>` : g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
+const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${SHOP.items[g.slug] ? `<i class="badge price">${priceHtml(g.slug)}</i>` : g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 const row = (title, href, list, eager = false) => list.length ? `<section class="row"><div class="row-h"><h2>${esc(title)}</h2>${href ? `<a href="${href}">See all ›</a>` : ''}</div><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
 // homepage category showcase: a colourful tile (name, count, 3 real covers fanned out) + the 5 most played games of that category + "more"
@@ -1280,7 +1285,7 @@ function emitContent() {
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
           <p class="pc-desc">${esc(lead(gdesc, 220))}</p>${SHOP.items[g.slug] ? `
-          <p class="pc-buy"><a class="btn big" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; $${SHOP.items[g.slug].price.toFixed(2)}</a><small>PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
+          <p class="pc-buy"><a class="btn big" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceHtml(g.slug)}</a><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
         </div>
       </div>
@@ -1735,7 +1740,7 @@ if (LANG === 'en') {
 <div class="il-body"><h3><a href="${href}">${esc(g.title)}</a>${gone ? ' <span class="muted">(not currently listed)</span>' : ''}</h3>
 <p class="il-desc">${esc(g.short || '')}</p>${note}
 <p class="il-cats">${cats}</p>
-<div class="il-foot"><span class="il-date">Added ${esc(day)}</span>${gone ? '' : `<a class="btn" href="${href}">\u25B6 Play</a>`}${!gone && SHOP.items[g.slug] ? `<a class="btn" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy \u2014 $${SHOP.items[g.slug].price.toFixed(2)}</a>` : ''}</div></div>
+<div class="il-foot"><span class="il-date">Added ${esc(day)}</span>${gone ? '' : `<a class="btn" href="${href}">\u25B6 Play</a>`}${!gone && SHOP.items[g.slug] ? `<a class="btn" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy \u2014 ${priceHtml(g.slug)}</a>` : ''}</div></div>
 </article>`;
     }).join('');
     const siteHost = site ? esc(site.replace(/^https?:\/\//, '').replace(/\/$/, '')) : '';
@@ -2045,8 +2050,9 @@ f.addEventListener('change',check);f.addEventListener('blur',check);})();</scrip
               description: v('description'), instructions: v('instructions'), thumb: v('thumb'), email: v('email'),
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
-              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((v('price') ? 'sell=' + v('price') + ' | ' : '') + (v('paypal') ? 'paypal=' + v('paypal') + ' | ' : '') + (document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+              found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((v('price') ? 'sell=' + v('price') + ' | ' : '') + (v('paypal') ? 'paypal=' + v('paypal') + ' | ' : '') + (v('sale') ? 'discount=' + v('sale') + ' until ' + v('sale_until') + ' | ' : '') + (document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
     if (f.elements['paypal'] && !(Number(v('price')) >= 1 && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v('paypal')))) return say('Please add your price (from $1) and your PayPal email.', false);
+    if ((v('sale') || v('sale_until')) && !(Number(v('sale')) >= 1 && Number(v('sale')) < Number(v('price')) && v('sale_until'))) return say('A discount needs a price lower than your price, and a last day.', false);
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
     var zip = f.elements['zip'].files[0];
     if (zip && !/\\.zip$/i.test(zip.name)) return say('The build must be a ZIP file.', false);
@@ -2229,6 +2235,8 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
   // /sell/: the submit form itself (one form, one script), with the price and the PayPal address on top
   const sellRows = `<div class="sg-two"><div class="sg-row"><label for="sg-price">Your price in US dollars <b>*</b></label><input id="sg-price" name="price" type="number" min="1" max="200" step="0.01" placeholder="4.99" required></div>
 <div class="sg-row"><label for="sg-paypal">Your PayPal email <b>*</b></label><input id="sg-paypal" name="paypal" type="email" maxlength="120" required><small>We pay you here.</small></div></div>
+<div class="sg-two"><div class="sg-row"><label for="sg-sale">Discount price</label><input id="sg-sale" name="sale" type="number" min="1" max="200" step="0.01" placeholder="2.99"><small>Optional. It needs both the price and the last day.</small></div>
+<div class="sg-row"><label for="sg-sale-until">Discount until</label><input id="sg-sale-until" name="sale_until" type="date"></div></div>
 <p class="sg-row"><small>Upload the full game as a ZIP below, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
   const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
   if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
@@ -2240,7 +2248,7 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <ul><li>Your game page with your name, a Buy button and your price.</li><li>Your own studio page that lists all your games, with a link to your site and a badge you can use.</li><li>A place for your game in our Shop, with the price on its card.</li><li>A link to follow your submission.</li></ul>
 <p>The game page needs a version that plays in the browser: a free demo is enough.</p>
 <h3>Good to know</h3>
-<p>You get 80% of what we receive after PayPal's fee, and refunds are taken out of that balance. The game stays yours: sell it anywhere else too, and ask us to stop at any time. Sell only what you made or have the right to sell.</p>
+<p>You get 80% of what we receive after PayPal's fee, and refunds are taken out of that balance. The game stays yours: sell it anywhere else too, and ask us to stop at any time. Sell only what you made or have the right to sell. To start or change a discount later, just email us the sale price and the last day.</p>
 <p>If a download does not arrive or does not work, the buyer gets a full refund within 14 days.</p>
 <p class="muted">Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a></p></aside></div>`, `Sell your indie game on ${cfg.name}: upload it, set the price and get 80%.`, [], 0.5, { eyebrow: 'For developers', lead: 'Upload your game, set a price and keep <strong>80%</strong> of every sale.', cta: '<a class="btn" href="#sell-form">Upload your game</a>' });
   textPage('submit-game', 'Submit Your HTML5 Game', `<div class="sg-status" id="sg-status" hidden></div>

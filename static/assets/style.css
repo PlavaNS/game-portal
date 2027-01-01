@@ -2260,3 +2260,6 @@ html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!im
 .sale-shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .sale-note{color:#dfe7f0;font-size:.85rem;max-width:40ch}
 @media(max-width:700px){.sale-shots{grid-template-columns:repeat(2,1fr)}}
+
+/* discount (Marko 1.1.2027) */
+.badge.price s{opacity:.65;margin-right:3px}.sg-form input[type=date]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line,#ccd);border-radius:10px;background:transparent;color:inherit}.pc-buy s{opacity:.6}
