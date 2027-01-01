@@ -524,3 +524,15 @@ if (run10 && run10.day === day10) {
     document.body.append(bar);
   }
 }
+
+// Marko 1.1.2027: every cover is shown whole. Where its shape differs from the card, a darkened
+// copy of the same cover fills the rest.
+{
+  const fill = img => {
+    if (!img.closest('.card,.t10-card,.trio-media') || !img.naturalWidth || !img.offsetWidth) return;
+    const off = Math.abs((img.naturalWidth / img.naturalHeight) / (img.offsetWidth / img.offsetHeight) - 1);
+    if (off > 0.04) img.style.background = `linear-gradient(#000000a6,#000000a6),url("${img.currentSrc}") center/cover`;
+  };
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fill(e.target); }, true);
+  document.querySelectorAll('img').forEach(i => { if (i.complete) fill(i); });
+}
