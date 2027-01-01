@@ -2369,3 +2369,28 @@ html body .t1-score{grid-column:5;grid-row:1}
 html body .t1-rank{font-size:40px;letter-spacing:-2px;-webkit-text-stroke-width:3px;grid-row:1/3}
 html body .t1-art{grid-row:1/3}
 html body .t1-score{grid-column:3;grid-row:2}}
+/* phone: the mascot stands in the heading's row, beside the title (Marko 1.1.2027) */
+@media(max-width:700px){
+  html body .tenbox{display:grid!important;grid-template-columns:76px minmax(0,1fr);column-gap:12px;row-gap:12px;align-items:center}
+  html body .tenbox::before{grid-area:1/1;width:76px;height:76px;align-self:center}
+  html body .tenbox>div:first-of-type{display:contents!important}
+  html body .tenbox>div:first-of-type>*{grid-column:1/-1;margin:0}
+  html body .tenbox>div:first-of-type>h2{grid-area:1/2;margin:0!important}
+  html body .tenbox>div.tenbox-art{grid-column:1/-1;justify-self:center}
+  html body .tenbox>.tenbox-spon{grid-column:1/-1}
+  html body .rnd-in{display:grid;grid-template-columns:76px auto;justify-content:center;align-items:center;column-gap:12px;row-gap:10px}
+  html body .rnd-in::before{grid-area:1/1;width:76px;height:76px}
+  html body .rnd-in>*{grid-column:1/-1;justify-self:center}
+  html body .rnd-in>b{grid-area:1/2;justify-self:start;text-align:left}
+}
+/* Top lists: bigger covers, whole width on a phone (Marko 1.1.2027) */
+@media(min-width:701px){html body .t1-row{grid-template-columns:128px 220px minmax(0,1fr) 44px auto}html body .t1-art img{width:220px;height:165px}}
+@media(max-width:700px){html body .t1-row{grid-template-columns:60px minmax(0,1fr) 30px;column-gap:10px;row-gap:6px;padding:8px 8px 12px}
+html body .t1-art{grid-column:1/-1;grid-row:1}
+html body .t1-art img{width:100%;height:auto;aspect-ratio:4/3}
+html body .t1-rank{grid-column:1;grid-row:2/4;font-size:46px;justify-self:center}
+html body .t1-name{grid-column:2;grid-row:2}
+html body .t1-name>a{font-size:18px}
+html body .t1-move{grid-column:3;grid-row:2/4}
+html body .t1-score{grid-column:2;grid-row:3}}
+@media(max-width:700px){html body .tenbox>div:first-of-type>a.btn{justify-self:start}}
