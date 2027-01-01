@@ -1990,7 +1990,8 @@ body.home .trio-spon .trio-text .eyebrow{display:none!important}
 @media(min-width:1200px) and (max-width:1499px){.top .top-nav{gap:0 8px!important}.top .top-nav a,html:not([lang=en]) .top .top-nav a{font-size:11px!important;padding-left:2px!important;padding-right:2px!important}.top .logo{font-size:15px!important}.top .sg-btn{padding-left:12px!important;padding-right:12px!important;font-size:11px!important}}@media(min-width:1200px) and (max-width:1399px){.top .sg-btn span{display:none!important}}
 .xmas-hat .top .logo::before{content:none!important}
 .logo svg{shape-rendering:geometricPrecision}
-.top .logo svg{width:38px;height:38px}
+.top .logo svg{width:44px;height:44px}
+@media(max-width:700px){.top .logo svg{width:40px;height:40px}}
 .home .pv-track.drag{cursor:grabbing!important;scroll-snap-type:none!important}
 .home .pv-track.drag a{cursor:grabbing!important}
 /* logo, menu and Submit in the same size (Marko 29.12.2026) */
