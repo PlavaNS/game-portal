@@ -526,13 +526,20 @@ if (run10 && run10.day === day10) {
 }
 
 // Marko 1.1.2027: every cover is shown whole. Where its shape differs from the card, a darkened
-// copy of the same cover fills the rest.
+// copy of the same cover fills the rest. Video cards show their cover as the poster, so they get it too.
 {
-  const fill = img => {
-    if (!img.closest('.card,.t10-card,.trio-media') || !img.naturalWidth || !img.offsetWidth) return;
-    const off = Math.abs((img.naturalWidth / img.naturalHeight) / (img.offsetWidth / img.offsetHeight) - 1);
-    if (off > 0.04) img.style.background = `linear-gradient(#000000a6,#000000a6),url("${img.currentSrc}") center/cover`;
+  const BOX = '.card,.t10-card,.trio-media';
+  const paint = (el, ratio, src) => {
+    if (!el.offsetWidth || Math.abs(ratio / (el.offsetWidth / el.offsetHeight) - 1) <= 0.04) return;
+    el.style.background = `linear-gradient(#000000a6,#000000a6),url("${src}") center/cover`;
+  };
+  const fill = img => { if (img.closest(BOX) && img.naturalWidth) paint(img, img.naturalWidth / img.naturalHeight, img.currentSrc); };
+  const fillPoster = v => {
+    if (!v.closest(BOX) || !v.poster) return;
+    const i = new Image(); i.onload = () => paint(v, i.naturalWidth / i.naturalHeight, v.poster); i.src = v.poster;
   };
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') fill(e.target); }, true);
   document.querySelectorAll('img').forEach(i => { if (i.complete) fill(i); });
+  document.querySelectorAll('video[poster]').forEach(fillPoster);
+  new MutationObserver(m => m.forEach(x => fillPoster(x.target))).observe(document.body, { subtree: true, attributeFilter: ['poster'] });
 }
