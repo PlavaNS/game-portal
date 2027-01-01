@@ -2394,3 +2394,11 @@ html body .t1-name>a{font-size:18px}
 html body .t1-move{grid-column:3;grid-row:2/4}
 html body .t1-score{grid-column:2;grid-row:3}}
 @media(max-width:700px){html body .tenbox>div:first-of-type>a.btn{justify-self:start}}
+/* phone: the Sponsored games one under another with whole-width covers (Marko 1.1.2027) */
+@media(max-width:700px){
+  html body.home.home section.trio-spon .car-wrap>.car-track.car-track.car-track>.trio-item{flex-direction:column!important;align-items:stretch!important;gap:6px}
+  html body.home.home section.trio-spon .car-wrap>.car-track.car-track.car-track>.trio-item .trio-media{width:100%!important;height:auto!important;aspect-ratio:4/3!important;flex:none}
+  html body.home.home section.trio-spon .car-track.car-track.car-track>.trio-item .trio-text{padding:0!important;justify-content:center;text-align:center}
+  html body.home.home section.trio-spon .car-track.car-track.car-track>.trio-item .trio-text .trio-h{text-align:center;font-size:18px!important}
+}
+@media(max-width:700px){html body.home.home section.trio-spon .car-wrap>.car-track.car-track.car-track>.trio-item:hover{transform:none!important}}
