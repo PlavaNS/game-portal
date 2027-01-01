@@ -2238,12 +2238,15 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <div class="sg-two"><div class="sg-row"><label for="sg-sale">Discount price</label><input id="sg-sale" name="sale" type="number" min="1" max="200" step="0.01" placeholder="2.99"><small>Optional. It needs both the price and the last day.</small></div>
 <div class="sg-row"><label for="sg-sale-until">Discount until</label><input id="sg-sale-until" name="sale_until" type="date"></div></div>
 <p class="sg-row"><small>Upload the full game as a ZIP below, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
+  // /seller/ exists only once the Google client ID is in site.config.json (no dead sign-in button).
+  if (cfg.googleClientId) textPage('seller', 'Seller dashboard', `<div id="seller" data-sb="${SB_URL}" data-key="${SB_KEY}" data-client="${esc(cfg.googleClientId)}"><p>For developers who sell here. Sign in with the Google account that uses the e-mail from your sell form.</p><div class="sl-login"></div><p class="sl-msg" role="status"></p><div class="sl-dash"></div></div><script src="${u('/assets/seller.js')}" defer></script>`, 'Your sales, earnings and payouts.');
   const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace(/(<form[^>]*id="sg"[^>]*>)/, `$1\n${sellRows.replace(/\$/g, '$$$$')}`).replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
   if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
   textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$1+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
 <div class="sg-send" id="sell-form"><div class="sg-card">${sellForm}</div>
 <aside><h3>How it works</h3>
 <ol class="dev-steps"><li>Upload your game, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
+${cfg.googleClientId ? `<h3>Already selling?</h3><p><a href="${ur('/seller/')}">Open your seller dashboard</a>: sales, earnings and payouts.</p>` : ''}
 <h3>What you get</h3>
 <ul><li>Your game page with your name, a Buy button and your price.</li><li>Your own studio page that lists all your games, with a link to your site and a badge you can use.</li><li>A place for your game in our Shop, with the price on its card.</li><li>A link to follow your submission.</li></ul>
 <p>The game page needs a version that plays in the browser: a free demo is enough.</p>
