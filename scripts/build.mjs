@@ -1407,7 +1407,7 @@ for (const o of OWN_SALE) textPage(`games/${o.slug}`, o.title, `<div class="sg-p
 <h2>The story</h2>${o.about.map(t => `<p>${esc(t)}</p>`).join('')}
 <div class="sale-shots">${o.screens.map(src => `<img src="${esc(src)}" alt="${esc(o.title)}" loading="lazy" decoding="async">`).join('')}</div>
 <h2>How you play</h2><p>It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.</p>
-<div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div>`, o.short, [], 0.6, { eyebrow: 'Online escape game', lead: esc(o.short), cta: `${buyOwn(o)}<span class="sale-note">${esc(o.delivery)}</span>` });
+<div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div>`, o.short, [], 0.6, { eyebrow: 'Online escape game', art: o.screens.slice(0, 5), lead: esc(o.short), cta: `${buyOwn(o)}<span class="sale-note">${esc(o.delivery)}</span>` });
 textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length + OWN_SALE.length}</b><span>games made by us</span></div><div><b>0</b><span>downloads needed</span></div><div><b>2016</b><span>making puzzles since</span></div><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>more games on the site</span></a></div>
 <div class="il-grid">${OWN_SALE.map(saleCard).join('')}${ours.map(o => { const gameUrl = u(`/games/${o.slug}/`); const img = esc(small(o.cover || o.thumb || ''));
   const cats = [...new Set([o.rawCat, ...(o.tags || [])].filter(Boolean).map(c => String(c).toLowerCase()))].slice(0, 3).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
