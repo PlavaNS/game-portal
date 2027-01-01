@@ -144,7 +144,7 @@
         b.hidden = !visible;
         if (!visible) return api.mute();
         // bottom right corner of the picture, wherever the layout puts it (phone rows have it on the left)
-        const m = host.querySelector('.pv-media, .trio-media') || host;
+        const m = host.querySelector('.pv-media, .trio-media, .il-media') || host;
         const box = m === host ? { l: 0, t: 0 } : { l: m.offsetLeft, t: m.offsetTop };
         b.style.left = (box.l + m.offsetWidth - b.offsetWidth - 8) + 'px';
         b.style.top = (box.t + m.offsetHeight - b.offsetHeight - 8) + 'px';
@@ -251,14 +251,50 @@
     });
   }
 
-  // trailer plays on hover for cards that have one (our own games); off on touch, slow connections and reduced motion
+  // Any card of a game that has a video (Marko 1.1.2027): the cover first, then the video while the mouse is on it,
+  // with mute / unmute where the video has sound. Off on touch, slow connections and reduced motion.
   if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-    $$('.card[data-video]').forEach(c => {
-      let v, t;
-      c.addEventListener('mouseenter', () => { t = setTimeout(() => {
-        if (!v) { v = document.createElement('video'); v.src = c.dataset.video; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; c.appendChild(v); if (c.classList.contains('card-spon')) videoSound(v, c); }
-        v.play().then(() => c.classList.add('playing')).catch(() => {}); }, 350); });
-      c.addEventListener('mouseleave', () => { clearTimeout(t); if (v) { v.pause(); v.currentTime = 0; c.classList.remove('playing'); } });
+    let list; const videos = () => list || (list = fetch(`${B}/videos.json`).then(r => r.json()).catch(() => ({})));
+    const set = (el, css) => Object.entries(css).forEach(([k, v]) => el.style.setProperty(k, v, 'important'));
+    const wire = (a, img, source) => {
+      const host = a.classList.contains('card') ? a : a.parentElement;
+      if (getComputedStyle(a).position === 'static') a.style.position = 'relative';
+      let el, snd, timer;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const place = () => set(el, { position: 'absolute', left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, right: 'auto', bottom: 'auto', width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px`, 'max-width': 'none', border: '0', 'object-fit': 'contain', background: '#000', 'border-radius': getComputedStyle(img).borderRadius, 'pointer-events': 'none', transition: 'opacity .25s', 'z-index': '1' });
+      const show = on => set(el, { opacity: on ? '1' : '0' });
+      const start = () => {
+        if (!el) {
+          if (source.yt) {
+            el = document.createElement('iframe'); el.allow = 'autoplay; encrypted-media'; el.title = img.alt;
+            el.src = `https://www.youtube-nocookie.com/embed/${source.yt}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&loop=1&start=${source.from || 0}&end=${source.to || ''}`;
+            const say = func => el.contentWindow && el.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), 'https://www.youtube-nocookie.com');
+            snd = soundButton(host, on => say(on ? 'unMute' : 'mute'));
+            el.addEventListener('load', () => { show(true); snd.show(true); });
+          } else {
+            el = document.createElement('video'); el.muted = true; el.loop = true; el.playsInline = true; el.src = source;
+            el.addEventListener('playing', () => show(true));
+            videoSound(el, host);
+          }
+          img.after(el);
+        } else if (source.yt) { img.after(el); }
+        place(); show(false); if (el.play) el.play().catch(() => {});
+      };
+      const enter = () => { clearTimeout(timer); timer = setTimeout(start, 600); };
+      host.addEventListener('mouseenter', enter);
+      host.addEventListener('mouseleave', () => {
+        clearTimeout(timer); if (!el) return; show(false);
+        if (el.pause) { el.pause(); el.currentTime = 0; } else { snd.show(false); el.remove(); el = null; snd = null; host.querySelectorAll(':scope > .snd').forEach(b => b.remove()); }
+      });
+      if (host.matches(':hover')) enter();
+    };
+    document.addEventListener('mouseover', e => {
+      const a = e.target.closest && e.target.closest('a[href*="/games/"]');
+      if (!a || a.dataset.hv || a.closest('.pv-card, .trio-item, .hx-fan, .tenbox')) return;
+      const img = a.querySelector('img'); if (!img || img.offsetWidth < 150) return;
+      const slug = (a.getAttribute('href').match(/\/games\/([^/?#]+)/) || [])[1];
+      a.dataset.hv = '1';
+      videos().then(v => { if (v[slug]) wire(a, img, v[slug]); });
     });
   }
 
@@ -580,3 +616,6 @@ if (run10 && run10.day === day10) {
 
 // a whole cover in a card of another shape sits on a copy of itself (Marko 1.1.2027)
 document.querySelectorAll('.hx-fan:not(.ours) img, .tenbox-art img').forEach(i => { i.style.backgroundImage = `url("${i.src}")`; });
+
+// sponsored covers in the hero fans open the game
+document.addEventListener('click', e => { const i = e.target.closest && e.target.closest('.hx-fan img[data-href]'); if (i) location.href = i.dataset.href; });

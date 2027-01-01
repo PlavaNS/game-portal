@@ -134,6 +134,17 @@ function heroFans(html, key) {
     if (cls.includes('home-hero') || inner.includes('hx-owl')) return m;
     inner = owlImg(B, (attrs.match(/id="([^"]+)"/) || [])[1] || key) + inner;
     if (inner.includes('hx-fan')) return `<${tag} class="${cls}"${attrs}>${inner}</${tag}>`;
+    // paid games take the fan first, taking turns for the big middle place (Marko 1.1.2027)
+    const today = new Date().toISOString().slice(0, 10);
+    const paid = (FEATURED.active || []).filter(x => x.from <= today && x.until >= today)
+      .map(x => ({ x, g: all.find(g => g.slug === x.slug) || saleGames().find(g => g.slug === x.slug) })).filter(p => p.g)
+      .sort((a, b) => (b.x.package === 'top') - (a.x.package === 'top')).slice(0, 5);
+    if (paid.length) {
+      const slots = [2, 1, 3, 0, 4].slice(0, paid.length), order = [];
+      paid.forEach((p, i) => { order[slots[i]] = p; });
+      const imgs = order.filter(Boolean).map(p => `<img data-sp="${p.x.package === 'top' ? 'top' : 'on'}" data-href="${gHref(p.g)}" src="${esc(small(p.g.cover || p.g.thumb))}" alt="${esc(p.g.title)}" title="${esc(p.g.title)}" loading="lazy" decoding="async">`).join('');
+      return `<${tag} class="${cls}"${attrs}>${inner}<div class="hx-fan sq paid">${imgs}<small class="hx-spon">${esc(tr('Sponsored'))}</small></div>${ROTATE}</${tag}>`;
+    }
     fanPool ||= fanGames(30).map(g => small(g.cover || g.thumb));
     const fan = [0, 1, 2, 3, 4].map(i => `<img src="${esc(fanPool[(n + i * 7) % fanPool.length])}" alt="" loading="lazy" decoding="async">`).join(''); n += 29;
     return `<${tag} class="${cls}"${attrs}>${inner}<div class="hx-fan sq" aria-hidden="true">${fan}</div></${tag}>`;
@@ -693,6 +704,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
   <div class="top-r"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch light / dark mode" title="Light / dark mode"><span class="t-dark">&#9790;</span><span class="t-light">&#9728;&#65038;</span></button>
+  ${cfg.googleClientId ? `<a class="login-link" href="${ur('/seller/')}">${esc(tr('Log in'))}</a>` : ''}
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>${esc(tr('Submit'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
@@ -702,6 +714,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <form class="drawer-search" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off"></form>
   <nav class="drawer-nav">
     <a href="${u('/')}">${esc(tr('Home'))}</a>
+    ${cfg.googleClientId ? `<a href="${ur('/seller/')}">${esc(tr('Log in'))}</a>` : ''}
     <a href="${u('/new/')}">${esc(tr('New'))}</a>
     <a href="${ur('/top-100/')}">Top 100</a>
     <a href="${ur('/indie-games/')}">Indie Spotlight</a>
@@ -1386,6 +1399,12 @@ function emitContent() {
   }
 
   // SEARCH
+  // every game that has a video, for the hover trailer on any card (Marko 1.1.2027)
+  if (LANG === 'en') { const clips = readJSON(path.join(ROOT, 'data/recommended.json'), {}).clips || {}; const vids = {};
+    for (const g of all) if (g.video) vids[g.slug] = g.video;
+    for (const [slug, c] of Object.entries(clips)) if (c.file) vids[slug] = u(c.file); else if (c.youtube) vids[slug] = { yt: c.youtube, from: c.from, to: c.to };
+    for (const o of OWN_SALE) if (o.video) vids[o.slug] = o.video;
+    write('videos.json', JSON.stringify(vids)); }
   if (LANG === 'en') write('search.json', JSON.stringify(all.map(g => [g.slug, g.title, g.thumb, g.cats.main, g.tags.slice(0, 6).join(' '), g.studio || '', isKid(g) ? 1 : 0])));
   write('search/index.html', layout({
     title: `${tr('Search Games')} | ${cfg.name}`, desc: `${tr('Search')} ${all.length} ${tr('free online games.')}`, canonical: abs('/search/'), noindex: true,
