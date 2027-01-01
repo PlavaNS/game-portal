@@ -1115,16 +1115,18 @@ function emitContent() {
   }
 
   // LIST PAGES (category, popular, new, all)
-  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '', sponsorCat = null, ads = true }) {
+  function listPages(basePath, list, { title, h1, intro, desc, altPath = null, altLangs = null, guide = null, articles = [], introLink = '', sponsorCat = null, ads = true, sponAll = false }) {
     const size = cfg.gridPageSize;
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
-      const spon = p === 1 ? list.filter(g => SPON_NOW.has(g.slug)) : [];
-      const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !SPON_NOW.has(g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
+      // New and All games carry every paid game, whether or not it is in that list (Marko 1.1.2027: ENVARA and BWA were missing on New)
+      const paid = sponAll ? (FEATURED.active || []).filter(x => (x.from || '') <= TODAY && x.until >= TODAY).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)) : list.filter(g => SPON_NOW.has(g.slug));
+      const spon = p === 1 ? paid : [];
+      const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !spon.some(x => x.slug === g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
       const body = `<nav class="crumbs"><a href="${u('/')}">${esc(tr('Home'))}</a> › <span>${esc(h1)}</span></nav>
   <header class="page-h"><h1>${esc(h1)}${p > 1 ? ` — ${tr('page')} ${p}` : ''}</h1>${p === 1 ? `${guide ? `<p class="cat-lead">${esc(guide.lead)}</p>` : ''}<p>${esc(intro)}</p>${introLink}` : ''}</header>${ads ? adSlot('lead') : ''}${p === 1 && sponsorCat ? catSponBanner(sponsorCat) : ''}
-  <div class="grid">${(ads ? midAd : x => x)(slice.map((g, i) => SPON_NOW.has(g.slug) && spon.length ? cardSpon(g) : card(g, i < 8))).join('')}</div>${spon.length ? ROTATE : ''}
+  <div class="grid">${(ads ? midAd : x => x)(slice.map((g, i) => spon.some(x => x.slug === g.slug) ? cardSpon(g) : card(g, i < 8))).join('')}</div>${spon.length ? ROTATE : ''}
   ${pager(u(basePath), p, pages)}${p === 1 && guide ? `
   <section class="topic-guide">
     <h2>${esc(tr('Most played'))}: ${esc(h1)}</h2>
@@ -1161,8 +1163,8 @@ function emitContent() {
   }
   // Marko 31.12.2026: the Most played pages are gone, the Top 100 replaces them
   for (const p of ['popular', ...[2, 3, 4, 5, 6, 7].map(n => `popular/${n}`)]) write(`${p}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Top 100 | ${esc(cfg.name)}</title><link rel="canonical" href="${abs('/top-100/')}"><meta http-equiv="refresh" content="0;url=${ur('/top-100/')}"></head><body><a href="${ur('/top-100/')}">Top 100 indie web games</a></body></html>`);
-  listPages('/new/', newestOnSite(192), { altPath: '/new/', altLangs: uiLangs(), title: `${tr('New Free Online Games')} | ${cfg.name}`, h1: tr('New games'), intro: tr('Fresh games added to the collection. Check back daily.'), introLink: `<p class="new-indie-link">${esc(tr('Only games from independent developers'))} → <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a></p>`, desc: tr('Brand new free online games, added every day. Play instantly on PC and mobile.') });
-  listPages('/all/', [...all].sort((a, b) => a.title.localeCompare(b.title)), { altPath: '/all/', altLangs: uiLangs(), title: `${tr('All Games A–Z')} | ${cfg.name}`, h1: tr('All games A–Z'), intro: `${tr('Every game on')} ${cfg.name}, ${tr('sorted alphabetically.')}`, desc: `${tr('Browse all')} ${all.length} ${tr('free online games on')} ${cfg.name} ${tr('from A to Z.')}` });
+  listPages('/new/', newestOnSite(192), { sponAll: true, altPath: '/new/', altLangs: uiLangs(), title: `${tr('New Free Online Games')} | ${cfg.name}`, h1: tr('New games'), intro: tr('Fresh games added to the collection. Check back daily.'), introLink: `<p class="new-indie-link">${esc(tr('Only games from independent developers'))} → <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a></p>`, desc: tr('Brand new free online games, added every day. Play instantly on PC and mobile.') });
+  listPages('/all/', [...all].sort((a, b) => a.title.localeCompare(b.title)), { sponAll: true, altPath: '/all/', altLangs: uiLangs(), title: `${tr('All Games A–Z')} | ${cfg.name}`, h1: tr('All games A–Z'), intro: `${tr('Every game on')} ${cfg.name}, ${tr('sorted alphabetically.')}`, desc: `${tr('Browse all')} ${all.length} ${tr('free online games on')} ${cfg.name} ${tr('from A to Z.')}` });
   write('categories/index.html', layout({
     title: `${tr('Browse by category')} | ${cfg.name}`, desc: `${tr('Browse by category')}: ${activeCats.filter(c => catOK(c.slug)).slice(0, 8).map(c => (catTr(c.slug) || {}).name || c.name).join(', ')}. ${tr('Play Free Online')}.`,
     canonical: abs('/categories/'), bodyClass: 'cats-page', altPath: '/categories/', altLangs: uiLangs(),
