@@ -704,6 +704,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a class="tn-hot" href="${ur('/featured/')}">Promote</a>
     <hr>
     <a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a>
+    <a href="${ur('/jam/')}">Game jam</a>
     <a href="${ur('/game-check/')}">Free game check</a>
     <a href="${ur('/custom-games/')}">Custom games</a>
     <a href="${ur('/publish-html5-game/')}">${esc(tr('Where to publish your HTML5 game'))}</a>
@@ -721,7 +722,7 @@ ${ads && !bodyClass.includes('game-page') ? adSlot('lead') : ''}
 </div>
 <footer class="foot">
   <p><strong>${esc(cfg.name)}</strong> — ${esc(cfg.slogan)} ${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free web games — no downloads, no sign-up.'))}</p>
-  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
+  <div class="foot-cols"><div><b>${esc(tr('Play'))}</b><a href="${u('/all/')}">All games</a><a href="${ur('/indie-games/')}">Indie games</a><a href="${ur('/top-100/')}">Top 100 indie games</a><a href="${ur('/tags/')}">${esc(tr('All tags'))}</a><a href="${ur('/news/')}">${esc(tr('News & Updates'))}</a>${Object.keys(ARTICLES).length ? `<a href="${ur('/guides/')}">${LANG === 'en' ? 'Game guides and tips' : 'Guides'}</a>` : ''}<a href="${ur('/state-of-indie-web-games-2026/')}">State of Indie Web Games 2026</a></div><div><b>${esc(tr('For developers'))}</b><a href="${ur('/developers/')}">For developers</a><a href="${ur('/submit-game/')}">${esc(tr('Submit your game'))}</a><a href="${ur('/jam/')}">Game jam</a><a href="${ur('/badge/')}">Badges for developers</a><a href="${ur('/game-check/')}">Free game check</a><a href="${ur('/publish-html5-game/')}">Where to publish your HTML5 game</a></div><div><b>${esc(tr('For business'))}</b><a href="${ur('/featured/')}">Promote</a><a href="${ur('/featured/#sponsored-article')}">Advertise</a><a href="${ur('/game-review/')}">Game review</a><a href="${ur('/custom-games/')}">Custom games for brands and gifts</a></div><div><b>${esc(tr('About and legal'))}</b><a href="${ur('/about/')}">${esc(tr('About'))}</a><a href="${ur('/contact/')}">${esc(tr('Contact'))}</a><a href="${ur('/faq/')}">FAQ</a><a href="${ur('/privacy/')}">${esc(tr('Privacy Policy'))}</a><a href="${ur('/terms/')}">Terms</a><a href="${ur('/refund-policy/')}">Refund policy</a><a href="#" data-consent-open>Cookie settings</a><a href="https://iloveallbooks.com" target="_blank" rel="noopener">Free eBooks: I Love All Books</a></div></div>
   <p class="foot-social"><a href="https://www.youtube.com/@ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a href="https://x.com/ILoveWebGames" target="_blank" rel="noopener" aria-label="I Love Web Games on X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1L17 20.2z"/></svg></a></p>
   ${langsHere.length > 1 ? `<p class="foot-langs">${langsHere.map(l => l === LANG ? `<strong>${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</strong>` : `<a href="${esc(absIn(l, altPath))}" hreflang="${esc(l)}">${esc(l === 'en' ? 'English' : (LANGS.find(x => x.code === l) || {}).name || l)}</a>`).join(' · ')}</p>` : ''}
   <p class="foot-topics">${topics.filter(t => LANG === 'en' || (CATTR[LANG] || {})['topic:' + t.slug]).slice(0, 14).map(t => `<a href="${tHref(t.slug)}">${esc((catTr('topic:' + t.slug) || {}).h1 || t.h1)}</a>`).join(' · ')}</p>
@@ -843,6 +844,10 @@ fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 // declined the domain 14.12.2026): one link for the promo price, one for the regular price.
 const FEATURED = readJSON(path.join(ROOT, 'data/featured.json'), { active: [], paypal: {} });
 const FEATURED_PROMO = FEATURED.promo && FEATURED.promo.until >= new Date().toISOString().slice(0, 10) ? FEATURED.promo : null;
+// Monthly game jam (Marko 1.1.2027). data/jam.json is the single source. An entry is a normal submission sent from
+// /submit-game/?jam=<month>, so game_submissions.referrer carries it. winner = {slug, from, until} puts the winner's
+// slide in the large homepage banner for those days, after the paid games.
+const JAM = readJSON(path.join(ROOT, 'data/jam.json'), null);
 // Paid Sponsored games get a 2x2 tile on page one of All games and their categories, clearly labelled (18.12.2026)
 const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => x.slug));
 // Marko 1.1.2027: sponsors take turns. Every page load starts the Sponsored places at a random one (the same one in
@@ -998,9 +1003,11 @@ function emitContent() {
       const by = g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="${paid ? 'sponsored ' : ''}noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
       const video = clip && (clip.youtube || clip.file);
       return `<article${paid ? ` data-sp="${topGames.includes(g) ? 'top' : 'on'}"` : ''} class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
-      <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
+      <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : g.slug === JAM.winner?.slug ? 'Jam winner' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
-    const slides = paidGames.length ? paidGames : recs; // Marko 30.12.2026: sponsors only; our picks show while no slot is sold
+    const dayJ = new Date().toISOString().slice(0, 10), w = JAM.winner;
+    const jamWin = w && w.from <= dayJ && w.until >= dayJ ? all.find(g => g.slug === w.slug && gameOK(g)) : null;
+    const slides = [...(paidGames.length ? paidGames : recs), ...(jamWin && !paidGames.includes(jamWin) ? [jamWin] : [])]; // Marko 30.12.2026: sponsors only; our picks show while no slot is sold
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>${ROTATE}` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
@@ -1361,6 +1368,19 @@ const textPage = (slug, title, html, desc, jsonld = [], prio = 0.2, hero = null)
   addUrl(`/${slug}/`, prio);
 };
 const today = new Date().toISOString().slice(0, 10);
+const jamDay = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jamCta = today < JAM.from ? `<span class="btn ghost">Entries open ${jamDay(JAM.from)}</span>` : today <= JAM.until ? `<a class="btn" href="${ur('/submit-game/')}?jam=${JAM.from.slice(0, 7)}">Enter your game</a>` : `<span class="btn ghost">Entries are closed</span>`;
+textPage('jam', `Game Jam: ${JAM.theme}`, `<h2>Theme: ${esc(JAM.theme)}</h2>
+<p>Make a browser game you can play with one button: one key, one mouse button or one tap. Any genre, any engine.</p>
+<h2>Dates</h2>
+<ul><li>Entries: ${jamDay(JAM.from)} to ${jamDay(JAM.until)}</li><li>Winner announced by ${jamDay(JAM.winnerBy)}</li></ul>
+<h2>Prize</h2>
+<p>The winning game gets a slide in the large banner at the top of our homepage for 7 days, labelled Jam winner, and a post in our <a href="${ur('/news/')}">news</a>.</p>
+<h2>Rules</h2>
+<ul><li>Entry is free.</li><li>The game is made for this jam, during the entry dates.</li><li>One entry per developer or team.</li><li>It runs in the browser: send a link or a ZIP through the <a href="${ur('/submit-game/')}">submit form</a>, opened from the button on this page.</li><li>The same standards as for every game on the site: we check it before it goes live, and not every game is accepted.</li><li>You keep all rights.</li><li>Our team plays every accepted entry and picks the winner.</li></ul>
+<div class="dev-end"><p>Questions? Write to <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>.</p>${jamCta}</div>`,
+  'A free monthly browser game jam: make a one-button game in February 2027 and win a week at the top of our homepage.', [], 0.6,
+  { eyebrow: 'Monthly game jam', lead: `One month, one theme: <strong>${esc(JAM.theme)}</strong>. Free to enter.`, cta: jamCta, seoTitle: `${JAM.theme} Game Jam, February 2027` });
 textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length}</b><span>games made by us</span></div><div><b>0</b><span>downloads needed</span></div><div><b>2016</b><span>making puzzles since</span></div><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>more games on the site</span></a></div>
 <div class="il-grid">${ours.map(o => { const gameUrl = u(`/games/${o.slug}/`); const img = esc(small(o.cover || o.thumb || ''));
   const cats = [...new Set([o.rawCat, ...(o.tags || [])].filter(Boolean).map(c => String(c).toLowerCase()))].slice(0, 3).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');

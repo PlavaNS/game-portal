@@ -17,3 +17,7 @@ Marko: our scores were not accurate. Never show a rating anywhere: not ours, not
 # Sponsors take turns (1.1.2027)
 
 Marko: every page load starts the Sponsored places at a random one, so each sponsor is first equally often (banner, rows, tiles, Today's 10). Paid Top spot stays ahead of the other packages. Mark every new sponsored place with data-sp and follow it with ROTATE (scripts/build.mjs). On I Love All Books his own book takes turns too.
+
+# Monthly game jam (1.1.2027)
+
+/jam/ is built from data/jam.json (first: One button, February 2027). Jam entries are the rows of game_submissions whose referrer contains `jam=`; review them like any submission. After the dates close, play every accepted entry, send Marko the pick, and after his yes set `winner` {slug, from, until (7 days)} and add a news item. I Love All Books has no jam.
