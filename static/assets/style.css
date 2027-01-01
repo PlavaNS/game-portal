@@ -2266,3 +2266,7 @@ html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!im
 
 /* seller dashboard */
 .sl-login{min-height:44px;margin:14px 0}.sl-scroll{overflow-x:auto}.sl-dash table{width:100%;border-collapse:collapse;font-size:14px}.sl-dash th,.sl-dash td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(128,128,128,.25)}.sl-link{background:none;border:0;padding:0;color:#1a98ff;cursor:pointer;font:inherit;text-decoration:underline}
+
+/* price and tagline on a banner slide for a game we sell */
+.pv-price{position:absolute;top:14px;right:14px;z-index:3;background:#0f2a1cdd;color:#3dff8a;border:1px solid #3dff8a66;border-radius:999px;padding:6px 16px;font-size:16px}.pv-tag{display:block;margin-top:8px;font-style:normal;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#b9d4ee}
+@media(max-width:700px){.pv-tag{color:var(--muted);font-size:11px}}

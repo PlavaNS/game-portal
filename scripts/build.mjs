@@ -1026,8 +1026,10 @@ function emitContent() {
       const paid = topGames.includes(g) || sponGames.includes(g);
       const by = g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="${paid ? 'sponsored ' : ''}noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '';
       const video = clip && (clip.youtube || clip.file);
+      const sale = OWN_SALE.find(o => o.slug === g.slug);
       return `<article${paid ? ` data-sp="${topGames.includes(g) ? 'top' : 'on'}"` : ''} class="pv-card${g.mobile ? '' : ' pv-desk'}${video ? ' pv-video' : ''}"><a class="pv-media" style="--t:url('${img}')"${clip && clip.youtube ? ` data-yt="${esc(clip.youtube)}" data-from="${clip.from}" data-to="${clip.to}"` : ''} href="${gHref(g)}" aria-label="${esc(g.title)}">${clip && clip.file ? `<video src="${u(clip.file)}" poster="${img}" preload="none" muted loop playsinline aria-label="${esc(g.title)}"></video>` : `<img src="${img}" alt="${esc(g.title)}" width="800" height="450" decoding="async">`}</a>
-      <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : g.slug === JAM.winner?.slug ? 'Jam winner' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
+      ${sale ? `<b class="pv-price">${money(sale)}</b>` : ''}
+      <div class="pv-meta"><div class="pv-txt"><p class="${paid ? 'pv-spon' : ''}">${esc(tr(paid ? 'Sponsored' : g.slug === JAM.winner?.slug ? 'Jam winner' : 'Recommended game'))}</p><h2><a href="${gHref(g)}">${esc(g.title)}</a></h2>${by ? `<small>${by}</small>` : ''}${sale?.tagline ? `<em class="pv-tag">${esc(sale.tagline)}</em>` : ''}</div><a class="btn pv-play" href="${gHref(g)}" aria-label="${esc(tr('Play now'))}: ${esc(g.title)}">\u25B6 ${esc(tr('Play'))}</a></div></article>`; };
     const paidGames = [...new Set([...topGames, ...sponGames])]; // every paid game is always shown
     const dayJ = new Date().toISOString().slice(0, 10), w = JAM.winner;
     const jamWin = w && w.from <= dayJ && w.until >= dayJ ? all.find(g => g.slug === w.slug && gameOK(g)) : null;
