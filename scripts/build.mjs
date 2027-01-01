@@ -812,9 +812,9 @@ const deal = slug => { const it = SHOP.items[slug], s = it.sale; if (s && !(s.pr
 const priceHtml = slug => { const d = deal(slug); return `${d.was ? `<s>$${d.was.toFixed(2)}</s> ` : ''}$${d.now.toFixed(2)}`; };
 const saleUntil = slug => { const d = deal(slug); return d.until ? `Discount until ${new Date(d.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. ` : ''; };
 const buyLink = (slug, title) => payLink(slug, title, deal(slug).now);
-// our own games that are sold (data/shop.json "own"): bought with PayPal, we email the access by hand
+// our own games that are sold (data/shop.json "own"): "checkout" is a site that delivers by itself, otherwise PayPal and we email by hand
 const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
-const buyOwn = o => `<a class="btn big" href="${esc(payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${money(o)}</a>`;
+const buyOwn = o => `<a class="btn big" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${money(o)}</a>`;
 const saleCard = o => `<article class="il-card il-own">
 <a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(u(o.cover))}')" aria-label="${esc(o.title)}"><img src="${esc(u(o.cover))}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
