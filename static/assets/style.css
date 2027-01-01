@@ -2386,8 +2386,8 @@ html body .t1-score{grid-column:3;grid-row:2}}
 /* Top lists: bigger covers, whole width on a phone (Marko 1.1.2027) */
 @media(min-width:701px){html body .t1-row{grid-template-columns:128px 220px minmax(0,1fr) 44px auto}html body .t1-art img{width:220px;height:165px}}
 @media(max-width:700px){html body .t1-row{grid-template-columns:60px minmax(0,1fr) 30px;column-gap:10px;row-gap:6px;padding:8px 8px 12px}
-html body .t1-art{grid-column:1/-1;grid-row:1}
-html body .t1-art img{width:100%;height:auto;aspect-ratio:4/3}
+html body .t1-art{grid-column:1/-1;grid-row:1;justify-self:center}
+html body .t1-art img{width:240px;max-width:100%;height:150px}
 html body .t1-rank{grid-column:1;grid-row:2/4;font-size:46px;justify-self:center}
 html body .t1-name{grid-column:2;grid-row:2}
 html body .t1-name>a{font-size:18px}
