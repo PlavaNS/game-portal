@@ -122,9 +122,9 @@ function write(rel, content) {
 }
 // every blue hero with room carries fanned covers that pop up on hover (Marko 31.12.2026)
 // the owl mascot at the top of every blue hero, posed for the page (Marko 1.1.2027)
-const OWL_POSE = [['sponsored-article', 'read'], ['category-top', 'chart'], ['game-review', 'search'], ['game-check', 'search'], ['submit', 'submit'], ['sell', 'sell'], ['shop', 'sell'],
+const OWL_POSE = [['our-games', 'pads'], ['indie-games', 'fire'], ['iframe-checklist', 'dashboard'], ['cover-check', 'mystery'], ['game-check', 'question'], ['sponsored-article', 'read'], ['category-top', 'chart'], ['game-review', 'search'], ['submit', 'submit'], ['sell', 'sell'], ['shop', 'sell'],
   ['seller', 'dashboard'], ['featured', 'promote'], ['jam', 'trophy'], ['top-', 'trophy'], ['developers', 'idea'], ['publish', 'send'], ['badge', 'badge'], ['about', 'chat'], ['contact', 'send'],
-  ['faq', 'question'], ['custom', 'settings'], ['news', 'chat'], ['guides', 'read'], ['state-of', 'stats'], ['mystery', 'mystery'], ['horror', 'horror'], ['children', 'kids'], ['adventure', 'adventure'], ['author', 'read']];
+  ['faq', 'question'], ['custom', 'settings'], ['news', 'dice'], ['guides', 'read'], ['state-of', 'stats'], ['mystery', 'mystery'], ['horror', 'horror'], ['children', 'kids'], ['adventure', 'adventure'], ['author', 'read']];
 const owlImg = (base, key) => `<img class="hx-owl" src="${base}/assets/owl/${(OWL_POSE.find(([k]) => key.includes(k)) || [0, 'play'])[1]}.webp" alt="" width="360" height="360">`;
 let fanPool;
 function heroFans(html, key) {

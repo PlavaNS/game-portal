@@ -636,10 +636,10 @@ document.addEventListener('click', e => { const i = e.target.closest && e.target
         const p = all[a.dataset.buy]; if (!p || !a.href.includes('paypal.com')) return;
         const u = new URL(a.href); u.searchParams.set('amount', Number(p.sale || p.price).toFixed(2)); a.href = u.href;
       });
-      const tag = () => document.querySelectorAll('a[href*="/games/"] img, a[href*="/books/"] img, img[data-href]').forEach(img => {
+      const tag = () => document.querySelectorAll('a[href*="/games/"] img, a[href*="/games/"] video, a[href*="/books/"] img, img[data-href]').forEach(img => {
         const href = img.dataset.href || img.closest('a').getAttribute('href');
         const p = all[(href.match(/\/(?:games|books)\/([^/?#]+)/) || [])[1]];
-        if (!p || img.offsetWidth < 150 || img.dataset.priced || img.closest('.hx-fan')) return;
+        if (!p || img.offsetWidth < 130 || img.dataset.priced || img.closest('.hx-fan') || img.closest('.card, .pv-card')?.querySelector('.badge.price, .pv-price')) return;
         img.dataset.priced = '1';
         const b = document.createElement('em'); b.className = 'price-tag'; b.innerHTML = show(p);
         const host = img.parentElement;
