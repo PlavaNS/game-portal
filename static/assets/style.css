@@ -2252,7 +2252,7 @@ html[data-theme=light] body .cat-grid .ct-text b{color:#16212e!important}
 html[data-theme=light] body .cat-grid .ct-text small{color:#667488!important}
 @media (max-width:560px){html body .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!important}
-.pc-buy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0}.pc-buy small{opacity:.8}.badge.price{background:#1a98ff;color:#fff}
+.pc-buy{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0}.pc-buy small{opacity:.8}.badge.price{background:#0f2a1c;color:#3dff8a;border:1px solid #3dff8a66}
 .sg-jam{border:2px solid var(--accent2);border-radius:12px;padding:12px 16px;margin:0 0 14px}.sg-jam b{display:block}
 
 .sale-video{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:#000;margin:0 0 24px}
@@ -2268,5 +2268,5 @@ html body.home .ranked .car-track>.card,html body .ranked .grid>.card{order:0!im
 .sl-login{min-height:44px;margin:14px 0}.sl-scroll{overflow-x:auto}.sl-dash table{width:100%;border-collapse:collapse;font-size:14px}.sl-dash th,.sl-dash td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(128,128,128,.25)}.sl-link{background:none;border:0;padding:0;color:#1a98ff;cursor:pointer;font:inherit;text-decoration:underline}
 
 /* price and tagline on a banner slide for a game we sell */
-.pv-price{position:absolute;top:14px;right:14px;z-index:3;background:#1a98ff;color:#fff;border:0;border-radius:999px;padding:6px 16px;font-size:16px}.pv-tag{display:block;margin-top:8px;font-style:normal;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#b9d4ee}
+.pv-price{position:absolute;top:14px;right:14px;z-index:3;background:#0f2a1cdd;color:#3dff8a;border:1px solid #3dff8a66;border-radius:999px;padding:6px 16px;font-size:16px}.pv-tag{display:block;margin-top:8px;font-style:normal;font-family:ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#b9d4ee}
 @media(max-width:700px){.pv-tag{color:var(--muted);font-size:11px}}
