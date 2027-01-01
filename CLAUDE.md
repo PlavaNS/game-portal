@@ -33,3 +33,5 @@ Marko: every cover is always seen whole, never cut. Change only what he asked fo
 # Cover uploads (1.1.2027)
 
 The sell and submit forms on both sites take a cover file into the `submission-shots` bucket (`<uuid>/cover.jpg|png|webp`): game_submissions.thumb, or `cover:` in custom_game_inquiries.budget_note for books. The bucket is not public: download with the publishable key as `apikey` and Bearer header. The two /sell/ pages keep the same field order.
+
+Storage and currency (1.1.2027): `submission-shots` can be read by exact address with the publishable key, but listing it needs the review key, and uploads are accepted only as `<uuid or time>/(cover|poster|1|2|3).(jpg|png|webp)`. seller_items.currency is USD or EUR (Marko's BWA is EUR, listed under marko.plavsic.ns@gmail.com; its payments are handled by the escape site and are not yet written to seller_sales).
