@@ -37,7 +37,7 @@
     [[d.sales.length, 'sales'], [total(earned), 'your earnings'], [total(paid), 'paid to you'], [total(c => earned(c) - paid(c)), 'balance']].forEach(([v, l]) => { const c = el('div'); c.append(el('b', String(v)), el('span', l)); proof.append(c); });
     out.append(proof, el('h2', 'Your listings'), table(['Title', 'Price', 'Discount', 'Sales', 'Earned'], d.items.map(i => {
       const s = d.sales.filter(x => x.slug === i.slug);
-      return [i.title, money(i.price, i.currency), i.sale_price ? `${money(i.sale_price, i.currency)} until ${day(i.sale_until)}` : 'none', String(s.length), money(s.reduce((a, x) => a + Number(x.share), 0), i.currency)];
+      return [i.title, money(i.price, i.currency), i.sale_price ? `${money(i.sale_price, i.currency)} (-${Math.round((1 - i.sale_price / i.price) * 100)}%) until ${day(i.sale_until)}` : 'none', String(s.length), money(s.reduce((a, x) => a + Number(x.share), 0), i.currency)];
     }), ''));
     out.append(el('h2', 'Sales'), table(['Date', 'Title', 'Paid by buyer', 'PayPal fee', 'Your share'], d.sales.map(s => [day(s.sold_at), title[s.slug] || s.slug, money(s.gross, curOf[s.slug]), money(s.paypal_fee, curOf[s.slug]), money(s.share, curOf[s.slug])]), 'No sales yet.'));
     out.append(el('h2', 'Payouts'), table(['Date', 'Amount'], d.payouts.map(p => [day(p.paid_at), money(p.amount)]), 'No payouts yet. We pay once a month when your balance is $10 or more.'));
@@ -49,6 +49,10 @@
       form.append(el('b', item.title));
       const price = field(`Price (${cur})`, 'number', item.price, { min: 1, max: 500, step: '0.01', required: true });
       const sale = field(`Discount price (${cur}), empty for none`, 'number', item.sale_price, { min: 1, max: 500, step: '0.01' });
+      const off = field('Discount in percent (%)', 'number', '', { min: 1, max: 99, step: '1' });
+      const fromSale = () => { off.value = sale.value && price.value ? Math.round((1 - sale.value / price.value) * 100) : ''; };
+      off.oninput = () => { sale.value = off.value && price.value ? (price.value * (1 - off.value / 100)).toFixed(2) : ''; };
+      sale.oninput = price.oninput = fromSale; fromSale();
       const until = field('Last day of the discount', 'date', item.sale_until, { min: new Date().toISOString().slice(0, 10) });
       const save = el('button', 'Save', 'btn'), note = el('p'); note.setAttribute('role', 'status'); form.append(save, note);
       form.onsubmit = async e => {

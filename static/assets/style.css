@@ -2325,8 +2325,6 @@ html body .tenbox-art img{object-fit:contain;background-size:cover;background-po
 @media(max-width:700px){
   html body .dev-hero>.hx-owl{float:left;width:76px;height:auto;margin:0 12px 6px 0}
 }
-.login-link{font-weight:800;font-size:13px;white-space:nowrap;color:inherit;text-decoration:none;padding:8px 6px}
-@media(max-width:1100px){.top-r .login-link{display:none}}
 
 .hx-fan.paid img{cursor:pointer}
 .hx-spon{position:relative;display:block;align-self:flex-end;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb3}
@@ -2334,9 +2332,18 @@ html body .tenbox-art img{object-fit:contain;background-size:cover;background-po
 @media(min-width:900px){.dev-hero .hx-spon{position:absolute;right:0;bottom:16px}}
 @media(min-width:1101px){html body .dev-hero:has(>.hx-owl):has(>.hx-fan){padding-right:42%}html body .dev-hero:has(>.hx-owl)>.hx-fan{width:38%;right:2%}}
 @media(min-width:701px){html body .dev-hero>.hx-owl~.eyebrow{letter-spacing:.06em}}
-@media(min-width:1101px) and (max-width:1599px){html body .top .top-nav{gap:2px}html body .top .top-nav a{padding-left:6px;padding-right:6px}html body .top form.search{width:104px;min-width:0;flex:0 0 104px}}
-@media(min-width:1101px) and (max-width:1599px){html body .top{column-gap:10px}html body .top .top-nav a{font-size:10.5px;letter-spacing:0;padding-left:4px;padding-right:4px}html body .top form.search{width:76px!important;min-width:0!important;max-width:76px!important;flex:0 0 76px!important}html body .top form.search input{width:100%;min-width:0}html body .top .top-r{gap:6px}}
 
 .price-tag{position:absolute;z-index:3;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;background:#0b1f17e6;border:1px solid #3ee08f80;color:#3ee08f;pointer-events:none;white-space:nowrap}
 .price-tag s{opacity:.6;margin-right:4px}
 .sl-price{margin:0 0 18px}.sl-price label{display:block;margin:10px 0}.sl-price input{display:block;width:100%;max-width:260px}
+
+/* owls instead of symbols on the Promote package tiles (Marko 1.1.2027) */
+html body .dev-tile[data-owl="badge"]::before{background:url(owl/badge.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="approved"]::before{background:url(owl/approved.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="play"]::before{background:url(owl/play.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="promote"]::before{background:url(owl/promote.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="send"]::before{background:url(owl/send.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="chart"]::before{background:url(owl/chart.webp) center/contain no-repeat}
+html body .dev-tile[data-owl="trophy"]::before{background:url(owl/trophy.webp) center/contain no-repeat}
+html body .dev-tile[data-owl]::before{width:92px;height:92px;right:8px;bottom:6px;-webkit-mask:none;mask:none;filter:none}
+html body .dev-tile[data-owl]{padding-bottom:104px}

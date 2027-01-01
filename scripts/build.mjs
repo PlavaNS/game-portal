@@ -699,12 +699,11 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/')}">${esc(tr('Home'))}</a><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
   <div class="top-r"><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch light / dark mode" title="Light / dark mode"><span class="t-dark">&#9790;</span><span class="t-light">&#9728;&#65038;</span></button>
-  ${cfg.googleClientId ? `<a class="login-link" href="${ur('/seller/')}">${esc(tr('Log in'))}</a>` : ''}
   <a class="sg-btn" href="${ur('/submit-game/')}" title="${esc(tr('Submit your game'))}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>${esc(tr('Submit'))}</span></a>
   <button class="burger" type="button" data-menu aria-label="${esc(tr('Menu'))}" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </header>
@@ -713,8 +712,6 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
   <div class="drawer-top"><b>${esc(tr('Menu'))}</b><button class="icon" type="button" data-menu-close aria-label="${esc(tr('Close'))}">&#10005;</button></div>
   <form class="drawer-search" action="${u('/search/')}" role="search"><input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off"></form>
   <nav class="drawer-nav">
-    <a href="${u('/')}">${esc(tr('Home'))}</a>
-    ${cfg.googleClientId ? `<a href="${ur('/seller/')}">${esc(tr('Log in'))}</a>` : ''}
     <a href="${u('/new/')}">${esc(tr('New'))}</a>
     <a href="${ur('/top-100/')}">Top 100</a>
     <a href="${ur('/indie-games/')}">Indie Spotlight</a>
@@ -2816,13 +2813,13 @@ ${preview}
 ${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${PLAYS_28 ? `<div><b>${PLAYS_28.toLocaleString('en-US')}</b><span>game plays in the last 28 days</span></div>` : ''}</div>` : ''}
 <h2>What every package includes</h2>
 <div class="dev-hub sg-get">
-<div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 5} games share the row.</span></div>
-<div class="dev-tile" data-ico="\u{1F5BC}"><b>Your game, front and center</b><span>Cover, title, short description and a play button that take players to your game page, plus a link to your own site.</span></div>
-<div class="dev-tile" data-ico="\u{1F3AC}"><b>A YouTube Short of your game</b><span>Two with Month, on <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>. Real gameplay we record ourselves, or cut from your trailer if you send one.</span></div>
-<div class="dev-tile" data-ico="\u{1F4E2}"><b>Posts on X</b><span>We post about your game on <a href="https://x.com/ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a> and tag you if you are on X: 3 posts with Featured, 4 with Boost (one shares your Short), 1 to 2 a week with Month. Spread over your slot, each showing something new from your game.</span></div>
-<div class="dev-tile" data-ico="\u{23F1}"><b>Live within 24 hours</b><span>Your slot starts within a day of payment, or on the date you pick, and we email you when it is live.</span></div>
-<div class="dev-tile" data-ico="\u{1F4CA}"><b>Real numbers</b><span>Boost and Month come with a report: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</span></div>
-<div class="dev-tile" data-ico="\u{1F381}"><b>Everything free stays free</b><span>Your game page in six languages, a guide from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month. Paid or not.</span></div>
+<div class="dev-tile" data-ico="\u{1F3E0}" data-owl="badge"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 5} games share the row.</span></div>
+<div class="dev-tile" data-ico="\u{1F5BC}" data-owl="approved"><b>Your game, front and center</b><span>Cover, title, short description and a play button that take players to your game page, plus a link to your own site.</span></div>
+<div class="dev-tile" data-ico="\u{1F3AC}" data-owl="play"><b>A YouTube Short of your game</b><span>Two with Month, on <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>. Real gameplay we record ourselves, or cut from your trailer if you send one.</span></div>
+<div class="dev-tile" data-ico="\u{1F4E2}" data-owl="promote"><b>Posts on X</b><span>We post about your game on <a href="https://x.com/ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a> and tag you if you are on X: 3 posts with Featured, 4 with Boost (one shares your Short), 1 to 2 a week with Month. Spread over your slot, each showing something new from your game.</span></div>
+<div class="dev-tile" data-ico="\u{23F1}" data-owl="send"><b>Live within 24 hours</b><span>Your slot starts within a day of payment, or on the date you pick, and we email you when it is live.</span></div>
+<div class="dev-tile" data-ico="\u{1F4CA}" data-owl="chart"><b>Real numbers</b><span>Boost and Month come with a report: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</span></div>
+<div class="dev-tile" data-ico="\u{1F381}" data-owl="trophy"><b>Everything free stays free</b><span>Your game page in six languages, a guide from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month. Paid or not.</span></div>
 </div>
 <h2>Who can buy</h2>
 <ul class="dev-nots dev-yes"><li>Developers of games already published on ${esc(cfg.name)}</li><li>Every game is played and accepted for free first</li><li>Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing</li></ul>
