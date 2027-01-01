@@ -877,7 +877,7 @@ const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date
 const ROTATE = `<script>(function(c){var r=window.spR=window.spR||Math.random();['top','on'].forEach(function(k){var a=[].slice.call(c.querySelectorAll('[data-sp="'+k+'"]'));if(a.length<2)return;var m=a.map(function(e){var x=document.createTextNode('');e.replaceWith(x);return x}),n=Math.floor(r*a.length);m.forEach(function(x,i){x.replaceWith(a[(i+n)%a.length])})})})(document.currentScript.previousElementSibling)</script>`;
 const spKey = g => (FEATURED.active || []).some(x => x.slug === g.slug && x.package === 'top') ? 'top' : 'on';
 const cardSpon = g => card(g, true).replace('class="card', () => `data-sp="${spKey(g)}" class="card card-spon`).replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.community ? small(g.thumb) : g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">${esc(tr('Sponsored'))}</em></a>`);
-const saleGames = () => OWN_SALE.map(o => ({ slug: o.slug, title: o.title, studio: cfg.studio, short: o.short, thumb: u(o.cover), cover: u(o.cover), own: true, approvedOnly: true, mobile: true, tags: [], cats: { main: 'puzzle', all: ['puzzle'] } }));
+const saleGames = () => OWN_SALE.map(o => ({ slug: o.slug, title: o.title, studio: cfg.studio, short: o.short, thumb: u(o.cover), cover: u(o.cover), video: o.video, own: true, approvedOnly: true, mobile: true, tags: [], cats: { main: 'puzzle', all: ['puzzle'] } }));
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
 // Sponsored article (data/featured.json "article"): a purple block on /featured/ (#sponsored-article), ordered by email
 const ART_ORDER = FEATURED.article ? `mailto:${cfg.contactEmail}?subject=${encodeURIComponent('Sponsored article on ' + cfg.name)}` : '';
@@ -1411,8 +1411,8 @@ textPage('jam', `Game Jam: ${JAM.theme}`, `<h2>Theme: ${esc(JAM.theme)}</h2>
   'A free monthly browser game jam: make a one-button game in February 2027 and win a week at the top of our homepage.', [], 0.6,
   { eyebrow: 'Monthly game jam', lead: `One month, one theme: <strong>${esc(JAM.theme)}</strong>. Free to enter.`, cta: jamCta, seoTitle: `${JAM.theme} Game Jam, February 2027` });
 
-for (const o of OWN_SALE) textPage(`games/${o.slug}`, o.title, `<div class="sg-proof">${o.facts.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
-<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>
+for (const o of OWN_SALE) textPage(`games/${o.slug}`, o.title, `<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>
+<div class="sg-proof">${o.facts.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
 <h2>The story</h2>${o.about.map(t => `<p>${esc(t)}</p>`).join('')}
 <div class="sale-shots">${o.screens.map(src => `<img src="${esc(src)}" alt="${esc(o.title)}" loading="lazy" decoding="async">`).join('')}</div>
 <h2>How you play</h2><p>It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.</p>
