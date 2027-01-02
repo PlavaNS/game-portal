@@ -2350,3 +2350,12 @@ html body .t1-score{grid-column:2;grid-row:3}}
   html body.home.home section.trio-spon .car-track.car-track.car-track>.trio-item .trio-text .trio-h{text-align:center;font-size:18px!important}
 }
 @media(max-width:700px){html body.home.home section.trio-spon .car-wrap>.car-track.car-track.car-track>.trio-item:hover{transform:none!important}}
+
+/* blue blocks as Netflix-style cards in our colours (Marko 2.1.2027) */
+html body .tenbox,html body .dev-hero:not(.home-hero),html body.home main .tenbox.devbox{position:relative;border:0!important;border-radius:18px!important;background:linear-gradient(150deg,#0f2747 0%,#12376b 55%,#1a5fb8 100%)!important;box-shadow:0 14px 30px -14px #0f274788}
+html:not([data-theme=light]) body .tenbox,html:not([data-theme=light]) body .dev-hero:not(.home-hero),html:not([data-theme=light]) body.home main .tenbox.devbox{background:linear-gradient(150deg,#0b1a31 0%,#0e2850 55%,#14488f 100%)!important}
+html body .dev-hero:not(.home-hero)::after{display:none}
+html body .tenbox p,html body .dev-hero:not(.home-hero) p{color:#c3d4ee}
+html body .tenbox .btn,html body .dev-hero:not(.home-hero) .hero-cta .btn,html body .dev-hero:not(.home-hero) .hero-cta a.ghost-cta{border-radius:8px!important}
+.card-ic{flex:none;width:96px;height:96px;margin-right:12px;filter:drop-shadow(0 0 16px #4a8cff99)}
+@media(max-width:700px){html body .tenbox{padding:22px 20px!important}.card-ic{position:absolute;right:16px;bottom:16px;width:72px;height:72px;margin:0}}
