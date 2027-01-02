@@ -2359,3 +2359,12 @@ html body .tenbox p,html body .dev-hero:not(.home-hero) p{color:#c3d4ee}
 html body .tenbox .btn,html body .dev-hero:not(.home-hero) .hero-cta .btn,html body .dev-hero:not(.home-hero) .hero-cta a.ghost-cta{border-radius:8px!important}
 .card-ic{flex:none;width:96px;height:96px;margin-right:12px;filter:drop-shadow(0 0 16px #4a8cff99)}
 @media(max-width:700px){html body .tenbox{padding:22px 20px!important}.card-ic{position:absolute;right:16px;bottom:16px;width:72px;height:72px;margin:0}}
+
+/* package and info tiles as the same cards (Marko 2.1.2027) */
+html body .dev-tile{border:0!important;border-radius:18px!important;background:linear-gradient(150deg,#0f2747 0%,#12376b 55%,#1a5fb8 100%)!important;box-shadow:0 14px 30px -14px #0f274788!important}
+html:not([data-theme=light]) body .dev-tile{background:linear-gradient(150deg,#0b1a31 0%,#0e2850 55%,#14488f 100%)!important}
+html body .dev-tile b{color:#fff!important}
+html body .dev-tile span,html body .dev-tile p{color:#c3d4ee!important}
+html body .dev-tile a{color:#8fd0ff!important}
+html body .dev-tile::before{filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
+.dev-tile[data-ico="🛒"]::before{--ico:url(ico/bag.svg)}
