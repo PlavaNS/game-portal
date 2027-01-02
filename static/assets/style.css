@@ -1296,7 +1296,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .hs-list b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs-list small{font-size:12.5px;color:var(--muted)}
 .hs-list .hs-all a{justify-content:center;font-size:13.5px;font-weight:700;color:var(--accent,#5ab8ff)}
-@media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:74px}}
+@media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:82px}}
 /* /cover-check/ (19.12.2026) */
 .cc-zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:22px;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .cc-zone.on,.cc-zone:hover{border-color:var(--accent,#1a98ff);background:rgba(26,152,255,.06)}
