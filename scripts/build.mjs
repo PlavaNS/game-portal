@@ -130,7 +130,7 @@ function heroFans(html, key) {
     if (inner.includes('hx-fan')) return `<${tag} class="${cls}"${attrs}>${inner}</${tag}>`;
     // paid games take the fan first, taking turns for the big middle place (Marko 1.1.2027)
     const today = new Date().toISOString().slice(0, 10);
-    const paid = (FEATURED.active || []).filter(x => x.from <= today && x.until >= today)
+    const paid = (FEATURED.active || []).filter(x => !x.gift && x.from <= today && x.until >= today)
       .map(x => ({ x, g: all.find(g => g.slug === x.slug) || saleGames().find(g => g.slug === x.slug) })).filter(p => p.g)
       .sort((a, b) => (b.x.package === 'top') - (a.x.package === 'top')).slice(0, 5);
     if (paid.length) {
@@ -886,7 +886,7 @@ const SPON_NOW = new Set((FEATURED.active || []).filter(x => x.until >= new Date
 // Marko 1.1.2027: sponsors take turns. Every page load starts the Sponsored places at a random one (the same one in
 // the banner and in the rows below), so each is first equally often. Paid Top spot games stay ahead of the others.
 const ROTATE = `<script>(function(c){var r=window.spR=window.spR||Math.random();['top','on'].forEach(function(k){var a=[].slice.call(c.querySelectorAll('[data-sp="'+k+'"]'));if(a.length<2)return;var m=a.map(function(e){var x=document.createTextNode('');e.replaceWith(x);return x}),n=Math.floor(r*a.length);m.forEach(function(x,i){x.replaceWith(a[(i+n)%a.length])})})})(document.currentScript.previousElementSibling)</script>`;
-const spKey = g => (FEATURED.active || []).some(x => x.slug === g.slug && x.package === 'top') ? 'top' : 'on';
+const spKey = g => { const now = new Date().toISOString().slice(0, 10), tops = (FEATURED.active || []).filter(x => x.package === 'top' && (x.from || '') <= now && x.until >= now), paid = tops.filter(x => !x.gift); return (paid.length ? paid : tops).some(x => x.slug === g.slug) ? 'top' : 'on'; };
 const cardSpon = g => card(g, true).replace('class="card', () => `data-sp="${spKey(g)}" class="card card-spon`).replace(`src="${esc(small(g.thumb))}"`, `src="${esc(g.community ? small(g.thumb) : g.cover || g.thumb)}"`).replace(/<\/a>$/, `<em class="spon-tag">${esc(tr('Sponsored'))}</em></a>`);
 const saleGames = () => OWN_SALE.map(o => ({ slug: o.slug, title: o.title, studio: cfg.studio, short: o.short, thumb: u(o.cover), cover: u(o.cover), video: o.video, own: true, approvedOnly: true, mobile: true, tags: [], cats: { main: 'puzzle', all: ['puzzle'] } }));
 const FEATURED_PRICE_NOW = (FEATURED_PROMO && FEATURED_PROMO.price) || FEATURED.price || '$9';
@@ -954,7 +954,7 @@ function emitContent() {
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr('New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
-    const sponGames = (FEATURED.active || []).filter(x => x.until >= new Date().toISOString().slice(0, 10)).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)).slice(0, FEATURED.maxActive || 5).sort((a, b) => (spKey(b) === 'top') - (spKey(a) === 'top'));
+    const sponGames = [...new Set((FEATURED.active || []).filter(x => !x.gift && x.until >= new Date().toISOString().slice(0, 10)).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)))].slice(0, FEATURED.maxActive || 5).sort((a, b) => (spKey(b) === 'top') - (spKey(a) === 'top'));
     const sponHtml = sponGames.length ? `<section class="trio trio-spon trio-s${sponGames.length}"><div class="trio-head"><a class="banner bn-spon" href="${B}/featured/"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Sponsored'))}</b><small>${esc(tr('Games featured by their developers'))}</small></span></a></div>${sponGames.map(g => feat('spon', `${esc(tr('Sponsored'))} <span class="live-dot">${esc(tr('Live'))}</span>`, g, g.short, g.studio ? `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="sponsored noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}` : '').replace('<article ', () => `<article data-sp="${spKey(g)}" `)).join('')}</section>${ROTATE}` : '';
     const indieHead = newestIndie ? `<div class="trio-head"><a class="banner bn-indie-head" href="${ur('/indie-games/')}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(tr('Indie Spotlight'))}</b><small>${esc(tr('{n} indie games, each played by our team before it went live').replace('{n}', INDIE_N.toLocaleString(LANG === 'en' ? 'en-US' : LANG)))}</small></span></a></div>` : '';
     // Game of the day: a different one every day, worked out from the date so it needs no state
@@ -1029,7 +1029,9 @@ function emitContent() {
     const recs = recData.games.map(s => all.find(g => g.slug === s)).filter(g => g && gameOK(g));
     // The home cover rotates (Marko 29.12.2026): paid games only, labelled Sponsored
     const day0 = new Date().toISOString().slice(0, 10);
-    const topGames = (FEATURED.active || []).filter(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0)
+    // A gift Top spot (Marko 2.1.2027) holds the first slide only while no paid Top spot runs
+    const topNow = (FEATURED.active || []).filter(x => x.package === 'top' && (x.from || '') <= day0 && x.until >= day0);
+    const topGames = (topNow.some(x => !x.gift) ? topNow.filter(x => !x.gift) : topNow)
       .map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
     // Top of the home page, Prime Video layout (Marko 29.12.2026): a row of large cards with dots.
     // Order: paid Top spot, then the other sponsored games. Three fit on a wide screen.
@@ -1048,7 +1050,7 @@ function emitContent() {
     const pvTop = slides.length ? `<section class="pv-top"><div class="pv-track">${slides.map(pvCard).join('')}</div><nav class="pv-dots" aria-label="${esc(tr('Menu'))}"></nav></section>${ROTATE}` : '';
     // Today's 10 games (Marko 29.12.2026): a new set every day, picked in the browser from this pool; Boost, Month and Top spot games take turns in one labelled Sponsored place
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
-    const t10Spon = (FEATURED.active || []).filter(x => ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
+    const t10Spon = (FEATURED.active || []).filter(x => !x.gift && ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
     const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
     const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${ur('/top-100/')}">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
@@ -1123,7 +1125,7 @@ function emitContent() {
     const pages = Math.max(1, Math.ceil(list.length / size));
     for (let p = 1; p <= pages; p++) {
       // New and All games carry every paid game, whether or not it is in that list (Marko 1.1.2027: ENVARA and BWA were missing on New)
-      const paid = sponAll ? (FEATURED.active || []).filter(x => (x.from || '') <= TODAY && x.until >= TODAY).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)) : list.filter(g => SPON_NOW.has(g.slug));
+      const paid = sponAll ? (FEATURED.active || []).filter(x => !x.gift && (x.from || '') <= TODAY && x.until >= TODAY).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g)) : list.filter(g => SPON_NOW.has(g.slug));
       const spon = p === 1 ? paid : [];
       const slice = p === 1 && spon.length ? [...spon, ...list.filter(g => !spon.some(x => x.slug === g.slug)).slice(0, size - spon.length)] : list.slice((p - 1) * size, p * size);
       const pagePath = p === 1 ? basePath : `${basePath}${p}/`;
@@ -2676,7 +2678,7 @@ ${items.length > SHOW ? `<p class="nw-more-p"><button type="button" class="btn" 
   const thanks = `<div class="sg-done" id="ft-done" hidden><h2>Thank you, payment received.</h2><p>Your game goes into the place you bought (the large banner at the top of the homepage, first in line with Top spot) within 24 hours. PayPal sends you the receipt; we send a short confirmation when the slot starts. Questions: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>.</p></div>`;
   const todayF = new Date().toISOString().slice(0, 10);
   const maxSlots = FEATURED.maxActive || 5;
-  const busy = (FEATURED.active || []).filter(x => !x.own && x.until >= todayF).length;
+  const busy = (FEATURED.active || []).filter(x => !x.own && !x.gift && x.until >= todayF).length;
   const freeSlots = Math.max(0, maxSlots - busy);
   const slotsNote = `<p class="ft-slots"><strong>${freeSlots} of ${maxSlots}</strong> slots free right now.${freeSlots ? ' No waiting: your slot starts within 24 hours, or on the date you pick.' : ' New buyers start as soon as a slot frees up, in the order they paid.'}</p>`;
   // Preview uses a real published indie game, clearly marked as an example.
@@ -2744,7 +2746,7 @@ ${place('ten', "Today's 10 games on the homepage, a Sponsored place shared in tu
 <ul class="ft-list" id="ft-list" role="listbox" hidden>${fGames.map(g => `<li role="option" data-v="${esc(g.slug)}" data-n="${esc(g.title)}" data-s="${esc((g.title + ' ' + (g.studio || '')).toLowerCase())}"><img src="${esc(small(g.thumb || g.cover))}" alt="" width="48" height="36" loading="lazy" decoding="async"><span><b>${esc(g.title)}</b>${g.studio ? `<small>${esc(g.studio)}</small>` : ''}</span></li>`).join('')}<li class="ft-none" hidden>No published game matches. Not listed? <a href="/submit-game/">Submit it for free first</a>.</li></ul></div>`;
   // Packages (Marko 18.12.2026): Featured / Boost / Month, each with its own PayPal link (promo link while the offer runs).
 const TOP_PLACES = 3;
-const topEnds = (FEATURED.active || []).filter(x => x.package === 'top' && x.until >= todayF).map(x => x.until).sort();
+const topEnds = (FEATURED.active || []).filter(x => x.package === 'top' && !x.gift && x.until >= todayF).map(x => x.until).sort();
 const topTaken = topEnds.length >= TOP_PLACES ? topEnds[topEnds.length - TOP_PLACES] : '';
   const longDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const topNext = topTaken && new Date(Date.parse(topTaken + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);

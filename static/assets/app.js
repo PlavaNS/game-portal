@@ -163,6 +163,13 @@
     v.addEventListener('pause', () => s.show(false));
   };
 
+  // hero-over (Marko 2.1.2027): wide art fills the hero, small or square art stays whole; the menu turns solid on scroll
+  if (document.body.classList.contains('home') && $('.pv-top')) {
+    $$('.pv-top .pv-media img').forEach(i => { const fit = () => { if (i.naturalWidth >= 1100 && i.naturalWidth / i.naturalHeight >= 1.6) i.parentElement.classList.add('full'); }; if (i.complete) fit(); else i.addEventListener('load', fit); });
+    const bar = $('.top'), solid = () => bar.classList.toggle('solid', scrollY > 40);
+    solid(); addEventListener('scroll', solid, { passive: true });
+  }
+
   // Home top row, Prime Video layout: large cards, dots page through them (Marko 29.12.2026).
   const track = $('.pv-track');
   if (track) {
