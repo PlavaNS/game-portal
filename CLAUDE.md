@@ -55,3 +55,7 @@ Marko: ILWG logo is now the winged gamer owl in a ring (static/assets/logo-owl.w
 # Lettered shield logo (2.1.2027, 11:42)
 
 Marko chose the owl on a white shield: with headphones on I Love Web Games, without them and with an open book on I Love All Books. Header: static/assets/logo-shield.webp (same shield without the name banner, unreadable that small). The share image (og-v10.png / og-v8.jpg) carries the full lettered logo; favicon.svg holds the head. This replaces every earlier logo note. Header bar is 72px (Marko: "povecaj tu meni traku"). Do not run scripts/make-icons.mjs.
+
+# Header logo with the name (2.1.2027, 12:01)
+
+Marko: a header logo without its lettering is wrong. The header shows the full lettered shield (static/assets/logo-full.webp, 92px, 72px on phones, bar 98px / 80px) and no separate text beside it. This replaces the logo-shield notes above.

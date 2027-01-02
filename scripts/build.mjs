@@ -609,7 +609,7 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
 
 // ---------------------------------------------------------------- templates
 // The header logo is the owl picture Marko chose (2.1.2027); favicon.svg holds only its head, readable in a browser tab.
-const LOGO_IMG = `<img src="${ur('/assets/logo-shield.webp')}" width="221" height="184" alt="">`;
+const LOGO_IMG = `<img src="${ur('/assets/logo-full.webp')}" width="263" height="240" alt="I Love Web Games">`;
 
 // Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
 // smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages

@@ -36,6 +36,11 @@ async function encodeWebp(src) {
   }
 }
 
+async function samePicture(a, b) {
+  const [x, y] = await Promise.all([a, b].map(f => sharp(f).removeAlpha().resize(32, 24, { fit: 'fill' }).raw().toBuffer()));
+  return x.reduce((sum, v, i) => sum + Math.abs(v - y[i]), 0) / x.length < 10;
+}
+
 // First: a card cover with no "-s" copy at all is served full size in the cards.
 // PageSpeed (07.12.2026) caught two of those on the homepage, 122 and 118 KiB each,
 // because nothing makes the small copy when a cover is added by hand or by make-cover.mjs.
@@ -91,9 +96,10 @@ for (const d of ['community', 'our']) {
     if (!f.endsWith('-s.jpg')) continue;
     const src = path.join(dir, f);
     const out = src.replace(/-s\.jpg$/, '-s.webp');
-    // Re-encode a copy that is older than its JPEG, and one that is still over the byte budget.
-    if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs
-      && fs.statSync(out).size <= TARGET) { skipped++; continue; }
+    // Re-encode a copy that shows another picture than its JPEG, and one still over the byte budget.
+    // File times cannot tell: a fresh CI checkout gives every file the same one (2.1.2027, a replaced
+    // cover kept its old .webp in the cards).
+    if (fs.existsSync(out) && fs.statSync(out).size <= TARGET && await samePicture(src, out)) { skipped++; continue; }
     const meta = await sharp(src).metadata();
     const enc = await encodeWebp(src);
     fs.writeFileSync(out, enc.buf);
