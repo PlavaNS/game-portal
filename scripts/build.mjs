@@ -1068,6 +1068,7 @@ function emitContent() {
     const devBox = `<section class="tenbox devbox"><div><h2>${esc(tr('Made a browser game?'))}</h2>${LANG === 'en' ? '<p>Upload your game and keep <b class="gold">80%</b> of every sale after PayPal fees.</p>' : `<p>${esc(tr('Submit it for free, or promote it at the top of our homepage.'))}</p>`}<p class="devbox-cta"><a class="btn" href="${B}/featured/">\u25B6 ${esc(tr('Promote'))}</a> <a class="btn ghost" href="${B}/submit-game/">${esc(tr('Submit your game'))}</a>${LANG === 'en' ? ` <a class="btn ghost" href="${B}/sell/">Sell your game</a>` : ''}</p>${LANG === 'en' ? '<p class="devbox-note">Free listing • Paid via PayPal • You keep all rights</p>' : ''}</div><svg class="card-ic" viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="cic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6f0ff"/><stop offset=".45" stop-color="#5cbcff"/><stop offset="1" stop-color="#1a7fe6"/></linearGradient></defs><circle cx="42" cy="42" r="30" fill="url(#cic)"/><path d="M42 58V28M29 40l13-13 13 13" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></section>`;
     const body = `<h1 class="sr-only">${heroTitle}</h1>${pvTop}
   ${sponHtml}
+  <section class="row" data-recent hidden><div class="row-h"><h2>${esc(tr('Continue playing'))}</h2></div><div class="grid"></div></section>
   ${bnNew}
   ${grid(newestOnSite(10))}
   ${t10Html}
