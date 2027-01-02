@@ -1,0 +1,121 @@
+{
+ "game": "Zombie Convoy",
+ "studio": "Clientiqx Games",
+ "vo": "vo_zombie-convoy",
+ "sources": {
+  "g": {
+   "file": "zc_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_zombie-convoy.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "The truck drives itself. Can you keep the zombies off it?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 36,
+     "crop": [
+      0,
+      380,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 40
+    }
+   ]
+  },
+  {
+   "t": "Zombie Convoy is a defence game by Clientiqx Games.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 1,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Pick a gun. We went with rockets.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 13,
+     "crop": [
+      130,
+      160,
+      860,
+      480
+     ]
+    },
+    {
+     "src": "g",
+     "at": 122
+    }
+   ]
+  },
+  {
+   "t": "The saw on the front grinds through anything close.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 127,
+     "crop": [
+      100,
+      330,
+      600,
+      569
+     ]
+    },
+    {
+     "src": "g",
+     "at": 132
+    }
+   ]
+  },
+  {
+   "t": "Five districts, each with a boss at the end.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 137
+    },
+    {
+     "src": "g",
+     "at": 33
+    }
+   ]
+  },
+  {
+   "t": "Zombie Convoy. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

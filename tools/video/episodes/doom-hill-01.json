@@ -1,0 +1,99 @@
+{
+ "game": "DOOM HILL",
+ "studio": "DOOM HILL",
+ "vo": "vo_doom-hill",
+ "sources": {
+  "g": {
+   "file": "dh_b.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_doom-hill.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Buses, pianos and whales falling down a hill. How far can you run?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 14.5,
+     "crop": [
+      300,
+      150,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "t": "DOOM HILL is a 3D uphill running game.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 8
+    }
+   ]
+  },
+  {
+   "t": "Switch lanes and dodge everything coming at you.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 21
+    },
+    {
+     "src": "g",
+     "at": 27
+    }
+   ]
+  },
+  {
+   "t": "Miss one and you get launched. 109 bones broken.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 35
+    },
+    {
+     "src": "g",
+     "at": 40
+    }
+   ]
+  },
+  {
+   "t": "Our best run? 438 meters.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 54
+    }
+   ]
+  },
+  {
+   "t": "DOOM HILL. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

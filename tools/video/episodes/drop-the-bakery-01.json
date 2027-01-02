@@ -1,0 +1,115 @@
+{
+ "game": "Drop the Bakery",
+ "studio": "Quantaum Games",
+ "vo": "vo_drop-the-bakery",
+ "sources": {
+  "g": {
+   "file": "db_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_drop-the-bakery.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "A flying ram is holding a whole bakery in his teeth. Why?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 0.5,
+     "crop": [
+      330,
+      0,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 21
+    }
+   ]
+  },
+  {
+   "t": "Drop the Bakery is a 3D crane game by Quantaum Games.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 3
+    }
+   ]
+  },
+  {
+   "t": "Swing the bakery into the lake and scoop up ingredients.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 8
+    },
+    {
+     "src": "g",
+     "at": 12.5,
+     "crop": [
+      200,
+      300,
+      720,
+      683
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Apples for the turnover. Pike for the fish pie.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 16
+    },
+    {
+     "src": "g",
+     "at": 90
+    }
+   ]
+  },
+  {
+   "t": "Twelve dinner guests are waiting to be fed.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 106,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    },
+    {
+     "src": "g",
+     "at": 94
+    }
+   ]
+  },
+  {
+   "t": "Drop the Bakery. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

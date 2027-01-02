@@ -1,0 +1,105 @@
+{
+ "game": "Pusula",
+ "studio": "Burak Reis",
+ "vo": "vo_pusula",
+ "sources": {
+  "g": {
+   "file": "pu_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_pusula.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "An Ottoman galley and a sea full of fish. What's hiding out there?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 24,
+     "crop": [
+      380,
+      200,
+      420,
+      398
+     ]
+    },
+    {
+     "src": "g",
+     "at": 14
+    }
+   ]
+  },
+  {
+   "t": "Pusula is a relaxed sailing and fishing game by Burak Reis.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 30
+    }
+   ]
+  },
+  {
+   "t": "Sail next to a shadow in the water and cast your line.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 44
+    },
+    {
+     "src": "g",
+     "at": 54
+    }
+   ]
+  },
+  {
+   "t": "Our first catch: a red mullet.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 58.5,
+     "crop": [
+      250,
+      150,
+      620,
+      588
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Sell your fish at the market for cards and new ships.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 36
+    },
+    {
+     "src": "g",
+     "at": 18
+    }
+   ]
+  },
+  {
+   "t": "Pusula. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

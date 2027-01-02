@@ -1,0 +1,111 @@
+{
+ "game": "RoundNook",
+ "studio": "whxpc123",
+ "vo": "vo_roundnook",
+ "sources": {
+  "g": {
+   "file": "rn_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_roundnook.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "Sixty cubes and one empty board. Can you build the duck?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 95,
+     "crop": [
+      380,
+      180,
+      380,
+      360
+     ]
+    },
+    {
+     "src": "g",
+     "at": 3,
+     "crop": [
+      280,
+      300,
+      560,
+      531
+     ]
+    }
+   ]
+  },
+  {
+   "t": "RoundNook is a 3D block puzzle by whxpc123.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 25
+    }
+   ]
+  },
+  {
+   "t": "Rebuild each model cube by cube from the reference.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 40
+    },
+    {
+     "src": "g",
+     "at": 55
+    }
+   ]
+  },
+  {
+   "t": "Feet first, then layer by layer.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 20
+    },
+    {
+     "src": "g",
+     "at": 70
+    }
+   ]
+  },
+  {
+   "t": "Sunny Duck is level one of a hundred.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 92,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "RoundNook. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

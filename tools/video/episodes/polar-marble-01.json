@@ -1,0 +1,103 @@
+{
+ "game": "Polar Marble",
+ "studio": "DeltaRevo Games",
+ "vo": "vo_polar-marble",
+ "sources": {
+  "g": {
+   "file": "pm_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_polar-marble.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "A marble on a sky track. Can you keep it on the curve?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 29.2,
+     "crop": [
+      340,
+      300,
+      440,
+      417
+     ]
+    },
+    {
+     "src": "g",
+     "at": 30.5
+    }
+   ]
+  },
+  {
+   "t": "Polar Marble is a rolling arcade game by DeltaRevo Games.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 16,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Steer left and right, and dodge the red obstacles.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 32.2
+    }
+   ]
+  },
+  {
+   "t": "Switch colour so your marble matches every curve.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 34.6
+    }
+   ]
+  },
+  {
+   "t": "Wrong colour, and you lose your grip.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 41,
+     "crop": [
+      250,
+      150,
+      620,
+      588
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Polar Marble. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}

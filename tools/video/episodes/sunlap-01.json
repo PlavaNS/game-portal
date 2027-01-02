@@ -1,0 +1,119 @@
+{
+ "game": "Sunlap",
+ "studio": "Kason Harker",
+ "vo": "vo_sunlap",
+ "sources": {
+  "g": {
+   "file": "sl_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_sunlap.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  },
+  "sub": {
+   "file": "site_submit.mp4",
+   "crop": [
+    0,
+    0,
+    1080,
+    1000
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "One new race track every day. Can you beat your own ghost?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 63,
+     "crop": [
+      280,
+      300,
+      560,
+      531
+     ]
+    },
+    {
+     "src": "g",
+     "at": 66
+    }
+   ]
+  },
+  {
+   "t": "Sunlap is a 3D racing game by Kason Harker.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 2,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "The gas is automatic. You just steer.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 75
+    },
+    {
+     "src": "g",
+     "at": 84
+    }
+   ]
+  },
+  {
+   "t": "Every player gets the same track, every day.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 96
+    },
+    {
+     "src": "g",
+     "at": 108
+    }
+   ]
+  },
+  {
+   "t": "A race takes a little over a minute.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 118
+    },
+    {
+     "src": "g",
+     "at": 125
+    }
+   ]
+  },
+  {
+   "t": "Made a game too? Submit it free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "sub",
+     "at": 1.0
+    }
+   ]
+  }
+ ],
+ "cta": "SUBMIT YOUR GAME  ILOVEWEBGAMES.COM"
+}

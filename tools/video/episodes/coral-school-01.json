@@ -1,0 +1,113 @@
+{
+ "game": "Coral School",
+ "studio": "DeltaRevo Games",
+ "vo": "vo_coral-school",
+ "sources": {
+  "g": {
+   "file": "cs_a.mp4",
+   "crop": [
+    140,
+    0,
+    843,
+    800
+   ]
+  },
+  "site": {
+   "file": "site_coral-school.mp4",
+   "crop": [
+    0,
+    0,
+    1120,
+    1052
+   ]
+  }
+ },
+ "lines": [
+  {
+   "t": "You start as a tiny fish. Can you grow big enough to chase the sharks?",
+   "shots": [
+    {
+     "src": "g",
+     "at": 131,
+     "crop": [
+      300,
+      200,
+      520,
+      493
+     ]
+    },
+    {
+     "src": "g",
+     "at": 35,
+     "crop": [
+      560,
+      0,
+      560,
+      531
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Coral School is an ocean arcade game by DeltaRevo Games.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 34,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Swim over pearls to power up.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 46
+    }
+   ]
+  },
+  {
+   "t": "Eat the fish weaker than you. Avoid the stronger ones.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 62
+    },
+    {
+     "src": "g",
+     "at": 126
+    }
+   ]
+  },
+  {
+   "t": "Three hundred levels to swim through.",
+   "shots": [
+    {
+     "src": "g",
+     "at": 33.5,
+     "crop": [
+      0,
+      0,
+      1120,
+      800
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Coral School. Play free on ilovewebgames.com.",
+   "shots": [
+    {
+     "src": "site",
+     "at": 1.0
+    }
+   ]
+  }
+ ]
+}
