@@ -367,6 +367,11 @@ try {
   for (const x of await siteCounts(90)) if (x.kind === 'play') PLAY_90[x.slug] = Number(x.n) || 0;
   console.log(`play counts (90 days): ${Object.keys(PLAY_90).length} games`);
 } catch (e) { console.log('90-day play counts unavailable:', e.message); }
+// Trending = starts in the last 7 days (Indie Spotlight is every indie game, newest first)
+const PLAY_7 = {};
+try {
+  for (const x of await siteCounts(7)) if (x.kind === 'play') PLAY_7[x.slug] = Number(x.n) || 0;
+} catch (e) { console.log('7-day play counts unavailable:', e.message); }
 // how many games developers have sent us (Supabase rpc submission_counts); shown rounded down, e.g. "1,350+"
 let SUBMITTED = 0, SUB_PUBLISHED = 0;
 try {
@@ -690,7 +695,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
   <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${LOGO_IMG}<span>${esc(cfg.name)}</span></a></div>
-  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/indie-games/')}">${esc(tr('Trending'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
+  <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${ur('/trending/')}">${esc(tr('Trending'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
   </form>
@@ -707,7 +712,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
     <a href="${ur('/top-100/')}">Top 100</a>
     <a href="${ur('/indie-games/')}">Indie Spotlight</a>
     <a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a>
-    <a href="${ur('/indie-games/')}">${esc(tr('Trending'))}</a>
+    <a href="${ur('/trending/')}">${esc(tr('Trending'))}</a>
     <a href="${u('/categories/')}">${esc(tr('Categories'))}</a>
     <a href="${u('/all/')}">${esc(tr('All games'))}</a>
     <a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a>
@@ -997,9 +1002,9 @@ function emitContent() {
       return `<a class="banner ${cls}"${id ? ` id="${id}"` : ''} href="${href}"><i class="bn-art l" aria-hidden="true"></i><span class="bn-text"><b>${esc(title)}</b><small>${esc(sub)}</small></span></a>`; };
     const bnOwn = banner('bn-own', ur('/our-games/'), tr('Our games'), `${ours.length} ${tr('games made by')} ${cfg.studio}`, ours);
     // Marko (18.12.2026): one more homepage row that pushes indie games, ranked by plays on our site, then thumbs up, then newest
-    const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (SITE_COUNTS.play[b.slug] || 0) - (SITE_COUNTS.play[a.slug] || 0)
+    const indieHot = all.filter(g => g.community && gameOK(g)).sort((a, b) => (PLAY_7[b.slug] || 0) - (PLAY_7[a.slug] || 0)
       || ((VOTES[b.slug] || {}).up || 0) - ((VOTES[a.slug] || {}).up || 0) || (b.firstSeen || b.added || '').localeCompare(a.firstSeen || a.added || '')).slice(0, 18);
-    const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/indie-games/'), tr('Trending'), tr('Made by independent developers, picked by our players'), indieHot) : '';
+    const bnIndie = indieHot.length >= 6 ? banner('bn-indie', ur('/trending/'), tr('Trending'), tr('Indie games played the most in the last 7 days'), indieHot) : '';
     const bnTop = banner('bn-pop', ur('/top-100/'), 'Top 100', tr('The most played indie games, ranked every day'), []);
     const top100 = readJSON(path.join(ROOT, 'data/top100.json'), null).rows.map(r => all.find(g => g.slug === r.slug)).filter(g => g && gameOK(g)).slice(0, 10);
     const bnNew = banner('bn-new', ur('/new/'), tr('New'), tr('Added in the last few days'), newestOnSite(4));
@@ -1168,6 +1173,8 @@ function emitContent() {
   }
   // Marko 31.12.2026: the Most played pages are gone, the Top 100 replaces them
   for (const p of ['popular', ...[2, 3, 4, 5, 6, 7].map(n => `popular/${n}`)]) write(`${p}/index.html`, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><title>Top 100 | ${esc(cfg.name)}</title><link rel="canonical" href="${abs('/top-100/')}"><meta http-equiv="refresh" content="0;url=${ur('/top-100/')}"></head><body><a href="${ur('/top-100/')}">Top 100 indie web games</a></body></html>`);
+  const trending = all.filter(g => g.community && gameOK(g) && PLAY_7[g.slug]).sort((a, b) => PLAY_7[b.slug] - PLAY_7[a.slug] || a.title.localeCompare(b.title)).slice(0, 48);
+  listPages('/trending/', trending, { title: `Trending Indie Games This Week | ${cfg.name}`, h1: tr('Trending'), intro: tr('Indie games played the most in the last 7 days'), desc: `The indie browser games played the most on ${cfg.name} in the last 7 days. Free, no download.` });
   listPages('/new/', newestOnSite(192), { sponAll: true, altPath: '/new/', altLangs: uiLangs(), title: `${tr('New Free Online Games')} | ${cfg.name}`, h1: tr('New games'), intro: tr('Fresh games added to the collection. Check back daily.'), introLink: `<p class="new-indie-link">${esc(tr('Only games from independent developers'))} → <a href="${ur('/indie-games/')}">${esc(tr('New indie games'))}</a></p>`, desc: tr('Brand new free online games, added every day. Play instantly on PC and mobile.') });
   listPages('/all/', [...all].sort((a, b) => a.title.localeCompare(b.title)), { sponAll: true, altPath: '/all/', altLangs: uiLangs(), title: `${tr('All Games A–Z')} | ${cfg.name}`, h1: tr('All games A–Z'), intro: `${tr('Every game on')} ${cfg.name}, ${tr('sorted alphabetically.')}`, desc: `${tr('Browse all')} ${all.length} ${tr('free online games on')} ${cfg.name} ${tr('from A to Z.')}` });
   write('categories/index.html', layout({
