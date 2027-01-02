@@ -51,3 +51,7 @@ Marko chose A2: blue gradient heart with a white gamepad on I Love Web Games, wi
 # New logo (2.1.2027, 11:27)
 
 Marko: ILWG logo is now the winged gamer owl in a ring (static/assets/logo-owl.webp, icons, og-v9.png; favicon.svg holds the head only). This replaces the A2 heart and the "no owl in the logo" notes above. He said he is not fully satisfied yet, so it may change. I Love All Books keeps its logo until he approves an owl with a book. Do not run scripts/make-icons.mjs (old design).
+
+# Lettered shield logo (2.1.2027, 11:42)
+
+Marko chose the owl on a white shield: with headphones on I Love Web Games, without them and with an open book on I Love All Books. Header: static/assets/logo-shield.webp (same shield without the name banner, unreadable that small). The share image (og-v10.png / og-v8.jpg) carries the full lettered logo; favicon.svg holds the head. This replaces every earlier logo note. Header bar is 72px (Marko: "povecaj tu meni traku"). Do not run scripts/make-icons.mjs.

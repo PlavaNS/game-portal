@@ -1,6 +1,6 @@
 :root{
   --bg:#030508;--bg2:#0a0e16;--card:#111723;--line:rgba(255,255,255,0.09);--text:#f8fafc;--muted:#94a3b8;
-  --accent:#1a98ff;--btn:#1a98ff;--topbg:#030508f0;--accent2:#5ab8ff;--num1:#1a98ff;--num2:#5ab8ff;--good:#3ddc97;--radius:14px;--side:0px;--top:60px;
+  --accent:#1a98ff;--btn:#1a98ff;--topbg:#030508f0;--accent2:#5ab8ff;--num1:#1a98ff;--num2:#5ab8ff;--good:#3ddc97;--radius:14px;--side:0px;--top:72px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -1296,7 +1296,7 @@ h1,h2,h3{letter-spacing:.005em;line-height:1.05}
 .hs-list b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs-list small{font-size:12.5px;color:var(--muted)}
 .hs-list .hs-all a{justify-content:center;font-size:13.5px;font-weight:700;color:var(--accent,#5ab8ff)}
-@media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:62px}}
+@media(max-width:680px){.hs-list{position:fixed;left:8px;right:8px;top:74px}}
 /* /cover-check/ (19.12.2026) */
 .cc-zone{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:22px;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .cc-zone.on,.cc-zone:hover{border-color:var(--accent,#1a98ff);background:rgba(26,152,255,.06)}
@@ -1992,7 +1992,9 @@ body.home .trio-spon .trio-text .eyebrow{display:none!important}
 .logo svg{shape-rendering:geometricPrecision}
 .top .logo svg{width:44px;height:44px}
 @media(max-width:700px){.top .logo svg{width:40px;height:40px}}
-.top .logo img{height:46px;width:auto}
+.top .logo img{height:60px;width:auto;max-width:none}
+@media(max-width:700px){.top .logo img{height:54px}}
+@media(min-width:1200px) and (max-width:1499px){.top .logo span{display:none}}
 .home .pv-track.drag{cursor:grabbing!important;scroll-snap-type:none!important}
 .home .pv-track.drag a{cursor:grabbing!important}
 /* logo, menu and Submit in the same size (Marko 29.12.2026) */
