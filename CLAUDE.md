@@ -43,3 +43,7 @@ Marko: sellers set price and discount themselves in /seller/ (no requests). sell
 # Mascot (2.1.2027)
 
 Marko: the owls looked like a site for kids. The owl appears only in the logo, on the 404 page and after a submission. Do not put it back anywhere else, on either site.
+
+# Logo (2.1.2027)
+
+Marko chose A2: blue gradient heart with a white gamepad on I Love Web Games, with an open book on I Love All Books (static/favicon.svg, assets/icon-*.png, share image). No owl in the logo: he finds the owl childish. This replaces "the owl appears only in the logo" above.
