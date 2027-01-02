@@ -1636,7 +1636,7 @@ ${inquiryForm}
   const bdgGames = all.filter(g => g.community).sort((a, b) => String(a.title).localeCompare(String(b.title)));
   const bdgPick = `<div class="bdg-pick"><label for="bdg-game"><b>Pick your game</b> &mdash; the code below will link straight to its page here.</label>
 <select id="bdg-game"><option value="${abs('/')}">${esc(cfg.name)} home page</option>${bdgGames.map(g => `<option value="${abs('/games/' + g.slug + '/')}">${esc(g.title)}${g.studio ? ' &mdash; ' + esc(g.studio) : ''}</option>`).join('')}</select>
-<p class="muted">Not in the list? Your game page link works the same: <code>${abs('/games/your-game/')}</code>.</p></div>`;
+<p class="muted">Not in the list? Your game page link works the same: <code>${abs('/games/your-game/')}</code>.</p><p class="bdg-color"><b>Badge color</b> <label><input type="radio" name="bdg-color" value="" checked> Dark</label> <label><input type="radio" name="bdg-color" value="-white"> White</label></p></div>`;
   const bdgJs = `<script>(function(){
   var sel = document.getElementById('bdg-game'); if (!sel) return;
   var blocks = [].slice.call(document.querySelectorAll('.bdg-code code'));
@@ -1649,6 +1649,14 @@ ${inquiryForm}
   var want = /[?&]game=([a-z0-9-]+)/.exec(location.search);
   if (want) [].slice.call(sel.options).forEach(function(o){ if (o.value.indexOf('/games/' + want[1] + '/') > -1) sel.value = o.value; });
   sel.addEventListener('change', paint); paint();
+  [].slice.call(document.querySelectorAll('input[name="bdg-color"]')).forEach(function(r){
+    r.addEventListener('change', function(){
+      var swap = function(u){ return u.replace(/(-white)?\.svg$/, r.value + '.svg'); };
+      blocks.forEach(function(c){ c.dataset.badge = swap(c.dataset.badge); });
+      [].slice.call(document.querySelectorAll('.bdg-prev img')).forEach(function(i){ i.src = swap(i.getAttribute('src')); });
+      paint();
+    });
+  });
   [].slice.call(document.querySelectorAll('.bdg-btn')).forEach(function(b){
     b.addEventListener('click', function(){
       var code = b.closest('p').previousElementSibling.querySelector('code');
