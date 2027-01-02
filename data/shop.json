@@ -43,13 +43,60 @@
         "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-11.webp"
       ],
       "delivery": "PayPal or card. After paying, press Return to merchant: your team code shows right away and is also emailed. It is good for one playthrough by the whole team.",
-      "cover": "/assets/our/better-world-alliance-cover.jpg?v=4",
-      "card": "/assets/our/better-world-alliance-cover.jpg?v=4",
+      "cover": "/assets/our/better-world-alliance-cover-v5.jpg",
+      "card": "/assets/our/better-world-alliance-cover-v5.jpg",
       "tagline": "Decode the conspiracy.",
       "eyebrow": "Online escape room game",
       "unit": "per team",
       "aboutTitle": "The story",
-      "how": "It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English."
+      "how": "It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.",
+      "banner": [
+        "bwa-hero"
+      ],
+      "sections": [
+        {
+          "title": "Three missions",
+          "shape": "three",
+          "cards": [
+            [
+              "bwa-04",
+              "The charity",
+              "A charity founder who steals aid money."
+            ],
+            [
+              "bwa-08",
+              "The polluters",
+              "Companies that poison the planet."
+            ],
+            [
+              "bwa-09",
+              "The cover-up",
+              "A media company that hides it all."
+            ]
+          ]
+        },
+        {
+          "title": "Where you dig for clues",
+          "shape": "three",
+          "cards": [
+            [
+              "bwa-05",
+              "Social media profile",
+              ""
+            ],
+            [
+              "bwa-06",
+              "A hacked email",
+              ""
+            ],
+            [
+              "bwa-07",
+              "A bank account",
+              ""
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "mission-404",
@@ -85,13 +132,81 @@
         ]
       ],
       "how": "Print the PDF in colour, put the pages into envelopes as the setup guide shows (about 15 minutes) and hide a small treasure. The children solve the puzzles on their own; each code opens the next envelope. You need a colour printer, 12 envelopes, pencils and scissors. The games are in English.",
-      "poster": "/assets/our/mission-404-hero.jpg",
-      "hero": "/assets/our/mission-404-hero.jpg",
+      "poster": "/assets/our/mission-404-hero-v3.jpg",
+      "hero": "/assets/our/mission-404-hero-v3.jpg",
       "screens": [],
       "delivery": "PayPal or card. After paying, press Return to merchant: your two PDF games are ready to download and are also emailed. Print them as often as you like for your family.",
       "cover": "/assets/our/mission-404-cover-v2.jpg",
       "card": "/assets/our/mission-404-cover-v2.jpg",
-      "tagline": "Print, hide, solve."
+      "tagline": "Print, hide, solve.",
+      "banner": [
+        "m404-vault",
+        "m404-pirate"
+      ],
+      "sections": [
+        {
+          "title": "Two games in one purchase",
+          "shape": "two",
+          "cards": [
+            [
+              "m404-vault",
+              "The Birthday Vault",
+              "Professor Puzzlewick has locked the birthday treasure in his vault. Solve 10 puzzles before time runs out."
+            ],
+            [
+              "m404-pirate",
+              "The Pirate Treasure",
+              "Captain Codebeard hid his treasure and left only puzzles behind. A new set of 10 puzzles leads the crew to it."
+            ]
+          ]
+        },
+        {
+          "title": "What's inside",
+          "shape": "pages",
+          "cards": [
+            [
+              "m404-letter",
+              "The opening letter",
+              ""
+            ],
+            [
+              "m404-books",
+              "The clock of books",
+              ""
+            ],
+            [
+              "m404-pizza",
+              "The pizza order",
+              ""
+            ],
+            [
+              "m404-party",
+              "Count the party",
+              ""
+            ],
+            [
+              "m404-maze",
+              "The maze of the reef",
+              ""
+            ],
+            [
+              "m404-spot",
+              "Spot the difference",
+              ""
+            ],
+            [
+              "m404-hints",
+              "Hint cards",
+              ""
+            ],
+            [
+              "m404-certificate",
+              "Winner's certificate",
+              ""
+            ]
+          ]
+        }
+      ]
     }
   ]
 }

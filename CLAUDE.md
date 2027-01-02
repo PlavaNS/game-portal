@@ -59,3 +59,7 @@ Marko chose the owl on a white shield: with headphones on I Love Web Games, with
 # Header logo with the name (2.1.2027, 12:01)
 
 Marko: a header logo without its lettering is wrong. The header shows the full lettered shield (static/assets/logo-full.webp, 92px, 72px on phones, bar 98px / 80px) and no separate text beside it. This replaces the logo-shield notes above.
+
+# Puzzles are never shown (2.1.2027)
+
+Marko: on sale pages no puzzle, clue or hint may be readable. Blur it into the image file itself (CSS blur leaves the sharp file downloadable) and never commit the sharp version; covers and certificates stay sharp.
