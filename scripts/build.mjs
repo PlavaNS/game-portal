@@ -608,14 +608,8 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
 }).filter(t => t.list.length >= 8);
 
 // ---------------------------------------------------------------- templates
-// favicon.svg paints its heart with a gradient it defines as id="g". That is fine in a file
-// of its own, but the logo is inlined twice on the homepage (the header link and the
-// "Play free online games on ..." block), which put two elements with the same id in one
-// document: a duplicate-id defect, and url(#g) in the second copy silently resolves to the
-// first copy's gradient. Give each place its own id (14.12.2026).
-const ICON_SVG_RAW = fs.readFileSync(path.join(ROOT, 'static/favicon.svg'), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" ');
-const iconSvg = id => ICON_SVG_RAW.replaceAll('id="g"', `id="${id}"`).replaceAll('url(#g)', `url(#${id})`);
-const ICON_SVG = iconSvg('ilwg-logo-grad');
+// The header logo is the owl picture Marko chose (2.1.2027); favicon.svg holds only its head, readable in a browser tab.
+const LOGO_IMG = `<img src="${ur('/assets/logo-owl.webp')}" width="217" height="184" alt="">`;
 
 // Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
 // smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages
@@ -635,7 +629,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
   // desc too short: pad with a generic but accurate sentence
   desc = String(desc || '');
   if (desc.length < 110) desc = (desc + (desc ? ' ' : '') + `Play free online at ${cfg.name}: no download, no sign-up, works on PC and mobile.`).slice(0, 160);
-  const img = ogImage || abs('/assets/og-v8.png');
+  const img = ogImage || abs('/assets/og-v9.png');
   // hreflang: every language this exact page exists in, so Google serves the right one per country
   const langsHere = altPath ? ['en', ...(altLangs || LANGS.map(l => l.code))] : [];
   const alt = langsHere.length > 1
@@ -695,7 +689,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <body class="${XMAS ? 'xmas-hat ' : ''}${bodyClass}">
 <a class="skip" href="#main">${esc(tr('Skip to content'))}</a>
 <header class="top">
-  <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${ICON_SVG}<span>${esc(cfg.name)}</span></a></div>
+  <div class="top-l"><a class="logo" href="${u('/')}" aria-label="${esc(cfg.name)}">${LOGO_IMG}<span>${esc(cfg.name)}</span></a></div>
   <nav class="top-nav" aria-label="${esc(tr('Menu'))}"><a href="${u('/new/')}">${esc(tr('New'))}</a><a href="${ur('/top-100/')}">Top 100</a><a href="${ur('/indie-games/')}">Indie Spotlight</a><a href="${ur('/our-games/')}">${esc(tr('Our games'))}</a><a href="${u('/categories/')}">${esc(tr('Categories'))}</a><a class="tn-news" href="${ur('/news/')}">${esc(tr('News'))}</a><a class="tn-hot" href="${ur('/featured/')}">Promote</a>${HAS_SHOP ? `<a href="${ur('/shop/')}">Shop</a>` : ''}<a href="${ur('/sell/')}">Sell your game</a><a href="${ur('/jam/')}">Game jam</a></nav>
   <form class="search" action="${u('/search/')}" role="search">
     <input type="search" name="q" placeholder="${esc(tr('Search'))}" aria-label="${esc(tr('Search games'))}" autocomplete="off">
@@ -1108,7 +1102,7 @@ function emitContent() {
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.name.replace(/\s+/g, ''), url: abs('/'), potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', '@id': abs('/#organization'), name: cfg.name, alternateName: cfg.shortName, url: abs('/'),
-          logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png'), width: 512, height: 512 }, image: abs('/assets/og-v8.png'),
+          logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png'), width: 512, height: 512 }, image: abs('/assets/og-v9.png'),
           description: `${cfg.name} is a free HTML5 game portal with ${roundedCount.toLocaleString('en-US')}+ browser games you can play instantly on desktop and mobile, with no downloads and no sign-up.`,
           slogan: cfg.slogan, email: cfg.contactEmail,
           contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: cfg.contactEmail, availableLanguage: ['English'] },

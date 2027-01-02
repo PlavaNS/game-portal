@@ -47,3 +47,7 @@ Marko: the owls looked like a site for kids. The owl appears only in the logo, o
 # Logo (2.1.2027)
 
 Marko chose A2: blue gradient heart with a white gamepad on I Love Web Games, with an open book on I Love All Books (static/favicon.svg, assets/icon-*.png, share image). No owl in the logo: he finds the owl childish. This replaces "the owl appears only in the logo" above.
+
+# New logo (2.1.2027, 11:27)
+
+Marko: ILWG logo is now the winged gamer owl in a ring (static/assets/logo-owl.webp, icons, og-v9.png; favicon.svg holds the head only). This replaces the A2 heart and the "no owl in the logo" notes above. He said he is not fully satisfied yet, so it may change. I Love All Books keeps its logo until he approves an owl with a book. Do not run scripts/make-icons.mjs (old design).
