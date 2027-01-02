@@ -299950,7 +299950,565 @@
   }
  },
  "k-town-demon-hunters": {
-  "description": "K-Town Demon Hunters é um jogo de ação e sobrevivência 3D em visão de cima, ambientado nas ruas dos fundos de uma cidade coreana coberta de neve. Na noite da primeira neve, demônios invadem o bairro e você percorre as ruas para expulsá-los. Seu herói atira automaticamente, então o segredo é não parar de se mover, sair do perigo com uma esquiva rápida e escolher melhorias: a cada subida de nível, surgem três cartas como mais HP, dano ou velocidade de ataque, ligadas a elementos como água e fogo. Um cronômetro de chefe faz a contagem regressiva no canto da tela, um minimapa mostra as ruas ao redor e o primeiro distrito, Gangnam Station, funciona como tutorial. O jogo pode ser jogado em inglês ou em coreano.",
-  "instructions": "Mova-se com WASD ou as setas do teclado, ou com toque na tela em um celular; os ataques disparam sozinhos. Pressione Espaço ou o botão de Esquiva para desviar. Quando subir de nível, escolha uma das três cartas de melhoria e sobreviva até o cronômetro do chefe zerar."
+  "description": "K-Town Demon Hunters é um jogo de ação e sobrevivência em 3D, visto de cima, ambientado nas ruas secundárias cobertas de neve de uma cidade coreana. Na noite da primeira neve, demônios invadem o bairro e você precisa percorrer as ruas para expulsá-los. Seu herói atira automaticamente, então o segredo é não parar de se mover, escapar dos perigos com esquivas e escolher melhorias: a cada subida de nível, aparecem três cartas com opções como mais HP, dano ou velocidade de ataque, ligadas a elementos como água e fogo. Um cronômetro do chefe faz a contagem regressiva no canto, um minimapa mostra as ruas ao redor e o primeiro distrito, Gangnam Station, serve como tutorial. O jogo pode ser jogado em inglês ou em coreano. Um dos melhores jogos online grátis para quem curte ação!",
+  "instructions": "Mova-se com WASD ou as setas do teclado, ou com toque na tela em um celular; os ataques disparam sozinhos. Pressione Espaço ou o botão de Dash para desviar. Ao subir de nível, escolha uma das três cartas de melhoria e sobreviva até o cronômetro do chefe zerar.",
+  "guide": {
+   "intro": "K-Town Demon Hunters começa na noite da primeira neve, com demônios das sombras saindo dos becos de um bairro coreano. O primeiro distrito, Gangnam Station, é o tutorial: becos apertados, demônios avançando dos dois lados em sequência, um cronômetro do chefe começando em cerca de 1:35 e um minimapa no canto, montado a partir do traçado real das ruas.",
+   "tips": [
+    "Você nunca precisa apertar para atirar. A arma dispara sozinha, então aproveite cada segundo para se mover e deixe os demônios-bolha seguirem você até ficarem na sua linha de tiro.",
+    "O Dash (Espaço, ou o botão de Dash no celular) atravessa uma brecha na multidão. Guarde para quando o anel roxo se fechar ao seu redor.",
+    "A primeira subida de nível vem rápido, em torno de 30 abates. O HP da carta de água é uma escolha segura para começar; dano e velocidade de ataque das cartas de fogo compensam quando você consegue se manter vivo.",
+    "O botão de sortear de novo, ao lado das três cartas, dá uma nova rodada de opções, e o botão Depois guarda a escolha para um momento mais tranquilo.",
+    "Fique de olho no cronômetro do chefe no canto superior esquerdo e elimine os demônios menores antes que ele zere, para enfrentar o chefe com a barra de vida cheia."
+   ],
+   "faq": [
+    [
+     "Funciona no celular?",
+     "Sim. A movimentação funciona com toque e há um botão de Dash na tela; no computador, use WASD ou as setas do teclado e Espaço."
+    ],
+    [
+     "Está em inglês?",
+     "Sim. A tela inicial tem um botão para trocar para o coreano e voltar."
+    ],
+    [
+     "Quanto tempo dura uma partida?",
+     "O tutorial de Gangnam Station termina com um chefe depois de cerca de um minuto e meio de sobrevivência."
+    ]
+   ]
+  }
+ },
+ "pusula": {
+  "description": "Pusula é um jogo relaxante de navegação e pesca em 3D. Você conduz uma galera otomana entre pequenas ilhas, observa as sombras que se movem na água, navega ao lado delas e lança a linha. Venda seus peixes em um mercado e gaste as moedas em cartas colecionáveis e novos navios. Outras coisas estão escondidas pelo mar, e as ilhas também mostram o trabalho de design do autor do jogo, Burak Reis, que atua com identidade de marca, web e design de motion em Istambul. Ele funciona com mouse ou toque, em inglês ou turco.",
+  "instructions": "Arraste ou toque na água para conduzir. Navegue ao lado de uma sombra e lance a sua linha. Venda os peixes em um mercado e compre cartas e navios com suas moedas.",
+  "guide": {
+   "intro": "Pusula é um jogo relaxante de navegação e pesca em 3D, no qual você conduz uma galera otomana entre pequenas ilhas. Observe a água em busca de sombras em movimento e lance a sua linha ao lado delas.",
+   "tips": [
+    "Ajuste a velocidade da sua galera à de uma sombra antes de lançar, já que você precisa navegar bem ao lado dela para que a linha funcione.",
+    "Venda seus peixes no mercado com regularidade para ter moedas prontas para cartas colecionáveis e novos navios.",
+    "Não persiga apenas as sombras que você vê; outras coisas estão escondidas pelo mar, então navegue pelas ilhas para procurá-las.",
+    "Faça arrastes pequenos e constantes sobre a água, em vez de curvas amplas, o que facilita manter-se ao lado de uma sombra em movimento. Se você gosta de pescarias tranquilas, vale a pena conferir [[fishing-games|outros títulos de pesca tranquila]]."
+   ],
+   "faq": [
+    [
+     "Como eu pego peixes?",
+     "Encontre uma sombra em movimento na água, navegue ao lado dela e depois lance a sua linha."
+    ],
+    [
+     "O que faço com os peixes que pego?",
+     "Venda-os em um mercado e gaste suas moedas em cartas colecionáveis e novos navios."
+    ]
+   ]
+  }
+ },
+ "roundnook": {
+  "description": "RoundNook é um quebra-cabeça de blocos 3D. Cada uma de suas 100 fases mostra um pequeno modelo de voxels em uma janela de referência giratória, e você o reconstrói cubo por cubo em um tabuleiro vazio, tocando nas casas do tabuleiro e nas faces dos cubos que já colocou. O primeiro modelo é um pato amarelo de 60 cubos. Com as dicas ativadas, a próxima posição fica iluminada em verde, então funciona como uma construção guiada e tranquila; desative as dicas e você precisa observar a referência de todos os ângulos e descobrir cada camada sozinho. Também há o modo Construção Livre para criar as suas próprias formas. Funciona com mouse ou toque.",
+  "instructions": "Toque ou clique em uma casa do tabuleiro ou na face de um cubo para colocar um cubo. Abra Ver modelo para ver a referência e girá-la. Desative as Dicas para o quebra-cabeça de verdade; Desfazer e Apagar corrigem erros.",
+  "guide": {
+   "intro": "RoundNook é um quebra-cabeça de blocos 3D em que você reconstrói um pequeno modelo de voxels cubo por cubo em um tabuleiro vazio. As dicas podem guiar cada passo, ou você pode desativá-las para o desafio completo.",
+   "tips": [
+    "Abra Ver modelo e gire a referência antes de colocar qualquer coisa, para entender a forma geral por mais de um lado.",
+    "Mantenha as dicas ativadas enquanto aprende como a construção funciona e depois desative-as quando conseguir seguir as camadas sem o guia verde.",
+    "Monte o modelo uma camada por vez, conferindo cada camada com a referência de vários ângulos antes de subir.",
+    "Use Desfazer assim que um cubo cair no lugar errado, pois corrigir um erro cedo é mais fácil do que desembaraçar vários depois.",
+    "O modo Construção Livre permite criar as suas próprias formas, o que é uma boa maneira de praticar a leitura de formas 3D antes de experimentar [[block-puzzle-games|outros jogos de quebra-cabeça de blocos]]."
+   ],
+   "faq": [
+    [
+     "Como coloco um cubo?",
+     "Toque ou clique em uma casa do tabuleiro, ou na face de um cubo que você já colocou, e um novo cubo será adicionado ali."
+    ],
+    [
+     "O que muda quando as dicas são desativadas?",
+     "A próxima posição não fica mais iluminada em verde, então você precisa observar a referência de todos os ângulos e descobrir cada camada sozinho."
+    ]
+   ]
+  }
+ },
+ "drop-the-bakery": {
+  "description": "Drop the Bakery é um jogo de guindaste 3D com um guindaste bem estranho: Tarn, o carneiro voador, balança sua padaria inteira pelos dentes. Você balança a cozinha para dentro do lago, pega ingredientes e a ergue de volta antes de fisgar uma velha bota. Uma panela borbulhante de massa muda o funcionamento da sua próxima jogada. Acomode os doze convidados para terminar o jantar, ganhe estrelas e novos estilos de telhado, ou tente o desafio de 60 segundos que muda todos os dias. Roda em celulares e computadores e precisa de WebGL 2.",
+  "instructions": "Toque em uma maçã para começar. Segure e arraste para deslizar por vários ingredientes e, depois, solte para salvar sua captura. No teclado, mova-se com as setas ou WASD e segure Espaço para abaixar o forno.",
+  "guide": {
+   "intro": "Drop the Bakery é um jogo de guindaste 3D em que você usa um carneiro voador chamado Tarn para baixar sua padaria no lago, coletar ingredientes e erguê-la de volta. Você toca em uma maçã para começar e arrasta para reunir sua captura.",
+   "tips": [
+    "Antes de cada balanço, observe o que você está agarrando e o que pode pegar por engano, já que fisgar a velha bota é o que você deve evitar na subida.",
+    "Arraste por vários ingredientes em uma só passada e solte quando tiver uma boa colheita, assim cada balanço reúne mais de um item.",
+    "Quando aparecer uma panela borbulhante de massa, preste atenção nela, porque ela muda o comportamento da sua próxima jogada e você deve ajustar seu plano para esse movimento.",
+    "Experimente o desafio diário de 60 segundos para praticar balanços rápidos e controlados e, depois, volte a acomodar os doze convidados quando quiser uma partida mais longa.",
+    "Se você gosta de balançar e equilibrar objetos até um alvo preciso, [[physics-games|jogos de física com equilíbrio complicado]] oferecem essa mesma sensação de controle direto."
+   ],
+   "faq": [
+    [
+     "Como salvo o que já peguei?",
+     "Solte o arrasto depois de deslizar pelos ingredientes que quiser, e a captura será salva."
+    ],
+    [
+     "Como controlo o guindaste no teclado?",
+     "Mova-se com as setas ou WASD e segure Espaço para abaixar o forno no lago."
+    ]
+   ]
+  }
+ },
+ "sunlap": {
+  "description": "Sunlap é um jogo de corrida em 3D com uma nova pista todo dia, igual para todos os jogadores. Uma corrida dura um pouco mais de um minuto, então você pode conhecer o traçado e procurar uma linha mais rápida. O acelerador é automático: você controla a direção, derrapa nas curvas, atravessa a água respingando e voa sobre os saltos. Sua primeira corrida é contra um carro guia e, depois disso, você persegue uma cópia transparente da sua melhor volta. Terminar uma corrida em um novo dia desbloqueia uma nova pintura, sete no total, e perder um dia não custa nada.",
+  "instructions": "Controle com as setas do teclado ou com A e D, derrape com Espaço e freie com Seta para baixo ou S. F reinicia e R volta para o último checkpoint. No celular, use os botões Esquerda e Direita.",
+  "guide": {
+   "intro": "Sunlap é um jogo de corrida em 3D com uma nova pista diária igual para todos os jogadores. Cada corrida dura um pouco mais de um minuto, e você pode controlar a direção, derrapar e procurar uma linha mais rápida.",
+   "tips": [
+    "O acelerador é automático, então concentre-se na direção e na freada. Guarde Seta para baixo ou S para as curvas em que você precisa reduzir a velocidade antes de virar.",
+    "Use as primeiras tentativas para conhecer o traçado e, depois, procure uma linha mais rápida nas curvas, na água e nos saltos em cada volta.",
+    "Espaço permite derrapar nas curvas. Experimente derrapagens leves primeiro e veja como o carro responde antes de fazer curvas fechadas. [[drift-games|Mais jogos de corrida no estilo drift]] podem ajudar você a praticar esse controle.",
+    "Sua melhor volta aparece como um fantasma transparente. Observe onde o fantasma ganha tempo de você e tente igualar ou superar esse trecho na próxima vez.",
+    "Pressione F para reiniciar rapidamente quando a corrida der errado, e use R para voltar ao último checkpoint se quiser manter parte do progresso."
+   ],
+   "faq": [
+    [
+     "Como eu controlo a direção e derrapo?",
+     "Controle com as setas do teclado ou com A e D, e derrape nas curvas com Espaço. Freie com Seta para baixo ou S."
+    ],
+    [
+     "O que é o fantasma em Sunlap?",
+     "Depois da sua primeira corrida contra o carro guia, você persegue uma cópia transparente da sua melhor volta. Superar essa cópia mostra onde você pode melhorar."
+    ]
+   ]
+  }
+ },
+ "zombie-convoy": {
+  "description": "Zombie Convoy é um jogo de defesa em visão lateral em que o caminhão dirige sozinho e você cuida das armas. Compre uma arma montada com ouro, como uma minigun, uma escopeta ou um lança-foguetes, enquanto uma serra dianteira despedaça tudo que chega perto e o motorista mantém um Magnum como reserva. Fique de olho na sua munição, marque os zumbis que importam e proteja sua arma mais baixa caso o acessório dianteiro quebre. São cinco distritos, cada um com suas seções e uma luta contra chefe, além de uma garagem, missões e conquistas. Funciona em celulares e computadores.",
+  "instructions": "Escolha uma arma e pressione Start. Segure um botão de arma, ou as teclas 1 a 4, para atirar. Pressione F para a arma de reserva do motorista e toque em um zumbi para marcá-lo como alvo.",
+  "guide": {
+   "intro": "Zombie Convoy é um jogo de defesa em visão lateral em que seu caminhão dirige sozinho enquanto você controla as armas. Compre armas montadas com ouro, atire nos zumbis e avance por cinco distritos.",
+   "tips": [
+    "Fique de olho na sua munição e, quando suas armas principais estiverem acabando, pressione F para disparar o Magnum do motorista como reserva.",
+    "Toque no zumbi mais perigoso para marcá-lo como alvo, assim seu fogo vai para onde mais importa.",
+    "Veja qual arma fica mais baixa no caminhão e mantenha-a protegida, pois é a que você deve salvar caso o acessório dianteiro quebre.",
+    "Gaste seu ouro na arma montada que combina com as ameaças que você enfrenta sempre, e use a garagem para revisar o que tem antes de cada avanço. Para mais jogos em que caminhões assumem o volante, veja [[truck-and-driving-games|mais jogos em que caminhões dirigem]]."
+   ],
+   "faq": [
+    [
+     "O que devo fazer se o acessório dianteiro quebrar?",
+     "Proteja sua arma mais baixa, já que a descrição diz para manter essa segura quando a serra dianteira for perdida. Continue usando suas outras armas enquanto se recupera."
+    ],
+    [
+     "Como disparo minhas armas?",
+     "Segure um botão de arma ou pressione as teclas 1 a 4 para atirar. Pressione F para usar o Magnum de reserva do motorista."
+    ]
+   ]
+  }
+ },
+ "hundred-hops": {
+  "description": "Hundred Hops é um quebra-cabeça de caminho que exige planejamento. Você começa no quadrado 1 e cada movimento é um salto de exatamente três quadrados para cima, para baixo, para a esquerda ou para a direita, ou de dois quadrados na diagonal. Cada pouso escreve o próximo número, você nunca pode pousar duas vezes no mesmo quadrado e não existe desfazer, então um atalho que parece bom pode deixar um canto do tabuleiro inacessível para sempre. O primeiro tabuleiro é pequeno, de 5x5 com 25 quadrados; o jogo avança por 16 tabuleiros até uma grade de 20x20, com um tutorial curto e ilustrado sobre os dois formatos de salto antes de você começar. Pode ser jogado com mouse ou com o dedo.",
+  "instructions": "Clique ou toque em um quadrado destacado para saltar até ele: três quadrados em linha reta ou dois quadrados na diagonal. Preencha todos os quadrados sem pousar em um deles duas vezes. Os movimentos são definitivos, então confira se você ainda tem uma saída antes de cada salto.",
+  "guide": {
+   "intro": "Hundred Hops é um quebra-cabeça de caminho em que você salta por uma grade e escreve um número em cada quadrado onde pousa. Cada movimento é definitivo e nenhum quadrado pode ser visitado duas vezes, então planejar com antecedência importa desde o primeiro clique.",
+   "tips": [
+    "Antes de cada salto, confira se você ainda terá um quadrado não usado ao seu alcance a partir da nova posição, porque um movimento não pode ser desfeito.",
+    "Fique atento a cantos e bordas que podem ficar isolados do resto do tabuleiro, já que um atalho que deixa quadrados vazios sem nenhum caminho até eles é um jeito fácil de ficar preso.",
+    "Desenhe os dois formatos de salto no papel sobre o tabuleiro 5x5 antes de clicar, e mantenha esse hábito ao avançar para grades maiores em [[brain-games|mais jogos de raciocínio que recompensam o planejamento]].",
+    "Nos tabuleiros iniciais menores, teste algumas rotas diferentes para ver como os saltos se espalham antes de se decidir por um caminho."
+   ],
+   "faq": [
+    [
+     "Como faço um movimento?",
+     "Clique ou toque em um dos quadrados destacados. Cada quadrado destacado fica exatamente a três quadrados de distância de você em linha reta ou a dois quadrados na diagonal."
+    ],
+    [
+     "Como venço um tabuleiro?",
+     "Preencha todos os quadrados do tabuleiro, pousando em cada um exatamente uma vez. Você não pode pousar em um quadrado que já usou."
+    ]
+   ]
+  }
+ },
+ "parcel-shift": {
+  "description": "Parcel Shift é um quebra-cabeça de roteamento em uma rede de esteiras. Cada pacote tem uma cor e um formato, cada bandeja aceita um deles, e as chaves rosas decidem por qual esteira o pacote segue em cada cruzamento. Você ajusta todas as chaves primeiro, depois aperta Send e assiste o plano inteiro acontecer; as chaves ficam travadas até o fim da execução, então um cruzamento errado pode mandar um pacote para a bandeja errada, e você precisa rastrear o erro e tentar de novo. A primeira entrega ensina a ideia com uma única chave e duas bandejas, e o jogo tem 30 quebra-cabeças com até três estrelas cada.",
+  "instructions": "Clique ou toque em uma chave rosa para mudar o caminho dela. Combine cada pacote com a bandeja de mesma cor e formato e depois aperte Send parcel. Se um pacote sair do caminho, siga o trajeto dele até a primeira curva errada e corrija essa chave.",
+  "guide": {
+   "intro": "Parcel Shift é um quebra-cabeça de roteamento em que você ajusta as chaves rosas para que cada pacote chegue à bandeja de mesma cor e formato. Planeje a rota inteira antes de apertar Send, já que as chaves ficam travadas durante a execução.",
+   "tips": [
+    "Antes de mexer em qualquer chave, acompanhe cada pacote do início até a bandeja dele e anote cada cruzamento por onde ele passa.",
+    "Confira o plano completo antes de apertar Send, porque as chaves continuam travadas até o fim da execução e você não pode ajustar uma rota no meio do caminho.",
+    "Quando um pacote cair na bandeja errada, rastreie o caminho dele até o primeiro cruzamento em que ele virou para o lado errado e corrija somente essa chave.",
+    "Cada bandeja aceita uma cor e um formato específicos, então confira as duas propriedades de cada pacote em vez de combinar só pela cor. Se você gosta desse tipo de lógica, vale dar uma olhada em [[brain-games|mais jogos de raciocínio como este]]."
+   ],
+   "faq": [
+    [
+     "O que devo fazer se um pacote cair na bandeja errada?",
+     "Siga o caminho dele até o primeiro cruzamento em que ele foi pelo lado errado, mude essa chave rosa e aperte Send de novo."
+    ],
+    [
+     "Quantos quebra-cabeças existem e como a pontuação funciona?",
+     "São 30 quebra-cabeças, e cada um pode render até três estrelas."
+    ]
+   ]
+  }
+ },
+ "coral-school": {
+  "description": "Coral School é um jogo subaquático de crescer e sobreviver. Você começa como um peixinho com poder 3, nada sobre pérolas e come qualquer coisa menor que você para crescer, e fica longe de tudo que for maior. As correntes dão velocidade, um impulso tira você de apuros ou te leva a uma refeição, e as bolhas prendem peixes que você pode libertar. Um tutorial curto de seis passos ensina o básico, começando por nadar sobre cinco pérolas. Depois disso, há 300 missões em 12 mares, um modo Classic e um modo Relax para nadar sem pressão.",
+  "instructions": "Mova-se com o mouse, WASD ou as setas do teclado, pressione Espaço para dar um impulso. Em telas sensíveis ao toque, toque ou arraste para se mover e toque duas vezes ou use o botão de raio para dar impulso. Coma peixes menores, evite os maiores e siga as correntes para ganhar velocidade.",
+  "guide": {
+   "intro": "Coral School é um jogo subaquático de crescer e sobreviver. Você começa como um peixinho, come qualquer coisa menor que você e evita criaturas maiores enquanto avança por 300 missões em 12 mares.",
+   "tips": [
+    "Antes de cada movimento, verifique se os peixes por perto são menores ou maiores que você. Coma os pequenos e mantenha distância dos grandes.",
+    "Guarde seu impulso para momentos importantes, como escapar de um peixe maior ou alcançar um menor que está logo à frente.",
+    "Siga as correntes sempre que puder, pois elas dão velocidade para correr atrás de comida ou fugir do perigo.",
+    "Fique de olho nas bolhas com peixes presos dentro. Libertar um prisioneiro vale o desvio quando a área ao redor parece segura, e se você gosta desse estilo de jogo, pode conferir [[fish-games|mais jogos de peixes para comparar]].",
+    "Termine primeiro o tutorial de seis passos para conhecer o básico, depois pratique no modo Relax antes de encarar as missões do modo Classic."
+   ],
+   "faq": [
+    [
+     "Como eu cresço mais no Coral School?",
+     "Nade sobre pérolas e coma peixes menores que você. Evite qualquer coisa maior, pois ela pode interromper seu crescimento ou acabar com sua nadada."
+    ],
+    [
+     "Quais teclas uso para dar impulso?",
+     "No teclado, pressione Espaço. Em telas sensíveis ao toque, toque duas vezes ou use o botão de raio."
+    ]
+   ]
+  }
+ },
+ "polar-marble": {
+  "description": "Polar Marble é um jogo de corrida 3D com bolinhas em que a cor é a aderência. A pista é dividida em seções magnéticas laranja e azul, e sua bolinha só consegue fazer uma curva enquanto combinar com a cor do chão; se você trocar na hora errada, ela perde a aderência e voa para fora da pista. Você controla a direção, muda a velocidade e coleta moedas pelo caminho, depois ganha medalhas por corridas limpas. O primeiro mundo, Sky Gardens, começa com ilhas flutuantes e balões, e há 20 pistas em quatro mundos, além de bolinhas para desbloquear com as moedas que você coleta.",
+  "instructions": "As setas do teclado ou WASD controlam a direção, a Barra de Espaço troca a bolinha entre laranja e azul. No celular, arraste para controlar a direção, deslize para cima ou para baixo para mudar a velocidade e toque no botão de cor. Combine a bolinha com a cor de cada curva.",
+  "guide": {
+   "intro": "Polar Marble é um jogo de corrida 3D em que você precisa combinar a cor da sua bolinha com a da pista. Aprenda a cronometrar suas trocas de cor e você manterá a aderência em todas as curvas.",
+   "tips": [
+    "Pressione a Barra de Espaço para trocar de cor logo antes de a curva começar, e não depois que você já estiver virando, assim a bolinha estará combinando quando precisar de aderência.",
+    "Observe a cor embaixo da bolinha e a cor da próxima curva à frente, para ter tempo de trocar antes que a pista mude.",
+    "Reduza a velocidade antes de trechos difíceis; uma bolinha mais lenta lhe dá mais tempo para reagir quando as cores magnéticas mudarem.",
+    "Colete moedas pelo caminho quando for seguro fazer isso e use-as para desbloquear novas bolinhas que combinem com o seu estilo de pilotagem. Se você gosta desse tipo de desafio, pode [[racing-games|conferir mais jogos de corrida]] para experimentar em seguida.",
+    "Mire em corridas limpas em vez de corridas rápidas no começo, já que as medalhas são ganhas por corridas limpas e um bom timing de cores vai melhorar seus resultados."
+   ],
+   "faq": [
+    [
+     "Como evito que minha bolinha saia da pista?",
+     "Certifique-se de que sua bolinha combine com a cor da seção embaixo dela e troque de cor antes de uma curva, e não durante ela. Trocar na hora errada faz com que ela perca a aderência."
+    ],
+    [
+     "O que eu ganho por jogar bem?",
+     "Você coleta moedas pelo caminho e ganha medalhas por corridas limpas. As moedas podem ser usadas para desbloquear bolinhas."
+    ]
+   ]
+  }
+ },
+ "rescue-reach": {
+  "description": "Rescue Reach é um quebra-cabeça de traçar caminhos com um tema fofo de resgate. Você arrasta uma rota de um pequeno robô até um animal preso em um píer na água, e a garra do robô segue esse caminho. A garra passa por vãos estreitos, mas a cesta que ela traz de volta é mais larga, então uma rota que funciona na ida pode travar na volta. Na primeira missão, uma caixa fica entre o robô e uma gata chamada Maple, e uma linha reta bate nela e falha. Nas missões seguintes surgem interruptores que abrem portões e folgas mais apertadas, em 100 quebra-cabeças de resgate, com flores raras para encontrar e um santuário para construir para os animais que você salvar.",
+  "instructions": "Arraste do robô até o animal e solte para lançar. Contorne as caixas, acione os interruptores antes dos portões e deixe espaço extra para a cesta na volta. Se a garra bater em algo, trace a rota de novo com uma curva mais larga.",
+  "guide": {
+   "intro": "Rescue Reach é um quebra-cabeça de desenho em que você planeja a rota da garra de um pequeno robô até um animal perdido. Cada missão exige que você pense com antecedência sobre os vãos, as caixas e a cesta mais larga na viagem de volta.",
+   "tips": [
+    "Antes de soltar, visualize a rota completa na sua cabeça, incluindo a volta. Um caminho que deixa a garra passar na ida ainda pode travar a cesta mais larga na volta para casa.",
+    "Deixe bastante espaço em volta das curvas e dos obstáculos em vez de passar colado neles. Uma curva mais larga dá espaço para a cesta passar sem enroscar.",
+    "Quando a garra bater em algo, não apenas ajuste a linha de leve. Trace a rota de novo com um arco mais largo para enxergar uma alternativa clara.",
+    "Se um portão estiver no caminho, descubra onde fica o interruptor e acione-o antes de passar pelo portão. Planejar a ordem da sua rota importa mais do que o comprimento dela. [[puzzle-games|mais quebra-cabeças de planejamento como este]] usam o mesmo tipo de raciocínio."
+   ],
+   "faq": [
+    [
+     "Como começo um resgate?",
+     "Arraste uma rota do robô até o animal no píer e depois solte o mouse ou o ponteiro para lançar a garra. A garra segue a linha que você desenhou."
+    ],
+    [
+     "Por que minha rota funciona na ida, mas falha na volta?",
+     "A cesta que a garra carrega é mais larga que a própria garra. Uma rota que cabe na garra estreita pode ficar apertada demais para a cesta na volta, então alargue as curvas."
+    ]
+   ]
+  }
+ },
+ "comet-ace": {
+  "description": "Comet Ace é um shooter espacial vertical. Você voa para cima atravessando campos de asteroides e destruindo formações inimigas. O diferencial são os Harvesters: quando um deles rebocar uma cápsula capturada, você pode continuar atirando para proteger seu combo ou romper o cabo acertando seu nó lilás e resgatar o piloto libertado. Dois resgates liberam um drone de escolta que luta ao seu lado. A Resonance Break limpa a pressão quando a tela fica cheia. A campanha tem seis mapas e 18 ondas, com três comandantes para derrotar, e há modos extras no menu principal.",
+  "instructions": "Mova-se com WASD ou as setas do teclado, segure a Barra de Espaço para atirar e pressione X para a Resonance Break. No toque, arraste para mover e atirar, e toque com um segundo dedo para o pulso. Atire no nó lilás para libertar uma cápsula e pegá-la.",
+  "guide": {
+   "intro": "Comet Ace é um shooter espacial vertical em que você sobe por campos de asteroides, destrói formações inimigas e resgata pilotos dos Harvesters. Sua campanha tem seis mapas e 18 ondas, com três comandantes para derrotar.",
+   "tips": [
+    "Quando um Harvester rebocar uma cápsula, continue atirando para proteger seu combo e só rompa o cabo atirando no nó lilás se você puder se dar ao luxo desse momento.",
+    "Guarde a Resonance Break (X) para quando a tela ficar cheia, já que ela foi feita para limpar a pressão exatamente nesse ponto.",
+    "Dois resgates bem-sucedidos desbloqueiam um drone de escolta que luta ao seu lado, então vale a pena ir atrás dos pilotos libertados sempre que tiver a chance.",
+    "Se você gosta de desviar por céus lotados, pode conferir [[space-games|mais jogos de espaço]] com voos igualmente rápidos."
+   ],
+   "faq": [
+    [
+     "Como me movo e atiro?",
+     "Mova-se com WASD ou as setas do teclado e segure a Barra de Espaço para atirar. No toque, arraste para mover e atirar."
+    ],
+    [
+     "O que a Resonance Break faz?",
+     "Pressione X para usá-la quando a tela ficar cheia. Ela limpa a pressão para que você possa continuar voando."
+    ]
+   ]
+  }
+ },
+ "ion-bastion": {
+  "description": "Ion Bastion é um shooter espacial de tela fixa, centrado na defesa de quatro bastiões com cúpula que protegem as cidades lá embaixo. Formações inimigas disparam contra você e contra as cúpulas; você se move pela parte de baixo, atira para cima, dá dashes para sair do perigo e usa um Pulse limitado para refletir os tiros que chegam de volta contra a frota. A primeira surtida da campanha tem 12 inimigos, e a campanha completa vai até 50 missões divididas em dez episódios, cada um com um chefe guardião, além de um arsenal e medalhas para conquistar pelo caminho.",
+  "instructions": "A e D ou as setas do teclado movem, segure Espaço para atirar, X dispara um Pulse que reflete os tiros inimigos e Shift faz o dash. No toque, segure Fogo e deslize para dirigir, depois toque em Pulse logo antes de uma rajada atingir você. Mantenha os quatro bastiões vivos.",
+  "guide": {
+   "intro": "Ion Bastion é um shooter espacial de tela fixa em que você defende quatro bastiões com cúpula das formações inimigas. Você se move pela parte de baixo, atira para cima e usa dashes e um Pulse limitado para manter as cúpulas de pé.",
+   "tips": [
+    "Seu Pulse é limitado, então guarde-o para rajadas que estão prestes a atingir você ou uma cúpula, em vez de usá-lo em tiros que você consegue desviar.",
+    "Dê dash com Shift assim que uma rajada se alinhar com a sua posição, em vez de esperar até os tiros estarem quase em cima de você.",
+    "Fique de olho nas cúpulas além da sua própria nave, já que os inimigos também atiram nos bastiões e uma formação que está atingindo uma cúpula precisa ser eliminada primeiro.",
+    "Aprenda como cada formação atira durante a primeira surtida, que tem 12 inimigos, antes que a campanha fique mais longa. Se você gosta desse estilo, pode explorar mais [[shooting-games|jogos de tiro para experimentar]] depois disso.",
+    "No toque, segure Fogo e deslize com o polegar para dirigir, e só toque em Pulse no último momento para não desperdiçá-lo."
+   ],
+   "faq": [
+    [
+     "Qual é o objetivo principal em Ion Bastion?",
+     "Manter os quatro bastiões com cúpula vivos enquanto você derruba as formações inimigas que disparam contra eles e contra você."
+    ],
+    [
+     "Como funciona o Pulse?",
+     "Pressione X para disparar um Pulse que reflete os tiros inimigos que chegam de volta contra a frota. Ele é limitado, então use-o nas rajadas mais importantes."
+    ]
+   ]
+  }
+ },
+ "tank-force-light-raids": {
+  "description": "Tank Force Light Raids coloca você em um tanque Abrams em uma base no deserto, com uma plataforma de reparo, um pátio de tanques e uma plataforma de dinheiro. Cada ataque começa com a escolha da rota: a Vila, defendida por um tanque e que vale $200, ou a Pedreira, com dois tanques e $300. O dinheiro dos ataques compra mais tanques e reparos, e o objetivo final de cada partida é o QG inimigo, defendido por quatro tanques. O mapa mostra onde fica cada coisa, a vida do seu tanque fica no canto da tela, e o deserto de baixo polígono, com palmeiras e um forte de arenito, roda sem travar no navegador. Jogos grátis online para jogar agora!",
+  "instructions": "Dirija com WASD ou as setas do teclado, ou use o joystick em telas sensíveis ao toque. Escolha uma rota (1 ou 2) antes de cada ataque, pressione M para abrir o mapa e estacione nas plataformas da base para reparar e comprar tanques.",
+  "guide": {
+   "intro": "Tank Force Light Raids começa você em uma base no deserto, com um Abrams I com 160 de vida e $0. Antes de cada ataque, o jogo pede que você escolha 1 ou 2: a Vila (um tanque, +$200) ou a Pedreira (dois tanques, +$300). O dinheiro monta um esquadrão para o alvo de verdade, o QG inimigo, protegido por quatro tanques.",
+   "tips": [
+    "Ataque a Vila primeiro. Um tanque inimigo é uma forma segura de aprender como sua torre acompanha os alvos e de garantir os primeiros $200.",
+    "Volte para a plataforma da chave inglesa entre os ataques; um Abrams com 160/160 de vida vale mais do que um tanque extra na rota da Pedreira.",
+    "Gaste o dinheiro dos ataques no pátio de tanques antes de tentar o QG: quatro defensores vão superar um tanque sozinho.",
+    "Pressione M para abrir o mapa quando você se perder e não souber onde começam as rotas da Vila e da Pedreira.",
+    "No celular, mantenha o polegar no joystick no canto inferior esquerdo; o tanque continua andando enquanto você o segurar."
+   ],
+   "faq": [
+    [
+     "Como eu ganho dinheiro?",
+     "Vencendo os ataques. A Vila paga $200 e a Pedreira paga $300."
+    ],
+    [
+     "Funciona no celular?",
+     "Funciona, há um joystick na tela; no computador use WASD ou as setas do teclado."
+    ],
+    [
+     "Qual é o objetivo?",
+     "Capturar o QG inimigo, que é defendido por quatro tanques."
+    ]
+   ]
+  }
+ },
+ "updraft": {
+  "description": "Updraft é um jogo de voo 3D de super-herói. Você começa em uma rua cheia de letreiros de neon enquanto um gigante enorme e em chamas caminha em direção à cidade, e um cronômetro marca quanto tempo você tem para detê-lo. Segure Espaço para decolar, depois desvie pelos prédios e voe com força total contra os ombros em chamas do gigante; cada impacto arranca pedaços da armadura com uma grande explosão e um aviso de pontuação. Além da primeira missão, há mais heróis, cidades e modos, incluindo salvar pessoas e parar caminhões descontrolados em Nova York, Toronto, Chicago, Berlim e Barcelona, e você pode jogar com até 8 amigos.",
+  "instructions": "Segure Espaço para voar e controle a direção com o mouse ou as setas do teclado. Encha a barra de Boost e acerte o gigante em velocidade máxima para causar o maior dano.",
+  "guide": {
+   "intro": "Updraft começa em uma rua de neon em Tóquio, com um gigante feito de tijolos em chamas caminhando em sua direção e uma contagem regressiva de cerca de 3:10 no topo. A primeira missão é \"Stop the giant\": voe contra os ombros em chamas dele em velocidade máxima, e há dois para derrubar.",
+   "tips": [
+    "Segure Espaço o tempo todo em que quiser subir; soltar a tecla faz você voltar em direção à rua.",
+    "Ganhe velocidade antes de acertar. A barra de Boost na parte inferior enche enquanto você voa, e um impacto em velocidade máxima no ombro marca +1000 e arranca a fornalha.",
+    "Use o mouse para curvas amplas e as setas do teclado para pequenos ajustes entre os prédios.",
+    "Fique de olho nos indicadores de km/h e \"m up\" nos cantos inferiores; mergulhar de uma altura é a forma mais rápida de atingir velocidade máxima.",
+    "Depois do gigante, experimente os outros heróis, cidades e modos na tela inicial, incluindo jogar com amigos."
+   ],
+   "faq": [
+    [
+     "Como eu voo?",
+     "Segure Espaço para voar e controle a direção com o mouse ou as setas do teclado."
+    ],
+    [
+     "Quais cidades estão no jogo?",
+     "Tóquio é a primeira missão; o jogo também tem Nova York, Toronto, Chicago, Berlim e Barcelona."
+    ],
+    [
+     "Posso jogar com amigos?",
+     "Sim, até 8 amigos podem jogar juntos."
+    ]
+   ]
+  }
+ },
+ "slop-dev-tycoon": {
+  "description": "Slop Dev Tycoon é um jogo de gerenciamento satírico ambientado em 2027, quando a IA escreve todos os e-mails. Você joga como Dev, um desenvolvedor com um emprego de dia e uma pasta de jogos inacabados, e trabalha em uma mesa aconchegante com um computador que roda sua própria pequena área de trabalho: chat, um criador de jogos com IA, um console de loja e uma nota de tarefas. Você começa com $800, Esperança 70 e uma pontuação de Relacionamento 50 com seu parceiro Sam, e o objetivo é lançar um jogo antes que qualquer um deles chegue a zero. Tarefas como conseguir uma IA, enviar seu primeiro prompt e colocar um jogo em uma loja guiam você pelo primeiro nível.",
+  "instructions": "Clique em New game, dê um nome ao seu desenvolvedor e pressione Start. Abra os aplicativos da área de trabalho e siga o bilhete adesivo à direita; fique de olho em Energy, dinheiro, Hope e Relationship na parte inferior da tela.",
+  "guide": {
+   "intro": "Slop Dev Tycoon é uma sátira sobre fazer jogos com IA. Você joga como Dev, com um emprego das 9 às 18 e um parceiro chamado Sam, e começa com $800, Hope 70 e Relationship 50. Se o dinheiro acabar, o banco diz não; se Hope chegar a zero, você desiste do sonho; se Relationship chegar a zero, Sam vai embora.",
+   "tips": [
+    "Pule a história introdutória com o botão no canto superior direito se você só quer jogar; a tela de negociação explica os três atributos de qualquer forma.",
+    "Siga a nota adesiva do Nível 1 na ordem: consiga uma IA na Slopmarket, envie o primeiro prompt, coloque o jogo em uma loja.",
+    "Fique de olho em Energy (canto inferior esquerdo). Virar a noite ajuda a terminar o trabalho, mas custa o dia seguinte.",
+    "Não ignore Relationship. Lançar um jogo atrasado com o Sam ao seu lado é melhor do que lançar cedo e sozinho.",
+    "Os jogos salvos são mantidos, então você pode voltar pelo menu inicial."
+   ],
+   "faq": [
+    [
+     "Qual é o objetivo?",
+     "Lançar um jogo antes que seu dinheiro, sua Hope ou seu Relationship com o Sam acabem."
+    ],
+    [
+     "Tem história?",
+     "Sim, uma curta sobre um mundo em que a IA escreve todos os e-mails; você pode pulá-la."
+    ],
+    [
+     "Ele rastreia você?",
+     "Ele pergunta primeiro se pode usar o Google Analytics, e o jogo é o mesmo se você recusar."
+    ]
+   ]
+  }
+ },
+ "pocket-defense": {
+  "description": "Pocket Defense é um jogo de defesa de torres desenhado em uma página de caderno. Os inimigos percorrem um caminho sinuoso do Start até o seu castelo, e você gasta um pequeno orçamento em torres de papelaria: o Lápis, as Tachinhas e a Estilingue, que depois vira a Estilingue Explosiva com dano em área, além da Cola para desacelerar tudo. Cada fase tem três ondas e três corações, e muitas começam com um pequeno quebra-cabeça, como qual par de torres salva os três corações. As fases são agrupadas em capítulos da história, como Late Delivery e Northbound, e há os modos Endless, Elite e diários.",
+  "instructions": "Toque em um espaço vazio para colocar uma torre da Loja, ou use o par sugerido com um toque e depois pressione Defend. As torres custam orçamento; mantenha os três corações para concluir uma fase.",
+  "guide": {
+   "intro": "Pocket Defense é defesa de torres em uma página de caderno: os inimigos percorrem um caminho desenhado a lápis do Start até um pequeno castelo azul, e você se defende com itens de papelaria. A primeira fase do capítulo, The Bend, oferece um orçamento de 100, três corações e três ondas.",
+   "tips": [
+    "Use o par sugerido nas primeiras fases; um toque coloca as duas torres e mostra onde o caminho é mais fraco.",
+    "O Lápis (50) é o curinga barato; as Tachinhas (45) castigam grupos em uma curva.",
+    "Coloque uma Estilingue dentro de uma curva para que o tiro cubra duas pistas. No nível 4 ela vira a Estilingue Explosiva com 24 de dano em área.",
+    "A Cola (60) desacelera o enxame de tinta para que suas outras torres acertem mais.",
+    "Experimente o Elite assim que concluir um capítulo, e o Endless quando quiser uma partida longa."
+   ],
+   "faq": [
+    [
+     "Quantos corações eu tenho?",
+     "Três por fase; inimigos que chegam ao castelo custam corações."
+    ],
+    [
+     "Existem outros modos?",
+     "Sim: Endless, fases Elite e um desafio diário, além de capítulos da história como Late Delivery e Northbound."
+    ],
+    [
+     "É grátis?",
+     "Sim, ele roda grátis no navegador."
+    ]
+   ]
+  }
+ },
+ "brine-and-blades": {
+  "description": "Brine & Blades é um jogo de táticas de pirata pintado em aquarela suave. Você recebe um navio com vazamentos e uma tripulação, e a Coroa controla quatro portos em Saltmarrow Reach, começando por Saltmarrow Docks, uma cidade portuária apodrecida com a guarnição mais fraca. Você navega pelo mapa, atraca nos portos e luta para libertá-los na ordem que quiser, com um diário e uma tela de tripulação para gerenciar entre as batalhas. Início rápido lhe entrega um capitão e uma tripulação prontos, Novo capitão permite criar o seu próprio, The Daily Tide oferece uma partida diária, e Versus são dois jogadores na mesma tela.",
+  "instructions": "Escolha Início rápido para começar, depois toque ou clique nos portos do mapa e pressione Atracar. Funciona com toque, teclado ou controle; Versus é para dois jogadores na mesma tela.",
+  "guide": {
+   "intro": "Brine & Blades lhe dá um navio com vazamentos e uma tripulação, e a Coroa controla todos os quatro portos de Saltmarrow Reach, águas de nível 1. Você pode libertá-los na ordem que quiser; o jogo informa que Saltmarrow Docks, uma cidade portuária apodrecida, tem a guarnição mais fraca.",
+   "tips": [
+    "Comece com Início rápido para ter um capitão e uma tripulação prontos direto para o mar, depois experimente Novo capitão quando já conhecer os portos.",
+    "Atraque em Saltmarrow Docks primeiro; é a guarnição mais fraca da Coroa.",
+    "Confira a tela Tripulação no canto superior direito entre as lutas para ver quem está pronto.",
+    "O Diário registra o que aconteceu em cada dia, começando no Dia 1, Manhã.",
+    "O modo Versus são dois jogadores na mesma tela, ótimo com um controle para cada um ou um teclado compartilhado."
+   ],
+   "faq": [
+    [
+     "Quais controles ele usa?",
+     "Toque, teclado ou controle."
+    ],
+    [
+     "Existe um modo diário?",
+     "Sim, The Daily Tide, uma partida diária com um número limitado de tentativas."
+    ],
+    [
+     "Duas pessoas podem jogar?",
+     "Sim, Versus são dois jogadores na mesma tela."
+    ]
+   ]
+  }
+ },
+ "everyone-falls": {
+  "description": "Everyone Falls é um jogo de corrida 3D animado em uma longa ponte sobre o mar. Seu animalzinho corre sozinho e você só toca para pular, cronometrando cada pulo nas faixas amarelas antes das fileiras de espinhos, armadilhas rolantes e buracos. A distância é a pontuação, existe um ranking semanal e uma estrada diferente a cada dia, e todo fim de tarde às 19h acontece a Big Run, 16 minutos em que todo mundo joga junto valendo pontos em dobro. Você escolhe seu animal e seu país antes de correr, e pode escolher uma armadilha para os outros jogadores.",
+  "instructions": "Toque, clique ou pressione uma tecla para pular. Pule da faixa amarela em frente a cada armadilha; a corrida termina quando você cai.",
+  "guide": {
+   "intro": "Everyone Falls é um jogo de corrida de um toque em uma longa ponte sobre o mar. Seu animal corre sozinho; você toca para pular. A primeira armadilha é uma fileira de espinhos, e a dica do tutorial indica que você deve pular da faixa amarela em frente a ela.",
+   "tips": [
+    "Pule da faixa amarela, não antes. Pulos antecipados fazem você cair nos espinhos.",
+    "A estrada muda todo dia (um dia foi a estrada voadora, no outro a estrada do ritmo), então a primeira corrida do dia é uma corrida de aprendizado.",
+    "Participe da Big Run às 19h: 16 minutos com todo mundo junto e pontos em dobro.",
+    "Escolha seu país antes de correr para contar na pontuação dele.",
+    "Digite um nome de usuário se quiser aparecer no ranking semanal; é opcional."
+   ],
+   "faq": [
+    [
+     "Como jogo?",
+     "Toque, clique ou pressione uma tecla para pular. Esse é o único controle."
+    ],
+    [
+     "É multiplayer?",
+     "Sim, você corre ao lado de outros jogadores e existe uma Big Run diária."
+    ],
+    [
+     "Quem pode jogar?",
+     "A tela inicial informa que é para jogadores de 13 anos ou mais."
+    ]
+   ]
+  }
+ },
+ "loopy-surfers": {
+  "description": "Loopy Surfers é um jogo de territórios em um pequeno planeta oceânico redondo. Você surfa para fora da sua ilha, desenha um laço pela água e volta, e tudo o que fica dentro do laço vira seu território, mostrado como porcentagem no canto; uma tabela ao vivo classifica você contra outros onze surfistas. Se ficar cortado enquanto está fora, você é eliminado, mas há uma segunda chance. Pintar uma parte suficiente do planeta forma seu clube de surf e desbloqueia novos planetas, incluindo um planeta cúbico, um gigante adormecido e uma pirâmide com cachoeiras, e as pérolas desbloqueiam doze surfistas.",
+  "instructions": "Controle com o mouse ou com as setas do teclado (WASD também funciona). Saia do seu território, faça o laço voltar para fechar a forma e evite que sua trilha seja cruzada.",
+  "guide": {
+   "intro": "Loopy Surfers coloca você em um pequeno planeta oceânico com onze outros surfistas, cada um começando em uma pequena ilha. Surfe para fora e faça o laço voltar: tudo o que fica dentro do laço vira seu. O canto superior esquerdo mostra quanto do planeta você possui, e a tabela à direita classifica os doze surfistas.",
+   "tips": [
+    "Faça os primeiros laços pequenos. Você só está seguro no seu próprio território, e uma trilha longa é fácil de ser cortada pelos outros.",
+    "Feche os laços perto da sua ilha para que o novo território se una ao antigo.",
+    "Observe a tabela de classificação; quando alguém estiver por perto, volte para casa antes de sair de novo.",
+    "Se você for eliminado, a segunda chance te coloca de volta no jogo; use-a para fazer laços mais seguros.",
+    "Pérolas e escrituras desbloqueiam novos surfistas; pintar uma parte suficiente de um planeta forma seu clube de surf e abre o próximo planeta."
+   ],
+   "faq": [
+    [
+     "Como eu controlo?",
+     "Mouse, setas do teclado ou WASD."
+    ],
+    [
+     "O que acontece quando eu venço?",
+     "O próximo planeta é aberto, como o planeta cúbico, o gigante adormecido ou a pirâmide."
+    ],
+    [
+     "É grátis?",
+     "Sim, ele é jogado de graça no navegador."
+    ]
+   ]
+  }
+ },
+ "meowgli-trains": {
+  "description": "Meowgli Trains é um quebra-cabeça de trilhos de trem em um vale 3D colorido, guiado por um gato parecido com uma raposa chamado Meowgli. Cada pedido pede que você coloque os trilhos para que cada vagão chegue à locomotiva e depois envie o trem; a primeira região é o Pomar das Maçãs, com 12 pedidos, e cada entrega acrescenta algo novo ao mapa, começando por acordar o pomar adormecido. Paradas numeradas mostram os próximos pedidos, uma barra na parte de baixo alterna entre as regiões e a sua coleção, e o jogo funciona sem cadastro. 🚂",
+  "instructions": "Pressione Pedido para abrir o próximo quebra-cabeça, desenhe os trilhos de cada vagão até a locomotiva e envie o trem. Os pedidos concluídos desbloqueiam as próximas paradas no mapa.",
+  "guide": {
+   "intro": "Meowgli Trains começa em um vale verde com um Pomar das Maçãs adormecido e um trem vermelho pequeno. O Meowgli sugere acordar o pomar com a primeira maçã, e o Pedido 1 abre o primeiro quebra-cabeça de trilhos. O pomar tem 12 pedidos, e a parada 2 leva a uma ponte que exige mais seis pedidos.",
+   "tips": [
+    "Conecte cada vagão à locomotiva antes de enviar o trem; o quebra-cabeça só conta quando todos os vagões estão ligados.",
+    "Observe as paradas numeradas no mapa para ver quantos pedidos faltam até o próximo lugar.",
+    "Cada pedido concluído acrescenta algo ao vale, então o mapa é uma boa forma de acompanhar o seu progresso.",
+    "Use a barra na parte de baixo para alternar entre a loja, a sua coleção e as regiões.",
+    "Não é preciso cadastro, então o progresso fica salvo simplesmente no navegador."
+   ],
+   "faq": [
+    [
+     "Que tipo de jogo é esse?",
+     "Um quebra-cabeça de trilhos de trem: coloque os trilhos de cada vagão até a locomotiva e envie o trem."
+    ],
+    [
+     "É para crianças?",
+     "É suave e amigável, bom para crianças, mas os quebra-cabeças ficam mais difíceis depois."
+    ],
+    [
+     "Quantos pedidos tem na primeira área?",
+     "O Pomar das Maçãs tem 12."
+    ]
+   ]
+  }
+ },
+ "hay-delivery-farm-3d": {
+  "description": "Hay Delivery Farm 3D é um jogo de fazenda em low-poly em que você dirige um trator verde com reboque pelos campos, cercas e um celeiro vermelho. O painel superior mostra uma cadeia de pedidos: recolha os fardos de feno, leve-os até o celeiro e complete as metas diárias e semanais. As moedas pagam melhorias para o motor (mais rápido), para o reboque (mais fardos por viagem) e para o preço de cada fardo, e novas zonas da fazenda, como o campo, são desbloqueadas conforme você avança. Um minimapa no canto mostra onde estão os fardos.",
+  "instructions": "Computador: WASD ou as setas do teclado. Celular: os botões na tela (esquerda, direita, freio, acelerador). Passe por cima dos fardos para pegá-los e entre no celeiro para entregar.",
+  "guide": {
+   "intro": "Hay Delivery Farm 3D coloca você em um trator verde com um reboque diante de um celeiro vermelho. O painel de pedidos no topo acompanha a cadeia: Reboque 0/5, Pedido 1 com 0/5 fardos, as entregas de hoje 0/3, as da semana 0/15 e a zona Campo. Você começa com 20 moedas.",
+   "tips": [
+    "Encha o reboque antes de voltar ao celeiro; cada viagem leva tempo, e o reboque inicial carrega só alguns fardos.",
+    "Melhore primeiro o Reboque (+2 fardos por 50), depois o Motor para ganhar velocidade.",
+    "A melhoria de preço do Fardo compensa quando as viagens são rápidas.",
+    "Use o minimapa no canto superior direito para encontrar fardos pelo campo.",
+    "No celular use os botões esquerda, direita, freio e acelerador; no computador, WASD ou as setas do teclado."
+   ],
+   "faq": [
+    [
+     "Como ganho moedas?",
+     "Entregue os fardos de feno no celeiro e complete a cadeia de pedidos."
+    ],
+    [
+     "Funciona no celular?",
+     "Sim, com botões na tela."
+    ],
+    [
+     "Existem metas?",
+     "Pedidos, metas diárias e semanais, e novas zonas da fazenda para desbloquear."
+    ]
+   ]
+  }
  }
 }
