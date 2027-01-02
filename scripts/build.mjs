@@ -614,7 +614,7 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
 
 // ---------------------------------------------------------------- templates
 // The header logo is the owl picture Marko chose (2.1.2027); favicon.svg holds only its head, readable in a browser tab.
-const LOGO_IMG = `<img src="${ur('/assets/logo-full.webp')}" width="263" height="240" alt="I Love Web Games">`;
+const LOGO_IMG = `<img src="${ur('/assets/logo-full.webp')}?v=2" width="200" height="240" alt="I Love Web Games">`;
 
 // Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
 // smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages
@@ -634,7 +634,7 @@ function layout({ title, desc, canonical, body, jsonld = [], ogImage, noindex = 
   // desc too short: pad with a generic but accurate sentence
   desc = String(desc || '');
   if (desc.length < 110) desc = (desc + (desc ? ' ' : '') + `Play free online at ${cfg.name}: no download, no sign-up, works on PC and mobile.`).slice(0, 160);
-  const img = ogImage || ABS + '/assets/og-v10.png'; // assets are not copied per language
+  const img = ogImage || ABS + '/assets/og-v11.png'; // assets are not copied per language
   // hreflang: every language this exact page exists in, so Google serves the right one per country
   const langsHere = altPath ? ['en', ...(altLangs || LANGS.map(l => l.code))] : [];
   const alt = langsHere.length > 1
@@ -1114,7 +1114,7 @@ function emitContent() {
           worksFor: { '@id': abs('/#organization') }, sameAs: ['https://www.linkedin.com/in/marko-plav%C5%A1i%C4%87-6629709b/', 'https://plavans.itch.io'] },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.name, alternateName: cfg.name.replace(/\s+/g, ''), url: abs('/'), potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
         { '@context': 'https://schema.org', '@type': 'Organization', '@id': abs('/#organization'), name: cfg.name, alternateName: cfg.shortName, url: abs('/'),
-          logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png'), width: 512, height: 512 }, image: ABS + '/assets/og-v10.png',
+          logo: { '@type': 'ImageObject', url: abs('/assets/icon-512.png'), width: 512, height: 512 }, image: ABS + '/assets/og-v11.png',
           description: `${cfg.name} is a free HTML5 game portal with ${roundedCount.toLocaleString('en-US')}+ browser games you can play instantly on desktop and mobile, with no downloads and no sign-up.`,
           slogan: cfg.slogan, email: cfg.contactEmail,
           contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: cfg.contactEmail, availableLanguage: ['English'] },

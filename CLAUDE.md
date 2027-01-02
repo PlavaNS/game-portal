@@ -67,3 +67,7 @@ Marko: on sale pages no puzzle, clue or hint may be readable. Blur it into the i
 # Page texts for items on sale (2.1.2027)
 
 Marko: sellers write About, Characters, Languages, Before you play/read and a Developer/Author note. They arrive in page_info (game_submissions, custom_game_inquiries; later changes in seller_items.page_info from /seller/). Nothing shows by itself: check the text, then copy it into data/shop.json as "info" of the item. When checking seller_requests, also look for seller_items.page_info that differs from shop.json.
+
+# Wingless shield logo on I Love Web Games (2.1.2027, 18:49)
+
+Marko: the winged owl reads as four wings. I Love Web Games now uses the wingless owl with headphones in a blue shield that he sent (header, icons, favicon head, og-v11.png). I Love All Books keeps its logo until he approves a matching book version. This replaces the earlier logo notes for I Love Web Games. Do not run scripts/make-icons.mjs.
