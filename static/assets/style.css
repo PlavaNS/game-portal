@@ -2482,10 +2482,6 @@ html body .pi a{color:#8fd0ff}
 .pi-note{--ico:url(ico/pencil.svg);--g1:#ff7043;--g2:#d84315}
 .pi-how{--ico:url(ico/compass.svg);--g1:#66bb6a;--g2:#2e7d32;grid-column:1/-1}
 
-/* the fill behind a cover of another shape: no darkening, no visible stripes (Marko 2.1.2027) */
-cover-fill{position:absolute;overflow:hidden;z-index:0;pointer-events:none}
-cover-fill::before{content:"";position:absolute;inset:-6%;background:var(--src) center/100% 100% no-repeat;filter:blur(12px)}
-
 /* a discount is easy to see (Marko 2.1.2027) */
 b.off{display:inline-block;margin-left:4px;padding:3px 6px;border-radius:6px;background:#ff3b4e;color:#fff;font-size:.82em;font-weight:800;line-height:1.1}
 [data-price] s,.price-tag s,.pv-price s{opacity:.65;font-weight:600;margin-right:2px}
