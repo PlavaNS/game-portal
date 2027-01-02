@@ -1304,7 +1304,7 @@ function emitContent() {
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
           <p class="pc-desc">${esc(lead(gdesc, 220))}</p>${SHOP.items[g.slug] ? `
-          <p class="pc-buy"><a class="btn big" data-buy="${esc(g.slug)}" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceTag(g.slug, priceHtml(g.slug))}</a><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
+          <p class="pc-buy"><a class="btn big" data-buy="${esc(g.slug)}" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceTag(g.slug, priceHtml(g.slug))}</a><img class="pay-marks" src="https://www.paypalobjects.com/webstatic/mktg/Logo/AM_mc_vs_ms_ae_UK.png" alt="PayPal, Visa, Mastercard, Maestro and American Express accepted" loading="lazy" decoding="async"><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
         </div>
       </div>
@@ -2762,6 +2762,7 @@ const topTaken = topEnds.length >= TOP_PLACES ? topEnds[topEnds.length - TOP_PLA
 <p class="ft-step"><strong>2. Pick your game</strong></p>
 ${gameSelect.replace('<label for="ft-game"><strong>Which game?</strong></label>', '')}
 <button class="btn big" id="ft-pay" type="button">Pay with PayPal or card</button>
+<img class="pay-marks" src="https://www.paypalobjects.com/webstatic/mktg/Logo/AM_mc_vs_ms_ae_UK.png" alt="PayPal, Visa, Mastercard, Maestro and American Express accepted" loading="lazy" decoding="async">
 <p class="muted small" id="ft-msg">One-time payment, no subscription. Secure checkout by PayPal, card accepted without an account.</p>
 <p class="small"><a href="#ft-look">See where your game appears with this package</a></p>
 </div>
