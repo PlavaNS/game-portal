@@ -600,13 +600,30 @@ if (run10 && run10.day === day10) {
   }
 }
 
-// Marko 1.1.2027: every cover is shown whole. Where its shape differs from the card, a darkened
-// copy of the same cover fills the rest. Video cards show their cover as the poster, so they get it too.
+// Marko 2.1.2027: every cover is shown whole and all cards look the same. Where its shape differs from the card,
+// a blurred copy fills the rest and the edge of the cover fades into it, so there are no stripes.
 {
   const BOX = '.card,.t10-card,.trio-media,.t1-art,.il-media,.ft-ex-slides .you';
   const paint = (el, ratio, src) => {
-    if (!el.offsetWidth || Math.abs(ratio / (el.offsetWidth / el.offsetHeight) - 1) <= 0.04) return;
-    el.style.background = `linear-gradient(#000000a6,#000000a6),url("${src}") center/cover`;
+    const box = el.offsetWidth / el.offsetHeight;
+    if (!el.offsetWidth || !el.offsetHeight || Math.abs(ratio / box - 1) <= 0.04) return;
+    let fill = el.previousElementSibling;
+    if (!fill || fill.tagName !== 'COVER-FILL') {
+      fill = document.createElement('cover-fill');
+      el.before(fill);
+      if (getComputedStyle(el.parentElement).position === 'static') el.parentElement.style.position = 'relative';
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      if (getComputedStyle(el).zIndex === 'auto') el.style.zIndex = '1';
+      el.style.setProperty('background', 'none', 'important');
+      new ResizeObserver(() => paint(el, ratio, src)).observe(el);
+    }
+    fill.style.cssText = `left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;border-radius:${getComputedStyle(el).borderRadius}`;
+    fill.style.setProperty('--src', `url("${src}")`);
+    const wide = ratio > box, free = 1 - (wide ? box / ratio : ratio / box);
+    const at = parseFloat(getComputedStyle(el).objectPosition.split(' ')[wide ? 1 : 0]) / 100;
+    const from = 100 * free * at, to = 100 - 100 * free * (1 - at);
+    const mask = `linear-gradient(${wide ? '180deg' : '90deg'},transparent ${from}%,#000 ${from + 5}%,#000 ${to - 5}%,transparent ${to}%)`;
+    el.style.webkitMaskImage = el.style.maskImage = mask;
   };
   const fill = img => { if (img.closest(BOX) && img.naturalWidth) paint(img, img.naturalWidth / img.naturalHeight, img.currentSrc); };
   const fillPoster = v => {
@@ -635,7 +652,7 @@ document.addEventListener('click', e => { const i = e.target.closest && e.target
   fetch(url, { method: 'POST', headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: '{}' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(all => {
-      const show = p => (p.sale ? `<s>${fmt(p.price, p.currency)}</s> ` : '') + fmt(p.sale || p.price, p.currency);
+      const show = p => (p.sale ? `<s>${fmt(p.price, p.currency)}</s> ` : '') + fmt(p.sale || p.price, p.currency) + (p.sale ? ` <b class="off">-${Math.round(100 - 100 * p.sale / p.price)}%</b>` : '');
       document.querySelectorAll('[data-price]').forEach(e => { const p = all[e.dataset.price]; if (p) e.innerHTML = show(p); });
       document.querySelectorAll('a[data-buy]').forEach(a => {
         const p = all[a.dataset.buy]; if (!p || !a.href.includes('paypal.com')) return;

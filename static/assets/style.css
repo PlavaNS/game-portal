@@ -2462,3 +2462,30 @@ html body img.sale-video{aspect-ratio:auto;height:auto;background:none}
 .sl-info label,.sl-info textarea{display:block;width:100%}
 .sg-h{margin:26px 0 12px}
 @media(max-width:700px){.pi-grid{grid-template-columns:1fr}}
+
+/* the page texts as the same Netflix cards (Marko 2.1.2027) */
+html body .pi{position:relative;border:0;border-radius:18px;background:linear-gradient(150deg,#0f2747 0%,#12376b 55%,#1a5fb8 100%);box-shadow:0 14px 30px -14px #0f274788;color:#c3d4ee}
+html:not([data-theme=light]) body .pi{background:linear-gradient(150deg,#0b1a31 0%,#0e2850 55%,#14488f 100%)}
+html body .pi h2{color:#fff!important}
+html body .pi p,html body .pi li{color:#c3d4ee}
+html body .pi b{color:#fff}
+html body .pi a{color:#8fd0ff}
+.pi li::marker{color:#5ee6a8}
+.pi::before{content:"";display:block;width:46px;height:46px;margin:0 0 12px;border-radius:13px;background:var(--ico) center/58% no-repeat,linear-gradient(135deg,var(--g1,#1a98ff),var(--g2,#1b73d8));filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
+.pi-about{--ico:url(ico/page.svg)}
+.pi-features{--ico:url(ico/trophy.svg);--g1:#ffca28;--g2:#f57f17}
+.pi-included{--ico:url(ico/gift.svg)}
+.pi-characters{--ico:url(ico/medal.svg);--g1:#ffca28;--g2:#f57f17}
+.pi-languages{--ico:url(ico/globe.svg);--g1:#26c6da;--g2:#00838f}
+.pi-before{--ico:url(ico/stopwatch.svg);--g1:#00b894;--g2:#00796b}
+.pi-faq{--ico:url(ico/search.svg)}
+.pi-note{--ico:url(ico/pencil.svg);--g1:#ff7043;--g2:#d84315}
+.pi-how{--ico:url(ico/compass.svg);--g1:#66bb6a;--g2:#2e7d32;grid-column:1/-1}
+
+/* the fill behind a cover of another shape: no darkening, no visible stripes (Marko 2.1.2027) */
+cover-fill{position:absolute;overflow:hidden;z-index:0;pointer-events:none}
+cover-fill::before{content:"";position:absolute;inset:-6%;background:var(--src) center/100% 100% no-repeat;filter:blur(12px)}
+
+/* a discount is easy to see (Marko 2.1.2027) */
+b.off{display:inline-block;margin-left:4px;padding:3px 6px;border-radius:6px;background:#ff3b4e;color:#fff;font-size:.82em;font-weight:800;line-height:1.1}
+[data-price] s,.price-tag s,.pv-price s{opacity:.65;font-weight:600;margin-right:2px}

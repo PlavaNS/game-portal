@@ -828,9 +828,11 @@ const priceHtml = slug => { const d = deal(slug); return `${d.was ? `<s>$${d.was
 const saleUntil = slug => { const d = deal(slug); return d.until ? `Discount until ${new Date(d.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}. ` : ''; };
 const buyLink = (slug, title) => payLink(slug, title, deal(slug).now);
 // our own games that are sold (data/shop.json "own"): "checkout" is a site that delivers by itself, otherwise PayPal and we email by hand
-const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
+const ownDeal = o => { const x = o.sale, on = x && x.until >= new Date().toISOString().slice(0, 10); return { now: on ? x.price : o.price, was: on ? o.price : null, until: on ? x.until : null }; };
+const money = o => { const c = o.currency === 'EUR' ? '\u20ac' : '$', d = ownDeal(o); return `${d.was ? `<s>${c}${d.was.toFixed(2)}</s> ` : ''}${c}${d.now.toFixed(2)}${d.was ? ` <b class="off">-${Math.round(100 - 100 * d.now / d.was)}%</b>` : ''}`; };
+const ownUntil = o => { const d = ownDeal(o); return d.until ? ` \u00b7 Discount until ${new Date(d.until + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''; };
 const priceTag = (slug, html) => `<span data-price="${esc(slug)}">${html}</span>`;
-const buyOwn = o => `<a class="btn big" data-buy="${esc(o.slug)}" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy Now &mdash; ${priceTag(o.slug, money(o))}</a>`;
+const buyOwn = o => `<a class="btn big" data-buy="${esc(o.slug)}" href="${esc(o.checkout || payLink(o.slug, o.title, ownDeal(o).now, o.currency))}" target="_blank" rel="noopener">Buy Now &mdash; ${priceTag(o.slug, money(o))}</a>`;
 const saleCard = o => `<article class="il-card il-own">
 <a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(u(o.cover))}')" aria-label="${esc(o.title)}"><img src="${esc(u(o.cover))}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
@@ -1456,11 +1458,11 @@ for (const o of OWN_SALE) {
     ? `<div class="sp-art covers">${o.banner.map(f => `<img src="${S_IMG(f)}" alt="" width="900" height="1273">`).join('')}</div>`
     : `<div class="sp-art photo"><img src="${S_IMG(o.banner[0])}" alt="${esc(o.title)}"></div>`;
   write(`games/${o.slug}/index.html`, layout({ title: `${o.title} | ${cfg.name}`, desc: o.short, canonical: abs(`/games/${o.slug}/`), jsonld: [], body: `<article class="text wide sp">
-<header class="sp-hero">${art}<div class="sp-in"><span class="eyebrow">${esc(o.eyebrow)}</span><h1>${esc(o.title)}</h1><p>${esc(o.short)}</p><ul class="sp-facts">${o.facts.map(([n, t]) => `<li><b>${esc(n)}</b> ${esc(t)}</li>`).join('')}</ul>${buyOwn(o)}<span class="sale-note">PayPal or card</span></div></header>
+<header class="sp-hero">${art}<div class="sp-in"><span class="eyebrow">${esc(o.eyebrow)}</span><h1>${esc(o.title)}</h1><p>${esc(o.short)}</p><ul class="sp-facts">${o.facts.map(([n, t]) => `<li><b>${esc(n)}</b> ${esc(t)}</li>`).join('')}</ul>${buyOwn(o)}<span class="sale-note">PayPal or card${ownUntil(o)}</span></div></header>
 ${o.video ? `<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>` : ''}
 ${o.sections.map(x => `<h2>${esc(x.title)}</h2>${saleCards(x.shape, x.cards)}`).join('')}
 ${pageInfo(o.info)}
-<h2>How you play</h2><p>${esc(o.how)}</p>
+<div class="pi-grid"><section class="pi pi-how"><h2>How you play</h2><p>${esc(o.how)}</p></section></div>
 <div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div></article>` }));
   addUrl(`/games/${o.slug}/`, 0.6);
 }

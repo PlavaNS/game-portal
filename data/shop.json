@@ -1,232 +1,240 @@
 {
-  "items": {},
-  "own": [
+ "items": {},
+ "own": [
+  {
+   "slug": "better-world-alliance",
+   "checkout": "https://www.escaperoom.co.rs/bwa/api/buy?from=ilwg",
+   "title": "Better World Alliance",
+   "price": 9.99,
+   "currency": "USD",
+   "short": "Online escape room game for teams of 2 to 6, great for online team building. Hackers and journalists recruit you to expose people who hide the truth.",
+   "about": [
+    "A hacker and an investigative journalist send you clues: a humanitarian group's website, a social media profile, a hacked email, a bank account and a locked vault of evidence.",
+    "There are three missions: a charity founder who steals aid money, companies that poison the planet and a media company that covers it up. Each one opens with an animated video briefing.",
+    "Clues are spread across sites, emails and chat, so your team has to share what it finds and split the work. Hints unlock one at a time, only for the task you are stuck on."
+   ],
+   "facts": [
+    [
+     "2-6",
+     "players"
+    ],
+    [
+     "3",
+     "missions"
+    ],
+    [
+     "10/10",
+     "difficulty"
+    ],
+    [
+     "no limit",
+     "time, pause when you like"
+    ]
+   ],
+   "poster": "https://bwa.escaperoom.co.rs/images/better-world-alliance-poster.webp",
+   "hero": "https://bwa.escaperoom.co.rs/images/better-world-alliance-transmisija-1600.webp",
+   "video": "https://bwa.escaperoom.co.rs/bwa/video/trailer-partner.mp4?v=1",
+   "screens": [
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-01.webp",
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-03.webp",
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-04.webp",
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-06.webp",
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-08.webp",
+    "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-11.webp"
+   ],
+   "delivery": "PayPal or card. After paying, press Return to merchant: your team code shows right away and is also emailed. It is good for one playthrough by the whole team.",
+   "cover": "/assets/our/better-world-alliance-cover-v5.jpg",
+   "card": "/assets/our/better-world-alliance-cover-v5.jpg",
+   "tagline": "Decode the conspiracy.",
+   "eyebrow": "Online escape game for team building",
+   "unit": "per team",
+   "aboutTitle": "The story",
+   "how": "It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.",
+   "banner": [
+    "bwa-hero"
+   ],
+   "sections": [
     {
-      "slug": "better-world-alliance",
-      "checkout": "https://www.escaperoom.co.rs/bwa/api/buy?from=ilwg",
-      "title": "Better World Alliance",
-      "price": 9.99,
-      "currency": "USD",
-      "short": "Online escape room game for teams of 2 to 6. Hackers and journalists recruit you to expose people who hide the truth.",
-      "about": [
-        "A hacker and an investigative journalist send you clues: a humanitarian group's website, a social media profile, a hacked email, a bank account and a locked vault of evidence.",
-        "There are three missions: a charity founder who steals aid money, companies that poison the planet and a media company that covers it up. Each one opens with an animated video briefing.",
-        "Clues are spread across sites, emails and chat, so your team has to share what it finds and split the work. Hints unlock one at a time, only for the task you are stuck on."
+     "title": "Three missions",
+     "shape": "three",
+     "cards": [
+      [
+       "bwa-04",
+       "The charity",
+       "A charity founder who steals aid money."
       ],
-      "facts": [
-        [
-          "2-6",
-          "players"
-        ],
-        [
-          "3",
-          "missions"
-        ],
-        [
-          "10/10",
-          "difficulty"
-        ],
-        [
-          "no limit",
-          "time, pause when you like"
-        ]
+      [
+       "bwa-08",
+       "The polluters",
+       "Companies that poison the planet."
       ],
-      "poster": "https://bwa.escaperoom.co.rs/images/better-world-alliance-poster.webp",
-      "hero": "https://bwa.escaperoom.co.rs/images/better-world-alliance-transmisija-1600.webp",
-      "video": "https://bwa.escaperoom.co.rs/bwa/video/trailer-partner.mp4?v=1",
-      "screens": [
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-01.webp",
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-03.webp",
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-04.webp",
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-06.webp",
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-08.webp",
-        "https://bwa.escaperoom.co.rs/images/better-world-alliance-galerija-11.webp"
-      ],
-      "delivery": "PayPal or card. After paying, press Return to merchant: your team code shows right away and is also emailed. It is good for one playthrough by the whole team.",
-      "cover": "/assets/our/better-world-alliance-cover-v5.jpg",
-      "card": "/assets/our/better-world-alliance-cover-v5.jpg",
-      "tagline": "Decode the conspiracy.",
-      "eyebrow": "Online escape room game",
-      "unit": "per team",
-      "aboutTitle": "The story",
-      "how": "It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.",
-      "banner": [
-        "bwa-hero"
-      ],
-      "sections": [
-        {
-          "title": "Three missions",
-          "shape": "three",
-          "cards": [
-            [
-              "bwa-04",
-              "The charity",
-              "A charity founder who steals aid money."
-            ],
-            [
-              "bwa-08",
-              "The polluters",
-              "Companies that poison the planet."
-            ],
-            [
-              "bwa-09",
-              "The cover-up",
-              "A media company that hides it all."
-            ]
-          ]
-        },
-        {
-          "title": "Where you dig for clues",
-          "shape": "three",
-          "cards": [
-            [
-              "bwa-05",
-              "Social media profile",
-              ""
-            ],
-            [
-              "bwa-06",
-              "A hacked email",
-              ""
-            ],
-            [
-              "bwa-07",
-              "A bank account",
-              ""
-            ]
-          ]
-        }
-      ],
-      "info": {
-        "about": "Better World Alliance is a secret network of hackers and journalists that exposes powerful people who steal, pollute and hide the truth. Your team has just been recruited, but first you have to pass the test.\nA hacker and an investigative reporter write to you in the chat and send you leads: a charity website, a social media profile, a hacked email, a bank account and a locked vault of evidence. You have to find the answers yourselves, together.\nThree missions lead from a charity founder who takes money meant for the hungry, through companies that poison the planet, to a media house that covers it all up. Each mission starts with an animated video briefing.",
-        "characters": "The hacker: recruits your team and guides you through the network.\nThe investigative reporter: publishes the evidence you find.\nThe charity founder: the first person you investigate.",
-        "languages": "English",
-        "before": "2 to 6 players, each on a computer, tablet or phone with a browser. Nothing to install.\nThere is no time limit and you can pause. Difficulty is 10/10, so keep something to write on.\nIf you get stuck, hints open one at a time, only for the task you are solving.\nOne code is good for one playthrough by the whole team.",
-        "note": "We are Door 404, an escape room company from Novi Sad, Serbia. We made Better World Alliance so that a team can play an escape room together, in one room or in different cities.",
-        "features": "Three missions, each with its own animated video briefing\nReal-looking websites, profiles, emails and a bank to search for clues\nTeamwork: every player uses their own device with the same code\nPlay in one room or from different cities\nNo time limit, hints only when you ask",
-        "included": "One team code for 2 to 6 players\nAll three missions and the final test\nBuilt-in hints\nThe code is shown right after payment and emailed to you",
-        "faq": "Do we have to install anything? No, it runs in the browser.\nCan we stop and continue later? Yes, there is no time limit.\nCan players be in different places? Yes, everyone joins with the same code.\nIs one code enough for the whole team? Yes, for one playthrough.\nWhich language is it in? English."
-      }
+      [
+       "bwa-09",
+       "The cover-up",
+       "A media company that hides it all."
+      ]
+     ]
     },
     {
-      "slug": "mission-404",
-      "checkout": "https://www.escaperoom.co.rs/bwa/api/m404-buy?from=ilwg",
-      "title": "Mission 404",
-      "price": 8.99,
-      "currency": "USD",
-      "short": "Two printable escape room games for kids aged 8 to 12: The Birthday Vault and The Pirate Treasure. Print them and play at home.",
-      "eyebrow": "Printable escape room game for kids",
-      "unit": "for both games",
-      "aboutTitle": "The two games",
-      "about": [
-        "The Birthday Vault: Professor Puzzlewick has locked the birthday treasure inside his vault. The players have to solve 10 puzzles before time runs out.",
-        "The Pirate Treasure: Captain Codebeard hid his treasure and left only puzzles behind. A new set of 10 puzzles leads the crew to it.",
-        "Each game comes with a setup guide, hint cards, envelope labels, a golden envelope, a certificate and an answer key with drawings."
+     "title": "Where you dig for clues",
+     "shape": "three",
+     "cards": [
+      [
+       "bwa-05",
+       "Social media profile",
+       ""
       ],
-      "facts": [
-        [
-          "8-12",
-          "years old"
-        ],
-        [
-          "3-8",
-          "players"
-        ],
-        [
-          "60 min",
-          "per game"
-        ],
-        [
-          "2",
-          "games, 10 puzzles each"
-        ]
+      [
+       "bwa-06",
+       "A hacked email",
+       ""
       ],
-      "how": "Print the PDF in colour, put the pages into envelopes as the setup guide shows (about 15 minutes) and hide a small treasure. The children solve the puzzles on their own; each code opens the next envelope. You need a colour printer, 12 envelopes, pencils and scissors. The games are in English.",
-      "poster": "/assets/our/mission-404-hero-v3.jpg",
-      "hero": "/assets/our/mission-404-hero-v3.jpg",
-      "screens": [],
-      "delivery": "PayPal or card. After paying, press Return to merchant: your two PDF games are ready to download and are also emailed. Print them as often as you like for your family.",
-      "cover": "/assets/our/mission-404-cover-v2.jpg",
-      "card": "/assets/our/mission-404-cover-v2.jpg",
-      "tagline": "Print, hide, solve.",
-      "banner": [
-        "m404-vault",
-        "m404-pirate"
-      ],
-      "sections": [
-        {
-          "title": "Two games in one purchase",
-          "shape": "two",
-          "cards": [
-            [
-              "m404-vault",
-              "The Birthday Vault",
-              "Professor Puzzlewick has locked the birthday treasure in his vault. Solve 10 puzzles before time runs out."
-            ],
-            [
-              "m404-pirate",
-              "The Pirate Treasure",
-              "Captain Codebeard hid his treasure and left only puzzles behind. A new set of 10 puzzles leads the crew to it."
-            ]
-          ]
-        },
-        {
-          "title": "What's inside",
-          "shape": "pages",
-          "cards": [
-            [
-              "m404-letter",
-              "The opening letter",
-              ""
-            ],
-            [
-              "m404-books",
-              "The clock of books",
-              ""
-            ],
-            [
-              "m404-pizza",
-              "The pizza order",
-              ""
-            ],
-            [
-              "m404-party",
-              "Count the party",
-              ""
-            ],
-            [
-              "m404-maze",
-              "The maze of the reef",
-              ""
-            ],
-            [
-              "m404-spot",
-              "Spot the difference",
-              ""
-            ],
-            [
-              "m404-hints",
-              "Hint cards",
-              ""
-            ],
-            [
-              "m404-certificate",
-              "Winner's certificate",
-              ""
-            ]
-          ]
-        }
-      ],
-      "info": {
-        "about": "Two printable escape room games for children aged 8 to 12, in one purchase. In The Birthday Vault, Professor Puzzlewick has locked the birthday treasure in his vault. In The Pirate Treasure, Captain Codebeard has hidden his gold and left only puzzles behind.\nEach game has 10 puzzles and lasts about 60 minutes. Every solved puzzle gives a code that opens the next envelope, all the way to a small treasure you hide yourself.",
-        "characters": "Professor Puzzlewick: the greatest puzzle maker in the world, and the owner of the vault.\nCaptain Codebeard: the pirate who hid the treasure.",
-        "languages": "English",
-        "before": "For 3 to 8 players aged 8 to 12.\nYou need a colour printer, 12 envelopes, pencils and scissors. An adult sets the game up in about 15 minutes.\nHint cards and answers are included, so you can help without spoiling the fun.",
-        "note": "We are Door 404, an escape room company from Novi Sad, Serbia. We made these games so that children can have a real escape room party at home.",
-        "features": "Two complete games: a birthday vault and a pirate treasure\n10 puzzles and about 60 minutes in each\nLetters, mazes, pictures and codes, so every child finds something to do\nThe children solve the puzzles on their own",
-        "included": "Two printable PDF games\nSetup guide and envelope labels\nHint cards\nAnswers with drawings\nWinner's certificate",
-        "faq": "Do I need to buy anything else? Only envelopes, pencils, scissors and a small treasure.\nCan I print it again? Yes, as often as you like for your family.\nHow do I get the files? Download them after paying; they are also emailed.\nDo I need experience? No, the setup guide takes you through it.\nWhich language is it in? English."
-      }
+      [
+       "bwa-07",
+       "A bank account",
+       ""
+      ]
+     ]
     }
-  ]
+   ],
+   "info": {
+    "about": "Better World Alliance is a secret network of hackers and journalists that exposes powerful people who steal, pollute and hide the truth. Your team has just been recruited, but first you have to pass the test.\nA hacker and an investigative reporter write to you in the chat and send you leads: a charity website, a social media profile, a hacked email, a bank account and a locked vault of evidence. You have to find the answers yourselves, together.\nThree missions lead from a charity founder who takes money meant for the hungry, through companies that poison the planet, to a media house that covers it all up. Each mission starts with an animated video briefing.\nIt works well as online team building: remote colleagues play together from home or from different offices, and everyone has something to search, read or solve.",
+    "characters": "The hacker: recruits your team and guides you through the network.\nThe investigative reporter: publishes the evidence you find.\nThe charity founder: the first person you investigate.",
+    "languages": "English",
+    "before": "2 to 6 players, each on a computer, tablet or phone with a browser. Nothing to install.\nThere is no time limit and you can pause. Difficulty is 10/10, so keep something to write on.\nIf you get stuck, hints open one at a time, only for the task you are solving.\nOne code is good for one playthrough by the whole team.",
+    "note": "We are Door 404, an escape room company from Novi Sad, Serbia. We made Better World Alliance so that a team can play an escape room together, in one room or in different cities.",
+    "features": "Three missions, each with its own animated video briefing\nReal-looking websites, profiles, emails and a bank to search for clues\nTeamwork: every player uses their own device with the same code\nPlay in one room or from different cities\nNo time limit, hints only when you ask\nGreat for online team building with remote or hybrid teams\nOne price for the whole team, not per person",
+    "included": "One team code for 2 to 6 players\nAll three missions and the final test\nBuilt-in hints\nThe code is shown right after payment and emailed to you",
+    "faq": "Do we have to install anything? No, it runs in the browser.\nCan we stop and continue later? Yes, there is no time limit.\nCan players be in different places? Yes, everyone joins with the same code.\nIs one code enough for the whole team? Yes, for one playthrough.\nWhich language is it in? English.\nIs it good for company team building? Yes. Each player joins from their own device, so remote colleagues can play together. Have a video call open while you play.\nWe are more than 6, what then? Buy one code for each team of up to 6."
+   },
+   "sale": {
+    "price": 5.99,
+    "until": "2027-01-31"
+   }
+  },
+  {
+   "slug": "mission-404",
+   "checkout": "https://www.escaperoom.co.rs/bwa/api/m404-buy?from=ilwg",
+   "title": "Mission 404",
+   "price": 8.99,
+   "currency": "USD",
+   "short": "Two printable escape room games for kids aged 8 to 12: The Birthday Vault and The Pirate Treasure. Print them and play at home.",
+   "eyebrow": "Printable escape room game for kids",
+   "unit": "for both games",
+   "aboutTitle": "The two games",
+   "about": [
+    "The Birthday Vault: Professor Puzzlewick has locked the birthday treasure inside his vault. The players have to solve 10 puzzles before time runs out.",
+    "The Pirate Treasure: Captain Codebeard hid his treasure and left only puzzles behind. A new set of 10 puzzles leads the crew to it.",
+    "Each game comes with a setup guide, hint cards, envelope labels, a golden envelope, a certificate and an answer key with drawings."
+   ],
+   "facts": [
+    [
+     "8-12",
+     "years old"
+    ],
+    [
+     "3-8",
+     "players"
+    ],
+    [
+     "60 min",
+     "per game"
+    ],
+    [
+     "2",
+     "games, 10 puzzles each"
+    ]
+   ],
+   "how": "Print the PDF in colour, put the pages into envelopes as the setup guide shows (about 15 minutes) and hide a small treasure. The children solve the puzzles on their own; each code opens the next envelope. You need a colour printer, 12 envelopes, pencils and scissors. The games are in English.",
+   "poster": "/assets/our/mission-404-hero-v3.jpg",
+   "hero": "/assets/our/mission-404-hero-v3.jpg",
+   "screens": [],
+   "delivery": "PayPal or card. After paying, press Return to merchant: your two PDF games are ready to download and are also emailed. Print them as often as you like for your family.",
+   "cover": "/assets/our/mission-404-cover-v2.jpg",
+   "card": "/assets/our/mission-404-cover-v2.jpg",
+   "tagline": "Print, hide, solve.",
+   "banner": [
+    "m404-vault",
+    "m404-pirate"
+   ],
+   "sections": [
+    {
+     "title": "Two games in one purchase",
+     "shape": "two",
+     "cards": [
+      [
+       "m404-vault",
+       "The Birthday Vault",
+       "Professor Puzzlewick has locked the birthday treasure in his vault. Solve 10 puzzles before time runs out."
+      ],
+      [
+       "m404-pirate",
+       "The Pirate Treasure",
+       "Captain Codebeard hid his treasure and left only puzzles behind. A new set of 10 puzzles leads the crew to it."
+      ]
+     ]
+    },
+    {
+     "title": "What's inside",
+     "shape": "pages",
+     "cards": [
+      [
+       "m404-letter",
+       "The opening letter",
+       ""
+      ],
+      [
+       "m404-books",
+       "The clock of books",
+       ""
+      ],
+      [
+       "m404-pizza",
+       "The pizza order",
+       ""
+      ],
+      [
+       "m404-party",
+       "Count the party",
+       ""
+      ],
+      [
+       "m404-maze",
+       "The maze of the reef",
+       ""
+      ],
+      [
+       "m404-spot",
+       "Spot the difference",
+       ""
+      ],
+      [
+       "m404-hints",
+       "Hint cards",
+       ""
+      ],
+      [
+       "m404-certificate",
+       "Winner's certificate",
+       ""
+      ]
+     ]
+    }
+   ],
+   "info": {
+    "about": "Two printable escape room games for children aged 8 to 12, in one purchase. In The Birthday Vault, Professor Puzzlewick has locked the birthday treasure in his vault. In The Pirate Treasure, Captain Codebeard has hidden his gold and left only puzzles behind.\nEach game has 10 puzzles and lasts about 60 minutes. Every solved puzzle gives a code that opens the next envelope, all the way to a small treasure you hide yourself.",
+    "characters": "Professor Puzzlewick: the greatest puzzle maker in the world, and the owner of the vault.\nCaptain Codebeard: the pirate who hid the treasure.",
+    "languages": "English",
+    "before": "For 3 to 8 players aged 8 to 12.\nYou need a colour printer, 12 envelopes, pencils and scissors. An adult sets the game up in about 15 minutes.\nHint cards and answers are included, so you can help without spoiling the fun.",
+    "note": "We are Door 404, an escape room company from Novi Sad, Serbia. We made these games so that children can have a real escape room party at home.",
+    "features": "Two complete games: a birthday vault and a pirate treasure\n10 puzzles and about 60 minutes in each\nLetters, mazes, pictures and codes, so every child finds something to do\nThe children solve the puzzles on their own",
+    "included": "Two printable PDF games\nSetup guide and envelope labels\nHint cards\nAnswers with drawings\nWinner's certificate",
+    "faq": "Do I need to buy anything else? Only envelopes, pencils, scissors and a small treasure.\nCan I print it again? Yes, as often as you like for your family.\nHow do I get the files? Download them after paying; they are also emailed.\nDo I need experience? No, the setup guide takes you through it.\nWhich language is it in? English."
+   },
+   "sale": {
+    "price": 3.99,
+    "until": "2027-01-31"
+   }
+  }
+ ]
 }
