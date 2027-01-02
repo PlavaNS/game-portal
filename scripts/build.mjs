@@ -955,7 +955,8 @@ function emitContent() {
     const gotmIndie = indieFeat('imonth', 'game-of-month.json', `\u{1F4C5} ${esc(tr('Indie Game of the Month'))}`, false, 'month', mfmt);
     // Indie Spotlight on the home page = the newest indie games, latest first (Marko 29.12.2026).
     // Day/week/month picks are still worked out above, for the results sent to developers.
-    const newestI = all.filter(g => g.community && gameOK(g)).reverse().sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 12);
+    const inNewRow = new Set(newestOnSite(10));
+    const newestI = all.filter(g => g.community && gameOK(g) && !inNewRow.has(g)).reverse().sort((x, y) => (y.added || '').localeCompare(x.added || '')).slice(0, 12);
     const newestIndie = newestI.map((g, i) => feat('inew', `\u{2728} ${esc(tr('New indie game'))}`, g, g.short, `${esc(tr('by'))} ${g.studioUrl ? `<a href="${esc(g.studioUrl)}" rel="noopener" target="_blank">${esc(g.studio)}</a>` : esc(g.studio)}`)).join('');
     // Paid Sponsored row (data/featured.json). Shown only while a slot is active; links to the
     // developer carry rel="sponsored" because the placement is paid.
@@ -1057,7 +1058,7 @@ function emitContent() {
     const t10Row = g => [gHref(g), small(g.thumb), g.title, g.mobile ? 1 : 0];
     const t10Spon = (FEATURED.active || []).filter(x => !x.gift && ['boost', 'month', 'top'].includes(x.package) && (x.from || '') <= day0 && x.until >= day0).map(x => findPromoted(x.slug)).filter(g => g && gameOK(g));
     const t10Pool = [...new Set([...top('hot', 40), ...all.filter(g => g.community && gameOK(g)).sort((x, y) => (y.firstSeen || '').localeCompare(x.firstSeen || '')).slice(0, 40)])].filter(g => !t10Spon.includes(g));
-    const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
+    const t10Data = { pool: t10Pool.map(t10Row), spon: t10Spon.map(t10Row), labels: { title: tr("Today's 10 games"), next: tr('Next game'), in: tr('New set in'), done: tr('All 10 played. New set tomorrow.'), spon: tr('Sponsored') } };
     const t10Html = `<section class="tenbox"><div><h2>${esc(tr("Today's 10 games"))}</h2><p>${esc(tr('Ten picks, one after another. A new set every day.'))}</p><a class="btn tenbox-start" href="${ur('/top-100/')}">\u25B6 ${esc(tr('Start'))}</a></div><div class="tenbox-art" aria-hidden="true"></div><script type="application/json" id="tenData">${JSON.stringify(t10Data).replace(/</g, '\\u003c')}</script></section>`;
     const forSale = all.filter(g => SHOP.items[g.slug]);
     const shopRow = HAS_SHOP ? `<section><h2><a href="${ur('/shop/')}">Games for sale</a></h2>${OWN_SALE.length ? `<div class="il-grid">${OWN_SALE.map(saleCard).join('')}</div>` : ''}<div class="grid">${forSale.slice(0, 6).map(g => card(g)).join('')}</div></section>` : '';

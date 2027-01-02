@@ -576,6 +576,11 @@ if (t10) {
   if (spon.length) list.splice(1, 0, [...spon[Math.floor(Math.random() * spon.length)], 1]), list.length = 10;
   box.querySelector('.tenbox-art').append(...list.slice(0, 3).map(g => Object.assign(new Image(), { src: g[1], alt: '', loading: 'lazy' })));
   if (spon.length) box.append(Object.assign(document.createElement('small'), { className: 'tenbox-spon', textContent: `${d.labels.spon}: ${list[1][2]}` }));
+  const timer = Object.assign(document.createElement('small'), { className: 'tenbox-timer' });
+  const tick = () => { const now = new Date(), left = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
+    timer.textContent = `${d.labels.in} ${[left / 36e5, left / 6e4 % 60, left / 1e3 % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':')}`; };
+  tick(); setInterval(tick, 1000);
+  box.querySelector('p').after(timer);
   const start = box.querySelector('.tenbox-start');
   start.href = list[0][0];
   start.addEventListener('click', () => sessionStorage.setItem('t10', JSON.stringify({ day: day10, labels: d.labels, list: list.map(g => [g[0], g[4] || 0]) })));

@@ -2015,6 +2015,7 @@ body.home .trio-spon .trio-text .eyebrow{display:none!important}
 .tenbox-art img+img{margin-left:-42px;transform:rotate(0) translateY(-6px);position:relative}
 .tenbox-art img+img+img{transform:rotate(7deg)}
 @media(max-width:700px){.tenbox{flex-direction:column;align-items:flex-start;padding:20px;gap:14px}.tenbox-art{align-self:center;padding:6px 0}.tenbox-art img{width:36vw}.tenbox-art img+img{margin-left:-28px}}
+.tenbox-timer{display:block;margin:-8px 0 16px;color:#9fd2ff;font-weight:700;font-variant-numeric:tabular-nums}
 .tenbox-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;max-width:calc(100% - 20px);padding:8px 10px 8px 18px;border-radius:99px;background:#111c2e;color:#fff;box-shadow:0 10px 30px #000a;font-size:13px;white-space:nowrap}
 .tenbox-bar .btn{padding:9px 18px}
 .tenbox-bar button{background:none;border:0;color:#aab4c4;font-size:22px;cursor:pointer}
@@ -2384,6 +2385,7 @@ html body .about-site .as-c::before{filter:brightness(1.45) saturate(.75) drop-s
   html body .tenbox:not(.devbox)>div:first-of-type{display:contents!important}
   html body .tenbox:not(.devbox) h2{order:1}
   html body .tenbox:not(.devbox) p{order:2}
+  html body .tenbox:not(.devbox) .tenbox-timer{order:2;margin:10px 0 0}
   html body .tenbox:not(.devbox)>div.tenbox-art{order:3;align-self:center!important;justify-content:center;padding:6px 0 4px}
   html body .tenbox:not(.devbox)>.tenbox-spon{order:4;position:static;align-self:center;margin-top:8px}
   html body .tenbox:not(.devbox)>div:first-of-type>.btn{order:5;width:100%;margin-top:16px;justify-content:center;text-align:center;box-sizing:border-box}
