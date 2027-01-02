@@ -1643,6 +1643,7 @@ ${inquiryForm}
   function paint(){
     var href = sel.value;
     blocks.forEach(function(c){
+      if (c.dataset.text) { c.textContent = '<a href="' + href + '" target="_blank" rel="noopener">' + c.dataset.text + '</a>'; return; }
       c.textContent = '<a href="' + href + '" target="_blank" rel="noopener"><img src="' + c.dataset.badge + '" alt="' + c.dataset.alt + '" width="' + c.dataset.w + '" height="' + c.dataset.h + '"></a>';
     });
   }
@@ -1652,7 +1653,7 @@ ${inquiryForm}
   [].slice.call(document.querySelectorAll('input[name="bdg-color"]')).forEach(function(r){
     r.addEventListener('change', function(){
       var swap = function(u){ return u.replace(/(-white)?\.svg$/, r.value + '.svg'); };
-      blocks.forEach(function(c){ c.dataset.badge = swap(c.dataset.badge); });
+      blocks.forEach(function(c){ if (c.dataset.badge) c.dataset.badge = swap(c.dataset.badge); });
       [].slice.call(document.querySelectorAll('.bdg-prev img')).forEach(function(i){ i.src = swap(i.getAttribute('src')); });
       paint();
     });
@@ -1677,6 +1678,10 @@ ${bdgPick}
 <h2>Featured badge</h2>
 <p class="bdg-prev"><img src="${B}/assets/featured-badge.svg" alt="Play it on ${esc(cfg.name)}" width="230" height="56"></p>
 <pre class="bdg-code"><code data-badge="${abs('/assets/featured-badge.svg')}" data-alt="Play it on ${esc(cfg.name)}" data-w="230" data-h="56">&lt;a href="${abs('/')}" target="_blank" rel="noopener"&gt;&lt;img src="${abs('/assets/featured-badge.svg')}" alt="Play it on ${esc(cfg.name)}" width="230" height="56"&gt;&lt;/a&gt;</code></pre>
+<p class="bdg-copy"><button type="button" class="btn bdg-btn">Copy the code</button></p>
+<h2>Rather use a text link?</h2>
+<p>A plain link is just as welcome as a badge. No image needed.</p>
+<pre class="bdg-code"><code data-text="Play it on ${esc(cfg.name)}">&lt;a href="${abs('/')}" target="_blank" rel="noopener"&gt;Play it on ${esc(cfg.name)}&lt;/a&gt;</code></pre>
 <p class="bdg-copy"><button type="button" class="btn bdg-btn">Copy the code</button></p>
 ${weekSection}${daySection}${monthSection}${yearSection}${bestOfSection}<h2>Not on the site yet?</h2>
 <p><a href="${ur('/submit-game/')}">Send us your game</a>. It is free and non-exclusive, our team plays every game we publish, and accepted games get their own page with credit and a link back to you.</p>
