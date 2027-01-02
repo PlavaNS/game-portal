@@ -830,7 +830,7 @@ const buyLink = (slug, title) => payLink(slug, title, deal(slug).now);
 // our own games that are sold (data/shop.json "own"): "checkout" is a site that delivers by itself, otherwise PayPal and we email by hand
 const money = o => `${o.currency === 'EUR' ? '\u20ac' : '$'}${o.price.toFixed(2)}`;
 const priceTag = (slug, html) => `<span data-price="${esc(slug)}">${html}</span>`;
-const buyOwn = o => `<a class="btn big" data-buy="${esc(o.slug)}" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy the game &mdash; ${priceTag(o.slug, money(o))}</a>`;
+const buyOwn = o => `<a class="btn big" data-buy="${esc(o.slug)}" href="${esc(o.checkout || payLink(o.slug, o.title, o.price, o.currency))}" target="_blank" rel="noopener">Buy Now &mdash; ${priceTag(o.slug, money(o))}</a>`;
 const saleCard = o => `<article class="il-card il-own">
 <a class="il-media" href="${u(`/games/${o.slug}/`)}" style="--t:url('${esc(u(o.cover))}')" aria-label="${esc(o.title)}"><img src="${esc(u(o.cover))}" alt="${esc(o.title)}" width="512" height="384" loading="lazy" decoding="async"></a>
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
@@ -1309,7 +1309,7 @@ function emitContent() {
           <h1>${esc(g.title)}</h1>${g.studio ? `
           <p class="pc-by">${esc(g.community ? tr('Indie game by') : tr('Developer'))} ${g.community && slugify(g.studio) ? `<a href="${ur('/studio/' + slugify(g.studio) + '/')}">${esc(g.studio)}</a>` : esc(g.studio)}</p>` : ''}
           <p class="pc-desc">${esc(lead(gdesc, 220))}</p>${SHOP.items[g.slug] ? `
-          <p class="pc-buy"><a class="btn big" data-buy="${esc(g.slug)}" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy the full game &mdash; ${priceTag(g.slug, priceHtml(g.slug))}</a><img class="pay-marks" src="https://www.paypalobjects.com/webstatic/mktg/Logo/AM_mc_vs_ms_ae_UK.png" alt="PayPal, Visa, Mastercard, Maestro and American Express accepted" loading="lazy" decoding="async"><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
+          <p class="pc-buy"><a class="btn big" data-buy="${esc(g.slug)}" href="${esc(buyLink(g.slug, g.title))}" rel="noopener" target="_blank">Buy Now &mdash; ${priceTag(g.slug, priceHtml(g.slug))}</a><img class="pay-marks" src="https://www.paypalobjects.com/webstatic/mktg/Logo/AM_mc_vs_ms_ae_UK.png" alt="PayPal, Visa, Mastercard, Maestro and American Express accepted" loading="lazy" decoding="async"><small>${saleUntil(g.slug)}PayPal or card. The download comes by email within 24 hours. <a href="${ur('/sell/')}">How selling works</a></small></p>` : ''}
           <p class="pc-meta">${esc(tr('No download'))} <i>\u2022</i> ${esc(tr('No sign-up'))}</p>
         </div>
       </div>
@@ -1439,6 +1439,15 @@ textPage('jam', `Game Jam: ${JAM.theme}`, `<h2>Theme: ${esc(JAM.theme)}</h2>
   'A free monthly browser game jam: make a one-button game in February 2027 and win a week at the top of our homepage.', [], 0.6,
   { eyebrow: 'Monthly game jam', lead: `One month, one theme: <strong>${esc(JAM.theme)}</strong>. Free to enter.`, cta: jamCta, seoTitle: `${JAM.theme} Game Jam, February 2027` });
 
+// What a seller writes for the page (shop.json "info"): one card per filled field, new lines become paragraphs
+const PAGE_INFO = [['about', 'About this game'], ['features', 'Key features'], ['included', 'What you get'], ['characters', 'Characters'], ['languages', 'Languages'], ['before', 'Before you play'], ['faq', 'Questions and answers'], ['note', 'Developer note']];
+const piBody = (k, text) => {
+  const lines = text.split('\n').filter(Boolean);
+  if (k === 'features' || k === 'included') return `<ul>${lines.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  if (k === 'faq') return lines.map(t => { const i = t.indexOf('?') + 1; return i ? `<p><b>${esc(t.slice(0, i))}</b> ${esc(t.slice(i).trim())}</p>` : `<p>${esc(t)}</p>`; }).join('');
+  return lines.map(t => `<p>${esc(t)}</p>`).join('');
+};
+const pageInfo = info => info ? `<div class="pi-grid">${PAGE_INFO.filter(([k]) => info[k]).map(([k, h]) => `<section class="pi pi-${k}"><h2>${h}</h2>${piBody(k, info[k])}</section>`).join('')}</div>` : '';
 // The pages of our own games for sale (Marko 2.1.2027): a wide sharp banner with the price, then picture cards of one shape
 const S_IMG = f => `${B}/assets/our/sale/${f}.webp`;
 const saleCards = (cls, list) => `<div class="sp-cards ${cls}">${list.map(([img, title, text]) => `<figure class="sp-card"><div><img src="${S_IMG(img)}" alt="${esc(title)}" loading="lazy" decoding="async"></div><figcaption><b>${esc(title)}</b>${text ? `<span>${esc(text)}</span>` : ''}</figcaption></figure>`).join('')}</div>`;
@@ -1450,6 +1459,7 @@ for (const o of OWN_SALE) {
 <header class="sp-hero">${art}<div class="sp-in"><span class="eyebrow">${esc(o.eyebrow)}</span><h1>${esc(o.title)}</h1><p>${esc(o.short)}</p><ul class="sp-facts">${o.facts.map(([n, t]) => `<li><b>${esc(n)}</b> ${esc(t)}</li>`).join('')}</ul>${buyOwn(o)}<span class="sale-note">PayPal or card</span></div></header>
 ${o.video ? `<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>` : ''}
 ${o.sections.map(x => `<h2>${esc(x.title)}</h2>${saleCards(x.shape, x.cards)}`).join('')}
+${pageInfo(o.info)}
 <h2>How you play</h2><p>${esc(o.how)}</p>
 <div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div></article>` }));
   addUrl(`/games/${o.slug}/`, 0.6);
@@ -2105,6 +2115,8 @@ f.addEventListener('change',check);file.addEventListener('change',check);f.addEv
               rights: !!f.elements['rights'].checked, status: 'new',
               id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : undefined,
               found_via: v('found_via') || null, dev_note: v('dev_note') || null, trailer_url: v('trailer_url') || null, studio_about: v('studio_about') || null, referrer: ((v('price') ? 'sell=' + v('price') + ' | ' : '') + (v('paypal') ? 'paypal=' + v('paypal') + ' | ' : '') + (v('sale') ? 'discount=' + v('sale') + ' until ' + v('sale_until') + ' | ' : '') + (document.referrer || '') + ' | ' + (location.search || '')).slice(0, 300) };
+    var info = {}; ['about','features','included','characters','languages','before','faq','note'].forEach(function(k){ if (v('info_' + k)) info[k] = v('info_' + k); });
+    if (Object.keys(info).length) d.page_info = info;
     if (f.elements['paypal'] && !(Number(v('price')) >= 1 && /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v('paypal')))) return say('Please add your price (from $1) and your PayPal email.', false);
     if ((v('sale') || v('sale_until')) && !(Number(v('sale')) >= 1 && Number(v('sale')) < Number(v('price')) && v('sale_until'))) return say('A discount needs a price lower than your price, and a last day.', false);
     if (d.title.length < 2) return say('Please tell us the title of your game.', false);
@@ -2301,11 +2313,12 @@ ${RT ? `<details class="faq-item"><summary>How does the retest work?</summary><p
 <p class="sg-row"><small>The ZIP above is the full game, the one buyers get. If it does not run in a browser, add a link to a playable demo.</small></p>`;
   // /seller/ exists only once the Google client ID is in site.config.json (no dead sign-in button).
   if (cfg.googleClientId) textPage('seller', 'Seller dashboard', `<div id="seller" data-sb="${SB_URL}" data-key="${SB_KEY}" data-client="${esc(cfg.googleClientId)}"><p>For developers who sell here. Sign in with the Google account that uses the e-mail from your sell form.</p><div class="sl-login"></div><p class="sl-msg" role="status"></p><div class="sl-dash"></div></div><script src="${u('/assets/seller.js')}" defer></script>`, 'Your sales, earnings and payouts.');
-  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace('<!--price-->', () => sellRows).replace('>Cover image</label>', '>Cover image <b>*</b></label>').replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
+  const infoRows = `<h3 class="sg-h">Your game page (optional, but it sells)</h3><div class="sg-row"><label for="sg-i-about">About this game</label><textarea id="sg-i-about" name="info_about" rows="6" maxlength="2500" placeholder="The story, what the buyer does, why it is worth the money"></textarea></div><div class="sg-row"><label for="sg-i-features">Key features</label><textarea id="sg-i-features" name="info_features" rows="3" maxlength="900" placeholder="One per line, what makes it special"></textarea></div><div class="sg-row"><label for="sg-i-included">What you get</label><textarea id="sg-i-included" name="info_included" rows="3" maxlength="900" placeholder="One per line: files, chapters, levels, extras"></textarea></div><div class="sg-row"><label for="sg-i-characters">Characters</label><textarea id="sg-i-characters" name="info_characters" rows="3" maxlength="900" placeholder="One per line: name, then who they are"></textarea></div><div class="sg-row"><label for="sg-i-languages">Languages</label><textarea id="sg-i-languages" name="info_languages" rows="1" maxlength="900" placeholder="English, Serbian"></textarea></div><div class="sg-row"><label for="sg-i-before">Before you play</label><textarea id="sg-i-before" name="info_before" rows="3" maxlength="900" placeholder="What the buyer needs, how long it takes, anything to know"></textarea></div><div class="sg-row"><label for="sg-i-faq">Questions and answers</label><textarea id="sg-i-faq" name="info_faq" rows="3" maxlength="900" placeholder="One per line: the question, then the answer"></textarea></div><div class="sg-row"><label for="sg-i-note">Developer note</label><textarea id="sg-i-note" name="info_note" rows="3" maxlength="900" placeholder="A few words from you"></textarea></div>\n`;
+  const sellForm = form.replace(/<p class="sg-row sg-sellnote">.*?<\/p>\n/, '').replace('<label class="sg-check"><input type="checkbox" id="sg-rights"', m => infoRows + m).replace('<!--price-->', () => sellRows).replace('>Cover image</label>', '>Cover image <b>*</b></label>').replace('Submit my game', 'Sell my game').replace(/<fieldset class="sg-net">[\s\S]*?<\/fieldset>\n?/, '');
   if (!sellForm.includes('name="paypal"') || sellForm.split('name="price"').length !== 2 || sellForm.includes('sg-network')) throw new Error('sell form: price or PayPal field missing');
   textPage('sell', 'Sell your game', `<div class="sg-proof"><div><b>80%</b><span>is yours</span></div><div><b>$1+</b><span>you set the price</span></div><div><b>$10</b><span>monthly payout from</span></div><div><b>0</b><span>listing fee</span></div></div>
 <div class="sg-send" id="sell-form"><div class="sg-card">${sellForm}</div>
-<aside><h3>How it works</h3>
+<aside><p><a href="${ur('/games/better-world-alliance/')}">See an example of a game page</a></p><h3>How it works</h3>
 <ol class="dev-steps"><li>Upload your game and its cover, set the price and add your PayPal email.</li><li>We check the game and put a Buy button on its page.</li><li>The buyer pays with PayPal or a card. We email the download within 24 hours.</li><li>Once a month we send you your money, when your balance is $10 or more.</li></ol>
 ${cfg.googleClientId ? `<h3>Already selling?</h3><p><a href="${ur('/seller/')}">Open your seller dashboard</a>: sales, earnings and payouts.</p>` : ''}
 <h3>What you get</h3>

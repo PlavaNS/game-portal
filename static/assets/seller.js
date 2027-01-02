@@ -69,6 +69,25 @@
       };
       out.append(form);
     });
+    out.append(el('h2', 'Your page texts'), el('p', 'We check the text and then put it on your page.', 'muted'));
+    d.items.forEach(item => {
+      const form = el('form', null, 'sg-form sl-info'), boxes = {};
+      form.append(el('b', item.title));
+      [['about', 'About this game'], ['features', 'Key features'], ['included', 'What you get'], ['characters', 'Characters'], ['languages', 'Languages'], ['before', 'Before you play'], ['faq', 'Questions and answers'], ['note', 'Developer note']].forEach(([k, t]) => {
+        const l = el('label', t), a = el('textarea'); a.rows = k === 'about' ? 6 : 3; a.maxLength = k === 'about' ? 2500 : 900; a.value = (item.page_info && item.page_info[k]) || ''; l.append(a); form.append(l); boxes[k] = a;
+      });
+      const save = el('button', 'Send', 'btn'), status = el('p'); status.setAttribute('role', 'status'); form.append(save, status);
+      form.onsubmit = async e => {
+        e.preventDefault();
+        save.disabled = true;
+        try {
+          const info = Object.fromEntries(Object.entries(boxes).map(([k, a]) => [k, a.value.trim()]).filter(x => x[1]));
+          status.textContent = await rpc(token, 'seller_set_info', { p_slug: item.slug, p_info: info }) ? 'Sent. We check it and then put it on your page.' : 'That was not accepted. Please shorten the text.';
+        } catch (err) { console.error('seller info', err); status.textContent = 'That did not go through. Please try again.'; }
+        save.disabled = false;
+      };
+      out.append(form);
+    });
   };
   const open = async token => {
     try { show(token, await rpc(token, 'seller_dashboard')); }

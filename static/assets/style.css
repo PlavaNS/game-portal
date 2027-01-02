@@ -2450,3 +2450,15 @@ html body img.sale-video{aspect-ratio:auto;height:auto;background:none}
 .sp-cards.three{grid-template-columns:1fr}
 }
 .sp video{display:block;width:100%;max-width:860px;margin-left:auto;margin-right:auto}
+
+/* Page texts of a game or book for sale (Marko 2.1.2027) */
+.pi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.pi{background:var(--card,rgba(127,127,127,.08));border:1px solid rgba(127,127,127,.22);border-radius:18px;padding:20px 22px}
+.pi h2{margin:0 0 10px!important;font-size:1.15rem!important}
+.pi p{margin:0 0 8px;line-height:1.6}
+.pi-about,.pi-before,.pi-faq,.pi-note{grid-column:1/-1}
+.pi ul{margin:0;padding-left:20px;line-height:1.6}
+.pi li{margin:0 0 6px}
+.sl-info label,.sl-info textarea{display:block;width:100%}
+.sg-h{margin:26px 0 12px}
+@media(max-width:700px){.pi-grid{grid-template-columns:1fr}}

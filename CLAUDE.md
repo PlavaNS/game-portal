@@ -63,3 +63,7 @@ Marko: a header logo without its lettering is wrong. The header shows the full l
 # Puzzles are never shown (2.1.2027)
 
 Marko: on sale pages no puzzle, clue or hint may be readable. Blur it into the image file itself (CSS blur leaves the sharp file downloadable) and never commit the sharp version; covers and certificates stay sharp.
+
+# Page texts for items on sale (2.1.2027)
+
+Marko: sellers write About, Characters, Languages, Before you play/read and a Developer/Author note. They arrive in page_info (game_submissions, custom_game_inquiries; later changes in seller_items.page_info from /seller/). Nothing shows by itself: check the text, then copy it into data/shop.json as "info" of the item. When checking seller_requests, also look for seller_items.page_info that differs from shop.json.
