@@ -2388,3 +2388,15 @@ html body .about-site .as-c::before{filter:brightness(1.45) saturate(.75) drop-s
   html body .devbox .devbox-cta .btn{margin:0;justify-content:center;text-align:center;box-sizing:border-box}
   html body .devbox .card-ic{right:18px;bottom:22px;width:68px;height:68px}
 }
+
+/* submit page lists and steps as the same cards (Marko 2.1.2027) */
+html body .dev-nots li,html body .dev-steps li{background:linear-gradient(150deg,#0f2747 0%,#12376b 55%,#1a5fb8 100%)!important;border:0!important;border-radius:18px!important;box-shadow:0 14px 30px -14px #0f274788!important;color:#c3d4ee!important}
+html:not([data-theme=light]) body .dev-nots li,html:not([data-theme=light]) body .dev-steps li{background:linear-gradient(150deg,#0b1a31 0%,#0e2850 55%,#14488f 100%)!important}
+html body .dev-nots li strong,html body .dev-nots li b{color:#fff!important}
+html body .dev-nots li a,html body .dev-steps li a{color:#8fd0ff!important}
+html body .dev-nots li::before{color:#5ee6a8!important}
+html body .dev-nots:not(.dev-yes) li::before{color:#ff8f8f!important}
+
+/* text pages and Promote sit like on I Love Web Games (Marko 2.1.2027) */
+html body article.text.page{padding:0!important}
+html body article.text>.dev-hero.ft-top{margin-top:0!important}
