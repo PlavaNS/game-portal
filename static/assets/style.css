@@ -2404,3 +2404,6 @@ html body article.text>.dev-hero.ft-top{margin-top:0!important}
 /* payment marks under pay buttons, uppercase Today's 10 title (Marko 2.1.2027) */
 .pay-marks{display:block;width:210px;max-width:100%;height:auto;margin:10px auto 2px;padding:6px 10px;background:#fff;border:1px solid #d3e4f7;border-radius:10px;box-sizing:border-box}
 html body .tenbox h2{text-transform:uppercase}
+
+/* a sale page without a trailer shows the whole picture (2.1.2027) */
+html body img.sale-video{aspect-ratio:auto;height:auto;background:none}

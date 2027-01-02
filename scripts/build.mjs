@@ -836,7 +836,7 @@ const saleCard = o => `<article class="il-card il-own">
 <div class="il-body"><h3><a href="${u(`/games/${o.slug}/`)}">${esc(o.title)}</a></h3>
 <p class="il-by">by ${esc(cfg.studio)}</p>
 <p class="il-desc">${esc(o.short)}</p>
-<div class="il-foot"><span class="il-date">${priceTag(o.slug, money(o))} per team</span><a class="btn" href="${u(`/games/${o.slug}/`)}">Buy</a></div></div>
+<div class="il-foot"><span class="il-date">${priceTag(o.slug, money(o))} ${esc(o.unit)}</span><a class="btn" href="${u(`/games/${o.slug}/`)}">Buy</a></div></div>
 </article>`;
 const card = (g, eager = false) => `<a data-p="${esc(tr('Play now'))}" class="card${g.own ? ' own' : ''}${g.video ? ' has-video' : ''}${g.community ? ' fit' : ''}${g.mobile ? '' : ' dm'}"${g.video ? ` data-video="${esc(g.video)}"` : ''} href="${gHref(g)}"${g.community ? ` style="--t:url('${esc(small(g.thumb))}')"` : ''}><img src="${esc(small(g.thumb))}" alt="${esc(g.title)}" width="512" height="384" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span>${esc(g.title)}</span>${g.studio || g.own ? `<small class="by">${esc(tr('by'))} ${esc(g.studio || cfg.studio)}</small>` : ''}${SHOP.items[g.slug] ? `<i class="badge price">${priceHtml(g.slug)}</i>` : g.own ? `<i class="badge">${LANG === 'en' ? 'Our game' : esc(tr('Our game (ribbon)'))}</i>` : isHot(g) ? '<i class="badge hot">🔥 HOT</i>' : isNew(g) ? '<i class="badge new">NEW</i>' : ''}</a>`;
 const grid = (list, eager = false) => list.length ? `<section class="row"><div class="grid">${list.map((g, i) => card(g, eager && i < 4)).join('')}</div></section>` : '';
@@ -1434,12 +1434,12 @@ textPage('jam', `Game Jam: ${JAM.theme}`, `<h2>Theme: ${esc(JAM.theme)}</h2>
   'A free monthly browser game jam: make a one-button game in February 2027 and win a week at the top of our homepage.', [], 0.6,
   { eyebrow: 'Monthly game jam', lead: `One month, one theme: <strong>${esc(JAM.theme)}</strong>. Free to enter.`, cta: jamCta, seoTitle: `${JAM.theme} Game Jam, February 2027` });
 
-for (const o of OWN_SALE) textPage(`games/${o.slug}`, o.title, `<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>
+for (const o of OWN_SALE) textPage(`games/${o.slug}`, o.title, `${o.video ? `<video class="sale-video" controls preload="none" playsinline poster="${esc(o.hero)}" src="${esc(o.video)}"></video>` : `<img class="sale-video" src="${esc(o.hero)}" alt="${esc(o.title)}" width="820" height="554">`}
 <div class="sg-proof">${o.facts.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
-<h2>The story</h2>${o.about.map(t => `<p>${esc(t)}</p>`).join('')}
+<h2>${esc(o.aboutTitle)}</h2>${o.about.map(t => `<p>${esc(t)}</p>`).join('')}
 <div class="sale-shots">${o.screens.map(src => `<img src="${esc(src)}" alt="${esc(o.title)}" loading="lazy" decoding="async">`).join('')}</div>
-<h2>How you play</h2><p>It runs in the browser on a computer, tablet or phone, with nothing to install. Everyone on the team uses their own device with the same code, in one room or in different cities. The game is in English.</p>
-<div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div>`, o.short, [], 0.6, { eyebrow: 'Online escape room game', art: o.screens.slice(0, 5), lead: esc(o.short), cta: `${buyOwn(o)}<span class="sale-note">${esc(o.delivery)}</span>` });
+<h2>How you play</h2><p>${esc(o.how)}</p>
+<div class="dev-end" id="buy"><p>${esc(o.delivery)}</p>${buyOwn(o)}</div>`, o.short, [], 0.6, { eyebrow: o.eyebrow, art: o.screens.slice(0, 5), lead: esc(o.short), cta: `${buyOwn(o)}<span class="sale-note">${esc(o.delivery)}</span>` });
 textPage('our-games', 'Our Games', `<div class="sg-proof"><div><b>${ours.length + OWN_SALE.length}</b><span>games made by us</span></div><div><b>0</b><span>downloads needed</span></div><div><b>2016</b><span>making puzzles since</span></div><a href="${u('/new/')}"><b>${roundedCount.toLocaleString('en-US')}+</b><span>more games on the site</span></a></div>
 <div class="il-grid">${OWN_SALE.map(saleCard).join('')}${ours.map(o => { const gameUrl = u(`/games/${o.slug}/`); const img = esc(small(o.cover || o.thumb || ''));
   const cats = [...new Set([o.rawCat, ...(o.tags || [])].filter(Boolean).map(c => String(c).toLowerCase()))].slice(0, 3).map(c => `<span class="tag">${esc(c)}</span>`).join(' ');
