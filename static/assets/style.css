@@ -2292,62 +2292,24 @@ html body .dev-hero .hx-fan.ours img:hover{transform:scale(1.12)}
 .snd.on .w{display:inline}
 @media(max-width:700px){.snd{width:32px;height:32px}.snd svg{width:17px;height:17px}}
 
-/* owl mascot (Marko 1.1.2027): heroes, home boxes, page titles, empty results, thank-you and 404 */
-.hx-owl{display:block;width:132px;height:132px;object-fit:contain;object-position:left bottom;margin:0 0 6px;filter:drop-shadow(0 10px 14px #0006)}
-.tenbox::before,.rnd-in::before{content:"";flex:none;background:center/contain no-repeat;filter:drop-shadow(0 10px 14px #0006)}
-.tenbox::before{width:clamp(96px,8.4vw,150px);height:clamp(96px,8.4vw,150px);background-image:url(owl/play.webp)}
-.tenbox.devbox::before{background-image:url(owl/submit.webp)}
 .tenbox>div:first-of-type{margin-right:auto}
-.rnd-in::before{width:130px;height:130px;background-image:url(owl/dice.webp)}
 .page-h h1{display:flex;align-items:center;gap:12px}
-.page-h h1::before{content:"";flex:none;width:72px;height:72px;background:url(owl/play.webp) center/contain no-repeat}
-body:has([data-search-input]) .page-h h1::before{background-image:url(owl/search.webp)}
-[data-search-results]:empty::before{content:"";grid-column:1/-1;height:180px;background:url(owl/question.webp) center/contain no-repeat}
+/* the owl shows only in the logo, on the 404 page and after a submission (Marko 2.1.2027) */
 .sg-done::before{content:"";display:block;width:150px;height:150px;margin:0 auto 8px;background:url(owl/approved.webp) center/contain no-repeat}
 .owl-404{display:block;width:200px;height:200px;object-fit:contain;margin:0 auto 8px}
-@media(max-width:700px){.hx-owl{width:96px;height:96px}.tenbox::before{width:110px;height:110px;align-self:center}.rnd-in::before{width:100px;height:100px}.page-h h1::before{width:52px;height:52px}}
-@media(min-width:701px) and (max-width:1200px){.tenbox::before{display:none}}
 /* game covers in the fans and home boxes are wide 4:3 cards, whole cover visible, darkened copy behind (Marko 1.1.2027) */
 html .dev-hero .hx-fan:not(.ours) img{object-fit:contain;align-self:center;background-size:cover;background-position:center}
 html .dev-hero .hx-fan.sq img{aspect-ratio:4/3;width:26%;max-width:180px;margin:0 -3%;box-shadow:inset 0 0 0 200px #0007,0 14px 28px #0009}
 html body .tenbox-art img{object-fit:contain;background-size:cover;background-position:center;box-shadow:inset 0 0 0 200px #0007,0 14px 30px -8px #000a}
 
-/* owl mascot stands beside the heading, not above it (Marko 1.1.2027) */
-@media(min-width:701px){
-  html body .dev-hero:has(>.hx-owl){padding-left:190px;min-height:240px}
-  html body .dev-hero>.hx-owl{position:absolute;left:28px;top:26px;width:132px;height:auto;margin:0}
-  html body .dev-hero>.hx-owl~.eyebrow{position:absolute;left:24px;top:166px;width:140px;margin:0;text-align:center}
-}
-@media(min-width:701px) and (max-width:1100px){
-  html body .dev-hero:has(>.hx-owl){padding-left:148px}
-  html body .dev-hero>.hx-owl{left:20px;width:108px}
-  html body .dev-hero>.hx-owl~.eyebrow{left:16px;top:142px;width:116px;letter-spacing:.06em}
-}
-@media(max-width:700px){
-  html body .dev-hero>.hx-owl{float:left;width:76px;height:auto;margin:0 12px 6px 0}
-}
-
 .hx-fan.paid img{cursor:pointer}
 .hx-spon{position:relative;display:block;align-self:flex-end;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffffffb3}
 @media(max-width:899px){.dev-hero .hx-fan.paid{flex-wrap:wrap}.hx-spon{width:100%;text-align:center;margin-top:14px}}
 @media(min-width:900px){.dev-hero .hx-spon{position:absolute;right:0;bottom:16px}}
-@media(min-width:1101px){html body .dev-hero:has(>.hx-owl):has(>.hx-fan){padding-right:42%}html body .dev-hero:has(>.hx-owl)>.hx-fan{width:38%;right:2%}}
-@media(min-width:701px){html body .dev-hero>.hx-owl~.eyebrow{letter-spacing:.06em}}
 
 .price-tag{position:absolute;z-index:3;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;background:#0b1f17e6;border:1px solid #3ee08f80;color:#3ee08f;pointer-events:none;white-space:nowrap}
 .price-tag s{opacity:.6;margin-right:4px}
 .sl-price{margin:0 0 18px}.sl-price label{display:block;margin:10px 0}.sl-price input{display:block;width:100%;max-width:260px}
-
-/* owls instead of symbols on the Promote package tiles (Marko 1.1.2027) */
-html body .dev-tile[data-owl="badge"]::before{background:url(owl/badge.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="approved"]::before{background:url(owl/approved.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="play"]::before{background:url(owl/play.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="promote"]::before{background:url(owl/promote.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="send"]::before{background:url(owl/send.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="chart"]::before{background:url(owl/chart.webp) center/contain no-repeat}
-html body .dev-tile[data-owl="trophy"]::before{background:url(owl/trophy.webp) center/contain no-repeat}
-html body .dev-tile[data-owl]::before{width:92px;height:92px;right:8px;bottom:6px;-webkit-mask:none;mask:none;filter:none}
-html body .dev-tile[data-owl]{padding-bottom:104px}
 
 /* every cover is seen whole, everywhere (Marko 1.1.2027) */
 html body .t1-art{display:block;overflow:hidden;border-radius:8px}
@@ -2370,19 +2332,6 @@ html body .t1-rank{font-size:40px;letter-spacing:-2px;-webkit-text-stroke-width:
 html body .t1-art{grid-row:1/3}
 html body .t1-score{grid-column:3;grid-row:2}}
 /* phone: the mascot stands in the heading's row, beside the title (Marko 1.1.2027) */
-@media(max-width:700px){
-  html body .tenbox{display:grid!important;grid-template-columns:76px minmax(0,1fr);column-gap:12px;row-gap:12px;align-items:center}
-  html body .tenbox::before{grid-area:1/1;width:76px;height:76px;align-self:center}
-  html body .tenbox>div:first-of-type{display:contents!important}
-  html body .tenbox>div:first-of-type>*{grid-column:1/-1;margin:0}
-  html body .tenbox>div:first-of-type>h2{grid-area:1/2;margin:0!important}
-  html body .tenbox>div.tenbox-art{grid-column:1/-1;justify-self:center}
-  html body .tenbox>.tenbox-spon{grid-column:1/-1}
-  html body .rnd-in{display:grid;grid-template-columns:76px auto;justify-content:center;align-items:center;column-gap:12px;row-gap:10px}
-  html body .rnd-in::before{grid-area:1/1;width:76px;height:76px}
-  html body .rnd-in>*{grid-column:1/-1;justify-self:center}
-  html body .rnd-in>b{grid-area:1/2;justify-self:start;text-align:left}
-}
 /* Top lists: bigger covers, whole width on a phone (Marko 1.1.2027) */
 @media(min-width:701px){html body .t1-row{grid-template-columns:128px 220px minmax(0,1fr) 44px auto}html body .t1-art img{width:220px;height:165px}}
 @media(max-width:700px){html body .t1-row{grid-template-columns:60px minmax(0,1fr) 30px;column-gap:10px;row-gap:6px;padding:8px 8px 12px}
@@ -2393,7 +2342,6 @@ html body .t1-name{grid-column:2;grid-row:2}
 html body .t1-name>a{font-size:18px}
 html body .t1-move{grid-column:3;grid-row:2/4}
 html body .t1-score{grid-column:2;grid-row:3}}
-@media(max-width:700px){html body .tenbox>div:first-of-type>a.btn{justify-self:start}}
 /* phone: the Sponsored games one under another with whole-width covers (Marko 1.1.2027) */
 @media(max-width:700px){
   html body.home.home section.trio-spon .car-wrap>.car-track.car-track.car-track>.trio-item{flex-direction:column!important;align-items:stretch!important;gap:6px}

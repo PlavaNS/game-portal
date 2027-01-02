@@ -121,18 +121,12 @@ function write(rel, content) {
   fs.writeFileSync(f, rel.endsWith('.html') ? linkDoor404(heroFans(content, rel)) : content);
 }
 // every blue hero with room carries fanned covers that pop up on hover (Marko 31.12.2026)
-// the owl mascot at the top of every blue hero, posed for the page (Marko 1.1.2027)
-const OWL_POSE = [['our-games', 'pads'], ['indie-games', 'fire'], ['iframe-checklist', 'dashboard'], ['cover-check', 'mystery'], ['game-check', 'question'], ['sponsored-article', 'read'], ['category-top', 'chart'], ['game-review', 'search'], ['submit', 'submit'], ['sell', 'sell'], ['shop', 'sell'],
-  ['seller', 'dashboard'], ['featured', 'promote'], ['jam', 'trophy'], ['top-', 'trophy'], ['developers', 'idea'], ['publish', 'send'], ['badge', 'badge'], ['about', 'chat'], ['contact', 'send'],
-  ['faq', 'question'], ['custom', 'settings'], ['news', 'dice'], ['guides', 'read'], ['state-of', 'stats'], ['mystery', 'mystery'], ['horror', 'horror'], ['children', 'kids'], ['adventure', 'adventure'], ['author', 'read']];
-const owlImg = (base, key) => `<img class="hx-owl" src="${base}/assets/owl/${(OWL_POSE.find(([k]) => key.includes(k)) || [0, 'play'])[1]}.webp" alt="" width="360" height="360">`;
 let fanPool;
 function heroFans(html, key) {
   if (!html.includes('class="dev-hero')) return html;
   let n = [...key].reduce((a, c) => a + c.charCodeAt(0), 0);
   return html.replace(/<(header|section) class="(dev-hero[^"]*)"([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, cls, attrs, inner) => {
-    if (cls.includes('home-hero') || inner.includes('hx-owl')) return m;
-    inner = owlImg(B, (attrs.match(/id="([^"]+)"/) || [])[1] || key) + inner;
+    if (cls.includes('home-hero')) return m;
     if (inner.includes('hx-fan')) return `<${tag} class="${cls}"${attrs}>${inner}</${tag}>`;
     // paid games take the fan first, taking turns for the big middle place (Marko 1.1.2027)
     const today = new Date().toISOString().slice(0, 10);
@@ -2817,13 +2811,13 @@ ${preview}
 ${submittedLabel() ? `<div class="sg-proof"><div><b>${submittedLabel()}</b><span>games submitted</span></div><div><b>${INDIE_N.toLocaleString('en-US')}</b><span>indie games published</span></div><div><b>${INDIE_STUDIOS.toLocaleString('en-US')}</b><span>independent developers</span></div>${PLAYS_28 ? `<div><b>${PLAYS_28.toLocaleString('en-US')}</b><span>game plays in the last 28 days</span></div>` : ''}</div>` : ''}
 <h2>What every package includes</h2>
 <div class="dev-hub sg-get">
-<div class="dev-tile" data-ico="\u{1F3E0}" data-owl="badge"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 5} games share the row.</span></div>
-<div class="dev-tile" data-ico="\u{1F5BC}" data-owl="approved"><b>Your game, front and center</b><span>Cover, title, short description and a play button that take players to your game page, plus a link to your own site.</span></div>
-<div class="dev-tile" data-ico="\u{1F3AC}" data-owl="play"><b>A YouTube Short of your game</b><span>Two with Month, on <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>. Real gameplay we record ourselves, or cut from your trailer if you send one.</span></div>
-<div class="dev-tile" data-ico="\u{1F4E2}" data-owl="promote"><b>Posts on X</b><span>We post about your game on <a href="https://x.com/ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a> and tag you if you are on X: 3 posts with Featured, 4 with Boost (one shares your Short), 1 to 2 a week with Month. Spread over your slot, each showing something new from your game.</span></div>
-<div class="dev-tile" data-ico="\u{23F1}" data-owl="send"><b>Live within 24 hours</b><span>Your slot starts within a day of payment, or on the date you pick, and we email you when it is live.</span></div>
-<div class="dev-tile" data-ico="\u{1F4CA}" data-owl="chart"><b>Real numbers</b><span>Boost and Month come with a report: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</span></div>
-<div class="dev-tile" data-ico="\u{1F381}" data-owl="trophy"><b>Everything free stays free</b><span>Your game page in six languages, a guide from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month. Paid or not.</span></div>
+<div class="dev-tile" data-ico="\u{1F3E0}"><b>The top of our homepage</b><span>7 days, or 30 with Month, in a row clearly labelled Sponsored, above the Indie Spotlight. At most ${FEATURED.maxActive || 5} games share the row.</span></div>
+<div class="dev-tile" data-ico="\u{1F5BC}"><b>Your game, front and center</b><span>Cover, title, short description and a play button that take players to your game page, plus a link to your own site.</span></div>
+<div class="dev-tile" data-ico="\u{1F3AC}"><b>A YouTube Short of your game</b><span>Two with Month, on <a href="https://www.youtube.com/@ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a>. Real gameplay we record ourselves, or cut from your trailer if you send one.</span></div>
+<div class="dev-tile" data-ico="\u{1F4E2}"><b>Posts on X</b><span>We post about your game on <a href="https://x.com/ILoveWebGames" rel="noopener" target="_blank">@ILoveWebGames</a> and tag you if you are on X: 3 posts with Featured, 4 with Boost (one shares your Short), 1 to 2 a week with Month. Spread over your slot, each showing something new from your game.</span></div>
+<div class="dev-tile" data-ico="\u{23F1}"><b>Live within 24 hours</b><span>Your slot starts within a day of payment, or on the date you pick, and we email you when it is live.</span></div>
+<div class="dev-tile" data-ico="\u{1F4CA}"><b>Real numbers</b><span>Boost and Month come with a report: views of your Short, clicks from the search ad and plays of your game on our site. No estimates.</span></div>
+<div class="dev-tile" data-ico="\u{1F381}"><b>Everything free stays free</b><span>Your game page in six languages, a guide from actually playing it, your <a href="${ur('/studio/panda-games/')}">studio page</a> and a shot at Indie Game of the Day, Week and Month. Paid or not.</span></div>
 </div>
 <h2>Who can buy</h2>
 <ul class="dev-nots dev-yes"><li>Developers of games already published on ${esc(cfg.name)}</li><li>Every game is played and accepted for free first</li><li>Not published yet? <a href="${ur('/submit-game/')}">Submit your game</a>, it costs nothing</li></ul>

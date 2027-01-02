@@ -39,3 +39,7 @@ Storage and currency (1.1.2027): `submission-shots` can be read by exact address
 # Seller prices (1.1.2027)
 
 Marko: sellers set price and discount themselves in /seller/ (no requests). seller_items in the database is the source of the price shown and charged: app.js reads public_prices() for price tags and Buy buttons, and the BWA checkout on the escape site reads it too. Never draw a price into a cover. When you list an item, put the same price in data/shop.json and seller_items. A new sell upload mails the dashboard link by itself (database trigger seller_welcome).
+
+# Mascot (2.1.2027)
+
+Marko: the owls looked like a site for kids. The owl appears only in the logo, on the 404 page and after a submission. Do not put it back anywhere else, on either site.
