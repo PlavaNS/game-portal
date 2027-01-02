@@ -2471,17 +2471,23 @@ html body .pi p,html body .pi li{color:#c3d4ee}
 html body .pi b{color:#fff}
 html body .pi a{color:#8fd0ff}
 .pi li::marker{color:#5ee6a8}
-.pi::before{content:"";display:block;width:46px;height:46px;margin:0 0 12px;border-radius:13px;background:var(--ico) center/58% no-repeat,linear-gradient(135deg,var(--g1,#1a98ff),var(--g2,#1b73d8));filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
+html body .pi{padding-bottom:84px}
+html body .pi::before{content:"";position:absolute;right:16px;bottom:14px;width:58px;height:58px;background:var(--ico) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(56,160,255,.55))}
 .pi-about{--ico:url(ico/page.svg)}
-.pi-features{--ico:url(ico/trophy.svg);--g1:#ffca28;--g2:#f57f17}
+.pi-features{--ico:url(ico/trophy.svg)}
 .pi-included{--ico:url(ico/gift.svg)}
-.pi-characters{--ico:url(ico/medal.svg);--g1:#ffca28;--g2:#f57f17}
-.pi-languages{--ico:url(ico/globe.svg);--g1:#26c6da;--g2:#00838f}
-.pi-before{--ico:url(ico/stopwatch.svg);--g1:#00b894;--g2:#00796b}
+.pi-characters{--ico:url(ico/medal.svg)}
+.pi-languages{--ico:url(ico/globe.svg)}
+.pi-before{--ico:url(ico/stopwatch.svg)}
 .pi-faq{--ico:url(ico/search.svg)}
-.pi-note{--ico:url(ico/pencil.svg);--g1:#ff7043;--g2:#d84315}
-.pi-how{--ico:url(ico/compass.svg);--g1:#66bb6a;--g2:#2e7d32;grid-column:1/-1}
+.pi-note{--ico:url(ico/pencil.svg)}
+.pi-how{--ico:url(ico/compass.svg);grid-column:1/-1}
 
 /* a discount is easy to see (Marko 2.1.2027) */
 b.off{display:inline-block;margin-left:4px;padding:3px 6px;border-radius:6px;background:#ff3b4e;color:#fff;font-size:.82em;font-weight:800;line-height:1.1}
 [data-price] s,.price-tag s,.pv-price s{opacity:.65;font-weight:600;margin-right:2px}
+html body .pi::before{filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
+
+/* Buy Now is big and full width on a phone (Marko 2.1.2027) */
+@media(max-width:700px){html body a.btn.big[data-buy]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:20px 14px;font-size:19px;border-radius:14px;text-align:center}
+.pc-buy{align-items:stretch}.pc-buy .pay-marks,.pc-buy small{align-self:flex-start}}
