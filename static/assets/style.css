@@ -2491,3 +2491,10 @@ html body .pi::before{filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px
 /* Buy Now is big and full width on a phone (Marko 2.1.2027) */
 @media(max-width:700px){html body a.btn.big[data-buy]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:20px 14px;font-size:19px;border-radius:14px;text-align:center}
 .pc-buy{align-items:stretch}.pc-buy .pay-marks,.pc-buy small{align-self:flex-start}}
+
+/* hero: soft fade between the picture and the title again; gold countdown and 80% (Marko 2.1.2027) */
+@media(min-width:701px){html body .pv-top .pv-card .pv-media img,html body .pv-top .pv-card .pv-media video{left:auto;right:0;width:auto;max-width:72%;-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)}}
+html body .tenbox .tenbox-timer,:root[data-theme=light] body .tenbox .tenbox-timer{color:#ffcf5a;font-size:18px;font-weight:900}
+.devbox .gold,:root[data-theme=light] .devbox .gold{color:#ffcf5a;font-size:1.15em}
+.devbox .devbox-note{margin:12px 0 0;font-size:13px;opacity:.85}
+@media(max-width:700px){.devbox .devbox-note{padding-right:64px}}
