@@ -2368,3 +2368,23 @@ html body .dev-tile span,html body .dev-tile p{color:#c3d4ee!important}
 html body .dev-tile a{color:#8fd0ff!important}
 html body .dev-tile::before{filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
 .dev-tile[data-ico="🛒"]::before{--ico:url(ico/bag.svg)}
+
+/* home info cards as the same cards; phone layout of Today's 10 and the submit box (Marko 2.1.2027) */
+html body .about-site .as-c{border:0!important;border-radius:18px!important;background:linear-gradient(150deg,#0f2747 0%,#12376b 55%,#1a5fb8 100%)!important;box-shadow:0 14px 30px -14px #0f274788}
+html:not([data-theme=light]) body .about-site .as-c{background:linear-gradient(150deg,#0b1a31 0%,#0e2850 55%,#14488f 100%)!important}
+html body .about-site .as-c h3{color:#fff!important}
+html body .about-site .as-c p{color:#c3d4ee!important}
+html body .about-site .as-c a{color:#8fd0ff!important;border-bottom-color:#8fd0ff66!important}
+html body .about-site .as-c::before{filter:brightness(1.45) saturate(.75) drop-shadow(0 0 14px #4a8cff)}
+@media(max-width:700px){
+  html body .tenbox:not(.devbox),html body.home main .tenbox:not(.devbox){display:flex!important;flex-direction:column;align-items:stretch!important;gap:0}
+  html body .tenbox:not(.devbox)>div:first-of-type{display:contents!important}
+  html body .tenbox:not(.devbox) h2{order:1}
+  html body .tenbox:not(.devbox) p{order:2}
+  html body .tenbox:not(.devbox)>div.tenbox-art{order:3;align-self:center!important;justify-content:center;padding:6px 0 4px}
+  html body .tenbox:not(.devbox)>.tenbox-spon{order:4;position:static;align-self:center;margin-top:8px}
+  html body .tenbox:not(.devbox)>div:first-of-type>.btn{order:5;width:100%;margin-top:16px;justify-content:center;text-align:center;box-sizing:border-box}
+  html body .devbox .devbox-cta{flex-direction:column;align-items:stretch;width:calc(100% - 92px)}
+  html body .devbox .devbox-cta .btn{margin:0;justify-content:center;text-align:center;box-sizing:border-box}
+  html body .devbox .card-ic{right:18px;bottom:22px;width:68px;height:68px}
+}

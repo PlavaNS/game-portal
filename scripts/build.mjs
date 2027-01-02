@@ -616,7 +616,6 @@ const topics = readJSON(path.join(ROOT, 'data/topics.json'), []).map(t => {
 const ICON_SVG_RAW = fs.readFileSync(path.join(ROOT, 'static/favicon.svg'), 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" ');
 const iconSvg = id => ICON_SVG_RAW.replaceAll('id="g"', `id="${id}"`).replaceAll('url(#g)', `url(#${id})`);
 const ICON_SVG = iconSvg('ilwg-logo-grad');
-const ICON_SVG_INTRO = iconSvg('ilwg-intro-grad');
 
 // Adsterra display + native banners (27.12.2026, Marko): only these two formats, never popunder, social bar,
 // smartlink or redirects. Slots sit outside the game frame; app.js fills them. No ads on kids pages or on pages
@@ -1089,7 +1088,7 @@ function emitContent() {
   <section class="row tagbox"><div class="tagbox-in"><b class="tagbox-h">${esc(tr('Top tags'))}</b>${topics.filter(t => catOK('topic:' + t.slug)).slice(0, 44).map(t => `<a class="tag" href="${tHref(t.slug)}"><i>${tagIcon(t.slug)}</i>${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join('')}<a class="tag tag-all" href="${ur('/tags/')}">${esc(tr('All tags'))}</a></div></section>
   ${SEARCHES.length >= 8 ? `<section class="row tagbox searchbox"><div class="tagbox-in"><b class="tagbox-h">🔍 ${esc(tr('Top searches'))}</b>${SEARCHES.slice(0, 22).map(x => `<a class="tag" href="${u('/search/')}?q=${encodeURIComponent(x.q)}"><i>🔎</i>${esc(x.q)}</a>`).join('')}</div></section>` : ''}
   <section class="seo-text about-site">
-    <div class="as-head">${ICON_SVG_INTRO}<div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games you can play instantly. No downloads, no sign-up.'))}</p></div></div>
+    <div class="as-head"><div><h2>${esc(tr('Play free online games on'))} ${esc(cfg.name)}</h2><p class="as-sub">${esc(tr('Hand-picked browser games you can play instantly. No downloads, no sign-up.'))}</p></div></div>
     <div class="as-cols">
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/gamepad.svg)"><h3>${roundedCount.toLocaleString('en-US')}+ ${esc(tr('free games, in one place'))}</h3><p>${esc(cfg.name)} ${esc(tr('is a curated collection of free HTML5 and WebGL games that run straight in your browser, on a computer, a tablet or a phone. There is nothing to install and no account to make: you click a game and it starts.'))} ${esc(tr('Making games?'))} <a href="${ur('/submit-game/')}">${esc(tr('Submit yours for free.'))}</a></p></div>
       <div class="as-c" style="--ico:url(${ur('/assets/')}ico/compass.svg)"><h3>${esc(tr('Every kind of game'))}</h3><p>${activeCats.slice(0, 8).map(c => `<a href="${cHref(c.slug)}">${esc((catTr(c.slug) || {}).name || c.name)}</a>`).join(', ')} ${esc(tr('and more, plus themed collections like'))} ${topics.slice(0, 4).map(t => `<a href="${tHref(t.slug)}">${esc(((catTr('topic:' + t.slug) || {}).h1 || t.h1).replace(/ Games$/i, ''))}</a>`).join(', ')}. ${esc(tr('Browse the full list on the'))} <a href="${ur('/tags/')}">${esc(tr('tags page'))}</a>.</p></div>
